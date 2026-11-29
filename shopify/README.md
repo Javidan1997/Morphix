@@ -1,6 +1,6 @@
 # Configuro Concepts — Shopify theme + tooling
 
-One Online Store 2.0 theme that runs seven concept brands, plus the backend
+One Online Store 2.0 theme that runs eight concept brands, plus the backend
 pieces each concept needs. The public demos on
 `configuro.studio/shopify-templates/<slug>` are **rendered from this theme** (see
 `scripts/templates/build-demos.mjs`), so what you see there is what installs.
@@ -54,6 +54,8 @@ shopify/
 4. **Demo mode** (Theme settings → Demo mode) adds the "Concept demo" bar and
    footer note, keeps the cart in memory and disables checkout. It is **off**
    by default in `settings_data.json`; the public build turns it on.
+
+MAISON 08 setup, asset replacement and licensing are covered in the [MAISON 08 guide](../docs/templates/maison-08.md).
 
 ## The engineering in each concept
 

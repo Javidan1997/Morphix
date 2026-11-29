@@ -119,5 +119,77 @@
     "pagination": "Pagination",
     "previous": "Previous",
     "next": "Next"
+  },
+  "maison": {
+    "brand": "MAISON 08",
+    "nav": "Storefront navigation",
+    "explore": "Explore the house",
+    "collection": "Collection",
+    "journal": "Journal",
+    "bag": "Shopping bag",
+    "menu": "Toggle navigation",
+    "kicker": "The shoppable house",
+    "house_alt": "Architectural cutaway of a four-room contemporary house, lit at dusk",
+    "selected_room": "Selected room",
+    "room_navigation": "Choose a room",
+    "enter": "Enter room",
+    "rotate": "Rotate in 3D",
+    "drag": "Drag to rotate",
+    "zoom": "Scroll to zoom",
+    "static": "Still view",
+    "loading": "Loading the 3D house…",
+    "unavailable_short": "3D unavailable",
+    "model_controls": "3D house. Use arrow keys to rotate, plus and minus to zoom, Home to reset, and Escape to return to the still view.",
+    "unavailable": "3D is unavailable. You can still explore all four rooms.",
+    "next_selection": "Select next room",
+    "previous_selection": "Select previous room",
+    "back_house": "Back to house",
+    "shop_room": "Shop this room",
+    "next": "Next: {{ name }}",
+    "previous": "Previous room: {{ name }}",
+    "preview": "Preview {{ name }}",
+    "browse": "Browse the furniture collection",
+    "finish": "Finish",
+    "dimensions": "Dimensions",
+    "quantity": "Quantity",
+    "less": "Decrease quantity",
+    "more": "Increase quantity",
+    "view_product": "View product",
+    "add": "Add to bag",
+    "sold": "Sold out",
+    "the_collection": "The collection",
+    "filter": "Filter by room",
+    "all": "All",
+    "empty_collection": "There are no pieces in this room yet.",
+    "pages": "Pagination",
+    "prev_page": "Previous page",
+    "next_page": "Next page",
+    "back_collection": "Back to collection",
+    "back_journal": "Back to journal",
+    "see_house": "See it in the house",
+    "images": "Product gallery",
+    "product_image": "View product image {{ number }}",
+    "rooms": {
+      "living": {
+        "name": "Living room",
+        "short": "Living",
+        "alt": "An ivory bouclé sofa, walnut coffee table and bronze lamp beside tall windows."
+      },
+      "dining": {
+        "name": "Dining room",
+        "short": "Dining",
+        "alt": "An oval walnut dining table with ivory chairs and sculptural pendant."
+      },
+      "bedroom": {
+        "name": "Bedroom",
+        "short": "Bedroom",
+        "alt": "A linen bed and walnut wall lit by the afternoon sun."
+      },
+      "terrace": {
+        "name": "Terrace",
+        "short": "Terrace",
+        "alt": "A teak lounge chair and canvas parasol on a stone terrace at sunset."
+      }
+    }
   }
 }

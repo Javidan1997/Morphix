@@ -1,0 +1,60 @@
+{%- liquid
+  assign demo_prefix = '/shopify-templates/maison-08'
+  assign maison_base = ''
+  if request.path contains demo_prefix
+    assign maison_base = demo_prefix
+  endif
+  assign journal_link = blog.url
+  assign house_link = pages['maison-08'].url | default: '/pages/maison-08'
+  if maison_base != blank
+    assign house_link = maison_base
+  endif
+-%}
+<section class="maison-page maison-journal">
+  {% if request.page_type == 'article' %}
+    <a class="maison-link maison-back" href="{{ journal_link }}">← {{ 'maison.back_journal' | t }}</a>
+    <article>
+      {% if article.tags.first != blank %}<p class="maison-kicker">{{ article.tags.first | escape }}</p>{% endif %}
+      <h1>{{ article.title | escape }}</h1>
+      {% if article.excerpt != blank %}<p class="maison-page-intro">{{ article.excerpt | strip_html | escape }}</p>{% endif %}
+      {% if article.image %}<img class="maison-article-image" src="{{ article.image | image_url: width: 1440 }}" alt="{{ article.image.alt | default: article.title | escape }}" width="1280" height="650" fetchpriority="high">{% endif %}
+      <div class="maison-article-text">
+        {{ article.content }}
+        <a class="maison-link" href="{{ house_link }}">{{ 'maison.explore' | t }} →</a>
+      </div>
+    </article>
+  {% else %}
+    <p class="maison-kicker">{{ 'maison.brand' | t }}</p>
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p class="maison-page-intro">{{ section.settings.subheading | escape }}</p>
+    {% paginate blog.articles by 12 %}
+      <div class="maison-journal-grid">
+        {% for story in blog.articles %}
+          <article>
+            <a href="{{ story.url }}">
+              {% if story.image %}<img src="{{ story.image | image_url: width: 960 }}" alt="{{ story.image.alt | default: story.title | escape }}" width="768" height="512" {% unless forloop.first %}loading="lazy"{% endunless %}>{% endif %}
+              {% if story.tags.first != blank %}<p class="maison-kicker">{{ story.tags.first | escape }}</p>{% endif %}
+              <h2>{{ story.title | escape }}</h2>
+              <p>{{ story.excerpt | strip_html | escape }} <span aria-hidden="true">→</span></p>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+      {% if paginate.pages > 1 %}
+        <nav class="maison-page-links" aria-label="{{ 'maison.pages' | t }}">
+          {% if paginate.previous %}<a class="maison-link" href="{{ paginate.previous.url }}">← {{ 'maison.prev_page' | t }}</a>{% endif %}
+          {% if paginate.next %}<a class="maison-link" href="{{ paginate.next.url }}">{{ 'maison.next_page' | t }} →</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  {% endif %}
+</section>
+{% schema %}
+{
+  "name": "MAISON 08 journal",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Notes from the house." },
+    { "type": "text", "id": "subheading", "label": "Introduction", "default": "On architecture, materials and life at home." }
+  ]
+}
+{% endschema %}

@@ -69,7 +69,7 @@ export const pageSeo = {
     "/shopify-templates": {
       title: `Shopify Templates — ${templates.length} Concept Stores with Real Theme Code | Configuro`,
       description:
-        "Seven concept Shopify storefronts — luxury furniture, editorial fashion, a 3D pergola configurator, subscriptions, B2B wholesale, IT hardware and jewellery — built as an Online Store 2.0 theme.",
+        "Eight concept Shopify storefronts — an interactive shoppable house, luxury furniture, editorial fashion, a 3D pergola configurator, subscriptions, B2B wholesale, IT hardware and jewellery — built as an Online Store 2.0 theme.",
       keywords: "Shopify templates, Shopify theme development, Shopify configurator, Shopify B2B, Shopify subscriptions, Online Store 2.0 sections",
       itemList: true,
       ogImage: "https://configuro.studio/shopify-templates/og/shopify-templates.jpg",

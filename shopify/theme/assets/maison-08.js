@@ -1,0 +1,360 @@
+import { cart, emit, isDemo, prefersReducedMotion } from 'cfg-core';
+
+function hydrate(node) {
+  node.querySelectorAll('[data-src], [data-srcset]').forEach(element => {
+    for (const attribute of ['srcset', 'src']) {
+      const value = element.dataset[attribute];
+      if (value) {
+        element.setAttribute(attribute, value);
+        delete element.dataset[attribute];
+      }
+    }
+  });
+}
+
+function sameWindow(event) {
+  return !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+
+class MaisonHouse {
+  constructor(root) {
+    this.root = root;
+    this.model = root.querySelector('[data-maison-model]');
+    this.canvas = root.querySelector('[data-maison-canvas]');
+    this.overview = root.querySelector('[data-overview]');
+    this.mount = root.querySelector('[data-room-mount]');
+    this.toggle = root.querySelector('[data-maison-orbit]');
+    this.markers = [...root.querySelectorAll('[data-room-marker]')];
+    this.rooms = this.markers.map(marker => marker.dataset.maisonRoom);
+    this.listeners = new AbortController();
+
+    this.listen(root, 'click', event => this.onClick(event));
+    this.listen(root, 'focusin', event => {
+      const room = event.target.closest('[data-maison-select]')?.dataset.maisonSelect;
+      if (room) this.select(room);
+    });
+    this.markers.forEach(marker => this.listen(marker, 'pointerenter', event => {
+      if (event.pointerType === 'mouse') this.select(marker.dataset.maisonRoom);
+    }));
+    this.listen(this.model, 'pointerdown', event => this.startDrag(event));
+    this.listen(this.model, 'pointermove', event => this.moveDrag(event));
+    for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      this.listen(this.model, name, () => { this.drag = null; });
+    }
+    this.listen(this.model, 'wheel', event => {
+      if (!this.viewer || !this.model.classList.contains('is-live') || event.ctrlKey) return;
+      event.preventDefault();
+      this.viewer.zoom(event.deltaY);
+    }, { passive: false });
+    this.listen(this.canvas, 'keydown', event => this.onViewerKey(event));
+    this.listen(window, 'popstate', () => this.syncHistory());
+    this.listen(window, 'hashchange', () => this.syncHistory());
+    this.mobile = matchMedia('(max-width: 760px)');
+    this.listen(this.mobile, 'change', () => this.loadOverviewImages());
+    this.loadOverviewImages();
+    this.syncHistory();
+  }
+
+  listen(element, name, handler, options = {}) {
+    element.addEventListener(name, handler, { ...options, signal: this.listeners.signal });
+  }
+
+  loadOverviewImages() {
+    if (this.root.dataset.room !== 'overview') return;
+    hydrate(this.model);
+    hydrate(this.root.querySelector(`[data-room-card="${this.root.dataset.active}"]`));
+    if (this.mobile.matches) hydrate(this.root.querySelector('.maison-room-nav'));
+  }
+
+  select(room) {
+    this.root.dataset.active = room;
+    this.root.querySelector('[data-room-progress]').textContent = String(this.rooms.indexOf(room) + 1).padStart(2, '0');
+    this.root.querySelectorAll('[data-maison-select]').forEach(link => {
+      if (link.dataset.maisonSelect === room) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    this.root.querySelectorAll('[data-room-card]').forEach(card => {
+      card.hidden = card.dataset.roomCard !== room;
+      if (!card.hidden) hydrate(card);
+    });
+    const url = this.markers.find(marker => marker.dataset.maisonRoom === room).href;
+    this.root.querySelectorAll('[data-maison-enter]').forEach(link => { link.href = url; });
+  }
+
+  syncHistory() {
+    const suffix = location.hash.startsWith('#room-') ? location.hash.slice(6)
+      : location.pathname.match(/\/rooms\/([\w-]+)\/?$/)?.[1];
+    const room = this.rooms.includes(suffix) ? suffix : 'overview';
+    if (this.root.dataset.room !== room || this.busy) this.show(room, { focus: false });
+  }
+
+  async navigate(room, url) {
+    if (this.busy) return;
+    this.busy = true;
+    const serial = this.serial = (this.serial || 0) + 1;
+    const from = this.root.dataset.room;
+    const template = this.root.querySelector(`[data-room-template="${room}"]`);
+    const image = template?.content.querySelector('[data-room-frame] img');
+    if (image) {
+      const preload = new Image();
+      preload.src = image.src;
+      this.preload = preload;
+    }
+
+    if (!prefersReducedMotion()) {
+      const live = this.viewer && this.model.classList.contains('is-live');
+      if (live && from === 'overview' && room !== 'overview') await this.viewer.flyTo(room, 480);
+      else {
+        const surface = from === 'overview' ? this.model : this.mount;
+        const zoom = from === 'overview';
+        this.animation = surface.animate(
+          zoom ? [{ opacity: 1, transform: 'scale(1)' }, { opacity: .2, transform: 'scale(1.055)' }] : [{ opacity: 1 }, { opacity: .15 }],
+          { duration: 240, easing: 'ease-in', fill: 'forwards' },
+        );
+        await this.animation.finished.catch(() => {});
+      }
+    }
+    if (this.serial !== serial || this.listeners.signal.aborted) return;
+    history.pushState(null, '', url);
+    this.show(room);
+  }
+
+  show(room, { focus = true } = {}) {
+    this.serial = (this.serial || 0) + 1;
+    this.animation?.cancel();
+    this.busy = false;
+    this.root.dataset.room = room;
+    this.overview.hidden = room !== 'overview';
+    if (room === 'overview') {
+      this.mount.replaceChildren();
+      this.viewer?.reset();
+      this.loadOverviewImages();
+      document.title = this.root.dataset.overviewTitle;
+    } else {
+      this.select(room);
+      const template = this.root.querySelector(`[data-room-template="${room}"]`);
+      this.mount.replaceChildren(template.content.cloneNode(true));
+      const roomName = this.root.querySelector(`[data-room-card="${room}"] p`).textContent;
+      document.title = `${roomName} | MAISON 08`;
+    }
+    const surface = room === 'overview' ? this.overview : this.mount;
+    if (focus) {
+      const heading = surface.querySelector('h1');
+      heading.focus({ preventScroll: true });
+      const header = document.querySelector('.maison-head');
+      if (header.getBoundingClientRect().bottom < 0) header.scrollIntoView();
+    }
+    if (!prefersReducedMotion()) surface.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 290, easing: 'ease-out' });
+  }
+
+  async enableViewer({ focus = false } = {}) {
+    if (this.model.classList.contains('is-live')) return;
+    if (this.loading || this.unavailable) return;
+    if (this.viewer) {
+      this.setLive(true);
+      if (focus) this.canvas.focus({ preventScroll: true });
+      return;
+    }
+    this.loading = true;
+    this.toggle.setAttribute('aria-busy', 'true');
+    this.announce(this.root.dataset.loading);
+    try {
+      const { createViewer } = await import(this.root.dataset.viewer);
+      const viewer = await createViewer(this.canvas, this.root.dataset.model, markers => this.project(markers), () => this.fail());
+      if (this.listeners.signal.aborted) { viewer.destroy(); return; }
+      this.viewer = viewer;
+      this.setLive(true);
+      if (focus && this.root.dataset.room === 'overview') this.canvas.focus({ preventScroll: true });
+      if (this.pendingDrag) {
+        this.viewer.rotate(this.pendingDrag.dx, this.pendingDrag.dy);
+        this.pendingDrag = null;
+      }
+      this.announce(this.root.dataset.drag);
+    } catch {
+      this.fail();
+    } finally {
+      this.toggle.removeAttribute('aria-busy');
+      this.loading = false;
+    }
+  }
+
+  announce(message) {
+    this.root.querySelector('[data-maison-status]').textContent = message;
+  }
+
+  setLive(active) {
+    this.model.classList.toggle('is-live', active);
+    this.toggle.setAttribute('aria-pressed', String(active));
+    this.toggle.querySelector('span').textContent = active ? this.root.dataset.static : this.root.dataset.rotate;
+    this.canvas.tabIndex = active ? 0 : -1;
+    this.root.querySelector('[data-maison-hint]').hidden = !active;
+    if (active) this.viewer?.redraw();
+    if (!active) {
+      for (const marker of this.markers) {
+        marker.style.removeProperty('left');
+        marker.style.removeProperty('top');
+      }
+    }
+  }
+
+  project(positions) {
+    if (!this.model.classList.contains('is-live')) return;
+    for (const [index, marker] of this.markers.entries()) {
+      const position = positions[index];
+      marker.style.left = `${Math.min(92, Math.max(7, position.x))}%`;
+      marker.style.top = `${Math.min(94, Math.max(7, position.y))}%`;
+    }
+  }
+
+  fail() {
+    this.viewer?.destroy();
+    this.viewer = null;
+    this.unavailable = true;
+    this.setLive(false);
+    this.toggle.querySelector('span').textContent = this.root.dataset.unavailableShort;
+    this.toggle.disabled = true;
+    this.announce(this.root.dataset.unavailable);
+  }
+
+  startDrag(event) {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('a, button')) return;
+    this.drag = { x: event.clientX, y: event.clientY, active: false };
+  }
+
+  moveDrag(event) {
+    if (!this.drag) return;
+    const dx = event.clientX - this.drag.x;
+    const dy = event.clientY - this.drag.y;
+    if (!this.drag.active && Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+    if (!this.drag.active) {
+      if (event.pointerType === 'touch' && !this.viewer && Math.abs(dy) > Math.abs(dx)) { this.drag = null; return; }
+      this.drag.active = true;
+      this.model.setPointerCapture(event.pointerId);
+      this.enableViewer();
+    }
+    this.drag.x = event.clientX;
+    this.drag.y = event.clientY;
+    if (this.viewer) this.viewer.rotate(dx, dy);
+    else if (!this.unavailable) {
+      this.pendingDrag ||= { dx: 0, dy: 0 };
+      this.pendingDrag.dx += dx;
+      this.pendingDrag.dy += dy;
+    }
+  }
+
+  onViewerKey(event) {
+    if (!this.viewer) return;
+    switch (event.key) {
+      case 'ArrowLeft': this.viewer.rotate(20, 0); break;
+      case 'ArrowRight': this.viewer.rotate(-20, 0); break;
+      case 'ArrowUp': this.viewer.rotate(0, 16); break;
+      case 'ArrowDown': this.viewer.rotate(0, -16); break;
+      case '+': case '=': this.viewer.zoom(-120); break;
+      case '-': this.viewer.zoom(120); break;
+      case 'Home': this.viewer.reset(); break;
+      case 'Escape': this.setLive(false); this.toggle.focus(); break;
+      default: return;
+    }
+    event.preventDefault();
+  }
+
+  onClick(event) {
+    if (!sameWindow(event)) return;
+    const target = event.target;
+    if (target.closest('[data-maison-orbit]')) {
+      if (this.model.classList.contains('is-live')) this.setLive(false);
+      else this.enableViewer({ focus: event.detail === 0 });
+      return;
+    }
+    const step = target.closest('[data-maison-step]');
+    if (step) {
+      const index = this.rooms.indexOf(this.root.dataset.active);
+      this.select(this.rooms[(index + Number(step.dataset.maisonStep) + this.rooms.length) % this.rooms.length]);
+      return;
+    }
+    const roomLink = target.closest('[data-maison-room], [data-maison-enter]');
+    if (roomLink) {
+      event.preventDefault();
+      this.navigate(roomLink.dataset.maisonRoom || this.root.dataset.active, roomLink.href);
+      return;
+    }
+    const spot = target.closest('[data-maison-spot]');
+    const dialog = this.mount.querySelector('dialog');
+    if (spot && dialog) {
+      event.preventDefault();
+      const template = this.mount.querySelector(`[data-maison-preview="${CSS.escape(spot.dataset.maisonSpot)}"]`);
+      dialog.querySelector('[data-preview-content]').replaceChildren(template.content.cloneNode(true));
+      dialog.showModal();
+    } else if (dialog?.open && (target === dialog || target.closest('[data-maison-close]'))) {
+      dialog.close();
+    }
+  }
+
+  destroy() {
+    this.listeners.abort();
+    this.animation?.cancel();
+    this.viewer?.destroy();
+  }
+}
+
+let currentHouse;
+function mountHouse() {
+  currentHouse?.destroy();
+  const root = document.querySelector('[data-maison-house]');
+  currentHouse = root ? new MaisonHouse(root) : null;
+}
+mountHouse();
+document.addEventListener('shopify:section:load', event => {
+  if (event.target.querySelector('[data-maison-house]')) mountHouse();
+});
+document.addEventListener('shopify:section:unload', event => {
+  if (event.target.querySelector('[data-maison-house]')) currentHouse?.destroy();
+});
+document.addEventListener('shopify:block:select', event => {
+  const template = [...document.querySelectorAll('[data-room-template]')].find(entry =>
+    entry.content.querySelector(`[data-maison-spot="${CSS.escape(event.detail.blockId)}"]`),
+  );
+  if (template && currentHouse) currentHouse.show(template.dataset.roomTemplate, { focus: false });
+});
+
+function selectGalleryPhoto(button) {
+  const gallery = button.closest('[data-maison-product]');
+  const image = gallery.querySelector('[data-maison-variant-image]');
+  image.src = button.dataset.maisonPhoto;
+  image.alt = button.dataset.alt;
+  gallery.querySelectorAll('[data-maison-photo]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+}
+
+document.addEventListener('click', event => {
+  const menu = event.target.closest('[data-maison-menu]');
+  if (menu) menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  const quantity = event.target.closest('[data-maison-quantity]');
+  if (quantity) {
+    const input = quantity.closest('form').elements.quantity;
+    input.value = Math.max(1, Math.min(99, (input.valueAsNumber || 1) + Number(quantity.dataset.maisonQuantity)));
+  }
+  const gallery = event.target.closest('[data-maison-photo]');
+  if (gallery) selectGalleryPhoto(gallery);
+});
+document.addEventListener('keydown', event => {
+  const menu = document.querySelector('[data-maison-menu][aria-expanded="true"]');
+  if (menu && event.key === 'Escape') { menu.setAttribute('aria-expanded', 'false'); menu.focus(); }
+});
+document.addEventListener('change', event => {
+  const input = event.target.closest('[data-maison-buy] input[data-finish]');
+  if (!input) return;
+  const form = input.form;
+  form.querySelector('[data-maison-price]').textContent = input.dataset.price;
+  form.querySelector('[data-maison-finish]').textContent = input.dataset.finish;
+  if (!input.dataset.image) return;
+  const gallery = input.closest('[data-maison-product], dialog');
+  const thumb = [...gallery.querySelectorAll('[data-maison-photo]')].find(button => button.dataset.maisonPhoto === input.dataset.image);
+  if (thumb) selectGalleryPhoto(thumb);
+  else {
+    const image = gallery.querySelector('[data-maison-variant-image]');
+    if (image) image.src = input.dataset.image;
+    gallery.querySelectorAll('[data-maison-photo]').forEach(button => button.setAttribute('aria-pressed', 'false'));
+  }
+});
+
+if (isDemo) cart.get().then(state => emit('cfg:cart', state));

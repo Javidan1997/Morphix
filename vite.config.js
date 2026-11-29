@@ -31,7 +31,8 @@ function pergolaDevRoutes() {
 // (scripts/templates/build-demos.mjs). In dev, render them on request and serve
 // theme assets live, so edits to shopify/theme show on reload.
 const TEMPLATE_SLUGS = /^\/shopify-templates\/(shadeline|vela|northgate|linkcore|aurel|forma|edito)(\/(?:collection|studio|journal(?:\/[\w-]+)?|products\/[\w-]+))?\/?$/;
-const ASSET_TYPES = { ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".mp4": "video/mp4" };
+const MAISON_ROUTES = /^\/shopify-templates\/(maison-08)(\/(?:collection(?:\/[\w-]+)?|rooms\/[\w-]+|journal(?:\/[\w-]+)?|products\/[\w-]+))?\/?$/;
+const ASSET_TYPES = { ".glb": "model/gltf-binary", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".mp4": "video/mp4" };
 function templateDemoRoutes() {
   return {
     name: "template-demo-routes",
@@ -46,7 +47,7 @@ function templateDemoRoutes() {
           res.setHeader("Content-Type", ASSET_TYPES[extname(file)] || "application/octet-stream");
           return createReadStream(file).pipe(res);
         }
-        const demo = path.match(TEMPLATE_SLUGS);
+        const demo = path.match(TEMPLATE_SLUGS) || path.match(MAISON_ROUTES);
         if (!demo) return next();
         try {
           const builder = pathToFileURL(join(process.cwd(), "scripts", "templates", "build-demos.mjs")).href;
