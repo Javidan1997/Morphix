@@ -9,7 +9,7 @@ npm ci
 npm run dev
 npm run templates:check-maison-08
 npm run build
-npm run theme:zip
+npm run theme:zip -- --storefront
 ```
 
 The browser checks use Chromium at `/usr/bin/chromium`. Override with `CHROMIUM_PATH` or use `BASE` to point them at another preview origin. Set `EVIDENCE_DIR` to keep screenshots. The checks exercise WebGL, keyboard navigation, disabled-WebGL fallback, reduced motion, room links, product options, and the shared demo bag. The mobile profile uses a 390 px viewport, 4× CPU slowdown, and a 180 kB/s connection with 100 ms latency.
@@ -18,7 +18,7 @@ The public preview uses the existing tab-scoped demo cart and disables checkout.
 
 ## Configure on a Shopify development store
 
-1. Upload the existing Configuro Concepts theme ZIP from `dist/configuro-concepts-theme.zip`.
+1. Upload `dist/configuro-concepts-storefront.zip`. The storefront package includes all eight concepts and excludes the nested website media so the ZIP fits Shopify’s 50 MB upload limit.
 2. Create a page with handle `maison-08` and assign the **maison-08** page template. This is the house entry at `/pages/maison-08`. The four room links on Shopify use fragments of this page, such as `#room-dining`.
 3. Create a main collection with handle `maison-08` and room collections with handles `maison-08-living`, `maison-08-dining`, `maison-08-bedroom`, and `maison-08-terrace`. Assign the **maison-08** collection template and add the relevant products. Set each collection's title and description in Shopify.
 4. Create products and assign the **maison-08** product template. Set product type to the displayed material. Use Shopify variants for finishes, color, inventory, imagery, and prices. Optional metafields are product `custom.maison_room` (single line text, one of `living`, `dining`, `bedroom`, `terrace`), product `custom.dimensions` (single line text), and variant `custom.swatch` (color).

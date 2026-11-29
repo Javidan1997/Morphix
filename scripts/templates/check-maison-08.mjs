@@ -18,7 +18,7 @@ async function launch(extra = []) {
 }
 async function open(page, path = '') {
   const response = await page.goto(demo + path, { waitUntil: 'networkidle0' });
-  assert.equal(response.status(), 200, path);
+  assert([200, 304].includes(response.status()), `${path}: HTTP ${response.status()}`);
 }
 async function shot(page, name) {
   if (evidence) await page.screenshot({ path: join(evidence, name + '.png') });
@@ -115,6 +115,7 @@ try {
   assert.equal(await page.$eval('[data-cart-count-badge]', element => element.textContent), '2');
   await page.keyboard.press('Escape');
 
+  await page.setCacheEnabled(false);
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   const client = await page.createCDPSession();
