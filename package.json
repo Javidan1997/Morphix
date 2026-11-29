@@ -12,6 +12,8 @@
     "templates:build": "node scripts/templates/build-demos.mjs",
     "theme:zip": "node scripts/templates/zip-theme.mjs",
     "templates:images": "node scripts/templates/images.mjs",
+    "theme:maison-08": "vite build -c shopify/vite.maison-08.config.js",
+    "templates:check-maison-08": "node scripts/templates/check-maison-08.mjs",
     "theme:viewer": "vite build -c shopify/vite.viewer.config.js",
     "templates:check-motion": "node scripts/templates/check-motion.mjs",
     "templates:capture-motion": "node scripts/templates/capture-motion.mjs"

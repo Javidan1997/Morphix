@@ -25,6 +25,8 @@ const { shop } = await import(pathToFileURL(join(demoDir, "shop.mjs")).href);
 
 const { luxuryFixture, luxuryRoutes } = await import(pathToFileURL(join(demoDir, 'luxury.mjs')).href);
 
+const { maisonFixture, maisonRoutes } = await import(pathToFileURL(join(demoDir, 'maison-08.mjs')).href);
+
 export const ASSET_BASE = "/shopify-templates/assets/";
 
 function assetVersion() {
@@ -42,8 +44,11 @@ export async function renderDemo(slug, { version = assetVersion() } = {}) {
   const meta = templates.find((t) => t.slug === brandSlug);
   if (!meta) throw new Error(`Unknown template: ${slug}`);
   // Cache-bust fixtures in dev so edits show without a restart.
-  const fixture = ['forma','edito'].includes(brandSlug) ? luxuryFixture(brandSlug, parts.join('/')) : (await import(`${pathToFileURL(join(demoDir, `${slug}.mjs`)).href}?t=${Date.now()}`)).default;
-  if (!fixture) throw new Error(`Unknown luxury route: ${slug}`);
+  const page = parts.join('/');
+  const fixture = brandSlug === 'maison-08' ? maisonFixture(page)
+    : ['forma', 'edito'].includes(brandSlug) ? luxuryFixture(brandSlug, page)
+    : (await import(`${pathToFileURL(join(demoDir, `${slug}.mjs`)).href}?t=${Date.now()}`)).default;
+  if (!fixture) throw new Error(`Unknown demo route: ${slug}`);
   const locale = JSON.parse(readFileSync(join(themeDir, "locales", "en.default.json"), "utf8"));
   const settings = { ...themeSettings(themeDir), demo_mode: true, demo_back_url: `${TEMPLATE_ORIGIN}${TEMPLATES_PATH}` };
   const data = { shop, all_products: fixture.products || {}, collections: fixture.collections || {} };
@@ -56,7 +61,7 @@ export async function renderDemo(slug, { version = assetVersion() } = {}) {
     cart: { item_count: 0, total_price: 0, items: [] },
     customer: null,
     routes: { root_url: "/", cart_url: "/cart", cart_add_url: "/cart/add", cart_change_url: "/cart/change", account_url: "/account", account_login_url: "/account/login", account_register_url: "/account/register" },
-    request: { design_mode: false, page_type: type, locale: { iso_code: "en" }, host: "configuro.studio" },
+    request: { design_mode: false, page_type: type, path: `${TEMPLATES_PATH}/${slug}`, locale: { iso_code: "en" }, host: "configuro.studio" },
     template: { name: type, suffix, directory: null },
     page_title: fixture.title || meta.title,
     page_description: fixture.description || meta.description,
@@ -96,12 +101,12 @@ export async function buildDemos(outRoot, only = []) {
   mkdirSync(join(outDir, "assets"), { recursive: true });
   cpSync(join(themeDir, "assets"), join(outDir, "assets"), { recursive: true });
   const version = assetVersion();
-  const pages = [...templates.map(t=>t.slug), ...luxuryRoutes];
+  const pages = [...templates.map(t=>t.slug), ...luxuryRoutes, ...maisonRoutes];
   for (const slug of pages) {
     if (only.length && !only.includes(slug.split('/')[0])) continue;
     const html = await renderDemo(slug, { version });
     mkdirSync(dirname(join(outDir, `${slug}.html`)), { recursive: true });
-    if (['forma','edito'].includes(slug) || pages.some(page => page.startsWith(slug + '/'))) {
+    if (['forma','edito'].includes(slug) || slug.startsWith('maison-08/') || pages.some(page => page.startsWith(slug + '/'))) {
       mkdirSync(join(outDir,slug),{recursive:true});
       writeFileSync(join(outDir,slug,'index.html'),html,'utf8');
     }

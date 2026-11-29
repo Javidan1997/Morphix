@@ -1,0 +1,29 @@
+{% doc %}
+  Renders the Maison wordmark, storefront links and shared cart trigger.
+{% enddoc %}
+{%- liquid
+  assign house_link = pages['maison-08'].url | default: '/pages/maison-08'
+  assign collection_link = collections['maison-08'].url | default: '/collections/maison-08'
+  assign journal_link = blogs['maison-08'].url | default: '/blogs/maison-08'
+  assign base = '/shopify-templates/maison-08'
+  if request.path contains base
+    assign house_link = base
+    assign collection_link = base | append: '/collection'
+    assign journal_link = base | append: '/journal'
+  endif
+-%}
+<header class="maison-head">
+  <a class="maison-wordmark" href="{{ house_link }}">{{ 'maison.brand' | t }}</a>
+  <nav class="maison-nav" aria-label="{{ 'maison.nav' | t }}">
+    <a href="{{ house_link }}"{% if request.page_type == 'page' %} aria-current="location"{% endif %}>{{ 'maison.explore' | t }}</a>
+    <a href="{{ collection_link }}"{% if request.page_type == 'product' or request.page_type == 'collection' %} aria-current="location"{% endif %}>{{ 'maison.collection' | t }}</a>
+    <a href="{{ journal_link }}"{% if request.page_type == 'blog' or request.page_type == 'article' %} aria-current="location"{% endif %}>{{ 'maison.journal' | t }}</a>
+  </nav>
+  <button type="button" class="maison-bag-button" data-open-cart aria-label="{{ 'maison.bag' | t }}">
+    {% render 'cfg-icon', name: 'cart' %}
+    <span data-cart-count-badge {% unless cart.item_count > 0 %}hidden{% endunless %}>{{ cart.item_count }}</span>
+  </button>
+  <button type="button" class="maison-menu-button" data-maison-menu aria-label="{{ 'maison.menu' | t }}" aria-expanded="false">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+</header>

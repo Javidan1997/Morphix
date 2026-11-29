@@ -87,7 +87,7 @@ const liveCart = {
   },
 };
 
-const demoBrand = location.pathname.match(/^\/shopify-templates\/(forma|edito)(?:\/|$)/)?.[1];
+const demoBrand = location.pathname.match(/^\/shopify-templates\/(forma|edito|maison-08)(?:\/|$)/)?.[1];
 const demoSessionKey = isDemo && demoBrand ? `cfg-demo-bag-${demoBrand}` : null;
 const demoState = { items: [] };
 if (demoSessionKey) {

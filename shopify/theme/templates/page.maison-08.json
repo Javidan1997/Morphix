@@ -1,0 +1,115 @@
+{
+  "sections": {
+    "house": {
+      "type": "maison-08-house",
+      "settings": {},
+      "blocks": {
+        "living-cloud-sofa": {
+          "type": "hotspot",
+          "settings": {
+            "room": "living",
+            "handle": "cloud-sofa",
+            "x": 36,
+            "y": 57
+          }
+        },
+        "living-dome-lamp": {
+          "type": "hotspot",
+          "settings": {
+            "room": "living",
+            "handle": "dome-lamp",
+            "x": 17,
+            "y": 49
+          }
+        },
+        "living-travertine-side-table": {
+          "type": "hotspot",
+          "settings": {
+            "room": "living",
+            "handle": "travertine-side-table",
+            "x": 20,
+            "y": 72
+          }
+        },
+        "dining-arc-dining-table": {
+          "type": "hotspot",
+          "settings": {
+            "room": "dining",
+            "handle": "arc-dining-table",
+            "x": 49,
+            "y": 64
+          }
+        },
+        "dining-halo-pendant": {
+          "type": "hotspot",
+          "settings": {
+            "room": "dining",
+            "handle": "halo-pendant",
+            "x": 53,
+            "y": 21
+          }
+        },
+        "dining-cove-dining-chair": {
+          "type": "hotspot",
+          "settings": {
+            "room": "dining",
+            "handle": "cove-dining-chair",
+            "x": 20,
+            "y": 77
+          }
+        },
+        "bedroom-linen-bed": {
+          "type": "hotspot",
+          "settings": {
+            "room": "bedroom",
+            "handle": "linen-bed",
+            "x": 48,
+            "y": 62
+          }
+        },
+        "bedroom-dome-lamp": {
+          "type": "hotspot",
+          "settings": {
+            "room": "bedroom",
+            "handle": "dome-lamp",
+            "x": 73,
+            "y": 56
+          }
+        },
+        "bedroom-travertine-side-table": {
+          "type": "hotspot",
+          "settings": {
+            "room": "bedroom",
+            "handle": "travertine-side-table",
+            "x": 67,
+            "y": 71
+          }
+        },
+        "terrace-olive-lounge-chair": {
+          "type": "hotspot",
+          "settings": {
+            "room": "terrace",
+            "handle": "olive-lounge-chair",
+            "x": 70,
+            "y": 72
+          }
+        }
+      },
+      "block_order": [
+        "living-cloud-sofa",
+        "living-dome-lamp",
+        "living-travertine-side-table",
+        "dining-arc-dining-table",
+        "dining-halo-pendant",
+        "dining-cove-dining-chair",
+        "bedroom-linen-bed",
+        "bedroom-dome-lamp",
+        "bedroom-travertine-side-table",
+        "terrace-olive-lounge-chair"
+      ]
+    }
+  },
+  "order": [
+    "house"
+  ]
+}

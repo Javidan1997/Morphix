@@ -1,0 +1,75 @@
+{% doc %}
+  Renders one room photograph, product hotspots and adjacent-room links.
+  @param {string} room - The room handle.
+  @param {number} index - The zero-based index of the room.
+  @param {section} section - The house section and hotspot settings.
+  @param room_ids - Room handles in navigation order.
+  @param {string} [base] - Public concept route.
+  @param {string} house_link - House overview URL.
+{% enddoc %}
+{%- liquid
+  assign room_key = 'maison.rooms.' | append: room
+  assign name = room_key | append: '.name' | t
+  assign image_setting = section.settings[room]
+  assign filename = 'maison-08-' | append: room | append: '.webp'
+  assign room_image = filename | asset_url
+  if image_setting != blank
+    assign room_image = image_setting | image_url: width: 1800
+  endif
+  assign previous = index | plus: 3 | modulo: 4
+  assign next = index | plus: 1 | modulo: 4
+  assign prev_id = room_ids[previous]
+  assign next_id = room_ids[next]
+  assign prev_key = prev_id | prepend: 'maison.rooms.' | append: '.name'
+  assign next_key = next_id | prepend: 'maison.rooms.' | append: '.name'
+  assign prev_name = prev_key | t
+  assign next_name = next_key | t
+  assign count = index | plus: 1 | prepend: '0'
+  assign prev_url = house_link | append: '#room-' | append: prev_id
+  assign next_url = house_link | append: '#room-' | append: next_id
+  assign collection_handle = 'maison-08-' | append: room
+  assign room_collection = collections[collection_handle].url
+  if base != blank
+    assign prev_url = base | append: '/rooms/' | append: prev_id
+    assign next_url = base | append: '/rooms/' | append: next_id
+  endif
+-%}
+<article class="maison-room" data-maison-view="{{ room }}">
+  <div class="maison-room-stage">
+    <div class="maison-room-frame" data-room-frame>
+      <img src="{{ room_image }}" alt="{{ room_key | append: '.alt' | t | escape }}" width="768" height="512" fetchpriority="high">
+      {% for block in section.blocks %}
+        {% if block.settings.room != room %}{% continue %}{% endif %}
+        {% assign item = block.settings.product | default: all_products[block.settings.handle] %}
+        {% if item == blank %}{% continue %}{% endif %}
+        <a class="maison-hotspot" href="{{ item.url }}" style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%" data-maison-spot="{{ block.id }}" aria-label="{{ 'maison.preview' | t: name: item.title | escape }}" {{ block.shopify_attributes }}>
+          <span aria-hidden="true">+</span>
+        </a>
+        <template data-maison-preview="{{ block.id }}">
+          <div class="maison-preview-media">
+            {% if item.featured_image %}<img src="{{ item.featured_image | image_url: width: 540 }}" alt="{{ item.title | escape }}" width="512" height="512" data-maison-variant-image>{% endif %}
+          </div>
+          <div class="maison-preview-copy">
+            <h2 id="maison-preview-title">{{ item.title | escape }}</h2>
+            {% assign form_id = 'MaisonPreview-' | append: block.id %}
+            {% render 'maison-08-buy', item: item, form_id: form_id, preview: true %}
+          </div>
+          <script type="application/json" data-cfg-product>{{ item | json }}</script>
+        </template>
+      {% endfor %}
+    </div>
+    <div class="maison-room-shade"></div>
+    <a class="maison-room-back maison-link" href="{{ house_link }}" data-maison-room="overview"><span aria-hidden="true">←</span> {{ 'maison.back_house' | t }}</a>
+    <dialog class="maison-preview maison-surface" aria-labelledby="maison-preview-title">
+      <button type="button" class="maison-preview-close" data-maison-close aria-label="{{ 'cfg.a11y.close' | t }}">×</button>
+      <div data-preview-content></div>
+    </dialog>
+  </div>
+  <footer class="maison-room-footer">
+    <h1 tabindex="-1"><span>{{ count }} / 04</span><span aria-hidden="true">·</span> {{ name }}</h1>
+    <span class="maison-rule"></span>
+    {% if room_collection != blank %}<a class="maison-room-shop" href="{{ room_collection }}">{{ 'maison.shop_room' | t }}</a>{% endif %}
+    <a href="{{ prev_url }}" data-maison-room="{{ prev_id }}" aria-label="{{ 'maison.previous' | t: name: prev_name | escape }}">←</a>
+    <a href="{{ next_url }}" data-maison-room="{{ next_id }}">{{ 'maison.next' | t: name: next_name }} <span aria-hidden="true">→</span></a>
+  </footer>
+</article>

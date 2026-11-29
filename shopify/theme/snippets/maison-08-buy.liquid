@@ -1,0 +1,53 @@
+{% doc %}
+  Renders a variant picker and the shared Shopify add-to-cart form.
+  @param {product} item - The product being purchased.
+  @param {string} form_id - A unique DOM form identifier.
+  @param {boolean} [preview] - Use the compact room preview controls.
+{% enddoc %}
+{%- liquid
+  assign chosen = item.selected_or_first_available_variant
+  if item.available and chosen.available == false
+    assign chosen = item.variants | where: 'available', true | first
+  endif
+-%}
+<cfg-product-form class="maison-buy" data-maison-buy>
+  {% form 'product', item, id: form_id %}
+    <p class="maison-price" data-maison-price>{{ chosen.price | money_without_trailing_zeros }}</p>
+    {% if item.type != blank %}<p class="maison-material">{{ item.type | escape }}</p>{% endif %}
+    {% if item.variants.size > 1 %}
+      <fieldset class="maison-finishes">
+        <legend>{{ 'maison.finish' | t }} <span data-maison-finish>{{ chosen.title | escape }}</span></legend>
+        <div class="maison-swatches">
+          {% for variant in item.variants %}
+            {% assign finish_color = variant.swatch_color | default: variant.metafields.custom.swatch.value | default: '#d5c3a9' %}
+            <label title="{{ variant.title | escape }}">
+              <input type="radio" name="id" value="{{ variant.id }}" data-price="{{ variant.price | money_without_trailing_zeros | escape }}" data-finish="{{ variant.title | escape }}"{% if variant.featured_image != blank %} data-image="{{ variant.featured_image | image_url: width: 1200 }}"{% endif %}{% if variant.id == chosen.id %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+              <span style="--maison-swatch: {{ finish_color | escape }}"><span class="maison-visually-hidden">{{ variant.title | escape }}</span></span>
+            </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    {% else %}
+      <input type="hidden" name="id" value="{{ chosen.id }}">
+    {% endif %}
+    {% unless preview %}
+      {% assign size = item.dimensions | default: item.metafields.custom.dimensions.value %}
+      {% if size != blank %}<p class="maison-dimensions"><strong>{{ 'maison.dimensions' | t }}</strong> {{ size | escape }}</p>{% endif %}
+      <div class="maison-quantity">
+        <label for="{{ form_id }}-quantity">{{ 'maison.quantity' | t }}</label>
+        <div>
+          <button type="button" data-maison-quantity="-1" aria-label="{{ 'maison.less' | t }}">−</button>
+          <input id="{{ form_id }}-quantity" type="number" name="quantity" min="1" max="99" value="1" required inputmode="numeric">
+          <button type="button" data-maison-quantity="1" aria-label="{{ 'maison.more' | t }}">+</button>
+        </div>
+      </div>
+    {% endunless %}
+    <div class="maison-buy-actions">
+      {% if preview %}<a class="maison-button maison-button--outline" href="{{ item.url }}">{{ 'maison.view_product' | t }} {% render 'cfg-icon', name: 'arrow' %}</a>{% endif %}
+      <button class="maison-button maison-button--ink" type="submit"{% unless item.available %} disabled{% endunless %}>
+        {% if item.available %}{{ 'maison.add' | t }}{% else %}{{ 'maison.sold' | t }}{% endif %}
+      </button>
+    </div>
+    <p class="maison-form-error" data-form-error hidden role="alert"></p>
+  {% endform %}
+</cfg-product-form>

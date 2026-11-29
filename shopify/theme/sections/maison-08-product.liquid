@@ -1,0 +1,57 @@
+{%- liquid
+  assign demo_prefix = '/shopify-templates/maison-08'
+  assign maison_base = ''
+  if request.path contains demo_prefix
+    assign maison_base = demo_prefix
+  endif
+  assign all_link = collections['maison-08'].url | default: '/collections/maison-08'
+  assign house_link = pages['maison-08'].url | default: '/pages/maison-08'
+  assign room = product.room | default: product.metafields.custom.maison_room.value | handleize
+  assign room_url = house_link | append: '#room-' | append: room
+  if maison_base != blank
+    assign all_link = maison_base | append: '/collection'
+    assign room_url = maison_base | append: '/rooms/' | append: room
+  endif
+  assign room_key = 'maison.rooms.' | append: room | append: '.name'
+  assign room_image = 'maison-08-' | append: room | append: '.webp' | asset_url
+  assign image = product.selected_or_first_available_variant.featured_image | default: product.featured_image
+-%}
+<section class="maison-page maison-product" data-maison-product>
+  <a class="maison-link maison-back" href="{{ all_link }}">← {{ 'maison.back_collection' | t }}</a>
+  <div class="maison-product-grid">
+    <div class="maison-gallery">
+      <div class="maison-gallery-main">
+        {% if image != blank %}<img src="{{ image | image_url: width: 1200 }}" alt="{{ product.title | escape }}" width="768" height="630" fetchpriority="high" data-maison-variant-image>{% endif %}
+      </div>
+      {% if product.images.size > 1 or maison_base != blank %}
+        <div class="maison-gallery-thumbs" aria-label="{{ 'maison.images' | t }}">
+          {% for photo in product.images limit: 12 %}
+            {% assign photo_label = 'maison.product_image' | t: number: forloop.index %}
+            <button type="button" data-maison-photo="{{ photo | image_url: width: 1200 }}" data-alt="{{ photo.alt | default: product.title | escape }}" aria-label="{{ photo_label }}" aria-pressed="{% if photo == image %}true{% else %}false{% endif %}">
+              <img src="{{ photo | image_url: width: 160 }}" alt="" width="100" height="82" loading="lazy">
+            </button>
+          {% endfor %}
+          {% if maison_base != blank %}
+            <button type="button" data-maison-photo="{{ room_image }}" data-alt="{{ room_key | t | escape }}" aria-label="{{ 'maison.see_house' | t }}" aria-pressed="false">
+              <img src="{{ 'maison-08-' | append: room | append: '-thumb.webp' | asset_url }}" alt="" width="100" height="82" loading="lazy">
+            </button>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="maison-product-copy">
+      {% if room == 'living' or room == 'dining' or room == 'bedroom' or room == 'terrace' %}<p class="maison-kicker">{{ room_key | t }}</p>{% endif %}
+      <h1>{{ product.title | escape }}</h1>
+      {% if section.settings.show_description %}<div class="maison-description">{{ product.description }}</div>{% endif %}
+      {% render 'maison-08-buy', item: product, form_id: 'MaisonProduct' %}
+      {% if room == 'living' or room == 'dining' or room == 'bedroom' or room == 'terrace' %}<a class="maison-link maison-see-house" href="{{ room_url }}">{{ 'maison.see_house' | t }} ↗</a>{% endif %}
+    </div>
+  </div>
+  <script type="application/json" data-cfg-product>{{ product | json }}</script>
+</section>
+{% schema %}
+{
+  "name": "MAISON 08 product",
+  "settings": [{ "type": "checkbox", "id": "show_description", "label": "Show product description", "default": true }]
+}
+{% endschema %}

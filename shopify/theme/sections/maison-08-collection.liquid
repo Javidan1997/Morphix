@@ -1,0 +1,62 @@
+{%- liquid
+  assign demo_prefix = '/shopify-templates/maison-08'
+  assign maison_base = ''
+  if request.path contains demo_prefix
+    assign maison_base = demo_prefix
+  endif
+  assign room_ids = 'living,dining,bedroom,terrace' | split: ','
+  assign all_link = collections['maison-08'].url | default: '/collections/maison-08'
+  if maison_base != blank
+    assign all_link = maison_base | append: '/collection'
+  endif
+-%}
+<section class="maison-page maison-collection">
+  <p class="maison-kicker">{{ 'maison.the_collection' | t }}</p>
+  <h1>{{ collection.title | default: section.settings.heading | escape }}</h1>
+  <div class="maison-page-intro">{{ collection.description | strip_html | default: section.settings.subheading | escape }}</div>
+  <nav class="maison-filters" aria-label="{{ 'maison.filter' | t }}">
+    <a href="{{ all_link }}"{% unless collection.handle contains 'maison-08-' %} aria-current="page"{% endunless %}>{{ 'maison.all' | t }}</a>
+    {% for room in room_ids %}
+      {% assign key = 'maison.rooms.' | append: room | append: '.short' %}
+      {% assign handle = 'maison-08-' | append: room %}
+      {% assign room_link = collections[handle].url %}
+      {% if room_link != blank %}
+        <a href="{{ room_link }}"{% if collection.handle == handle %} aria-current="page"{% endif %}>{{ key | t }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+  {% paginate collection.products by 24 %}
+    <ul class="maison-grid">
+      {% for item in collection.products %}
+        <li>
+          <a class="maison-item" href="{{ item.url }}">
+            <div class="maison-item-image">
+              {% if item.featured_image %}
+                <img src="{{ item.featured_image | image_url: width: 640 }}" alt="{{ item.title | escape }}" width="512" height="512"{% if forloop.index > 4 %} loading="lazy"{% endif %}>
+              {% endif %}
+            </div>
+            <h2>{{ item.title | escape }}</h2>
+            <div><span>{{ item.price | money_without_trailing_zeros }}</span>{% render 'cfg-icon', name: 'arrow' %}</div>
+          </a>
+        </li>
+      {% else %}
+        <li>{{ 'maison.empty_collection' | t }}</li>
+      {% endfor %}
+    </ul>
+    {% if paginate.pages > 1 %}
+      <nav class="maison-page-links" aria-label="{{ 'maison.pages' | t }}">
+        {% if paginate.previous %}<a class="maison-link" href="{{ paginate.previous.url }}">← {{ 'maison.prev_page' | t }}</a>{% endif %}
+        {% if paginate.next %}<a class="maison-link" href="{{ paginate.next.url }}">{{ 'maison.next_page' | t }} →</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% endpaginate %}
+</section>
+{% schema %}
+{
+  "name": "MAISON 08 collection",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Fallback heading", "default": "Objects to live with." },
+    { "type": "text", "id": "subheading", "label": "Fallback description", "default": "Curated furniture and objects for modern living." }
+  ]
+}
+{% endschema %}

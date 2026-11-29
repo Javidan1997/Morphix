@@ -125,6 +125,18 @@ export const templates = [
     description:
       "Concept Shopify product drop for an invented fine jewellery house: editorial hero, engraving with live preview and character limit, ring-size guide drawer, countdown and waitlist capture.",
   },
+  {
+    slug: "maison-08",
+    name: "MAISON 08",
+    sector: "The Shoppable House",
+    oneLiner: "Walk through a contemporary residence and shop the furniture, lighting and objects in each room.",
+    tags: ["Interactive 3D", "Shop the room", "Furniture"],
+    filters: ["configurator", "catalog", "premium", "furniture"],
+    hook: "Three.js architectural cutaway, room hotspots and a shared Shopify bag",
+    accent: "#c2a57a",
+    title: "MAISON 08 — The Shoppable House | Concept store by Configuro",
+    description: "Explore the four rooms of MAISON 08, a shoppable architectural showroom with contemporary furniture and an interiors journal.",
+  },
 ];
 
 // Demos live under their own page, separate from the existing /templates builder.

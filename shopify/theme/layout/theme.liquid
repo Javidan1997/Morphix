@@ -8,7 +8,9 @@
   assign brands = 'vela,shadeline,northgate,linkcore,aurel,forma,edito' | split: ','
   assign brand = settings.brand
   assign candidate_brand = template.suffix | split: '-' | first
-  if brands contains candidate_brand
+  if template.suffix == 'maison-08'
+    assign brand = 'maison-08'
+  elsif brands contains candidate_brand
     assign brand = candidate_brand
   endif
 -%}
@@ -52,9 +54,12 @@
     {% if brand == 'forma' or brand == 'edito' %}
       <script type="module" src="{{ 'cfg-luxury.js' | asset_url }}"></script>
     {% endif %}
+    {% if brand == 'maison-08' %}
+      <script type="module" src="{{ 'maison-08.js' | asset_url }}"></script>
+    {% endif %}
     {{ content_for_header }}
   </head>
-  <body class="cfg brand-{{ brand }} template-{{ template.name }}{% if template.name == 'index' %} lux-home{% endif %}">
+  <body class="cfg brand-{{ brand }}{% if brand == 'maison-08' and request.page_type == 'page' %} maison-house-body{% endif %} template-{{ template.name }}{% if template.name == 'index' %} lux-home{% endif %}">
     <a class="cfg-skip" href="#MainContent">{{ 'cfg.a11y.skip' | t }}</a>
     {%- if settings.demo_mode -%}{% render 'cfg-demo-bar' %}{%- endif -%}
     {%- case brand -%}
@@ -65,6 +70,7 @@
       {%- when 'aurel' -%}{% sections 'aurel-header-group' %}
       {%- when 'forma' -%}{% section 'cfg-lux-header' %}
       {%- when 'edito' -%}{% section 'cfg-lux-header' %}
+      {%- when 'maison-08' -%}{% render 'maison-08-header' %}
     {%- endcase %}
     <main id="MainContent" tabindex="-1">
       {{ content_for_layout }}

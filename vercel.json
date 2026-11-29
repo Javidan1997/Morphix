@@ -33,7 +33,15 @@
       "destination": "/shopify-templates/:brand/:page.html"
     },
     {
-      "source": "/shopify-templates/:slug(shadeline|vela|northgate|linkcore|aurel|forma|edito)",
+      "source": "/shopify-templates/maison-08/:section(rooms|collection|products|journal)/:handle",
+      "destination": "/shopify-templates/maison-08/:section/:handle.html"
+    },
+    {
+      "source": "/shopify-templates/maison-08/:page(collection|journal)",
+      "destination": "/shopify-templates/maison-08/:page.html"
+    },
+    {
+      "source": "/shopify-templates/:slug(shadeline|vela|northgate|linkcore|aurel|forma|edito|maison-08)",
       "destination": "/shopify-templates/:slug.html"
     },
     {
