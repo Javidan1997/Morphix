@@ -59,7 +59,7 @@
           {% assign key = 'maison.rooms.' | append: room %}
           {% assign name = key | append: '.short' | t %}
           <a class="maison-map-marker" href="{{ room_path }}{{ room }}" data-maison-room="{{ room }}" data-maison-select="{{ room }}" data-room-marker style="--x: {{ marker_x[forloop.index0] }}%; --y: {{ marker_y[forloop.index0] }}%"{% if room == active %} aria-current="true"{% endif %}>
-            <i aria-hidden="true"></i><span>{{ name }}</span>
+            <i aria-hidden="true" data-number="{{ forloop.index }}"></i><span>{{ name }}</span>
           </a>
         {% endfor %}
       </div>

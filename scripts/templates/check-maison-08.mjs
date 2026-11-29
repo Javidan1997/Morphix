@@ -146,6 +146,7 @@ try {
   await open(page, '/rooms/living');
   await page.click('[data-maison-spot="living-cloud-sofa"]');
   await page.waitForSelector('.maison-preview[open]');
+  assert.equal(await page.$eval('.maison-preview', dialog => Math.round(dialog.getBoundingClientRect().width)), 390);
   await shot(page, 'living-preview-mobile');
   await page.keyboard.press('Escape');
   await page.focus('[data-maison-room="overview"]');
