@@ -123,6 +123,66 @@
             "mobile_x": 43,
             "mobile_y": 66
           }
+        },
+        "loft-living-dome-lamp": {
+          "type": "hotspot",
+          "settings": {
+            "room": "loft-living",
+            "handle": "dome-lamp",
+            "x": 29,
+            "y": 38,
+            "portrait_position": true,
+            "mobile_x": 16,
+            "mobile_y": 38
+          }
+        },
+        "loft-dining-arc-dining-table": {
+          "type": "hotspot",
+          "settings": {
+            "room": "loft-dining",
+            "handle": "arc-dining-table",
+            "x": 52,
+            "y": 57,
+            "portrait_position": true,
+            "mobile_x": 44,
+            "mobile_y": 57
+          }
+        },
+        "loft-dining-halo-pendant": {
+          "type": "hotspot",
+          "settings": {
+            "room": "loft-dining",
+            "handle": "halo-pendant",
+            "x": 59,
+            "y": 26,
+            "portrait_position": true,
+            "mobile_x": 61,
+            "mobile_y": 26
+          }
+        },
+        "penthouse-salon-cloud-sofa": {
+          "type": "hotspot",
+          "settings": {
+            "room": "penthouse-salon",
+            "handle": "cloud-sofa",
+            "x": 28,
+            "y": 63,
+            "portrait_position": true,
+            "mobile_x": 21,
+            "mobile_y": 63
+          }
+        },
+        "penthouse-loggia-olive-lounge-chair": {
+          "type": "hotspot",
+          "settings": {
+            "room": "penthouse-loggia",
+            "handle": "olive-lounge-chair",
+            "x": 28,
+            "y": 64,
+            "portrait_position": true,
+            "mobile_x": 14,
+            "mobile_y": 64
+          }
         }
       },
       "block_order": [
@@ -135,7 +195,12 @@
         "bedroom-linen-bed",
         "bedroom-dome-lamp",
         "bedroom-travertine-side-table",
-        "terrace-olive-lounge-chair"
+        "terrace-olive-lounge-chair",
+        "loft-living-dome-lamp",
+        "loft-dining-arc-dining-table",
+        "loft-dining-halo-pendant",
+        "penthouse-salon-cloud-sofa",
+        "penthouse-loggia-olive-lounge-chair"
       ]
     }
   },

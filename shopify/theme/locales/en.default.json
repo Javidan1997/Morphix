@@ -177,16 +177,22 @@
     "tower": {
       "kicker": "The shoppable house",
       "alt": "A limestone and glass residence tower overlooking the waterfront.",
-      "enter": "Enter Residence 08",
-      "residence": "Residence 08",
       "time": "Time of day",
       "day": "Day",
       "dusk": "Dusk",
       "night": "Night",
       "enable": "Orbit in 3D",
       "still": "Cinematic view",
-      "orbit": "Drag to orbit",
-      "back": "Back to the tower"
+      "orbit": "Drag to orbit · Scroll to zoom",
+      "controls": "Tower camera. Use the arrow keys to orbit, plus and minus to zoom, Home to reset.",
+      "choose": "Choose a residence",
+      "collection": "Shop the collection",
+      "back": "Back to the tower",
+      "residences": {
+        "overview": { "name": "Residence 08", "enter": "Enter Residence 08" },
+        "loft-living": { "name": "Loft 14", "enter": "Enter Loft 14", "material": "Walnut · Red marble · Bronze" },
+        "penthouse-salon": { "name": "Penthouse 19", "enter": "Enter Penthouse 19", "material": "Travertine · Linen · White oak" }
+      }
     },
     "rooms": {
       "living": {
@@ -208,6 +214,26 @@
         "name": "Terrace",
         "short": "Terrace",
         "alt": "A teak lounge chair and canvas parasol on a stone terrace at sunset."
+      },
+      "loft-living": {
+        "name": "Conversation room",
+        "alt": "A sunk-in cognac sofa, bronze lamp and red marble in a walnut loft overlooking the sea at dusk.",
+        "description": "A sunken lounge in smoked walnut and red marble, overlooking the sea at blue hour."
+      },
+      "loft-dining": {
+        "name": "Dining room",
+        "alt": "A walnut dining table and amber pendant in a coastal loft.",
+        "description": "Smoked walnut and low amber light set the table against the evening horizon."
+      },
+      "penthouse-salon": {
+        "name": "Salon",
+        "alt": "A curved ivory sofa in a white oak and travertine salon overlooking the coast.",
+        "description": "Morning light moves across honed travertine, ivory upholstery and the open sea."
+      },
+      "penthouse-loggia": {
+        "name": "Loggia",
+        "alt": "Linen and teak lounge seating beneath a travertine colonnade at sunset.",
+        "description": "A sheltered terrace in warm stone and teak, open to the last light on the water."
       }
     }
   }

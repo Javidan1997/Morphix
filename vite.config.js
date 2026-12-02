@@ -31,7 +31,7 @@ function pergolaDevRoutes() {
 // (scripts/templates/build-demos.mjs). In dev, render them on request and serve
 // theme assets live, so edits to shopify/theme show on reload.
 const TEMPLATE_SLUGS = /^\/shopify-templates\/(shadeline|vela|northgate|linkcore|aurel|forma|edito)(\/(?:collection|studio|journal(?:\/[\w-]+)?|products\/[\w-]+))?\/?$/;
-const MAISON_ROUTES = /^\/shopify-templates\/(maison-08)(\/(?:collection(?:\/[\w-]+)?|rooms\/[\w-]+|journal(?:\/[\w-]+)?|products\/[\w-]+))?\/?$/;
+const MAISON_ROUTES = /^\/shopify-templates\/(maison-08)(\/(?:collection(?:\/[\w-]+)?|rooms\/[\w-]+|residences\/[\w-]+(?:\/[\w-]+)?|journal(?:\/[\w-]+)?|products\/[\w-]+))?\/?$/;
 const ASSET_TYPES = { ".glb": "model/gltf-binary", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".mp4": "video/mp4" };
 function templateDemoRoutes() {
   return {

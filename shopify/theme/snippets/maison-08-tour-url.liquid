@@ -1,0 +1,20 @@
+{%- doc -%}
+  Outputs the showroom route for a tour or one of its spaces.
+  @param {string} id - Tour space or overview ID.
+  @param {string} [base] - Public concept route.
+  @param {string} house_link - Shopify showroom URL.
+{%- enddoc -%}
+{%- if id == 'overview' -%}
+  {{- house_link -}}#residence
+{%- elsif base == blank -%}
+  {{- house_link -}}#room-{{- id -}}
+{%- else -%}
+  {{- base -}}
+  {%- case id -%}
+    {%- when 'loft-living' -%}/residences/loft-14
+    {%- when 'loft-dining' -%}/residences/loft-14/dining
+    {%- when 'penthouse-salon' -%}/residences/penthouse-19
+    {%- when 'penthouse-loggia' -%}/residences/penthouse-19/loggia
+    {%- else -%}/rooms/{{- id -}}
+  {%- endcase -%}
+{%- endif -%}
