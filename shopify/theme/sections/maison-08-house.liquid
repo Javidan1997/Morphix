@@ -32,12 +32,19 @@
   assign marker_x = '24,49,72,84' | split: ','
   assign marker_y = '58,49,28,58' | split: ','
   assign initial_room_name = 'maison.rooms.living.name' | t
+  assign residence_link = house_link | append: '#residence'
+  assign show_tower = false
+  if initial == 'overview'
+    assign show_tower = true
+  endif
 -%}
-<div class="maison-house" data-maison-house data-room="{{ initial }}" data-active="{{ active }}" data-model="{{ model_url | escape }}" data-viewer="{{ 'maison-08-viewer.js' | asset_url }}" data-overview-title="{{ 'maison.brand' | t }} — {{ 'maison.kicker' | t }}"
+<div class="maison-house" data-maison-house data-room="{% if show_tower %}tower{% else %}{{ initial }}{% endif %}" data-active="{{ active }}" data-model="{{ model_url | escape }}" data-viewer="{{ 'maison-08-viewer.js' | asset_url }}" data-overview-title="{{ 'maison.brand' | t }} — {{ 'maison.kicker' | t }}"
   data-rotate="{{ 'maison.rotate' | t | escape }}" data-static="{{ 'maison.static' | t | escape }}"
   data-drag="{{ 'maison.drag' | t | escape }}" data-loading="{{ 'maison.loading' | t | escape }}"
   data-unavailable="{{ 'maison.unavailable' | t | escape }}" data-unavailable-short="{{ 'maison.unavailable_short' | t | escape }}">
-  <div data-overview {% unless initial == 'overview' %}hidden{% endunless %}>
+  {% render 'maison-08-tower', visible: show_tower, residence_url: residence_link, heading: section.settings.tower_heading, subheading: section.settings.tower_subheading %}
+  <div data-overview id="residence" hidden>
+    <a class="maison-tower-return maison-link" href="{{ house_link }}" data-maison-room="tower"><span aria-hidden="true">←</span> {{ 'maison.tower.back' | t }}</a>
     <div class="maison-overview">
       <div class="maison-intro">
         <p class="maison-kicker">{{ 'maison.kicker' | t }}</p>
@@ -47,14 +54,10 @@
       </div>
       <div class="maison-model" data-maison-model>
         <picture>
-          {% if initial == 'overview' %}
-            <source media="(max-width: 760px)" srcset="{{ poster_small }}">
-            <img src="{{ poster }}" alt="{{ 'maison.house_alt' | t | escape }}" width="1536" height="861" fetchpriority="high" draggable="false">
-          {% else %}
-            <source media="(max-width: 760px)" data-srcset="{{ poster_small }}">
-            <img data-src="{{ poster }}" alt="{{ 'maison.house_alt' | t | escape }}" width="1536" height="861" draggable="false">
-          {% endif %}
+          <source media="(max-width: 760px)" data-srcset="{{ poster_small }}">
+          <img data-src="{{ poster }}" alt="{{ 'maison.house_alt' | t | escape }}" width="1536" height="861" draggable="false">
         </picture>
+        {% if show_tower %}<noscript><img class="maison-noscript-poster" src="{{ poster_small }}" alt="{{ 'maison.house_alt' | t | escape }}" width="800" height="448"></noscript>{% endif %}
         <div class="maison-canvas" data-maison-canvas tabindex="-1" role="group" aria-label="{{ 'maison.model_controls' | t | escape }}"></div>
         {% for room in room_ids %}
           {% assign key = 'maison.rooms.' | append: room %}
@@ -80,7 +83,7 @@
             {% assign thumb = section.settings[room] | image_url: width: 360 %}
           {% endif %}
           <div data-room-card="{{ room }}"{% unless room == active %} hidden{% endunless %}>
-            <img {% if room == active and initial == 'overview' %}src{% else %}data-src{% endif %}="{{ thumb }}" alt="" width="288" height="192" decoding="async">
+            <img data-src="{{ thumb }}" alt="" width="288" height="192" decoding="async">
             <div>
               <p>{{ key | append: '.name' | t }}</p>
               <a class="maison-button" href="{{ room_path }}{{ room }}" data-maison-room="{{ room }}">{{ 'maison.enter' | t }} {% render 'cfg-icon', name: 'arrow' %}</a>
@@ -131,13 +134,18 @@
     </template>
   {% endfor %}
   <p class="maison-visually-hidden" role="status" data-maison-status></p>
-  <noscript><p class="maison-noscript"><a href="{{ collection_link }}">{{ 'maison.browse' | t }}</a></p></noscript>
+  <noscript>
+    {% if show_tower %}<style>.maison-house[data-room="tower"] > [data-overview][hidden] { display: block !important; position: relative; } .maison-tower-dock { display: none !important; }</style>{% endif %}
+    <p class="maison-noscript"><a href="{{ collection_link }}">{{ 'maison.browse' | t }}</a></p>
+  </noscript>
 </div>
 {% schema %}
 {
   "name": "MAISON 08 house",
   "limit": 1,
   "settings": [
+    { "type": "text", "id": "tower_heading", "label": "Tower heading", "default": "A residence above the water." },
+    { "type": "text", "id": "tower_subheading", "label": "Tower introduction", "default": "Follow the light to Residence 08. Step inside and shop every room." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "A home worth exploring." },
     { "type": "text", "id": "subheading", "label": "Subheading", "default": "Step inside. Shop every detail." },
     { "type": "image_picker", "id": "poster", "label": "House cutaway poster" },

@@ -1,6 +1,8 @@
 # MAISON 08 — The Shoppable House
 
-The eighth Configuro concept is rendered from the same Online Store 2.0 theme as the other concepts. The public preview starts at `/shopify-templates/maison-08`. It includes four room views, the main collection and four room collections, eight product pages, a bag drawer, the journal and two articles.
+The eighth Configuro concept is rendered from the same Online Store 2.0 theme as the other concepts. The public preview starts at `/shopify-templates/maison-08`. The exterior opens onto an original waterfront tower. By default, responsive architectural photographs show drifting clouds and an animated waterline. Day, Dusk and Night crossfade between separately lit plates. Orbit in 3D enables the interactive tower, whose sky, sun, lights and water update in real time. Enter Residence 08 flies to the selected facade and opens the cutaway at `#residence`.
+
+The storefront includes four room views, the main collection and four room collections, eight product pages, a bag drawer, the journal and two articles.
 
 ## Preview and verify
 
@@ -12,7 +14,7 @@ npm run build
 npm run theme:zip -- --storefront
 ```
 
-The browser checks use Chromium at `/usr/bin/chromium`. Override with `CHROMIUM_PATH` or use `BASE` to point them at another preview origin. Set `EVIDENCE_DIR` to keep screenshots. The checks exercise WebGL, keyboard navigation, disabled-WebGL fallback, reduced motion, room links, product options, and the shared demo bag. The mobile profile uses a 390 px viewport, 4× CPU slowdown, and a 180 kB/s connection with 100 ms latency.
+The browser checks use Chromium at `/usr/bin/chromium`. Override with `CHROMIUM_PATH` or use `BASE` to point them at another preview origin. Set `EVIDENCE_DIR` to keep screenshots. The checks exercise exterior weather, the day-to-night controls, the tower-to-residence transition, WebGL, keyboard navigation, disabled-WebGL fallback, reduced motion, room links, product options, and the shared demo bag. The mobile profile uses a 390 px viewport, 4× CPU slowdown, and a 180 kB/s connection with 100 ms latency.
 
 The public preview uses the existing tab-scoped demo cart and disables checkout. The installed theme uses Shopify's Ajax Cart API and standard checkout when Demo mode is off.
 
@@ -26,6 +28,8 @@ The public preview uses the existing tab-scoped demo cart and disables checkout.
 6. Open the house page in the theme editor. Pick a product for each hotspot block. The fallback handle lets the bundled hotspot layout resolve matching products before the individual blocks are assigned. Adjust the horizontal and vertical percentages relative to the full room photograph. Enable separate portrait positioning when the portrait uses different framing.
 
 ## Replace imagery or models
+
+The tower source is in `shopify/src/maison-08/tower-architecture.js`, and the sky, water and lighting presets are in `tower-atmosphere.js`. Replace the three exterior photographs and their mobile crops in `shopify/theme/assets/`. Keep the waterline about 92% down the image so the shoreline animation stays aligned. The cutaway uses the selected lighting mood. Room photography shows the fixed campaign lighting.
 
 The house section exposes image pickers for the cutaway, all four room landscapes, and their phone portraits. Use a roughly 16:9 cutaway on a matching dark background, 3:2 landscapes, and 2:3 portraits. Move hotspots in the theme editor when the framing changes. Product and journal imagery come from the assigned Shopify records. For the public demo, replace the WebP files under `shopify/theme/assets/maison-08-*` and edit `shopify/src/maison-08/catalog.js` and `shopify/demo/maison-08.mjs`. If you add or remove public hotspots, update `page.maison-08.json` as well.
 
@@ -47,6 +51,7 @@ gltfpack -i /tmp/maison-house.glb -o shopify/theme/assets/maison-08-house.glb -c
 | --- | --- |
 | Terrace model chair | Khronos glTF Sample Assets, **Sheen Chair** by Eric Chadwick for Everything, © 2020 Wayfair, LLC. Commercial use is permitted under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Included in the Blender assembly with decimated geometry and resized textures. [Source and attribution](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair) |
 | Architecture, other modeled furniture, stone, wood, and textile textures | Original MAISON 08 Blender geometry and procedural texture maps created for Configuro. No third-party stock materials are bundled. |
-| Cutaway poster, landscape and portrait interiors, eight product images and the journal campaign | OpenAI ImageGen output produced for this concept using the supplied references as visual direction. Configuro may use the output commercially under the applicable [OpenAI terms](https://openai.com/policies/terms-of-use/). The concept imagery is illustrative and does not depict supplier inventory. |
+| Tower plates, cutaway poster, landscape and portrait interiors, eight product images and the journal campaign | OpenAI ImageGen output produced for this concept using the supplied references as visual direction. Configuro may use the output commercially under the applicable [OpenAI terms](https://openai.com/policies/terms-of-use/). The concept imagery is illustrative and does not depict supplier inventory. |
+| Animated exterior | Original procedural tower, cloud texture and shaders created for Configuro. |
 | Viewer | Three.js and MeshoptDecoder use the MIT license. [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) · [meshoptimizer](https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md) |
 | Fonts | Existing Configuro assets for Cormorant Garamond and Jost, both [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/). [Cormorant](https://github.com/CatharsisFonts/Cormorant) · [Jost](https://github.com/indestructible-type/Jost) |

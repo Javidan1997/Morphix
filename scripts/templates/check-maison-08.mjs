@@ -16,9 +16,10 @@ async function launch(extra = []) {
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-unsafe-swiftshader', ...extra],
   });
 }
-async function open(page, path = '') {
+async function open(page, path = '#residence') {
   const response = await page.goto(demo + path, { waitUntil: 'networkidle0' });
-  assert([200, 304].includes(response.status()), `${path}: HTTP ${response.status()}`);
+  if (response) assert([200, 304].includes(response.status()), `${path}: HTTP ${response.status()}`);
+  if (path === '#residence') await room(page, 'overview');
 }
 async function shot(page, name) {
   if (evidence) await page.screenshot({ path: join(evidence, name + '.png') });
@@ -52,8 +53,41 @@ try {
   assert.equal(gallery.status(), 200);
   await page.waitForSelector('.tpl-card-cta[href="/shopify-templates/maison-08"]');
   assert.equal(await page.$$('.tpl-card').then(cards => cards.length), 8);
+  await open(page, '');
+  assert.equal(await page.$eval('.maison-tower h1', element => element.textContent), 'A residence above the water.');
+  assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').some(entry => /maison-08-(tower\.js|viewer\.js|house\.glb)/.test(entry.name))), false);
+  await page.waitForFunction(() => {
+    const canvas = document.querySelector('[data-tower-sea]');
+    const pixels = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+    return pixels.some((value, index) => index % 4 === 3 && value > 0);
+  });
+  assert.equal(await page.$eval('.maison-tower-weather', layer => getComputedStyle(layer, '::before').animationName), 'maison-cloud-drift');
+  await shot(page, 'tower-poster-desktop');
+  await page.click('[data-tower-mode="day"]');
+  await page.waitForFunction(() => {
+    const photo = document.querySelector('[data-tower-still] picture:last-child img');
+    return photo?.complete && photo.currentSrc.includes('-tower-day.webp');
+  });
+  await page.click('[data-tower-mode="night"]');
+  await page.waitForFunction(() => {
+    const photo = document.querySelector('[data-tower-still] picture:last-child img');
+    return photo?.complete && photo.currentSrc.includes('-tower-night.webp');
+  });
+  await page.click('[data-tower-enable]');
+  await page.waitForSelector('[data-maison-tower][data-live="true"] [data-tower-canvas] canvas', { visible: true, timeout: 40000 });
+  await shot(page, 'tower-night-3d');
+  await page.click('[data-tower-marker]');
+  await room(page, 'overview');
+  await page.waitForSelector('.maison-model.is-live canvas', { visible: true, timeout: 45000 });
+  assert.equal(new URL(page.url()).hash, '#residence');
+  await page.click('[data-maison-room="tower"]');
+  await room(page, 'tower');
+  await page.waitForSelector('[data-maison-tower][data-live="true"] [data-tower-canvas] canvas', { visible: true });
+  await page.click('[data-tower-mode="dusk"]');
+  await page.click('[data-tower-enable]');
+  await open(page, '/collection');
   await open(page);
-  assert.equal(await page.$eval('h1', element => element.textContent), 'A home worth exploring.');
+  assert.equal(await page.$eval('.maison-overview h1', element => element.textContent), 'A home worth exploring.');
   assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').some(entry => /maison-08-(viewer\.js|house\.glb)/.test(entry.name))), false);
   await shot(page, 'house-desktop');
 
@@ -132,16 +166,20 @@ try {
   await client.send('Network.emulateNetworkConditions', {
     offline: false, latency: 100, downloadThroughput: 180000, uploadThroughput: 75000,
   });
-  await open(page);
+  await open(page, '');
   const profile = await page.evaluate(() => ({
-    poster: document.querySelector('.maison-model img').currentSrc,
+    poster: document.querySelector('[data-tower-still] img').currentSrc,
     images: performance.getEntriesByType('resource').filter(entry => entry.initiatorType === 'img').reduce((total, entry) => total + entry.encodedBodySize, 0),
-    thirdDimension: performance.getEntriesByType('resource').some(entry => /maison-08-(viewer\.js|house\.glb)/.test(entry.name)),
+    thirdDimension: performance.getEntriesByType('resource').some(entry => /maison-08-(tower\.js|viewer\.js|house\.glb)/.test(entry.name)),
     duration: performance.getEntriesByType('navigation')[0].duration,
   }));
-  assert.match(profile.poster, /house-small\.webp/);
+  assert.match(profile.poster, /tower-dusk-mobile\.webp/);
   assert(profile.images > 0 && profile.images < 150 * 1024, JSON.stringify(profile));
   assert.equal(profile.thirdDimension, false);
+  assert.equal(await page.$eval('.maison-tower-weather', layer => getComputedStyle(layer, '::before').animationName), 'none');
+  await shot(page, 'tower-poster-mobile');
+  await page.tap('.maison-tower-enter');
+  await room(page, 'overview');
   await shot(page, 'house-mobile');
   const bedroomTab = '[data-maison-room-tab][data-maison-room="bedroom"]';
   await page.tap(bedroomTab);
@@ -161,7 +199,7 @@ try {
   await Promise.all([page.waitForNavigation(), page.click('.maison-nav a[href$="collection"]')]);
   assert.equal(await page.$$('.maison-item').then(items => items.length), pieces.length);
   await shot(page, 'collection-mobile');
-  for (const path of ['', '/rooms/living', '/rooms/dining', '/rooms/bedroom', '/rooms/terrace', '/collection', '/products/cloud-sofa', '/journal']) {
+  for (const path of ['#residence', '/rooms/living', '/rooms/dining', '/rooms/bedroom', '/rooms/terrace', '/collection', '/products/cloud-sofa', '/journal']) {
     await open(page, path);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
   }
@@ -182,7 +220,7 @@ try {
   });
   await page.tap('[data-maison-orbit]');
   await page.waitForSelector('.maison-model.is-live canvas', { visible: true, timeout: 25000 });
-  const ratio = await page.$eval('canvas', canvas => canvas.width / canvas.clientWidth);
+  const ratio = await page.$eval('.maison-model canvas', canvas => canvas.width / canvas.clientWidth);
   assert(ratio >= 1.9, `Phone canvas density was ${ratio}`);
   const box = await page.$eval('.maison-model', model => model.getBoundingClientRect().toJSON());
   const touchY = Math.round(box.y + box.height * .29);
@@ -216,7 +254,16 @@ const fallback = await launch(['--disable-webgl']);
 try {
   const page = await fallback.newPage();
   await page.setViewport({ width: 1280, height: 800 });
-  await open(page);
+  await open(page, '');
+  await page.click('[data-tower-enable]');
+  await page.waitForSelector('[data-maison-tower][data-failed="true"]');
+  await page.click('[data-tower-mode="night"]');
+  await page.waitForFunction(() => {
+    const photo = document.querySelector('[data-tower-still] picture:last-child img');
+    return photo?.complete && photo.currentSrc.includes('-tower-night.webp');
+  });
+  await page.click('.maison-tower-enter');
+  await room(page, 'overview');
   await page.click('[data-maison-orbit]');
   await page.waitForSelector('[data-maison-orbit]:disabled');
   assert(await page.$eval('.maison-model img', element => element.complete && element.naturalWidth > 0));

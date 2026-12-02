@@ -129,13 +129,13 @@ export const templates = [
     slug: "maison-08",
     name: "MAISON 08",
     sector: "The Shoppable House",
-    oneLiner: "Walk through a contemporary residence and shop the furniture, lighting and objects in each room.",
+    oneLiner: "Watch the light change over the waterfront, then enter Residence 08 and shop each room.",
     tags: ["Interactive 3D", "Shop the room", "Furniture"],
     filters: ["configurator", "catalog", "premium", "furniture"],
-    hook: "Three.js architectural cutaway, room hotspots and a shared Shopify bag",
+    hook: "Three.js waterfront tower, day-to-night lighting, and a shoppable residence",
     accent: "#c2a57a",
     title: "MAISON 08 — The Shoppable House | Concept store by Configuro",
-    description: "Explore the four rooms of MAISON 08, a shoppable architectural showroom with contemporary furniture and an interiors journal.",
+    description: "Explore MAISON 08, an interactive waterfront tower and four-room shoppable residence with contemporary furniture and an interiors journal.",
   },
 ];
 
