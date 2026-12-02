@@ -11,10 +11,20 @@
   assign room_key = 'maison.rooms.' | append: room
   assign name = room_key | append: '.name' | t
   assign image_setting = section.settings[room]
+  assign portrait_key = room | append: '_mobile'
+  assign portrait_setting = section.settings[portrait_key]
+  assign portrait = ''
   assign filename = 'maison-08-' | append: room | append: '.webp'
   assign room_image = filename | asset_url
+  assign room_preview = 'maison-08-' | append: room | append: '-thumb.webp' | asset_url
   if image_setting != blank
     assign room_image = image_setting | image_url: width: 1800
+    assign room_preview = image_setting | image_url: width: 300
+  else
+    assign portrait = 'maison-08-' | append: room | append: '-portrait.webp' | asset_url
+  endif
+  if portrait_setting != blank
+    assign portrait = portrait_setting | image_url: width: 900
   endif
   assign previous = index | plus: 3 | modulo: 4
   assign next = index | plus: 1 | modulo: 4
@@ -36,13 +46,24 @@
 -%}
 <article class="maison-room" data-maison-view="{{ room }}">
   <div class="maison-room-stage">
-    <div class="maison-room-frame" data-room-frame>
-      <img src="{{ room_image }}" alt="{{ room_key | append: '.alt' | t | escape }}" width="768" height="512" fetchpriority="high">
+    <div class="maison-room-frame{% if portrait != blank %} maison-room-frame--portrait{% endif %}" data-room-frame style="--room-preview: url('{{ room_preview | escape }}')">
+      <picture>
+        {% if portrait != blank %}<source media="(max-width: 760px)" srcset="{{ portrait }}" width="640" height="960">{% endif %}
+        <img src="{{ room_image }}" alt="{{ room_key | append: '.alt' | t | escape }}" width="1536" height="1024" fetchpriority="high">
+      </picture>
       {% for block in section.blocks %}
         {% if block.settings.room != room %}{% continue %}{% endif %}
         {% assign item = block.settings.product | default: all_products[block.settings.handle] %}
         {% if item == blank %}{% continue %}{% endif %}
-        <a class="maison-hotspot" href="{{ item.url }}" style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%" data-maison-spot="{{ block.id }}" aria-label="{{ 'maison.preview' | t: name: item.title | escape }}" {{ block.shopify_attributes }}>
+        {%- liquid
+          assign mobile_x = block.settings.x
+          assign mobile_y = block.settings.y
+          if block.settings.portrait_position and portrait != blank
+            assign mobile_x = block.settings.mobile_x
+            assign mobile_y = block.settings.mobile_y
+          endif
+        -%}
+        <a class="maison-hotspot" href="{{ item.url }}" style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%; --mx: {{ mobile_x }}%; --my: {{ mobile_y }}%" data-maison-spot="{{ block.id }}" aria-label="{{ 'maison.preview' | t: name: item.title | escape }}" {{ block.shopify_attributes }}>
           <span aria-hidden="true">+</span>
         </a>
         <template data-maison-preview="{{ block.id }}">
@@ -60,6 +81,7 @@
     </div>
     <div class="maison-room-shade"></div>
     <a class="maison-room-back maison-link" href="{{ house_link }}" data-maison-room="overview"><span aria-hidden="true">←</span> {{ 'maison.back_house' | t }}</a>
+    {% if room_collection != blank %}<a class="maison-room-collection maison-link" href="{{ room_collection }}">{{ 'maison.shop_room' | t }}</a>{% endif %}
     <dialog class="maison-preview maison-surface" aria-labelledby="maison-preview-title">
       <button type="button" class="maison-preview-close" data-maison-close aria-label="{{ 'cfg.a11y.close' | t }}">×</button>
       <div data-preview-content></div>
@@ -69,7 +91,7 @@
     <h1 tabindex="-1"><span>{{ count }} / 04</span><span aria-hidden="true">·</span> {{ name }}</h1>
     <span class="maison-rule"></span>
     {% if room_collection != blank %}<a class="maison-room-shop" href="{{ room_collection }}">{{ 'maison.shop_room' | t }}</a>{% endif %}
-    <a href="{{ prev_url }}" data-maison-room="{{ prev_id }}" aria-label="{{ 'maison.previous' | t: name: prev_name | escape }}">←</a>
-    <a href="{{ next_url }}" data-maison-room="{{ next_id }}">{{ 'maison.next' | t: name: next_name }} <span aria-hidden="true">→</span></a>
+    <a class="maison-room-prev" href="{{ prev_url }}" data-maison-room="{{ prev_id }}" aria-label="{{ 'maison.previous' | t: name: prev_name | escape }}">←</a>
+    <a class="maison-room-next" href="{{ next_url }}" data-maison-room="{{ next_id }}">{{ 'maison.next' | t: name: next_name }} <span aria-hidden="true">→</span></a>
   </footer>
 </article>

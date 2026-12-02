@@ -38,6 +38,9 @@ try {
   const errors = [];
   const cartRequests = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.type() === 'error' && /WebGL|shader/i.test(message.text())) errors.push(message.text());
+  });
   page.on('response', response => {
     if (response.url().startsWith(origin) && response.status() >= 400) errors.push(response.url());
   });
@@ -59,10 +62,16 @@ try {
   await page.click('[data-maison-orbit]');
   await page.waitForSelector('.maison-model.is-live canvas', { visible: true, timeout: 20000 });
   const marker = '[data-room-marker][data-maison-room="dining"]';
+  await page.waitForFunction(selector => Boolean(document.querySelector(selector).style.left), {}, marker);
   const initialX = await page.$eval(marker, element => element.style.left);
   await page.focus('[data-maison-canvas]');
   await page.keyboard.press('ArrowRight');
   await page.waitForFunction((selector, x) => document.querySelector(selector).style.left !== x, {}, marker, initialX);
+  const rotatedX = await page.$eval(marker, element => element.style.left);
+  await page.click('[data-maison-zoom="-160"]');
+  await page.waitForFunction((selector, x) => document.querySelector(selector).style.left !== x, {}, marker, rotatedX);
+  await page.click('[data-maison-reset]');
+  await page.waitForFunction((selector, x) => document.querySelector(selector).style.left === x, {}, marker, initialX);
   await shot(page, 'house-3d');
   await chooseRoom(page, 'dining');
   await page.waitForFunction(() => /\/rooms\/dining$/.test(location.pathname));
@@ -134,6 +143,19 @@ try {
   assert(profile.images > 0 && profile.images < 150 * 1024, JSON.stringify(profile));
   assert.equal(profile.thirdDimension, false);
   await shot(page, 'house-mobile');
+  const bedroomTab = '[data-maison-room-tab][data-maison-room="bedroom"]';
+  await page.tap(bedroomTab);
+  assert.equal(await page.$eval(bedroomTab, card => card.getAttribute('aria-current')), 'true');
+  assert.equal(await page.$eval('[data-mobile-enter-label]', label => label.textContent.trim()), 'Enter Bedroom');
+  assert.equal(new URL(page.url()).pathname, '/shopify-templates/maison-08');
+  await page.tap('.maison-mobile-enter');
+  await room(page, 'bedroom');
+  await page.waitForFunction(() => {
+    const image = document.querySelector('[data-room-frame] img');
+    return image?.complete && image.naturalWidth > 0 && /bedroom-portrait\.webp/.test(image.currentSrc);
+  });
+  await page.$eval('[data-room-frame] img', image => image.decode());
+  await shot(page, 'bedroom-mobile');
   await page.click('[data-maison-menu]');
   await page.waitForSelector('.maison-nav a[href$="collection"]', { visible: true });
   await Promise.all([page.waitForNavigation(), page.click('.maison-nav a[href$="collection"]')]);
@@ -144,6 +166,8 @@ try {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
   }
   await open(page, '/rooms/living');
+  assert.match(await page.$eval('[data-room-frame] img', image => image.currentSrc), /living-portrait\.webp/);
+  await page.waitForSelector('.maison-room-collection', { visible: true });
   await page.click('[data-maison-spot="living-cloud-sofa"]');
   await page.waitForSelector('.maison-preview[open]');
   assert.equal(await page.$eval('.maison-preview', dialog => Math.round(dialog.getBoundingClientRect().width)), 390);
@@ -152,6 +176,35 @@ try {
   await page.focus('[data-maison-room="overview"]');
   await page.keyboard.press('Enter');
   await room(page, 'overview');
+  await client.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  await client.send('Network.emulateNetworkConditions', {
+    offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
+  });
+  await page.tap('[data-maison-orbit]');
+  await page.waitForSelector('.maison-model.is-live canvas', { visible: true, timeout: 25000 });
+  const ratio = await page.$eval('canvas', canvas => canvas.width / canvas.clientWidth);
+  assert(ratio >= 1.9, `Phone canvas density was ${ratio}`);
+  const box = await page.$eval('.maison-model', model => model.getBoundingClientRect().toJSON());
+  const touchY = Math.round(box.y + box.height * .29);
+  const touchX = Math.round(box.x + box.width * .47);
+  await page.waitForFunction(selector => Boolean(document.querySelector(selector).style.left), {}, marker);
+  const mobileX = await page.$eval(marker, element => element.style.left);
+  await client.send('Input.dispatchTouchEvent', {
+    type: 'touchStart', touchPoints: [{ x: touchX - 22, y: touchY, id: 1 }, { x: touchX + 22, y: touchY, id: 2 }],
+  });
+  await client.send('Input.dispatchTouchEvent', {
+    type: 'touchMove', touchPoints: [{ x: touchX - 42, y: touchY, id: 1 }, { x: touchX + 42, y: touchY, id: 2 }],
+  });
+  await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForFunction((selector, x) => document.querySelector(selector).style.left !== x, {}, marker, mobileX);
+  await page.tap('[data-maison-reset]');
+  await shot(page, 'house-3d-mobile');
+  await page.setViewport({ width: 320, height: 700, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await open(page, '/rooms/living');
+  await page.tap('[data-maison-spot="living-cloud-sofa"]');
+  await page.waitForSelector('.maison-preview[open]');
+  assert.equal(await page.$eval('.maison-preview', dialog => Math.round(dialog.getBoundingClientRect().width)), 320);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.deepEqual(errors, []);
   console.log(`Verified ${maisonRoutes.length + 1} storefront routes, 3D, mobile performance, navigation, product forms and demo bag`);
   console.log('Throttled mobile first load:', profile);

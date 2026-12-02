@@ -1,49 +1,49 @@
-import { TrianglesDrawMode as Ie, TriangleFanDrawMode as oe, TriangleStripDrawMode as ve, Loader as Ue, LoaderUtils as X, FileLoader as De, MeshPhysicalMaterial as y, Vector2 as Se, Color as H, LinearSRGBColorSpace as N, SRGBColorSpace as Y, SpotLight as Be, PointLight as Le, DirectionalLight as qe, Matrix4 as ne, Vector3 as O, Quaternion as Me, InstancedMesh as Je, InstancedBufferAttribute as We, Object3D as Pe, TextureLoader as Ve, ImageBitmapLoader as Xe, BufferAttribute as te, InterleavedBuffer as Ye, InterleavedBufferAttribute as Qe, LinearMipmapLinearFilter as Ke, NearestMipmapLinearFilter as Ze, LinearMipmapNearestFilter as $e, NearestMipmapNearestFilter as ea, LinearFilter as pe, NearestFilter as Oe, RepeatWrapping as le, MirroredRepeatWrapping as aa, ClampToEdgeWrapping as na, PointsMaterial as ta, Material as se, LineBasicMaterial as sa, MeshStandardMaterial as ye, DoubleSide as ia, MeshBasicMaterial as V, PropertyBinding as ra, BufferGeometry as ca, SkinnedMesh as ba, Mesh as oa, LineSegments as pa, Line as la, LineLoop as da, Points as fa, Group as ie, PerspectiveCamera as ha, MathUtils as ae, OrthographicCamera as Ge, Skeleton as ga, AnimationClip as ua, Bone as ma, InterpolateDiscrete as xa, InterpolateLinear as Ne, Texture as ge, VectorKeyframeTrack as ue, NumberKeyframeTrack as me, QuaternionKeyframeTrack as xe, ColorManagement as ke, FrontSide as ka, Interpolant as Ea, Box3 as wa, Sphere as ja, WebGLRenderer as Ra, ACESFilmicToneMapping as Ta, PCFShadowMap as Fa, Scene as Aa, Spherical as va, AmbientLight as Da, HemisphereLight as Sa } from "three";
-function Ee(l, a) {
-  if (a === Ie)
-    return console.warn("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Geometry already defined as triangles."), l;
-  if (a === oe || a === ve) {
-    let e = l.getIndex();
+import { TrianglesDrawMode as sa, TriangleFanDrawMode as me, TriangleStripDrawMode as Ie, Loader as ia, LoaderUtils as ee, FileLoader as Ue, MeshPhysicalMaterial as G, Vector2 as Be, Color as J, LinearSRGBColorSpace as N, SRGBColorSpace as ae, SpotLight as ra, PointLight as Re, DirectionalLight as Je, Matrix4 as re, Vector3 as O, Quaternion as We, InstancedMesh as Ve, InstancedBufferAttribute as oa, Object3D as je, TextureLoader as ca, ImageBitmapLoader as ba, BufferAttribute as pe, InterleavedBuffer as la, InterleavedBufferAttribute as pa, LinearMipmapLinearFilter as Xe, NearestMipmapLinearFilter as da, LinearMipmapNearestFilter as fa, NearestMipmapNearestFilter as ha, LinearFilter as xe, NearestFilter as Ye, RepeatWrapping as ke, MirroredRepeatWrapping as ga, ClampToEdgeWrapping as ua, PointsMaterial as ma, Material as de, LineBasicMaterial as xa, MeshStandardMaterial as oe, DoubleSide as Qe, MeshBasicMaterial as $, PropertyBinding as ka, BufferGeometry as Ea, SkinnedMesh as wa, Mesh as H, LineSegments as Ra, Line as ja, LineLoop as Ta, Points as Fa, Group as fe, PerspectiveCamera as Aa, MathUtils as ie, OrthographicCamera as Ze, Skeleton as va, AnimationClip as Da, Bone as Sa, InterpolateDiscrete as La, InterpolateLinear as $e, Texture as Me, VectorKeyframeTrack as qe, NumberKeyframeTrack as Pe, QuaternionKeyframeTrack as Ke, ColorManagement as ye, FrontSide as Ma, Interpolant as qa, Box3 as Pa, Sphere as Ka, Scene as ea, BoxGeometry as ya, BackSide as Oa, MeshLambertMaterial as Ga, WebGLRenderer as _a, ACESFilmicToneMapping as Na, PCFShadowMap as za, PMREMGenerator as Ca, Spherical as Ha, HemisphereLight as Ia } from "three";
+function Oe(p, a) {
+  if (a === sa)
+    return console.warn("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Geometry already defined as triangles."), p;
+  if (a === me || a === Ie) {
+    let e = p.getIndex();
     if (e === null) {
-      const r = [], c = l.getAttribute("position");
-      if (c !== void 0) {
-        for (let i = 0; i < c.count; i++)
-          r.push(i);
-        l.setIndex(r), e = l.getIndex();
+      const r = [], i = p.getAttribute("position");
+      if (i !== void 0) {
+        for (let o = 0; o < i.count; o++)
+          r.push(o);
+        p.setIndex(r), e = p.getIndex();
       } else
-        return console.error("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Undefined position attribute. Processing not possible."), l;
+        return console.error("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Undefined position attribute. Processing not possible."), p;
     }
-    const t = e.count - 2, n = [];
-    if (a === oe)
-      for (let r = 1; r <= t; r++)
-        n.push(e.getX(0)), n.push(e.getX(r)), n.push(e.getX(r + 1));
+    const n = e.count - 2, t = [];
+    if (a === me)
+      for (let r = 1; r <= n; r++)
+        t.push(e.getX(0)), t.push(e.getX(r)), t.push(e.getX(r + 1));
     else
-      for (let r = 0; r < t; r++)
-        r % 2 === 0 ? (n.push(e.getX(r)), n.push(e.getX(r + 1)), n.push(e.getX(r + 2))) : (n.push(e.getX(r + 2)), n.push(e.getX(r + 1)), n.push(e.getX(r)));
-    n.length / 3 !== t && console.error("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Unable to generate correct amount of triangles.");
-    const s = l.clone();
-    return s.setIndex(n), s.clearGroups(), s;
+      for (let r = 0; r < n; r++)
+        r % 2 === 0 ? (t.push(e.getX(r)), t.push(e.getX(r + 1)), t.push(e.getX(r + 2))) : (t.push(e.getX(r + 2)), t.push(e.getX(r + 1)), t.push(e.getX(r)));
+    t.length / 3 !== n && console.error("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Unable to generate correct amount of triangles.");
+    const s = p.clone();
+    return s.setIndex(t), s.clearGroups(), s;
   } else
-    return console.error("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Unknown draw mode:", a), l;
+    return console.error("THREE.BufferGeometryUtils.toTrianglesDrawMode(): Unknown draw mode:", a), p;
 }
-function La(l) {
-  const a = /* @__PURE__ */ new Map(), e = /* @__PURE__ */ new Map(), t = l.clone();
-  return _e(l, t, function(n, s) {
-    a.set(s, n), e.set(n, s);
-  }), t.traverse(function(n) {
-    if (!n.isSkinnedMesh) return;
-    const s = n, r = a.get(n), c = r.skeleton.bones;
-    s.skeleton = r.skeleton.clone(), s.bindMatrix.copy(r.bindMatrix), s.skeleton.bones = c.map(function(i) {
-      return e.get(i);
+function Ua(p) {
+  const a = /* @__PURE__ */ new Map(), e = /* @__PURE__ */ new Map(), n = p.clone();
+  return aa(p, n, function(t, s) {
+    a.set(s, t), e.set(t, s);
+  }), n.traverse(function(t) {
+    if (!t.isSkinnedMesh) return;
+    const s = t, r = a.get(t), i = r.skeleton.bones;
+    s.skeleton = r.skeleton.clone(), s.bindMatrix.copy(r.bindMatrix), s.skeleton.bones = i.map(function(o) {
+      return e.get(o);
     }), s.bind(s.skeleton, s.bindMatrix);
-  }), t;
+  }), n;
 }
-function _e(l, a, e) {
-  e(l, a);
-  for (let t = 0; t < l.children.length; t++)
-    _e(l.children[t], a.children[t], e);
+function aa(p, a, e) {
+  e(p, a);
+  for (let n = 0; n < p.children.length; n++)
+    aa(p.children[n], a.children[n], e);
 }
-class qa extends Ue {
+class Ba extends ia {
   /**
    * Constructs a new glTF loader.
    *
@@ -51,41 +51,41 @@ class qa extends Ue {
    */
   constructor(a) {
     super(a), this.dracoLoader = null, this.ktx2Loader = null, this.meshoptDecoder = null, this.pluginCallbacks = [], this.register(function(e) {
-      return new ya(e);
+      return new Ya(e);
     }), this.register(function(e) {
-      return new Ga(e);
+      return new Qa(e);
     }), this.register(function(e) {
-      return new Ja(e);
+      return new rt(e);
+    }), this.register(function(e) {
+      return new ot(e);
+    }), this.register(function(e) {
+      return new ct(e);
+    }), this.register(function(e) {
+      return new $a(e);
+    }), this.register(function(e) {
+      return new et(e);
+    }), this.register(function(e) {
+      return new at(e);
+    }), this.register(function(e) {
+      return new tt(e);
+    }), this.register(function(e) {
+      return new Xa(e);
+    }), this.register(function(e) {
+      return new nt(e);
+    }), this.register(function(e) {
+      return new Za(e);
+    }), this.register(function(e) {
+      return new it(e);
+    }), this.register(function(e) {
+      return new st(e);
     }), this.register(function(e) {
       return new Wa(e);
     }), this.register(function(e) {
-      return new Va(e);
+      return new Ge(e, w.EXT_MESHOPT_COMPRESSION);
     }), this.register(function(e) {
-      return new _a(e);
+      return new Ge(e, w.KHR_MESHOPT_COMPRESSION);
     }), this.register(function(e) {
-      return new za(e);
-    }), this.register(function(e) {
-      return new Ca(e);
-    }), this.register(function(e) {
-      return new Ha(e);
-    }), this.register(function(e) {
-      return new Oa(e);
-    }), this.register(function(e) {
-      return new Ia(e);
-    }), this.register(function(e) {
-      return new Na(e);
-    }), this.register(function(e) {
-      return new Ba(e);
-    }), this.register(function(e) {
-      return new Ua(e);
-    }), this.register(function(e) {
-      return new Pa(e);
-    }), this.register(function(e) {
-      return new we(e, j.EXT_MESHOPT_COMPRESSION);
-    }), this.register(function(e) {
-      return new we(e, j.KHR_MESHOPT_COMPRESSION);
-    }), this.register(function(e) {
-      return new Xa(e);
+      return new bt(e);
     });
   }
   /**
@@ -97,29 +97,29 @@ class qa extends Ue {
    * @param {onProgressCallback} onProgress - Executed while the loading is in progress.
    * @param {onErrorCallback} onError - Executed when errors occur.
    */
-  load(a, e, t, n) {
+  load(a, e, n, t) {
     const s = this;
     let r;
     if (this.resourcePath !== "")
       r = this.resourcePath;
     else if (this.path !== "") {
-      const b = X.extractUrlBase(a);
-      r = X.resolveURL(b, this.path);
+      const c = ee.extractUrlBase(a);
+      r = ee.resolveURL(c, this.path);
     } else
-      r = X.extractUrlBase(a);
+      r = ee.extractUrlBase(a);
     this.manager.itemStart(a);
-    const c = function(b) {
-      n ? n(b) : console.error(b), s.manager.itemError(a), s.manager.itemEnd(a);
-    }, i = new De(this.manager);
-    i.setPath(this.path), i.setResponseType("arraybuffer"), i.setRequestHeader(this.requestHeader), i.setWithCredentials(this.withCredentials), i.load(a, function(b) {
+    const i = function(c) {
+      t ? t(c) : console.error(c), s.manager.itemError(a), s.manager.itemEnd(a);
+    }, o = new Ue(this.manager);
+    o.setPath(this.path), o.setResponseType("arraybuffer"), o.setRequestHeader(this.requestHeader), o.setWithCredentials(this.withCredentials), o.load(a, function(c) {
       try {
-        s.parse(b, r, function(p) {
-          e(p), s.manager.itemEnd(a);
-        }, c);
-      } catch (p) {
-        c(p);
+        s.parse(c, r, function(l) {
+          e(l), s.manager.itemEnd(a);
+        }, i);
+      } catch (l) {
+        i(l);
       }
-    }, t, c);
+    }, n, i);
   }
   /**
    * Sets the given Draco loader to this loader. Required for decoding assets
@@ -179,29 +179,29 @@ class qa extends Ue {
    * @param {function(GLTFLoader~LoadObject)} onLoad - Executed when the loading process has been finished.
    * @param {onErrorCallback} onError - Executed when errors occur.
    */
-  parse(a, e, t, n) {
+  parse(a, e, n, t) {
     let s;
-    const r = {}, c = {}, i = new TextDecoder();
+    const r = {}, i = {}, o = new TextDecoder();
     if (typeof a == "string")
       s = JSON.parse(a);
     else if (a instanceof ArrayBuffer)
-      if (i.decode(new Uint8Array(a, 0, 4)) === ze) {
+      if (o.decode(new Uint8Array(a, 0, 4)) === ta) {
         try {
-          r[j.KHR_BINARY_GLTF] = new Ya(a);
-        } catch (o) {
-          n && n(o);
+          r[w.KHR_BINARY_GLTF] = new lt(a);
+        } catch (b) {
+          t && t(b);
           return;
         }
-        s = JSON.parse(r[j.KHR_BINARY_GLTF].content);
+        s = JSON.parse(r[w.KHR_BINARY_GLTF].content);
       } else
-        s = JSON.parse(i.decode(a));
+        s = JSON.parse(o.decode(a));
     else
       s = a;
     if (s.asset === void 0 || s.asset.version[0] < 2) {
-      n && n(new Error("THREE.GLTFLoader: Unsupported asset. glTF versions >=2.0 are supported."));
+      t && t(new Error("THREE.GLTFLoader: Unsupported asset. glTF versions >=2.0 are supported."));
       return;
     }
-    const b = new pn(s, {
+    const c = new jt(s, {
       path: e || this.resourcePath || "",
       crossOrigin: this.crossOrigin,
       requestHeader: this.requestHeader,
@@ -209,32 +209,32 @@ class qa extends Ue {
       ktx2Loader: this.ktx2Loader,
       meshoptDecoder: this.meshoptDecoder
     });
-    b.fileLoader.setRequestHeader(this.requestHeader);
-    for (let p = 0; p < this.pluginCallbacks.length; p++) {
-      const o = this.pluginCallbacks[p](b);
-      o.name || console.error("THREE.GLTFLoader: Invalid plugin found: missing name"), c[o.name] = o, r[o.name] = !0;
+    c.fileLoader.setRequestHeader(this.requestHeader);
+    for (let l = 0; l < this.pluginCallbacks.length; l++) {
+      const b = this.pluginCallbacks[l](c);
+      b.name || console.error("THREE.GLTFLoader: Invalid plugin found: missing name"), i[b.name] = b, r[b.name] = !0;
     }
     if (s.extensionsUsed)
-      for (let p = 0; p < s.extensionsUsed.length; ++p) {
-        const o = s.extensionsUsed[p], d = s.extensionsRequired || [];
-        switch (o) {
-          case j.KHR_MATERIALS_UNLIT:
-            r[o] = new Ka();
+      for (let l = 0; l < s.extensionsUsed.length; ++l) {
+        const b = s.extensionsUsed[l], d = s.extensionsRequired || [];
+        switch (b) {
+          case w.KHR_MATERIALS_UNLIT:
+            r[b] = new Va();
             break;
-          case j.KHR_DRACO_MESH_COMPRESSION:
-            r[o] = new Qa(s, this.dracoLoader);
+          case w.KHR_DRACO_MESH_COMPRESSION:
+            r[b] = new pt(s, this.dracoLoader);
             break;
-          case j.KHR_TEXTURE_TRANSFORM:
-            r[o] = new Za();
+          case w.KHR_TEXTURE_TRANSFORM:
+            r[b] = new dt();
             break;
-          case j.KHR_MESH_QUANTIZATION:
-            r[o] = new $a();
+          case w.KHR_MESH_QUANTIZATION:
+            r[b] = new ft();
             break;
           default:
-            d.indexOf(o) >= 0 && c[o] === void 0 && console.warn('THREE.GLTFLoader: Unknown extension "' + o + '".');
+            d.indexOf(b) >= 0 && i[b] === void 0 && console.warn('THREE.GLTFLoader: Unknown extension "' + b + '".');
         }
       }
-    b.setExtensions(r), b.setPlugins(c), b.parse(t, n);
+    c.setExtensions(r), c.setPlugins(i), c.parse(n, t);
   }
   /**
    * Async version of {@link GLTFLoader#parse}.
@@ -245,34 +245,34 @@ class qa extends Ue {
    * @return {Promise<GLTFLoader~LoadObject>} A Promise that resolves with the loaded glTF when the parsing has been finished.
    */
   parseAsync(a, e) {
-    const t = this;
-    return new Promise(function(n, s) {
-      t.parse(a, e, n, s);
+    const n = this;
+    return new Promise(function(t, s) {
+      n.parse(a, e, t, s);
     });
   }
 }
-function Ma() {
-  let l = {};
+function Ja() {
+  let p = {};
   return {
     get: function(a) {
-      return l[a];
+      return p[a];
     },
     add: function(a, e) {
-      l[a] = e;
+      p[a] = e;
     },
     remove: function(a) {
-      delete l[a];
+      delete p[a];
     },
     removeAll: function() {
-      l = {};
+      p = {};
     }
   };
 }
-function A(l, a, e) {
-  const t = l.json.materials[a];
-  return t.extensions && t.extensions[e] ? t.extensions[e] : null;
+function v(p, a, e) {
+  const n = p.json.materials[a];
+  return n.extensions && n.extensions[e] ? n.extensions[e] : null;
 }
-const j = {
+const w = {
   KHR_BINARY_GLTF: "KHR_binary_glTF",
   KHR_DRACO_MESH_COMPRESSION: "KHR_draco_mesh_compression",
   KHR_LIGHTS_PUNCTUAL: "KHR_lights_punctual",
@@ -297,440 +297,440 @@ const j = {
   KHR_MESHOPT_COMPRESSION: "KHR_meshopt_compression",
   EXT_MESH_GPU_INSTANCING: "EXT_mesh_gpu_instancing"
 };
-class Pa {
+class Wa {
   constructor(a) {
-    this.parser = a, this.name = j.KHR_LIGHTS_PUNCTUAL, this.cache = { refs: {}, uses: {} };
+    this.parser = a, this.name = w.KHR_LIGHTS_PUNCTUAL, this.cache = { refs: {}, uses: {} };
   }
   _markDefs() {
     const a = this.parser, e = this.parser.json.nodes || [];
-    for (let t = 0, n = e.length; t < n; t++) {
-      const s = e[t];
+    for (let n = 0, t = e.length; n < t; n++) {
+      const s = e[n];
       s.extensions && s.extensions[this.name] && s.extensions[this.name].light !== void 0 && a._addNodeRef(this.cache, s.extensions[this.name].light);
     }
   }
   _loadLight(a) {
-    const e = this.parser, t = "light:" + a;
-    let n = e.cache.get(t);
-    if (n) return n;
-    const s = e.json, i = ((s.extensions && s.extensions[this.name] || {}).lights || [])[a];
-    let b;
-    const p = new H(16777215);
-    i.color !== void 0 && p.setRGB(i.color[0], i.color[1], i.color[2], N);
-    const o = i.range !== void 0 ? i.range : 0;
-    switch (i.type) {
+    const e = this.parser, n = "light:" + a;
+    let t = e.cache.get(n);
+    if (t) return t;
+    const s = e.json, o = ((s.extensions && s.extensions[this.name] || {}).lights || [])[a];
+    let c;
+    const l = new J(16777215);
+    o.color !== void 0 && l.setRGB(o.color[0], o.color[1], o.color[2], N);
+    const b = o.range !== void 0 ? o.range : 0;
+    switch (o.type) {
       case "directional":
-        b = new qe(p), b.target.position.set(0, 0, -1), b.add(b.target);
+        c = new Je(l), c.target.position.set(0, 0, -1), c.add(c.target);
         break;
       case "point":
-        b = new Le(p), b.distance = o;
+        c = new Re(l), c.distance = b;
         break;
       case "spot":
-        b = new Be(p), b.distance = o, i.spot = i.spot || {}, i.spot.innerConeAngle = i.spot.innerConeAngle !== void 0 ? i.spot.innerConeAngle : 0, i.spot.outerConeAngle = i.spot.outerConeAngle !== void 0 ? i.spot.outerConeAngle : Math.PI / 4, b.angle = i.spot.outerConeAngle, b.penumbra = 1 - i.spot.innerConeAngle / i.spot.outerConeAngle, b.target.position.set(0, 0, -1), b.add(b.target);
+        c = new ra(l), c.distance = b, o.spot = o.spot || {}, o.spot.innerConeAngle = o.spot.innerConeAngle !== void 0 ? o.spot.innerConeAngle : 0, o.spot.outerConeAngle = o.spot.outerConeAngle !== void 0 ? o.spot.outerConeAngle : Math.PI / 4, c.angle = o.spot.outerConeAngle, c.penumbra = 1 - o.spot.innerConeAngle / o.spot.outerConeAngle, c.target.position.set(0, 0, -1), c.add(c.target);
         break;
       default:
-        throw new Error("THREE.GLTFLoader: Unexpected light type: " + i.type);
+        throw new Error("THREE.GLTFLoader: Unexpected light type: " + o.type);
     }
-    return b.position.set(0, 0, 0), K(b, i), i.intensity !== void 0 && (b.intensity = i.intensity), b.name = e.createUniqueName(i.name || "light_" + a), n = Promise.resolve(b), e.cache.add(t, n), n;
+    return c.position.set(0, 0, 0), y(c, o), o.intensity !== void 0 && (c.intensity = o.intensity), c.name = e.createUniqueName(o.name || "light_" + a), t = Promise.resolve(c), e.cache.add(n, t), t;
   }
   getDependency(a, e) {
     if (a === "light")
       return this._loadLight(e);
   }
   createNodeAttachment(a) {
-    const e = this, t = this.parser, s = t.json.nodes[a], c = (s.extensions && s.extensions[this.name] || {}).light;
-    return c === void 0 ? null : this._loadLight(c).then(function(i) {
-      return t._getNodeRef(e.cache, c, i);
+    const e = this, n = this.parser, s = n.json.nodes[a], i = (s.extensions && s.extensions[this.name] || {}).light;
+    return i === void 0 ? null : this._loadLight(i).then(function(o) {
+      return n._getNodeRef(e.cache, i, o);
     });
   }
 }
-class Ka {
+class Va {
   constructor() {
-    this.name = j.KHR_MATERIALS_UNLIT;
+    this.name = w.KHR_MATERIALS_UNLIT;
   }
   getMaterialType() {
-    return V;
+    return $;
   }
-  extendParams(a, e, t) {
-    const n = [];
-    a.color = new H(1, 1, 1), a.opacity = 1;
+  extendParams(a, e, n) {
+    const t = [];
+    a.color = new J(1, 1, 1), a.opacity = 1;
     const s = e.pbrMetallicRoughness;
     if (s) {
       if (Array.isArray(s.baseColorFactor)) {
         const r = s.baseColorFactor;
         a.color.setRGB(r[0], r[1], r[2], N), a.opacity = r[3];
       }
-      s.baseColorTexture !== void 0 && n.push(t.assignTexture(a, "map", s.baseColorTexture, Y));
+      s.baseColorTexture !== void 0 && t.push(n.assignTexture(a, "map", s.baseColorTexture, ae));
     }
-    return Promise.all(n);
+    return Promise.all(t);
   }
 }
-class Oa {
+class Xa {
   constructor(a) {
-    this.parser = a, this.name = j.KHR_MATERIALS_EMISSIVE_STRENGTH;
+    this.parser = a, this.name = w.KHR_MATERIALS_EMISSIVE_STRENGTH;
   }
   extendMaterialParams(a, e) {
-    const t = A(this.parser, a, this.name);
-    return t === null || t.emissiveStrength !== void 0 && (e.emissiveIntensity = t.emissiveStrength), Promise.resolve();
+    const n = v(this.parser, a, this.name);
+    return n === null || n.emissiveStrength !== void 0 && (e.emissiveIntensity = n.emissiveStrength), Promise.resolve();
   }
 }
-class ya {
+class Ya {
   constructor(a) {
-    this.parser = a, this.name = j.KHR_MATERIALS_CLEARCOAT;
+    this.parser = a, this.name = w.KHR_MATERIALS_CLEARCOAT;
   }
   getMaterialType(a) {
-    return A(this.parser, a, this.name) !== null ? y : null;
+    return v(this.parser, a, this.name) !== null ? G : null;
   }
   extendMaterialParams(a, e) {
-    const t = A(this.parser, a, this.name);
-    if (t === null) return Promise.resolve();
-    const n = [];
-    if (t.clearcoatFactor !== void 0 && (e.clearcoat = t.clearcoatFactor), t.clearcoatTexture !== void 0 && n.push(this.parser.assignTexture(e, "clearcoatMap", t.clearcoatTexture)), t.clearcoatRoughnessFactor !== void 0 && (e.clearcoatRoughness = t.clearcoatRoughnessFactor), t.clearcoatRoughnessTexture !== void 0 && n.push(this.parser.assignTexture(e, "clearcoatRoughnessMap", t.clearcoatRoughnessTexture)), t.clearcoatNormalTexture !== void 0 && (n.push(this.parser.assignTexture(e, "clearcoatNormalMap", t.clearcoatNormalTexture)), t.clearcoatNormalTexture.scale !== void 0)) {
-      const s = t.clearcoatNormalTexture.scale;
-      e.clearcoatNormalScale = new Se(s, s);
+    const n = v(this.parser, a, this.name);
+    if (n === null) return Promise.resolve();
+    const t = [];
+    if (n.clearcoatFactor !== void 0 && (e.clearcoat = n.clearcoatFactor), n.clearcoatTexture !== void 0 && t.push(this.parser.assignTexture(e, "clearcoatMap", n.clearcoatTexture)), n.clearcoatRoughnessFactor !== void 0 && (e.clearcoatRoughness = n.clearcoatRoughnessFactor), n.clearcoatRoughnessTexture !== void 0 && t.push(this.parser.assignTexture(e, "clearcoatRoughnessMap", n.clearcoatRoughnessTexture)), n.clearcoatNormalTexture !== void 0 && (t.push(this.parser.assignTexture(e, "clearcoatNormalMap", n.clearcoatNormalTexture)), n.clearcoatNormalTexture.scale !== void 0)) {
+      const s = n.clearcoatNormalTexture.scale;
+      e.clearcoatNormalScale = new Be(s, s);
     }
-    return Promise.all(n);
+    return Promise.all(t);
   }
 }
-class Ga {
+class Qa {
   constructor(a) {
-    this.parser = a, this.name = j.KHR_MATERIALS_DISPERSION;
+    this.parser = a, this.name = w.KHR_MATERIALS_DISPERSION;
   }
   getMaterialType(a) {
-    return A(this.parser, a, this.name) !== null ? y : null;
+    return v(this.parser, a, this.name) !== null ? G : null;
   }
   extendMaterialParams(a, e) {
-    const t = A(this.parser, a, this.name);
-    return t === null || (e.dispersion = t.dispersion !== void 0 ? t.dispersion : 0), Promise.resolve();
+    const n = v(this.parser, a, this.name);
+    return n === null || (e.dispersion = n.dispersion !== void 0 ? n.dispersion : 0), Promise.resolve();
   }
 }
-class Na {
+class Za {
   constructor(a) {
-    this.parser = a, this.name = j.KHR_MATERIALS_IRIDESCENCE;
+    this.parser = a, this.name = w.KHR_MATERIALS_IRIDESCENCE;
   }
   getMaterialType(a) {
-    return A(this.parser, a, this.name) !== null ? y : null;
+    return v(this.parser, a, this.name) !== null ? G : null;
   }
   extendMaterialParams(a, e) {
-    const t = A(this.parser, a, this.name);
-    if (t === null) return Promise.resolve();
-    const n = [];
-    return t.iridescenceFactor !== void 0 && (e.iridescence = t.iridescenceFactor), t.iridescenceTexture !== void 0 && n.push(this.parser.assignTexture(e, "iridescenceMap", t.iridescenceTexture)), t.iridescenceIor !== void 0 && (e.iridescenceIOR = t.iridescenceIor), e.iridescenceThicknessRange === void 0 && (e.iridescenceThicknessRange = [100, 400]), t.iridescenceThicknessMinimum !== void 0 && (e.iridescenceThicknessRange[0] = t.iridescenceThicknessMinimum), t.iridescenceThicknessMaximum !== void 0 && (e.iridescenceThicknessRange[1] = t.iridescenceThicknessMaximum), t.iridescenceThicknessTexture !== void 0 && n.push(this.parser.assignTexture(e, "iridescenceThicknessMap", t.iridescenceThicknessTexture)), Promise.all(n);
+    const n = v(this.parser, a, this.name);
+    if (n === null) return Promise.resolve();
+    const t = [];
+    return n.iridescenceFactor !== void 0 && (e.iridescence = n.iridescenceFactor), n.iridescenceTexture !== void 0 && t.push(this.parser.assignTexture(e, "iridescenceMap", n.iridescenceTexture)), n.iridescenceIor !== void 0 && (e.iridescenceIOR = n.iridescenceIor), e.iridescenceThicknessRange === void 0 && (e.iridescenceThicknessRange = [100, 400]), n.iridescenceThicknessMinimum !== void 0 && (e.iridescenceThicknessRange[0] = n.iridescenceThicknessMinimum), n.iridescenceThicknessMaximum !== void 0 && (e.iridescenceThicknessRange[1] = n.iridescenceThicknessMaximum), n.iridescenceThicknessTexture !== void 0 && t.push(this.parser.assignTexture(e, "iridescenceThicknessMap", n.iridescenceThicknessTexture)), Promise.all(t);
   }
 }
-class _a {
+class $a {
   constructor(a) {
-    this.parser = a, this.name = j.KHR_MATERIALS_SHEEN;
+    this.parser = a, this.name = w.KHR_MATERIALS_SHEEN;
   }
   getMaterialType(a) {
-    return A(this.parser, a, this.name) !== null ? y : null;
+    return v(this.parser, a, this.name) !== null ? G : null;
   }
   extendMaterialParams(a, e) {
-    const t = A(this.parser, a, this.name);
-    if (t === null) return Promise.resolve();
-    const n = [];
-    if (e.sheenColor = new H(0, 0, 0), e.sheenRoughness = 0, e.sheen = 1, t.sheenColorFactor !== void 0) {
-      const s = t.sheenColorFactor;
+    const n = v(this.parser, a, this.name);
+    if (n === null) return Promise.resolve();
+    const t = [];
+    if (e.sheenColor = new J(0, 0, 0), e.sheenRoughness = 0, e.sheen = 1, n.sheenColorFactor !== void 0) {
+      const s = n.sheenColorFactor;
       e.sheenColor.setRGB(s[0], s[1], s[2], N);
     }
-    return t.sheenRoughnessFactor !== void 0 && (e.sheenRoughness = t.sheenRoughnessFactor), t.sheenColorTexture !== void 0 && n.push(this.parser.assignTexture(e, "sheenColorMap", t.sheenColorTexture, Y)), t.sheenRoughnessTexture !== void 0 && n.push(this.parser.assignTexture(e, "sheenRoughnessMap", t.sheenRoughnessTexture)), Promise.all(n);
+    return n.sheenRoughnessFactor !== void 0 && (e.sheenRoughness = n.sheenRoughnessFactor), n.sheenColorTexture !== void 0 && t.push(this.parser.assignTexture(e, "sheenColorMap", n.sheenColorTexture, ae)), n.sheenRoughnessTexture !== void 0 && t.push(this.parser.assignTexture(e, "sheenRoughnessMap", n.sheenRoughnessTexture)), Promise.all(t);
   }
 }
-class za {
+class et {
   constructor(a) {
-    this.parser = a, this.name = j.KHR_MATERIALS_TRANSMISSION;
+    this.parser = a, this.name = w.KHR_MATERIALS_TRANSMISSION;
   }
   getMaterialType(a) {
-    return A(this.parser, a, this.name) !== null ? y : null;
+    return v(this.parser, a, this.name) !== null ? G : null;
   }
   extendMaterialParams(a, e) {
-    const t = A(this.parser, a, this.name);
-    if (t === null) return Promise.resolve();
-    const n = [];
-    return t.transmissionFactor !== void 0 && (e.transmission = t.transmissionFactor), t.transmissionTexture !== void 0 && n.push(this.parser.assignTexture(e, "transmissionMap", t.transmissionTexture)), Promise.all(n);
+    const n = v(this.parser, a, this.name);
+    if (n === null) return Promise.resolve();
+    const t = [];
+    return n.transmissionFactor !== void 0 && (e.transmission = n.transmissionFactor), n.transmissionTexture !== void 0 && t.push(this.parser.assignTexture(e, "transmissionMap", n.transmissionTexture)), Promise.all(t);
   }
 }
-class Ca {
+class at {
   constructor(a) {
-    this.parser = a, this.name = j.KHR_MATERIALS_VOLUME;
+    this.parser = a, this.name = w.KHR_MATERIALS_VOLUME;
   }
   getMaterialType(a) {
-    return A(this.parser, a, this.name) !== null ? y : null;
+    return v(this.parser, a, this.name) !== null ? G : null;
   }
   extendMaterialParams(a, e) {
-    const t = A(this.parser, a, this.name);
-    if (t === null) return Promise.resolve();
-    const n = [];
-    e.thickness = t.thicknessFactor !== void 0 ? t.thicknessFactor : 0, t.thicknessTexture !== void 0 && n.push(this.parser.assignTexture(e, "thicknessMap", t.thicknessTexture)), e.attenuationDistance = t.attenuationDistance || 1 / 0;
-    const s = t.attenuationColor || [1, 1, 1];
-    return e.attenuationColor = new H().setRGB(s[0], s[1], s[2], N), Promise.all(n);
+    const n = v(this.parser, a, this.name);
+    if (n === null) return Promise.resolve();
+    const t = [];
+    e.thickness = n.thicknessFactor !== void 0 ? n.thicknessFactor : 0, n.thicknessTexture !== void 0 && t.push(this.parser.assignTexture(e, "thicknessMap", n.thicknessTexture)), e.attenuationDistance = n.attenuationDistance || 1 / 0;
+    const s = n.attenuationColor || [1, 1, 1];
+    return e.attenuationColor = new J().setRGB(s[0], s[1], s[2], N), Promise.all(t);
   }
 }
-class Ha {
+class tt {
   constructor(a) {
-    this.parser = a, this.name = j.KHR_MATERIALS_IOR;
+    this.parser = a, this.name = w.KHR_MATERIALS_IOR;
   }
   getMaterialType(a) {
-    return A(this.parser, a, this.name) !== null ? y : null;
+    return v(this.parser, a, this.name) !== null ? G : null;
   }
   extendMaterialParams(a, e) {
-    const t = A(this.parser, a, this.name);
-    return t === null || (e.ior = t.ior !== void 0 ? t.ior : 1.5), Promise.resolve();
+    const n = v(this.parser, a, this.name);
+    return n === null || (e.ior = n.ior !== void 0 ? n.ior : 1.5), Promise.resolve();
   }
 }
-class Ia {
+class nt {
   constructor(a) {
-    this.parser = a, this.name = j.KHR_MATERIALS_SPECULAR;
+    this.parser = a, this.name = w.KHR_MATERIALS_SPECULAR;
   }
   getMaterialType(a) {
-    return A(this.parser, a, this.name) !== null ? y : null;
+    return v(this.parser, a, this.name) !== null ? G : null;
   }
   extendMaterialParams(a, e) {
-    const t = A(this.parser, a, this.name);
-    if (t === null) return Promise.resolve();
-    const n = [];
-    e.specularIntensity = t.specularFactor !== void 0 ? t.specularFactor : 1, t.specularTexture !== void 0 && n.push(this.parser.assignTexture(e, "specularIntensityMap", t.specularTexture));
-    const s = t.specularColorFactor || [1, 1, 1];
-    return e.specularColor = new H().setRGB(s[0], s[1], s[2], N), t.specularColorTexture !== void 0 && n.push(this.parser.assignTexture(e, "specularColorMap", t.specularColorTexture, Y)), Promise.all(n);
+    const n = v(this.parser, a, this.name);
+    if (n === null) return Promise.resolve();
+    const t = [];
+    e.specularIntensity = n.specularFactor !== void 0 ? n.specularFactor : 1, n.specularTexture !== void 0 && t.push(this.parser.assignTexture(e, "specularIntensityMap", n.specularTexture));
+    const s = n.specularColorFactor || [1, 1, 1];
+    return e.specularColor = new J().setRGB(s[0], s[1], s[2], N), n.specularColorTexture !== void 0 && t.push(this.parser.assignTexture(e, "specularColorMap", n.specularColorTexture, ae)), Promise.all(t);
   }
 }
-class Ua {
+class st {
   constructor(a) {
-    this.parser = a, this.name = j.EXT_MATERIALS_BUMP;
+    this.parser = a, this.name = w.EXT_MATERIALS_BUMP;
   }
   getMaterialType(a) {
-    return A(this.parser, a, this.name) !== null ? y : null;
+    return v(this.parser, a, this.name) !== null ? G : null;
   }
   extendMaterialParams(a, e) {
-    const t = A(this.parser, a, this.name);
-    if (t === null) return Promise.resolve();
-    const n = [];
-    return e.bumpScale = t.bumpFactor !== void 0 ? t.bumpFactor : 1, t.bumpTexture !== void 0 && n.push(this.parser.assignTexture(e, "bumpMap", t.bumpTexture)), Promise.all(n);
+    const n = v(this.parser, a, this.name);
+    if (n === null) return Promise.resolve();
+    const t = [];
+    return e.bumpScale = n.bumpFactor !== void 0 ? n.bumpFactor : 1, n.bumpTexture !== void 0 && t.push(this.parser.assignTexture(e, "bumpMap", n.bumpTexture)), Promise.all(t);
   }
 }
-class Ba {
+class it {
   constructor(a) {
-    this.parser = a, this.name = j.KHR_MATERIALS_ANISOTROPY;
+    this.parser = a, this.name = w.KHR_MATERIALS_ANISOTROPY;
   }
   getMaterialType(a) {
-    return A(this.parser, a, this.name) !== null ? y : null;
+    return v(this.parser, a, this.name) !== null ? G : null;
   }
   extendMaterialParams(a, e) {
-    const t = A(this.parser, a, this.name);
-    if (t === null) return Promise.resolve();
-    const n = [];
-    return t.anisotropyStrength !== void 0 && (e.anisotropy = t.anisotropyStrength), t.anisotropyRotation !== void 0 && (e.anisotropyRotation = t.anisotropyRotation), t.anisotropyTexture !== void 0 && n.push(this.parser.assignTexture(e, "anisotropyMap", t.anisotropyTexture)), Promise.all(n);
+    const n = v(this.parser, a, this.name);
+    if (n === null) return Promise.resolve();
+    const t = [];
+    return n.anisotropyStrength !== void 0 && (e.anisotropy = n.anisotropyStrength), n.anisotropyRotation !== void 0 && (e.anisotropyRotation = n.anisotropyRotation), n.anisotropyTexture !== void 0 && t.push(this.parser.assignTexture(e, "anisotropyMap", n.anisotropyTexture)), Promise.all(t);
   }
 }
-class Ja {
+class rt {
   constructor(a) {
-    this.parser = a, this.name = j.KHR_TEXTURE_BASISU;
+    this.parser = a, this.name = w.KHR_TEXTURE_BASISU;
   }
   loadTexture(a) {
-    const e = this.parser, t = e.json, n = t.textures[a];
-    if (!n.extensions || !n.extensions[this.name])
+    const e = this.parser, n = e.json, t = n.textures[a];
+    if (!t.extensions || !t.extensions[this.name])
       return null;
-    const s = n.extensions[this.name], r = e.options.ktx2Loader;
+    const s = t.extensions[this.name], r = e.options.ktx2Loader;
     if (!r) {
-      if (t.extensionsRequired && t.extensionsRequired.indexOf(this.name) >= 0)
+      if (n.extensionsRequired && n.extensionsRequired.indexOf(this.name) >= 0)
         throw new Error("THREE.GLTFLoader: setKTX2Loader must be called before loading KTX2 textures");
       return null;
     }
     return e.loadTextureImage(a, s.source, r);
   }
 }
-class Wa {
+class ot {
   constructor(a) {
-    this.parser = a, this.name = j.EXT_TEXTURE_WEBP;
+    this.parser = a, this.name = w.EXT_TEXTURE_WEBP;
   }
   loadTexture(a) {
-    const e = this.name, t = this.parser, n = t.json, s = n.textures[a];
+    const e = this.name, n = this.parser, t = n.json, s = t.textures[a];
     if (!s.extensions || !s.extensions[e])
       return null;
-    const r = s.extensions[e], c = n.images[r.source];
-    let i = t.textureLoader;
-    if (c.uri) {
-      const b = t.options.manager.getHandler(c.uri);
-      b !== null && (i = b);
+    const r = s.extensions[e], i = t.images[r.source];
+    let o = n.textureLoader;
+    if (i.uri) {
+      const c = n.options.manager.getHandler(i.uri);
+      c !== null && (o = c);
     }
-    return t.loadTextureImage(a, r.source, i);
+    return n.loadTextureImage(a, r.source, o);
   }
 }
-class Va {
+class ct {
   constructor(a) {
-    this.parser = a, this.name = j.EXT_TEXTURE_AVIF;
+    this.parser = a, this.name = w.EXT_TEXTURE_AVIF;
   }
   loadTexture(a) {
-    const e = this.name, t = this.parser, n = t.json, s = n.textures[a];
+    const e = this.name, n = this.parser, t = n.json, s = t.textures[a];
     if (!s.extensions || !s.extensions[e])
       return null;
-    const r = s.extensions[e], c = n.images[r.source];
-    let i = t.textureLoader;
-    if (c.uri) {
-      const b = t.options.manager.getHandler(c.uri);
-      b !== null && (i = b);
+    const r = s.extensions[e], i = t.images[r.source];
+    let o = n.textureLoader;
+    if (i.uri) {
+      const c = n.options.manager.getHandler(i.uri);
+      c !== null && (o = c);
     }
-    return t.loadTextureImage(a, r.source, i);
+    return n.loadTextureImage(a, r.source, o);
   }
 }
-class we {
+class Ge {
   constructor(a, e) {
     this.name = e, this.parser = a;
   }
   loadBufferView(a) {
-    const e = this.parser.json, t = e.bufferViews[a];
-    if (t.extensions && t.extensions[this.name]) {
-      const n = t.extensions[this.name], s = this.parser.getDependency("buffer", n.buffer), r = this.parser.options.meshoptDecoder;
+    const e = this.parser.json, n = e.bufferViews[a];
+    if (n.extensions && n.extensions[this.name]) {
+      const t = n.extensions[this.name], s = this.parser.getDependency("buffer", t.buffer), r = this.parser.options.meshoptDecoder;
       if (!r || !r.supported) {
         if (e.extensionsRequired && e.extensionsRequired.indexOf(this.name) >= 0)
           throw new Error("THREE.GLTFLoader: setMeshoptDecoder must be called before loading compressed files");
         return null;
       }
-      return s.then(function(c) {
-        const i = n.byteOffset || 0, b = n.byteLength || 0, p = n.count, o = n.byteStride, d = new Uint8Array(c, i, b);
-        return r.decodeGltfBufferAsync ? r.decodeGltfBufferAsync(p, o, d, n.mode, n.filter).then(function(f) {
+      return s.then(function(i) {
+        const o = t.byteOffset || 0, c = t.byteLength || 0, l = t.count, b = t.byteStride, d = new Uint8Array(i, o, c);
+        return r.decodeGltfBufferAsync ? r.decodeGltfBufferAsync(l, b, d, t.mode, t.filter).then(function(f) {
           return f.buffer;
         }) : r.ready.then(function() {
-          const f = new ArrayBuffer(p * o);
-          return r.decodeGltfBuffer(new Uint8Array(f), p, o, d, n.mode, n.filter), f;
+          const f = new ArrayBuffer(l * b);
+          return r.decodeGltfBuffer(new Uint8Array(f), l, b, d, t.mode, t.filter), f;
         });
       });
     } else
       return null;
   }
 }
-class Xa {
+class bt {
   constructor(a) {
-    this.name = j.EXT_MESH_GPU_INSTANCING, this.parser = a;
+    this.name = w.EXT_MESH_GPU_INSTANCING, this.parser = a;
   }
   createNodeMesh(a) {
-    const e = this.parser.json, t = e.nodes[a];
-    if (!t.extensions || !t.extensions[this.name] || t.mesh === void 0)
+    const e = this.parser.json, n = e.nodes[a];
+    if (!n.extensions || !n.extensions[this.name] || n.mesh === void 0)
       return null;
-    const n = e.meshes[t.mesh];
-    for (const b of n.primitives)
-      if (b.mode !== P.TRIANGLES && b.mode !== P.TRIANGLE_STRIP && b.mode !== P.TRIANGLE_FAN && b.mode !== void 0)
+    const t = e.meshes[n.mesh];
+    for (const c of t.primitives)
+      if (c.mode !== P.TRIANGLES && c.mode !== P.TRIANGLE_STRIP && c.mode !== P.TRIANGLE_FAN && c.mode !== void 0)
         return null;
-    const r = t.extensions[this.name].attributes, c = [], i = {};
-    for (const b in r)
-      c.push(this.parser.getDependency("accessor", r[b]).then((p) => (i[b] = p, i[b])));
-    return c.length < 1 ? null : (c.push(this.parser.createNodeMesh(a)), Promise.all(c).then((b) => {
-      const p = b.pop(), o = p.isGroup ? p.children : [p], d = b[0].count, f = [];
-      for (const k of o) {
-        const w = new ne(), x = new O(), h = new Me(), g = new O(1, 1, 1), m = new Je(k.geometry, k.material, d);
-        for (let u = 0; u < d; u++)
-          i.TRANSLATION && x.fromBufferAttribute(i.TRANSLATION, u), i.ROTATION && h.fromBufferAttribute(i.ROTATION, u), i.SCALE && g.fromBufferAttribute(i.SCALE, u), m.setMatrixAt(u, w.compose(x, h, g));
-        for (const u in i)
-          if (u === "_COLOR_0") {
-            const E = i[u];
-            m.instanceColor = new We(E.array, E.itemSize, E.normalized);
-          } else u !== "TRANSLATION" && u !== "ROTATION" && u !== "SCALE" && k.geometry.setAttribute(u, i[u]);
-        Pe.prototype.copy.call(m, k), this.parser.assignFinalMaterial(m), f.push(m);
+    const r = n.extensions[this.name].attributes, i = [], o = {};
+    for (const c in r)
+      i.push(this.parser.getDependency("accessor", r[c]).then((l) => (o[c] = l, o[c])));
+    return i.length < 1 ? null : (i.push(this.parser.createNodeMesh(a)), Promise.all(i).then((c) => {
+      const l = c.pop(), b = l.isGroup ? l.children : [l], d = c[0].count, f = [];
+      for (const x of b) {
+        const R = new re(), k = new O(), h = new We(), g = new O(1, 1, 1), u = new Ve(x.geometry, x.material, d);
+        for (let m = 0; m < d; m++)
+          o.TRANSLATION && k.fromBufferAttribute(o.TRANSLATION, m), o.ROTATION && h.fromBufferAttribute(o.ROTATION, m), o.SCALE && g.fromBufferAttribute(o.SCALE, m), u.setMatrixAt(m, R.compose(k, h, g));
+        for (const m in o)
+          if (m === "_COLOR_0") {
+            const E = o[m];
+            u.instanceColor = new oa(E.array, E.itemSize, E.normalized);
+          } else m !== "TRANSLATION" && m !== "ROTATION" && m !== "SCALE" && x.geometry.setAttribute(m, o[m]);
+        je.prototype.copy.call(u, x), this.parser.assignFinalMaterial(u), f.push(u);
       }
-      return p.isGroup ? (p.clear(), p.add(...f), p) : f[0];
+      return l.isGroup ? (l.clear(), l.add(...f), l) : f[0];
     }));
   }
 }
-const ze = "glTF", W = 12, je = { JSON: 1313821514, BIN: 5130562 };
-class Ya {
+const ta = "glTF", Z = 12, _e = { JSON: 1313821514, BIN: 5130562 };
+class lt {
   constructor(a) {
-    this.name = j.KHR_BINARY_GLTF, this.content = null, this.body = null;
-    const e = new DataView(a, 0, W), t = new TextDecoder();
+    this.name = w.KHR_BINARY_GLTF, this.content = null, this.body = null;
+    const e = new DataView(a, 0, Z), n = new TextDecoder();
     if (this.header = {
-      magic: t.decode(new Uint8Array(a.slice(0, 4))),
+      magic: n.decode(new Uint8Array(a.slice(0, 4))),
       version: e.getUint32(4, !0),
       length: e.getUint32(8, !0)
-    }, this.header.magic !== ze)
+    }, this.header.magic !== ta)
       throw new Error("THREE.GLTFLoader: Unsupported glTF-Binary header.");
     if (this.header.version < 2)
       throw new Error("THREE.GLTFLoader: Legacy binary file detected.");
-    const n = this.header.length - W, s = new DataView(a, W);
+    const t = this.header.length - Z, s = new DataView(a, Z);
     let r = 0;
-    for (; r < n; ) {
-      const c = s.getUint32(r, !0);
-      r += 4;
+    for (; r < t; ) {
       const i = s.getUint32(r, !0);
-      if (r += 4, i === je.JSON) {
-        const b = new Uint8Array(a, W + r, c);
-        this.content = t.decode(b);
-      } else if (i === je.BIN) {
-        const b = W + r;
-        this.body = a.slice(b, b + c);
+      r += 4;
+      const o = s.getUint32(r, !0);
+      if (r += 4, o === _e.JSON) {
+        const c = new Uint8Array(a, Z + r, i);
+        this.content = n.decode(c);
+      } else if (o === _e.BIN) {
+        const c = Z + r;
+        this.body = a.slice(c, c + i);
       }
-      r += c;
+      r += i;
     }
     if (this.content === null)
       throw new Error("THREE.GLTFLoader: JSON content not found.");
   }
 }
-class Qa {
+class pt {
   constructor(a, e) {
     if (!e)
       throw new Error("THREE.GLTFLoader: No DRACOLoader instance provided.");
-    this.name = j.KHR_DRACO_MESH_COMPRESSION, this.json = a, this.dracoLoader = e, this.dracoLoader.preload();
+    this.name = w.KHR_DRACO_MESH_COMPRESSION, this.json = a, this.dracoLoader = e, this.dracoLoader.preload();
   }
   decodePrimitive(a, e) {
-    const t = this.json, n = this.dracoLoader, s = a.extensions[this.name].bufferView, r = a.extensions[this.name].attributes, c = {}, i = {}, b = {};
-    for (const p in r) {
-      const o = de[p] || p.toLowerCase();
-      c[o] = r[p];
+    const n = this.json, t = this.dracoLoader, s = a.extensions[this.name].bufferView, r = a.extensions[this.name].attributes, i = {}, o = {}, c = {};
+    for (const l in r) {
+      const b = Ee[l] || l.toLowerCase();
+      i[b] = r[l];
     }
-    for (const p in a.attributes) {
-      const o = de[p] || p.toLowerCase();
-      if (r[p] !== void 0) {
-        const d = t.accessors[a.attributes[p]], f = B[d.componentType];
-        b[o] = f.name, i[o] = d.normalized === !0;
+    for (const l in a.attributes) {
+      const b = Ee[l] || l.toLowerCase();
+      if (r[l] !== void 0) {
+        const d = n.accessors[a.attributes[l]], f = Q[d.componentType];
+        c[b] = f.name, o[b] = d.normalized === !0;
       }
     }
-    return e.getDependency("bufferView", s).then(function(p) {
-      return new Promise(function(o, d) {
-        n.decodeDracoFile(p, function(f) {
-          for (const k in f.attributes) {
-            const w = f.attributes[k], x = i[k];
-            x !== void 0 && (w.normalized = x);
+    return e.getDependency("bufferView", s).then(function(l) {
+      return new Promise(function(b, d) {
+        t.decodeDracoFile(l, function(f) {
+          for (const x in f.attributes) {
+            const R = f.attributes[x], k = o[x];
+            k !== void 0 && (R.normalized = k);
           }
-          o(f);
-        }, c, b, N, d);
+          b(f);
+        }, i, c, N, d);
       });
     });
   }
 }
-class Za {
+class dt {
   constructor() {
-    this.name = j.KHR_TEXTURE_TRANSFORM;
+    this.name = w.KHR_TEXTURE_TRANSFORM;
   }
   extendTexture(a, e) {
     return (e.texCoord === void 0 || e.texCoord === a.channel) && e.offset === void 0 && e.rotation === void 0 && e.scale === void 0 || (a = a.clone(), e.texCoord !== void 0 && (a.channel = e.texCoord), e.offset !== void 0 && a.offset.fromArray(e.offset), e.rotation !== void 0 && (a.rotation = e.rotation), e.scale !== void 0 && a.repeat.fromArray(e.scale), a.needsUpdate = !0), a;
   }
 }
-class $a {
+class ft {
   constructor() {
-    this.name = j.KHR_MESH_QUANTIZATION;
+    this.name = w.KHR_MESH_QUANTIZATION;
   }
 }
-class Ce extends Ea {
-  constructor(a, e, t, n) {
-    super(a, e, t, n);
+class na extends qa {
+  constructor(a, e, n, t) {
+    super(a, e, n, t);
   }
   copySampleValue_(a) {
-    const e = this.resultBuffer, t = this.sampleValues, n = this.valueSize, s = a * n * 3 + n;
-    for (let r = 0; r !== n; r++)
-      e[r] = t[s + r];
+    const e = this.resultBuffer, n = this.sampleValues, t = this.valueSize, s = a * t * 3 + t;
+    for (let r = 0; r !== t; r++)
+      e[r] = n[s + r];
     return e;
   }
-  interpolate_(a, e, t, n) {
-    const s = this.resultBuffer, r = this.sampleValues, c = this.valueSize, i = c * 2, b = c * 3, p = n - e, o = (t - e) / p, d = o * o, f = d * o, k = a * b, w = k - b, x = -2 * f + 3 * d, h = f - d, g = 1 - x, m = h - d + o;
-    for (let u = 0; u !== c; u++) {
-      const E = r[w + u + c], R = r[w + u + i] * p, F = r[k + u + c], v = r[k + u] * p;
-      s[u] = g * E + m * R + x * F + h * v;
+  interpolate_(a, e, n, t) {
+    const s = this.resultBuffer, r = this.sampleValues, i = this.valueSize, o = i * 2, c = i * 3, l = t - e, b = (n - e) / l, d = b * b, f = d * b, x = a * c, R = x - c, k = -2 * f + 3 * d, h = f - d, g = 1 - k, u = h - d + b;
+    for (let m = 0; m !== i; m++) {
+      const E = r[R + m + i], F = r[R + m + o] * l, A = r[x + m + i], S = r[x + m] * l;
+      s[m] = g * E + u * F + k * A + h * S;
     }
     return s;
   }
 }
-const en = new Me();
-class an extends Ce {
-  interpolate_(a, e, t, n) {
-    const s = super.interpolate_(a, e, t, n);
-    return en.fromArray(s).normalize().toArray(s), s;
+const ht = new We();
+class gt extends na {
+  interpolate_(a, e, n, t) {
+    const s = super.interpolate_(a, e, n, t);
+    return ht.fromArray(s).normalize().toArray(s), s;
   }
 }
 const P = {
@@ -741,25 +741,25 @@ const P = {
   TRIANGLES: 4,
   TRIANGLE_STRIP: 5,
   TRIANGLE_FAN: 6
-}, B = {
+}, Q = {
   5120: Int8Array,
   5121: Uint8Array,
   5122: Int16Array,
   5123: Uint16Array,
   5125: Uint32Array,
   5126: Float32Array
-}, Re = {
-  9728: Oe,
-  9729: pe,
-  9984: ea,
-  9985: $e,
-  9986: Ze,
-  9987: Ke
-}, Te = {
-  33071: na,
-  33648: aa,
-  10497: le
-}, re = {
+}, Ne = {
+  9728: Ye,
+  9729: xe,
+  9984: ha,
+  9985: fa,
+  9986: da,
+  9987: Xe
+}, ze = {
+  33071: ua,
+  33648: ga,
+  10497: ke
+}, he = {
   SCALAR: 1,
   VEC2: 2,
   VEC3: 3,
@@ -767,7 +767,7 @@ const P = {
   MAT2: 4,
   MAT3: 9,
   MAT4: 16
-}, de = {
+}, Ee = {
   POSITION: "position",
   NORMAL: "normal",
   TANGENT: "tangent",
@@ -778,103 +778,103 @@ const P = {
   COLOR_0: "color",
   WEIGHTS_0: "skinWeight",
   JOINTS_0: "skinIndex"
-}, _ = {
+}, C = {
   scale: "scale",
   translation: "position",
   rotation: "quaternion",
   weights: "morphTargetInfluences"
-}, nn = {
+}, ut = {
   CUBICSPLINE: void 0,
   // We use a custom interpolant (GLTFCubicSplineInterpolation) for CUBICSPLINE tracks. Each
   // keyframe track will be initialized with a default interpolation type, then modified.
-  LINEAR: Ne,
-  STEP: xa
-}, ce = {
+  LINEAR: $e,
+  STEP: La
+}, ge = {
   OPAQUE: "OPAQUE",
   MASK: "MASK",
   BLEND: "BLEND"
 };
-function tn(l) {
-  return l.DefaultMaterial === void 0 && (l.DefaultMaterial = new ye({
+function mt(p) {
+  return p.DefaultMaterial === void 0 && (p.DefaultMaterial = new oe({
     color: 16777215,
     emissive: 0,
     metalness: 1,
     roughness: 1,
     transparent: !1,
     depthTest: !0,
-    side: ka
-  })), l.DefaultMaterial;
+    side: Ma
+  })), p.DefaultMaterial;
 }
-function C(l, a, e) {
-  for (const t in e.extensions)
-    l[t] === void 0 && (a.userData.gltfExtensions = a.userData.gltfExtensions || {}, a.userData.gltfExtensions[t] = e.extensions[t]);
+function B(p, a, e) {
+  for (const n in e.extensions)
+    p[n] === void 0 && (a.userData.gltfExtensions = a.userData.gltfExtensions || {}, a.userData.gltfExtensions[n] = e.extensions[n]);
 }
-function K(l, a) {
-  a.extras !== void 0 && (typeof a.extras == "object" ? Object.assign(l.userData, a.extras) : console.warn("THREE.GLTFLoader: Ignoring primitive type .extras, " + a.extras));
+function y(p, a) {
+  a.extras !== void 0 && (typeof a.extras == "object" ? Object.assign(p.userData, a.extras) : console.warn("THREE.GLTFLoader: Ignoring primitive type .extras, " + a.extras));
 }
-function sn(l, a, e) {
-  let t = !1, n = !1, s = !1;
-  for (let b = 0, p = a.length; b < p; b++) {
-    const o = a[b];
-    if (o.POSITION !== void 0 && (t = !0), o.NORMAL !== void 0 && (n = !0), o.COLOR_0 !== void 0 && (s = !0), t && n && s) break;
+function xt(p, a, e) {
+  let n = !1, t = !1, s = !1;
+  for (let c = 0, l = a.length; c < l; c++) {
+    const b = a[c];
+    if (b.POSITION !== void 0 && (n = !0), b.NORMAL !== void 0 && (t = !0), b.COLOR_0 !== void 0 && (s = !0), n && t && s) break;
   }
-  if (!t && !n && !s) return Promise.resolve(l);
-  const r = [], c = [], i = [];
-  for (let b = 0, p = a.length; b < p; b++) {
-    const o = a[b];
-    if (t) {
-      const d = o.POSITION !== void 0 ? e.getDependency("accessor", o.POSITION) : l.attributes.position;
+  if (!n && !t && !s) return Promise.resolve(p);
+  const r = [], i = [], o = [];
+  for (let c = 0, l = a.length; c < l; c++) {
+    const b = a[c];
+    if (n) {
+      const d = b.POSITION !== void 0 ? e.getDependency("accessor", b.POSITION) : p.attributes.position;
       r.push(d);
     }
-    if (n) {
-      const d = o.NORMAL !== void 0 ? e.getDependency("accessor", o.NORMAL) : l.attributes.normal;
-      c.push(d);
+    if (t) {
+      const d = b.NORMAL !== void 0 ? e.getDependency("accessor", b.NORMAL) : p.attributes.normal;
+      i.push(d);
     }
     if (s) {
-      const d = o.COLOR_0 !== void 0 ? e.getDependency("accessor", o.COLOR_0) : l.attributes.color;
-      i.push(d);
+      const d = b.COLOR_0 !== void 0 ? e.getDependency("accessor", b.COLOR_0) : p.attributes.color;
+      o.push(d);
     }
   }
   return Promise.all([
     Promise.all(r),
-    Promise.all(c),
-    Promise.all(i)
-  ]).then(function(b) {
-    const p = b[0], o = b[1], d = b[2];
-    return t && (l.morphAttributes.position = p), n && (l.morphAttributes.normal = o), s && (l.morphAttributes.color = d), l.morphTargetsRelative = !0, l;
+    Promise.all(i),
+    Promise.all(o)
+  ]).then(function(c) {
+    const l = c[0], b = c[1], d = c[2];
+    return n && (p.morphAttributes.position = l), t && (p.morphAttributes.normal = b), s && (p.morphAttributes.color = d), p.morphTargetsRelative = !0, p;
   });
 }
-function rn(l, a) {
-  if (l.updateMorphTargets(), a.weights !== void 0)
-    for (let e = 0, t = a.weights.length; e < t; e++)
-      l.morphTargetInfluences[e] = a.weights[e];
+function kt(p, a) {
+  if (p.updateMorphTargets(), a.weights !== void 0)
+    for (let e = 0, n = a.weights.length; e < n; e++)
+      p.morphTargetInfluences[e] = a.weights[e];
   if (a.extras && Array.isArray(a.extras.targetNames)) {
     const e = a.extras.targetNames;
-    if (l.morphTargetInfluences.length === e.length) {
-      l.morphTargetDictionary = {};
-      for (let t = 0, n = e.length; t < n; t++)
-        l.morphTargetDictionary[e[t]] = t;
+    if (p.morphTargetInfluences.length === e.length) {
+      p.morphTargetDictionary = {};
+      for (let n = 0, t = e.length; n < t; n++)
+        p.morphTargetDictionary[e[n]] = n;
     } else
       console.warn("THREE.GLTFLoader: Invalid extras.targetNames length. Ignoring names.");
   }
 }
-function cn(l) {
+function Et(p) {
   let a;
-  const e = l.extensions && l.extensions[j.KHR_DRACO_MESH_COMPRESSION];
-  if (e ? a = "draco:" + e.bufferView + ":" + e.indices + ":" + be(e.attributes) : a = l.indices + ":" + be(l.attributes) + ":" + l.mode, l.targets !== void 0)
-    for (let t = 0, n = l.targets.length; t < n; t++)
-      a += ":" + be(l.targets[t]);
+  const e = p.extensions && p.extensions[w.KHR_DRACO_MESH_COMPRESSION];
+  if (e ? a = "draco:" + e.bufferView + ":" + e.indices + ":" + ue(e.attributes) : a = p.indices + ":" + ue(p.attributes) + ":" + p.mode, p.targets !== void 0)
+    for (let n = 0, t = p.targets.length; n < t; n++)
+      a += ":" + ue(p.targets[n]);
   return a;
 }
-function be(l) {
+function ue(p) {
   let a = "";
-  const e = Object.keys(l).sort();
-  for (let t = 0, n = e.length; t < n; t++)
-    a += e[t] + ":" + l[e[t]] + ";";
+  const e = Object.keys(p).sort();
+  for (let n = 0, t = e.length; n < t; n++)
+    a += e[n] + ":" + p[e[n]] + ";";
   return a;
 }
-function fe(l) {
-  switch (l) {
+function we(p) {
+  switch (p) {
     case Int8Array:
       return 1 / 127;
     case Uint8Array:
@@ -887,21 +887,21 @@ function fe(l) {
       throw new Error("THREE.GLTFLoader: Unsupported normalized accessor component type.");
   }
 }
-function bn(l) {
-  return l.search(/\.jpe?g($|\?)/i) > 0 || l.search(/^data\:image\/jpeg/) === 0 ? "image/jpeg" : l.search(/\.webp($|\?)/i) > 0 || l.search(/^data\:image\/webp/) === 0 ? "image/webp" : l.search(/\.ktx2($|\?)/i) > 0 || l.search(/^data\:image\/ktx2/) === 0 ? "image/ktx2" : "image/png";
+function wt(p) {
+  return p.search(/\.jpe?g($|\?)/i) > 0 || p.search(/^data\:image\/jpeg/) === 0 ? "image/jpeg" : p.search(/\.webp($|\?)/i) > 0 || p.search(/^data\:image\/webp/) === 0 ? "image/webp" : p.search(/\.ktx2($|\?)/i) > 0 || p.search(/^data\:image\/ktx2/) === 0 ? "image/ktx2" : "image/png";
 }
-const on = new ne();
-class pn {
+const Rt = new re();
+class jt {
   constructor(a = {}, e = {}) {
-    this.json = a, this.extensions = {}, this.plugins = {}, this.options = e, this.cache = new Ma(), this.associations = /* @__PURE__ */ new Map(), this.primitiveCache = {}, this.nodeCache = {}, this.meshCache = { refs: {}, uses: {} }, this.cameraCache = { refs: {}, uses: {} }, this.lightCache = { refs: {}, uses: {} }, this.sourceCache = {}, this.textureCache = {}, this.nodeNamesUsed = {};
-    let t = !1, n = -1, s = !1, r = -1;
+    this.json = a, this.extensions = {}, this.plugins = {}, this.options = e, this.cache = new Ja(), this.associations = /* @__PURE__ */ new Map(), this.primitiveCache = {}, this.nodeCache = {}, this.meshCache = { refs: {}, uses: {} }, this.cameraCache = { refs: {}, uses: {} }, this.lightCache = { refs: {}, uses: {} }, this.sourceCache = {}, this.textureCache = {}, this.nodeNamesUsed = {};
+    let n = !1, t = -1, s = !1, r = -1;
     if (typeof navigator < "u" && typeof navigator.userAgent < "u") {
-      const c = navigator.userAgent;
-      t = /^((?!chrome|android).)*safari/i.test(c) === !0;
-      const i = c.match(/Version\/(\d+)/);
-      n = t && i ? parseInt(i[1], 10) : -1, s = c.indexOf("Firefox") > -1, r = s ? c.match(/Firefox\/([0-9]+)\./)[1] : -1;
+      const i = navigator.userAgent;
+      n = /^((?!chrome|android).)*safari/i.test(i) === !0;
+      const o = i.match(/Version\/(\d+)/);
+      t = n && o ? parseInt(o[1], 10) : -1, s = i.indexOf("Firefox") > -1, r = s ? i.match(/Firefox\/([0-9]+)\./)[1] : -1;
     }
-    typeof createImageBitmap > "u" || t && n < 17 || s && r < 98 ? this.textureLoader = new Ve(this.options.manager) : this.textureLoader = new Xe(this.options.manager), this.textureLoader.setCrossOrigin(this.options.crossOrigin), this.textureLoader.setRequestHeader(this.options.requestHeader), this.fileLoader = new De(this.options.manager), this.fileLoader.setResponseType("arraybuffer"), this.options.crossOrigin === "use-credentials" && this.fileLoader.setWithCredentials(!0);
+    typeof createImageBitmap > "u" || n && t < 17 || s && r < 98 ? this.textureLoader = new ca(this.options.manager) : this.textureLoader = new ba(this.options.manager), this.textureLoader.setCrossOrigin(this.options.crossOrigin), this.textureLoader.setRequestHeader(this.options.requestHeader), this.fileLoader = new Ue(this.options.manager), this.fileLoader.setResponseType("arraybuffer"), this.options.crossOrigin === "use-credentials" && this.fileLoader.setWithCredentials(!0);
   }
   setExtensions(a) {
     this.extensions = a;
@@ -910,33 +910,33 @@ class pn {
     this.plugins = a;
   }
   parse(a, e) {
-    const t = this, n = this.json, s = this.extensions;
+    const n = this, t = this.json, s = this.extensions;
     this.cache.removeAll(), this.nodeCache = {}, this._invokeAll(function(r) {
       return r._markDefs && r._markDefs();
     }), Promise.all(this._invokeAll(function(r) {
       return r.beforeRoot && r.beforeRoot();
     })).then(function() {
       return Promise.all([
-        t.getDependencies("scene"),
-        t.getDependencies("animation"),
-        t.getDependencies("camera")
+        n.getDependencies("scene"),
+        n.getDependencies("animation"),
+        n.getDependencies("camera")
       ]);
     }).then(function(r) {
-      const c = {
-        scene: r[0][n.scene || 0],
+      const i = {
+        scene: r[0][t.scene || 0],
         scenes: r[0],
         animations: r[1],
         cameras: r[2],
-        asset: n.asset,
-        parser: t,
+        asset: t.asset,
+        parser: n,
         userData: {}
       };
-      return C(s, c, n), K(c, n), Promise.all(t._invokeAll(function(i) {
-        return i.afterRoot && i.afterRoot(c);
+      return B(s, i, t), y(i, t), Promise.all(n._invokeAll(function(o) {
+        return o.afterRoot && o.afterRoot(i);
       })).then(function() {
-        for (const i of c.scenes)
-          i.updateMatrixWorld();
-        a(c);
+        for (const o of i.scenes)
+          o.updateMatrixWorld();
+        a(i);
       });
     }).catch(e);
   }
@@ -946,15 +946,15 @@ class pn {
    * @private
    */
   _markDefs() {
-    const a = this.json.nodes || [], e = this.json.skins || [], t = this.json.meshes || [];
-    for (let n = 0, s = e.length; n < s; n++) {
-      const r = e[n].joints;
-      for (let c = 0, i = r.length; c < i; c++)
-        a[r[c]].isBone = !0;
+    const a = this.json.nodes || [], e = this.json.skins || [], n = this.json.meshes || [];
+    for (let t = 0, s = e.length; t < s; t++) {
+      const r = e[t].joints;
+      for (let i = 0, o = r.length; i < o; i++)
+        a[r[i]].isBone = !0;
     }
-    for (let n = 0, s = a.length; n < s; n++) {
-      const r = a[n];
-      r.mesh !== void 0 && (this._addNodeRef(this.meshCache, r.mesh), r.skin !== void 0 && (t[r.mesh].isSkinnedMesh = !0)), r.camera !== void 0 && this._addNodeRef(this.cameraCache, r.camera);
+    for (let t = 0, s = a.length; t < s; t++) {
+      const r = a[t];
+      r.mesh !== void 0 && (this._addNodeRef(this.meshCache, r.mesh), r.skin !== void 0 && (n[r.mesh].isSkinnedMesh = !0)), r.camera !== void 0 && this._addNodeRef(this.cameraCache, r.camera);
     }
   }
   /**
@@ -982,34 +982,34 @@ class pn {
    * @param {Object} object
    * @return {Object}
    */
-  _getNodeRef(a, e, t) {
-    if (a.refs[e] <= 1) return t;
-    const n = t.clone(), s = (r, c) => {
-      const i = this.associations.get(r);
-      i != null && this.associations.set(c, i);
-      for (const [b, p] of r.children.entries())
-        s(p, c.children[b]);
+  _getNodeRef(a, e, n) {
+    if (a.refs[e] <= 1) return n;
+    const t = n.clone(), s = (r, i) => {
+      const o = this.associations.get(r);
+      o != null && this.associations.set(i, o);
+      for (const [c, l] of r.children.entries())
+        s(l, i.children[c]);
     };
-    return s(t, n), n.name += "_instance_" + a.uses[e]++, n;
+    return s(n, t), t.name += "_instance_" + a.uses[e]++, t;
   }
   _invokeOne(a) {
     const e = Object.values(this.plugins);
     e.push(this);
-    for (let t = 0; t < e.length; t++) {
-      const n = a(e[t]);
-      if (n) return n;
+    for (let n = 0; n < e.length; n++) {
+      const t = a(e[n]);
+      if (t) return t;
     }
     return null;
   }
   _invokeAll(a) {
     const e = Object.values(this.plugins);
     e.unshift(this);
-    const t = [];
-    for (let n = 0; n < e.length; n++) {
-      const s = a(e[n]);
-      s && t.push(s);
+    const n = [];
+    for (let t = 0; t < e.length; t++) {
+      const s = a(e[t]);
+      s && n.push(s);
     }
-    return t;
+    return n;
   }
   /**
    * Requests the specified dependency asynchronously, with caching.
@@ -1020,65 +1020,65 @@ class pn {
    * @return {Promise<Object3D|Material|Texture|AnimationClip|ArrayBuffer|Object>}
    */
   getDependency(a, e) {
-    const t = a + ":" + e;
-    let n = this.cache.get(t);
-    if (!n) {
+    const n = a + ":" + e;
+    let t = this.cache.get(n);
+    if (!t) {
       switch (a) {
         case "scene":
-          n = this.loadScene(e);
+          t = this.loadScene(e);
           break;
         case "node":
-          n = this._invokeOne(function(s) {
+          t = this._invokeOne(function(s) {
             return s.loadNode && s.loadNode(e);
           });
           break;
         case "mesh":
-          n = this._invokeOne(function(s) {
+          t = this._invokeOne(function(s) {
             return s.loadMesh && s.loadMesh(e);
           });
           break;
         case "accessor":
-          n = this.loadAccessor(e);
+          t = this.loadAccessor(e);
           break;
         case "bufferView":
-          n = this._invokeOne(function(s) {
+          t = this._invokeOne(function(s) {
             return s.loadBufferView && s.loadBufferView(e);
           });
           break;
         case "buffer":
-          n = this.loadBuffer(e);
+          t = this.loadBuffer(e);
           break;
         case "material":
-          n = this._invokeOne(function(s) {
+          t = this._invokeOne(function(s) {
             return s.loadMaterial && s.loadMaterial(e);
           });
           break;
         case "texture":
-          n = this._invokeOne(function(s) {
+          t = this._invokeOne(function(s) {
             return s.loadTexture && s.loadTexture(e);
           });
           break;
         case "skin":
-          n = this.loadSkin(e);
+          t = this.loadSkin(e);
           break;
         case "animation":
-          n = this._invokeOne(function(s) {
+          t = this._invokeOne(function(s) {
             return s.loadAnimation && s.loadAnimation(e);
           });
           break;
         case "camera":
-          n = this.loadCamera(e);
+          t = this.loadCamera(e);
           break;
         default:
-          if (n = this._invokeOne(function(s) {
+          if (t = this._invokeOne(function(s) {
             return s != this && s.getDependency && s.getDependency(a, e);
-          }), !n)
+          }), !t)
             throw new Error("Unknown type: " + a);
           break;
       }
-      this.cache.add(t, n);
+      this.cache.add(n, t);
     }
-    return n;
+    return t;
   }
   /**
    * Requests all dependencies of the specified type asynchronously, with caching.
@@ -1090,9 +1090,9 @@ class pn {
   getDependencies(a) {
     let e = this.cache.get(a);
     if (!e) {
-      const t = this, n = this.json[a + (a === "mesh" ? "es" : "s")] || [];
-      e = Promise.all(n.map(function(s, r) {
-        return t.getDependency(a, r);
+      const n = this, t = this.json[a + (a === "mesh" ? "es" : "s")] || [];
+      e = Promise.all(t.map(function(s, r) {
+        return n.getDependency(a, r);
       })), this.cache.add(a, e);
     }
     return e;
@@ -1105,14 +1105,14 @@ class pn {
    * @return {Promise<ArrayBuffer>}
    */
   loadBuffer(a) {
-    const e = this.json.buffers[a], t = this.fileLoader;
+    const e = this.json.buffers[a], n = this.fileLoader;
     if (e.type && e.type !== "arraybuffer")
       throw new Error("THREE.GLTFLoader: " + e.type + " buffer type is not supported.");
     if (e.uri === void 0 && a === 0)
-      return Promise.resolve(this.extensions[j.KHR_BINARY_GLTF].body);
-    const n = this.options;
+      return Promise.resolve(this.extensions[w.KHR_BINARY_GLTF].body);
+    const t = this.options;
     return new Promise(function(s, r) {
-      t.load(X.resolveURL(e.uri, n.path), s, void 0, function() {
+      n.load(ee.resolveURL(e.uri, t.path), s, void 0, function() {
         r(new Error('THREE.GLTFLoader: Failed to load buffer "' + e.uri + '".'));
       });
     });
@@ -1126,9 +1126,9 @@ class pn {
    */
   loadBufferView(a) {
     const e = this.json.bufferViews[a];
-    return this.getDependency("buffer", e.buffer).then(function(t) {
-      const n = e.byteLength || 0, s = e.byteOffset || 0;
-      return t.slice(s, s + n);
+    return this.getDependency("buffer", e.buffer).then(function(n) {
+      const t = e.byteLength || 0, s = e.byteOffset || 0;
+      return n.slice(s, s + t);
     });
   }
   /**
@@ -1139,31 +1139,31 @@ class pn {
    * @return {Promise<BufferAttribute|InterleavedBufferAttribute>}
    */
   loadAccessor(a) {
-    const e = this, t = this.json, n = this.json.accessors[a];
-    if (n.bufferView === void 0 && n.sparse === void 0) {
-      const r = re[n.type], c = B[n.componentType], i = n.normalized === !0, b = new c(n.count * r);
-      return Promise.resolve(new te(b, r, i));
+    const e = this, n = this.json, t = this.json.accessors[a];
+    if (t.bufferView === void 0 && t.sparse === void 0) {
+      const r = he[t.type], i = Q[t.componentType], o = t.normalized === !0, c = new i(t.count * r);
+      return Promise.resolve(new pe(c, r, o));
     }
     const s = [];
-    return n.bufferView !== void 0 ? s.push(this.getDependency("bufferView", n.bufferView)) : s.push(null), n.sparse !== void 0 && (s.push(this.getDependency("bufferView", n.sparse.indices.bufferView)), s.push(this.getDependency("bufferView", n.sparse.values.bufferView))), Promise.all(s).then(function(r) {
-      const c = r[0], i = re[n.type], b = B[n.componentType], p = b.BYTES_PER_ELEMENT, o = p * i, d = n.byteOffset || 0, f = n.bufferView !== void 0 ? t.bufferViews[n.bufferView].byteStride : void 0, k = n.normalized === !0;
-      let w, x;
-      if (f && f !== o) {
-        const h = Math.floor(d / f), g = "InterleavedBuffer:" + n.bufferView + ":" + n.componentType + ":" + h + ":" + n.count;
-        let m = e.cache.get(g);
-        m || (w = new b(c, h * f, n.count * f / p), m = new Ye(w, f / p), e.cache.add(g, m)), x = new Qe(m, i, d % f / p, k);
+    return t.bufferView !== void 0 ? s.push(this.getDependency("bufferView", t.bufferView)) : s.push(null), t.sparse !== void 0 && (s.push(this.getDependency("bufferView", t.sparse.indices.bufferView)), s.push(this.getDependency("bufferView", t.sparse.values.bufferView))), Promise.all(s).then(function(r) {
+      const i = r[0], o = he[t.type], c = Q[t.componentType], l = c.BYTES_PER_ELEMENT, b = l * o, d = t.byteOffset || 0, f = t.bufferView !== void 0 ? n.bufferViews[t.bufferView].byteStride : void 0, x = t.normalized === !0;
+      let R, k;
+      if (f && f !== b) {
+        const h = Math.floor(d / f), g = "InterleavedBuffer:" + t.bufferView + ":" + t.componentType + ":" + h + ":" + t.count;
+        let u = e.cache.get(g);
+        u || (R = new c(i, h * f, t.count * f / l), u = new la(R, f / l), e.cache.add(g, u)), k = new pa(u, o, d % f / l, x);
       } else
-        c === null ? w = new b(n.count * i) : w = new b(c, d, n.count * i), x = new te(w, i, k);
-      if (n.sparse !== void 0) {
-        const h = re.SCALAR, g = B[n.sparse.indices.componentType], m = n.sparse.indices.byteOffset || 0, u = n.sparse.values.byteOffset || 0, E = new g(r[1], m, n.sparse.count * h), R = new b(r[2], u, n.sparse.count * i);
-        c !== null && (x = new te(x.array.slice(), x.itemSize, x.normalized)), x.normalized = !1;
-        for (let F = 0, v = E.length; F < v; F++) {
-          const q = E[F];
-          if (x.setX(q, R[F * i]), i >= 2 && x.setY(q, R[F * i + 1]), i >= 3 && x.setZ(q, R[F * i + 2]), i >= 4 && x.setW(q, R[F * i + 3]), i >= 5) throw new Error("THREE.GLTFLoader: Unsupported itemSize in sparse BufferAttribute.");
+        i === null ? R = new c(t.count * o) : R = new c(i, d, t.count * o), k = new pe(R, o, x);
+      if (t.sparse !== void 0) {
+        const h = he.SCALAR, g = Q[t.sparse.indices.componentType], u = t.sparse.indices.byteOffset || 0, m = t.sparse.values.byteOffset || 0, E = new g(r[1], u, t.sparse.count * h), F = new c(r[2], m, t.sparse.count * o);
+        i !== null && (k = new pe(k.array.slice(), k.itemSize, k.normalized)), k.normalized = !1;
+        for (let A = 0, S = E.length; A < S; A++) {
+          const L = E[A];
+          if (k.setX(L, F[A * o]), o >= 2 && k.setY(L, F[A * o + 1]), o >= 3 && k.setZ(L, F[A * o + 2]), o >= 4 && k.setW(L, F[A * o + 3]), o >= 5) throw new Error("THREE.GLTFLoader: Unsupported itemSize in sparse BufferAttribute.");
         }
-        x.normalized = k;
+        k.normalized = x;
       }
-      return x;
+      return k;
     });
   }
   /**
@@ -1174,55 +1174,55 @@ class pn {
    * @return {Promise<?Texture>}
    */
   loadTexture(a) {
-    const e = this.json, t = this.options, s = e.textures[a].source, r = e.images[s];
-    let c = this.textureLoader;
+    const e = this.json, n = this.options, s = e.textures[a].source, r = e.images[s];
+    let i = this.textureLoader;
     if (r.uri) {
-      const i = t.manager.getHandler(r.uri);
-      i !== null && (c = i);
+      const o = n.manager.getHandler(r.uri);
+      o !== null && (i = o);
     }
-    return this.loadTextureImage(a, s, c);
+    return this.loadTextureImage(a, s, i);
   }
-  loadTextureImage(a, e, t) {
-    const n = this, s = this.json, r = s.textures[a], c = s.images[e], i = (c.uri || c.bufferView) + ":" + r.sampler;
-    if (this.textureCache[i])
-      return this.textureCache[i];
-    const b = this.loadImageSource(e, t).then(function(p) {
-      p.flipY = !1, p.name = r.name || c.name || "", p.name === "" && typeof c.uri == "string" && c.uri.startsWith("data:image/") === !1 && (p.name = c.uri);
+  loadTextureImage(a, e, n) {
+    const t = this, s = this.json, r = s.textures[a], i = s.images[e], o = (i.uri || i.bufferView) + ":" + r.sampler;
+    if (this.textureCache[o])
+      return this.textureCache[o];
+    const c = this.loadImageSource(e, n).then(function(l) {
+      l.flipY = !1, l.name = r.name || i.name || "", l.name === "" && typeof i.uri == "string" && i.uri.startsWith("data:image/") === !1 && (l.name = i.uri);
       const d = (s.samplers || {})[r.sampler] || {};
-      return p.magFilter = Re[d.magFilter] || pe, p.minFilter = Re[d.minFilter] || Ke, p.wrapS = Te[d.wrapS] || le, p.wrapT = Te[d.wrapT] || le, p.generateMipmaps = !p.isCompressedTexture && p.minFilter !== Oe && p.minFilter !== pe, n.associations.set(p, { textures: a }), p;
+      return l.magFilter = Ne[d.magFilter] || xe, l.minFilter = Ne[d.minFilter] || Xe, l.wrapS = ze[d.wrapS] || ke, l.wrapT = ze[d.wrapT] || ke, l.generateMipmaps = !l.isCompressedTexture && l.minFilter !== Ye && l.minFilter !== xe, t.associations.set(l, { textures: a }), l;
     }).catch(function() {
       return null;
     });
-    return this.textureCache[i] = b, b;
+    return this.textureCache[o] = c, c;
   }
   loadImageSource(a, e) {
-    const t = this, n = this.json, s = this.options;
+    const n = this, t = this.json, s = this.options;
     if (this.sourceCache[a] !== void 0)
-      return this.sourceCache[a].then((o) => o.clone());
-    const r = n.images[a], c = self.URL || self.webkitURL;
-    let i = r.uri || "", b = !1;
+      return this.sourceCache[a].then((b) => b.clone());
+    const r = t.images[a], i = self.URL || self.webkitURL;
+    let o = r.uri || "", c = !1;
     if (r.bufferView !== void 0)
-      i = t.getDependency("bufferView", r.bufferView).then(function(o) {
-        b = !0;
-        const d = new Blob([o], { type: r.mimeType });
-        return i = c.createObjectURL(d), i;
+      o = n.getDependency("bufferView", r.bufferView).then(function(b) {
+        c = !0;
+        const d = new Blob([b], { type: r.mimeType });
+        return o = i.createObjectURL(d), o;
       });
     else if (r.uri === void 0)
       throw new Error("THREE.GLTFLoader: Image " + a + " is missing URI and bufferView");
-    const p = Promise.resolve(i).then(function(o) {
+    const l = Promise.resolve(o).then(function(b) {
       return new Promise(function(d, f) {
-        let k = d;
-        e.isImageBitmapLoader === !0 && (k = function(w) {
-          const x = new ge(w);
-          x.needsUpdate = !0, d(x);
-        }), e.load(X.resolveURL(o, s.path), k, void 0, f);
+        let x = d;
+        e.isImageBitmapLoader === !0 && (x = function(R) {
+          const k = new Me(R);
+          k.needsUpdate = !0, d(k);
+        }), e.load(ee.resolveURL(b, s.path), x, void 0, f);
       });
-    }).then(function(o) {
-      return b === !0 && c.revokeObjectURL(i), K(o, r), o.userData.mimeType = r.mimeType || bn(r.uri), o;
-    }).catch(function(o) {
-      throw console.error("THREE.GLTFLoader: Couldn't load texture", i), o;
+    }).then(function(b) {
+      return c === !0 && i.revokeObjectURL(o), y(b, r), b.userData.mimeType = r.mimeType || wt(r.uri), b;
+    }).catch(function(b) {
+      throw console.error("THREE.GLTFLoader: Couldn't load texture", o), b;
     });
-    return this.sourceCache[a] = p, p;
+    return this.sourceCache[a] = l, l;
   }
   /**
    * Asynchronously assigns a texture to the given material parameters.
@@ -1234,18 +1234,18 @@ class pn {
    * @param {string} [colorSpace]
    * @return {Promise<Texture>}
    */
-  assignTexture(a, e, t, n) {
+  assignTexture(a, e, n, t) {
     const s = this;
-    return this.getDependency("texture", t.index).then(function(r) {
+    return this.getDependency("texture", n.index).then(function(r) {
       if (!r) return null;
-      if (t.texCoord !== void 0 && t.texCoord > 0 && (r = r.clone(), r.channel = t.texCoord), s.extensions[j.KHR_TEXTURE_TRANSFORM]) {
-        const c = t.extensions !== void 0 ? t.extensions[j.KHR_TEXTURE_TRANSFORM] : void 0;
-        if (c) {
-          const i = s.associations.get(r);
-          r = s.extensions[j.KHR_TEXTURE_TRANSFORM].extendTexture(r, c), s.associations.set(r, i);
+      if (n.texCoord !== void 0 && n.texCoord > 0 && (r = r.clone(), r.channel = n.texCoord), s.extensions[w.KHR_TEXTURE_TRANSFORM]) {
+        const i = n.extensions !== void 0 ? n.extensions[w.KHR_TEXTURE_TRANSFORM] : void 0;
+        if (i) {
+          const o = s.associations.get(r);
+          r = s.extensions[w.KHR_TEXTURE_TRANSFORM].extendTexture(r, i), s.associations.set(r, o);
         }
       }
-      return n !== void 0 && (r.colorSpace = n), a[e] = r, r;
+      return t !== void 0 && (r.colorSpace = t), a[e] = r, r;
     });
   }
   /**
@@ -1260,27 +1260,27 @@ class pn {
    */
   assignFinalMaterial(a) {
     const e = a.geometry;
-    let t = a.material;
-    const n = e.attributes.tangent === void 0, s = e.attributes.color !== void 0, r = e.attributes.normal === void 0;
+    let n = a.material;
+    const t = e.attributes.tangent === void 0, s = e.attributes.color !== void 0, r = e.attributes.normal === void 0;
     if (a.isPoints) {
-      const c = "PointsMaterial:" + t.uuid;
-      let i = this.cache.get(c);
-      i || (i = new ta(), se.prototype.copy.call(i, t), i.color.copy(t.color), i.map = t.map, i.sizeAttenuation = !1, this.cache.add(c, i)), t = i;
+      const i = "PointsMaterial:" + n.uuid;
+      let o = this.cache.get(i);
+      o || (o = new ma(), de.prototype.copy.call(o, n), o.color.copy(n.color), o.map = n.map, o.sizeAttenuation = !1, this.cache.add(i, o)), n = o;
     } else if (a.isLine) {
-      const c = "LineBasicMaterial:" + t.uuid;
-      let i = this.cache.get(c);
-      i || (i = new sa(), se.prototype.copy.call(i, t), i.color.copy(t.color), i.map = t.map, this.cache.add(c, i)), t = i;
+      const i = "LineBasicMaterial:" + n.uuid;
+      let o = this.cache.get(i);
+      o || (o = new xa(), de.prototype.copy.call(o, n), o.color.copy(n.color), o.map = n.map, this.cache.add(i, o)), n = o;
     }
-    if (n || s || r) {
-      let c = "ClonedMaterial:" + t.uuid + ":";
-      n && (c += "derivative-tangents:"), s && (c += "vertex-colors:"), r && (c += "flat-shading:");
-      let i = this.cache.get(c);
-      i || (i = t.clone(), s && (i.vertexColors = !0), r && (i.flatShading = !0), n && (i.normalScale && (i.normalScale.y *= -1), i.clearcoatNormalScale && (i.clearcoatNormalScale.y *= -1)), this.cache.add(c, i), this.associations.set(i, this.associations.get(t))), t = i;
+    if (t || s || r) {
+      let i = "ClonedMaterial:" + n.uuid + ":";
+      t && (i += "derivative-tangents:"), s && (i += "vertex-colors:"), r && (i += "flat-shading:");
+      let o = this.cache.get(i);
+      o || (o = n.clone(), s && (o.vertexColors = !0), r && (o.flatShading = !0), t && (o.normalScale && (o.normalScale.y *= -1), o.clearcoatNormalScale && (o.clearcoatNormalScale.y *= -1)), this.cache.add(i, o), this.associations.set(o, this.associations.get(n))), n = o;
     }
-    a.material = t;
+    a.material = n;
   }
   getMaterialType() {
-    return ye;
+    return oe;
   }
   /**
    * Specification: https://github.com/KhronosGroup/glTF/blob/master/specification/2.0/README.md#materials
@@ -1290,37 +1290,37 @@ class pn {
    * @return {Promise<Material>}
    */
   loadMaterial(a) {
-    const e = this, t = this.json, n = this.extensions, s = t.materials[a];
+    const e = this, n = this.json, t = this.extensions, s = n.materials[a];
     let r;
-    const c = {}, i = s.extensions || {}, b = [];
-    if (i[j.KHR_MATERIALS_UNLIT]) {
-      const o = n[j.KHR_MATERIALS_UNLIT];
-      r = o.getMaterialType(), b.push(o.extendParams(c, s, e));
+    const i = {}, o = s.extensions || {}, c = [];
+    if (o[w.KHR_MATERIALS_UNLIT]) {
+      const b = t[w.KHR_MATERIALS_UNLIT];
+      r = b.getMaterialType(), c.push(b.extendParams(i, s, e));
     } else {
-      const o = s.pbrMetallicRoughness || {};
-      if (c.color = new H(1, 1, 1), c.opacity = 1, Array.isArray(o.baseColorFactor)) {
-        const d = o.baseColorFactor;
-        c.color.setRGB(d[0], d[1], d[2], N), c.opacity = d[3];
+      const b = s.pbrMetallicRoughness || {};
+      if (i.color = new J(1, 1, 1), i.opacity = 1, Array.isArray(b.baseColorFactor)) {
+        const d = b.baseColorFactor;
+        i.color.setRGB(d[0], d[1], d[2], N), i.opacity = d[3];
       }
-      o.baseColorTexture !== void 0 && b.push(e.assignTexture(c, "map", o.baseColorTexture, Y)), c.metalness = o.metallicFactor !== void 0 ? o.metallicFactor : 1, c.roughness = o.roughnessFactor !== void 0 ? o.roughnessFactor : 1, o.metallicRoughnessTexture !== void 0 && (b.push(e.assignTexture(c, "metalnessMap", o.metallicRoughnessTexture)), b.push(e.assignTexture(c, "roughnessMap", o.metallicRoughnessTexture))), r = this._invokeOne(function(d) {
+      b.baseColorTexture !== void 0 && c.push(e.assignTexture(i, "map", b.baseColorTexture, ae)), i.metalness = b.metallicFactor !== void 0 ? b.metallicFactor : 1, i.roughness = b.roughnessFactor !== void 0 ? b.roughnessFactor : 1, b.metallicRoughnessTexture !== void 0 && (c.push(e.assignTexture(i, "metalnessMap", b.metallicRoughnessTexture)), c.push(e.assignTexture(i, "roughnessMap", b.metallicRoughnessTexture))), r = this._invokeOne(function(d) {
         return d.getMaterialType && d.getMaterialType(a);
-      }), b.push(Promise.all(this._invokeAll(function(d) {
-        return d.extendMaterialParams && d.extendMaterialParams(a, c);
+      }), c.push(Promise.all(this._invokeAll(function(d) {
+        return d.extendMaterialParams && d.extendMaterialParams(a, i);
       })));
     }
-    s.doubleSided === !0 && (c.side = ia);
-    const p = s.alphaMode || ce.OPAQUE;
-    if (p === ce.BLEND ? (c.transparent = !0, c.depthWrite = !1) : (c.transparent = !1, p === ce.MASK && (c.alphaTest = s.alphaCutoff !== void 0 ? s.alphaCutoff : 0.5)), s.normalTexture !== void 0 && r !== V && (b.push(e.assignTexture(c, "normalMap", s.normalTexture)), c.normalScale = new Se(1, 1), s.normalTexture.scale !== void 0)) {
-      const o = s.normalTexture.scale;
-      c.normalScale.set(o, o);
+    s.doubleSided === !0 && (i.side = Qe);
+    const l = s.alphaMode || ge.OPAQUE;
+    if (l === ge.BLEND ? (i.transparent = !0, i.depthWrite = !1) : (i.transparent = !1, l === ge.MASK && (i.alphaTest = s.alphaCutoff !== void 0 ? s.alphaCutoff : 0.5)), s.normalTexture !== void 0 && r !== $ && (c.push(e.assignTexture(i, "normalMap", s.normalTexture)), i.normalScale = new Be(1, 1), s.normalTexture.scale !== void 0)) {
+      const b = s.normalTexture.scale;
+      i.normalScale.set(b, b);
     }
-    if (s.occlusionTexture !== void 0 && r !== V && (b.push(e.assignTexture(c, "aoMap", s.occlusionTexture)), s.occlusionTexture.strength !== void 0 && (c.aoMapIntensity = s.occlusionTexture.strength)), s.emissiveFactor !== void 0 && r !== V) {
-      const o = s.emissiveFactor;
-      c.emissive = new H().setRGB(o[0], o[1], o[2], N);
+    if (s.occlusionTexture !== void 0 && r !== $ && (c.push(e.assignTexture(i, "aoMap", s.occlusionTexture)), s.occlusionTexture.strength !== void 0 && (i.aoMapIntensity = s.occlusionTexture.strength)), s.emissiveFactor !== void 0 && r !== $) {
+      const b = s.emissiveFactor;
+      i.emissive = new J().setRGB(b[0], b[1], b[2], N);
     }
-    return s.emissiveTexture !== void 0 && r !== V && b.push(e.assignTexture(c, "emissiveMap", s.emissiveTexture, Y)), Promise.all(b).then(function() {
-      const o = new r(c);
-      return s.name && (o.name = s.name), K(o, s), e.associations.set(o, { materials: a }), s.extensions && C(n, o, s), o;
+    return s.emissiveTexture !== void 0 && r !== $ && c.push(e.assignTexture(i, "emissiveMap", s.emissiveTexture, ae)), Promise.all(c).then(function() {
+      const b = new r(i);
+      return s.name && (b.name = s.name), y(b, s), e.associations.set(b, { materials: a }), s.extensions && B(t, b, s), b;
     });
   }
   /**
@@ -1331,7 +1331,7 @@ class pn {
    * @return {string}
    */
   createUniqueName(a) {
-    const e = ra.sanitizeNodeName(a || "");
+    const e = ka.sanitizeNodeName(a || "");
     return e in this.nodeNamesUsed ? e + "_" + ++this.nodeNamesUsed[e] : (this.nodeNamesUsed[e] = 0, e);
   }
   /**
@@ -1344,20 +1344,20 @@ class pn {
    * @return {Promise<Array<BufferGeometry>>}
    */
   loadGeometries(a) {
-    const e = this, t = this.extensions, n = this.primitiveCache;
-    function s(c) {
-      return t[j.KHR_DRACO_MESH_COMPRESSION].decodePrimitive(c, e).then(function(i) {
-        return Fe(i, c, e);
+    const e = this, n = this.extensions, t = this.primitiveCache;
+    function s(i) {
+      return n[w.KHR_DRACO_MESH_COMPRESSION].decodePrimitive(i, e).then(function(o) {
+        return Ce(o, i, e);
       });
     }
     const r = [];
-    for (let c = 0, i = a.length; c < i; c++) {
-      const b = a[c], p = cn(b), o = n[p];
-      if (o)
-        r.push(o.promise);
+    for (let i = 0, o = a.length; i < o; i++) {
+      const c = a[i], l = Et(c), b = t[l];
+      if (b)
+        r.push(b.promise);
       else {
         let d;
-        b.extensions && b.extensions[j.KHR_DRACO_MESH_COMPRESSION] ? d = s(b) : d = Fe(new ca(), b, e), n[p] = { primitive: b, promise: d }, r.push(d);
+        c.extensions && c.extensions[w.KHR_DRACO_MESH_COMPRESSION] ? d = s(c) : d = Ce(new Ea(), c, e), t[l] = { primitive: c, promise: d }, r.push(d);
       }
     }
     return Promise.all(r);
@@ -1370,42 +1370,42 @@ class pn {
    * @return {Promise<Group|Mesh|SkinnedMesh|Line|Points>}
    */
   loadMesh(a) {
-    const e = this, t = this.json, n = this.extensions, s = t.meshes[a], r = s.primitives, c = [];
-    for (let i = 0, b = r.length; i < b; i++) {
-      const p = r[i].material === void 0 ? tn(this.cache) : this.getDependency("material", r[i].material);
-      c.push(p);
+    const e = this, n = this.json, t = this.extensions, s = n.meshes[a], r = s.primitives, i = [];
+    for (let o = 0, c = r.length; o < c; o++) {
+      const l = r[o].material === void 0 ? mt(this.cache) : this.getDependency("material", r[o].material);
+      i.push(l);
     }
-    return c.push(e.loadGeometries(r)), Promise.all(c).then(function(i) {
-      const b = i.slice(0, i.length - 1), p = i[i.length - 1], o = [];
-      for (let f = 0, k = p.length; f < k; f++) {
-        const w = p[f], x = r[f];
+    return i.push(e.loadGeometries(r)), Promise.all(i).then(function(o) {
+      const c = o.slice(0, o.length - 1), l = o[o.length - 1], b = [];
+      for (let f = 0, x = l.length; f < x; f++) {
+        const R = l[f], k = r[f];
         let h;
-        const g = b[f];
-        if (x.mode === P.TRIANGLES || x.mode === P.TRIANGLE_STRIP || x.mode === P.TRIANGLE_FAN || x.mode === void 0)
-          h = s.isSkinnedMesh === !0 ? new ba(w, g) : new oa(w, g), h.isSkinnedMesh === !0 && h.normalizeSkinWeights(), x.mode === P.TRIANGLE_STRIP ? h.geometry = Ee(h.geometry, ve) : x.mode === P.TRIANGLE_FAN && (h.geometry = Ee(h.geometry, oe));
-        else if (x.mode === P.LINES)
-          h = new pa(w, g);
-        else if (x.mode === P.LINE_STRIP)
-          h = new la(w, g);
-        else if (x.mode === P.LINE_LOOP)
-          h = new da(w, g);
-        else if (x.mode === P.POINTS)
-          h = new fa(w, g);
+        const g = c[f];
+        if (k.mode === P.TRIANGLES || k.mode === P.TRIANGLE_STRIP || k.mode === P.TRIANGLE_FAN || k.mode === void 0)
+          h = s.isSkinnedMesh === !0 ? new wa(R, g) : new H(R, g), h.isSkinnedMesh === !0 && h.normalizeSkinWeights(), k.mode === P.TRIANGLE_STRIP ? h.geometry = Oe(h.geometry, Ie) : k.mode === P.TRIANGLE_FAN && (h.geometry = Oe(h.geometry, me));
+        else if (k.mode === P.LINES)
+          h = new Ra(R, g);
+        else if (k.mode === P.LINE_STRIP)
+          h = new ja(R, g);
+        else if (k.mode === P.LINE_LOOP)
+          h = new Ta(R, g);
+        else if (k.mode === P.POINTS)
+          h = new Fa(R, g);
         else
-          throw new Error("THREE.GLTFLoader: Primitive mode unsupported: " + x.mode);
-        Object.keys(h.geometry.morphAttributes).length > 0 && rn(h, s), h.name = e.createUniqueName(s.name || "mesh_" + a), K(h, s), x.extensions && C(n, h, x), e.assignFinalMaterial(h), o.push(h);
+          throw new Error("THREE.GLTFLoader: Primitive mode unsupported: " + k.mode);
+        Object.keys(h.geometry.morphAttributes).length > 0 && kt(h, s), h.name = e.createUniqueName(s.name || "mesh_" + a), y(h, s), k.extensions && B(t, h, k), e.assignFinalMaterial(h), b.push(h);
       }
-      for (let f = 0, k = o.length; f < k; f++)
-        e.associations.set(o[f], {
+      for (let f = 0, x = b.length; f < x; f++)
+        e.associations.set(b[f], {
           meshes: a,
           primitives: f
         });
-      if (o.length === 1)
-        return s.extensions && C(n, o[0], s), o[0];
-      const d = new ie();
-      s.extensions && C(n, d, s), e.associations.set(d, { meshes: a });
-      for (let f = 0, k = o.length; f < k; f++)
-        d.add(o[f]);
+      if (b.length === 1)
+        return s.extensions && B(t, b[0], s), b[0];
+      const d = new fe();
+      s.extensions && B(t, d, s), e.associations.set(d, { meshes: a });
+      for (let f = 0, x = b.length; f < x; f++)
+        d.add(b[f]);
       return d;
     });
   }
@@ -1418,12 +1418,12 @@ class pn {
    */
   loadCamera(a) {
     let e;
-    const t = this.json.cameras[a], n = t[t.type];
-    if (!n) {
+    const n = this.json.cameras[a], t = n[n.type];
+    if (!t) {
       console.warn("THREE.GLTFLoader: Missing camera parameters.");
       return;
     }
-    return t.type === "perspective" ? e = new ha(ae.radToDeg(n.yfov), n.aspectRatio || 1, n.znear || 1, n.zfar || 2e6) : t.type === "orthographic" && (e = new Ge(-n.xmag, n.xmag, n.ymag, -n.ymag, n.znear, n.zfar)), t.name && (e.name = this.createUniqueName(t.name)), K(e, t), Promise.resolve(e);
+    return n.type === "perspective" ? e = new Aa(ie.radToDeg(t.yfov), t.aspectRatio || 1, t.znear || 1, t.zfar || 2e6) : n.type === "orthographic" && (e = new Ze(-t.xmag, t.xmag, t.ymag, -t.ymag, t.znear, t.zfar)), n.name && (e.name = this.createUniqueName(n.name)), y(e, n), Promise.resolve(e);
   }
   /**
    * Specification: https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#skins
@@ -1433,21 +1433,21 @@ class pn {
    * @return {Promise<Skeleton>}
    */
   loadSkin(a) {
-    const e = this.json.skins[a], t = [];
-    for (let n = 0, s = e.joints.length; n < s; n++)
-      t.push(this._loadNodeShallow(e.joints[n]));
-    return e.inverseBindMatrices !== void 0 ? t.push(this.getDependency("accessor", e.inverseBindMatrices)) : t.push(null), Promise.all(t).then(function(n) {
-      const s = n.pop(), r = n, c = [], i = [];
-      for (let b = 0, p = r.length; b < p; b++) {
-        const o = r[b];
-        if (o) {
-          c.push(o);
-          const d = new ne();
-          s !== null && d.fromArray(s.array, b * 16), i.push(d);
+    const e = this.json.skins[a], n = [];
+    for (let t = 0, s = e.joints.length; t < s; t++)
+      n.push(this._loadNodeShallow(e.joints[t]));
+    return e.inverseBindMatrices !== void 0 ? n.push(this.getDependency("accessor", e.inverseBindMatrices)) : n.push(null), Promise.all(n).then(function(t) {
+      const s = t.pop(), r = t, i = [], o = [];
+      for (let c = 0, l = r.length; c < l; c++) {
+        const b = r[c];
+        if (b) {
+          i.push(b);
+          const d = new re();
+          s !== null && d.fromArray(s.array, c * 16), o.push(d);
         } else
-          console.warn('THREE.GLTFLoader: Joint "%s" could not be found.', e.joints[b]);
+          console.warn('THREE.GLTFLoader: Joint "%s" could not be found.', e.joints[c]);
       }
-      return new ga(c, i);
+      return new va(i, o);
     });
   }
   /**
@@ -1458,40 +1458,40 @@ class pn {
    * @return {Promise<AnimationClip>}
    */
   loadAnimation(a) {
-    const e = this.json, t = this, n = e.animations[a], s = n.name ? n.name : "animation_" + a, r = [], c = [], i = [], b = [], p = [];
-    for (let o = 0, d = n.channels.length; o < d; o++) {
-      const f = n.channels[o], k = n.samplers[f.sampler], w = f.target, x = w.node, h = n.parameters !== void 0 ? n.parameters[k.input] : k.input, g = n.parameters !== void 0 ? n.parameters[k.output] : k.output;
-      w.node !== void 0 && (r.push(this.getDependency("node", x)), c.push(this.getDependency("accessor", h)), i.push(this.getDependency("accessor", g)), b.push(k), p.push(w));
+    const e = this.json, n = this, t = e.animations[a], s = t.name ? t.name : "animation_" + a, r = [], i = [], o = [], c = [], l = [];
+    for (let b = 0, d = t.channels.length; b < d; b++) {
+      const f = t.channels[b], x = t.samplers[f.sampler], R = f.target, k = R.node, h = t.parameters !== void 0 ? t.parameters[x.input] : x.input, g = t.parameters !== void 0 ? t.parameters[x.output] : x.output;
+      R.node !== void 0 && (r.push(this.getDependency("node", k)), i.push(this.getDependency("accessor", h)), o.push(this.getDependency("accessor", g)), c.push(x), l.push(R));
     }
     return Promise.all([
       Promise.all(r),
-      Promise.all(c),
       Promise.all(i),
-      Promise.all(b),
-      Promise.all(p)
-    ]).then(function(o) {
-      const d = o[0], f = o[1], k = o[2], w = o[3], x = o[4], h = [];
-      for (let m = 0, u = d.length; m < u; m++) {
-        const E = d[m], R = f[m], F = k[m], v = w[m], q = x[m];
+      Promise.all(o),
+      Promise.all(c),
+      Promise.all(l)
+    ]).then(function(b) {
+      const d = b[0], f = b[1], x = b[2], R = b[3], k = b[4], h = [];
+      for (let u = 0, m = d.length; u < m; u++) {
+        const E = d[u], F = f[u], A = x[u], S = R[u], L = k[u];
         if (E === void 0) continue;
         E.updateMatrix && E.updateMatrix();
-        const D = t._createAnimationTracks(E, R, F, v, q);
+        const D = n._createAnimationTracks(E, F, A, S, L);
         if (D)
           for (let M = 0; M < D.length; M++)
             h.push(D[M]);
       }
-      const g = new ua(s, void 0, h);
-      return K(g, n), g;
+      const g = new Da(s, void 0, h);
+      return y(g, t), g;
     });
   }
   createNodeMesh(a) {
-    const e = this.json, t = this, n = e.nodes[a];
-    return n.mesh === void 0 ? null : t.getDependency("mesh", n.mesh).then(function(s) {
-      const r = t._getNodeRef(t.meshCache, n.mesh, s);
-      return n.weights !== void 0 && r.traverse(function(c) {
-        if (c.isMesh)
-          for (let i = 0, b = n.weights.length; i < b; i++)
-            c.morphTargetInfluences[i] = n.weights[i];
+    const e = this.json, n = this, t = e.nodes[a];
+    return t.mesh === void 0 ? null : n.getDependency("mesh", t.mesh).then(function(s) {
+      const r = n._getNodeRef(n.meshCache, t.mesh, s);
+      return t.weights !== void 0 && r.traverse(function(i) {
+        if (i.isMesh)
+          for (let o = 0, c = t.weights.length; o < c; o++)
+            i.morphTargetInfluences[o] = t.weights[o];
       }), r;
     });
   }
@@ -1503,60 +1503,60 @@ class pn {
    * @return {Promise<Object3D>}
    */
   loadNode(a) {
-    const e = this.json, t = this, n = e.nodes[a], s = t._loadNodeShallow(a), r = [], c = n.children || [];
-    for (let b = 0, p = c.length; b < p; b++)
-      r.push(t.getDependency("node", c[b]));
-    const i = n.skin === void 0 ? Promise.resolve(null) : t.getDependency("skin", n.skin);
+    const e = this.json, n = this, t = e.nodes[a], s = n._loadNodeShallow(a), r = [], i = t.children || [];
+    for (let c = 0, l = i.length; c < l; c++)
+      r.push(n.getDependency("node", i[c]));
+    const o = t.skin === void 0 ? Promise.resolve(null) : n.getDependency("skin", t.skin);
     return Promise.all([
       s,
       Promise.all(r),
-      i
-    ]).then(function(b) {
-      const p = b[0], o = b[1], d = b[2];
-      d !== null && p.traverse(function(f) {
-        f.isSkinnedMesh && f.bind(d, on);
+      o
+    ]).then(function(c) {
+      const l = c[0], b = c[1], d = c[2];
+      d !== null && l.traverse(function(f) {
+        f.isSkinnedMesh && f.bind(d, Rt);
       });
-      for (let f = 0, k = o.length; f < k; f++)
-        p.add(o[f]);
-      if (p.userData.pivot !== void 0 && o.length > 0) {
-        const f = p.userData.pivot, k = o[0];
-        p.pivot = new O().fromArray(f), p.position.x -= f[0], p.position.y -= f[1], p.position.z -= f[2], k.position.set(0, 0, 0), delete p.userData.pivot;
+      for (let f = 0, x = b.length; f < x; f++)
+        l.add(b[f]);
+      if (l.userData.pivot !== void 0 && b.length > 0) {
+        const f = l.userData.pivot, x = b[0];
+        l.pivot = new O().fromArray(f), l.position.x -= f[0], l.position.y -= f[1], l.position.z -= f[2], x.position.set(0, 0, 0), delete l.userData.pivot;
       }
-      return p;
+      return l;
     });
   }
   // ._loadNodeShallow() parses a single node.
   // skin and child nodes are created and added in .loadNode() (no '_' prefix).
   _loadNodeShallow(a) {
-    const e = this.json, t = this.extensions, n = this;
+    const e = this.json, n = this.extensions, t = this;
     if (this.nodeCache[a] !== void 0)
       return this.nodeCache[a];
-    const s = e.nodes[a], r = s.name ? n.createUniqueName(s.name) : "", c = [], i = n._invokeOne(function(b) {
-      return b.createNodeMesh && b.createNodeMesh(a);
+    const s = e.nodes[a], r = s.name ? t.createUniqueName(s.name) : "", i = [], o = t._invokeOne(function(c) {
+      return c.createNodeMesh && c.createNodeMesh(a);
     });
-    return i && c.push(i), s.camera !== void 0 && c.push(n.getDependency("camera", s.camera).then(function(b) {
-      return n._getNodeRef(n.cameraCache, s.camera, b);
-    })), n._invokeAll(function(b) {
-      return b.createNodeAttachment && b.createNodeAttachment(a);
-    }).forEach(function(b) {
-      c.push(b);
-    }), this.nodeCache[a] = Promise.all(c).then(function(b) {
-      let p;
-      if (s.isBone === !0 ? p = new ma() : b.length > 1 ? p = new ie() : b.length === 1 ? p = b[0] : p = new Pe(), p !== b[0])
-        for (let o = 0, d = b.length; o < d; o++)
-          p.add(b[o]);
-      if (s.name && (p.userData.name = s.name, p.name = r), K(p, s), s.extensions && C(t, p, s), s.matrix !== void 0) {
-        const o = new ne();
-        o.fromArray(s.matrix), p.applyMatrix4(o);
+    return o && i.push(o), s.camera !== void 0 && i.push(t.getDependency("camera", s.camera).then(function(c) {
+      return t._getNodeRef(t.cameraCache, s.camera, c);
+    })), t._invokeAll(function(c) {
+      return c.createNodeAttachment && c.createNodeAttachment(a);
+    }).forEach(function(c) {
+      i.push(c);
+    }), this.nodeCache[a] = Promise.all(i).then(function(c) {
+      let l;
+      if (s.isBone === !0 ? l = new Sa() : c.length > 1 ? l = new fe() : c.length === 1 ? l = c[0] : l = new je(), l !== c[0])
+        for (let b = 0, d = c.length; b < d; b++)
+          l.add(c[b]);
+      if (s.name && (l.userData.name = s.name, l.name = r), y(l, s), s.extensions && B(n, l, s), s.matrix !== void 0) {
+        const b = new re();
+        b.fromArray(s.matrix), l.applyMatrix4(b);
       } else
-        s.translation !== void 0 && p.position.fromArray(s.translation), s.rotation !== void 0 && p.quaternion.fromArray(s.rotation), s.scale !== void 0 && p.scale.fromArray(s.scale);
-      if (!n.associations.has(p))
-        n.associations.set(p, {});
-      else if (s.mesh !== void 0 && n.meshCache.refs[s.mesh] > 1) {
-        const o = n.associations.get(p);
-        n.associations.set(p, { ...o });
+        s.translation !== void 0 && l.position.fromArray(s.translation), s.rotation !== void 0 && l.quaternion.fromArray(s.rotation), s.scale !== void 0 && l.scale.fromArray(s.scale);
+      if (!t.associations.has(l))
+        t.associations.set(l, {});
+      else if (s.mesh !== void 0 && t.meshCache.refs[s.mesh] > 1) {
+        const b = t.associations.get(l);
+        t.associations.set(l, { ...b });
       }
-      return n.associations.get(p).nodes = a, p;
+      return t.associations.get(l).nodes = a, l;
     }), this.nodeCache[a];
   }
   /**
@@ -1567,98 +1567,98 @@ class pn {
    * @return {Promise<Group>}
    */
   loadScene(a) {
-    const e = this.extensions, t = this.json.scenes[a], n = this, s = new ie();
-    t.name && (s.name = n.createUniqueName(t.name)), K(s, t), t.extensions && C(e, s, t);
-    const r = t.nodes || [], c = [];
-    for (let i = 0, b = r.length; i < b; i++)
-      c.push(n.getDependency("node", r[i]));
-    return Promise.all(c).then(function(i) {
-      for (let p = 0, o = i.length; p < o; p++) {
-        const d = i[p];
-        d.parent !== null ? s.add(La(d)) : s.add(d);
+    const e = this.extensions, n = this.json.scenes[a], t = this, s = new fe();
+    n.name && (s.name = t.createUniqueName(n.name)), y(s, n), n.extensions && B(e, s, n);
+    const r = n.nodes || [], i = [];
+    for (let o = 0, c = r.length; o < c; o++)
+      i.push(t.getDependency("node", r[o]));
+    return Promise.all(i).then(function(o) {
+      for (let l = 0, b = o.length; l < b; l++) {
+        const d = o[l];
+        d.parent !== null ? s.add(Ua(d)) : s.add(d);
       }
-      const b = (p) => {
-        const o = /* @__PURE__ */ new Map();
-        for (const [d, f] of n.associations)
-          (d instanceof se || d instanceof ge) && o.set(d, f);
-        return p.traverse((d) => {
-          const f = n.associations.get(d);
-          f != null && o.set(d, f);
-        }), o;
+      const c = (l) => {
+        const b = /* @__PURE__ */ new Map();
+        for (const [d, f] of t.associations)
+          (d instanceof de || d instanceof Me) && b.set(d, f);
+        return l.traverse((d) => {
+          const f = t.associations.get(d);
+          f != null && b.set(d, f);
+        }), b;
       };
-      return n.associations = b(s), s;
+      return t.associations = c(s), s;
     });
   }
-  _createAnimationTracks(a, e, t, n, s) {
-    const r = [], c = a.name ? a.name : a.uuid, i = [];
-    _[s.path] === _.weights ? a.traverse(function(d) {
-      d.morphTargetInfluences && i.push(d.name ? d.name : d.uuid);
-    }) : i.push(c);
-    let b;
-    switch (_[s.path]) {
-      case _.weights:
-        b = me;
+  _createAnimationTracks(a, e, n, t, s) {
+    const r = [], i = a.name ? a.name : a.uuid, o = [];
+    C[s.path] === C.weights ? a.traverse(function(d) {
+      d.morphTargetInfluences && o.push(d.name ? d.name : d.uuid);
+    }) : o.push(i);
+    let c;
+    switch (C[s.path]) {
+      case C.weights:
+        c = Pe;
         break;
-      case _.rotation:
-        b = xe;
+      case C.rotation:
+        c = Ke;
         break;
-      case _.translation:
-      case _.scale:
-        b = ue;
+      case C.translation:
+      case C.scale:
+        c = qe;
         break;
       default:
-        switch (t.itemSize) {
+        switch (n.itemSize) {
           case 1:
-            b = me;
+            c = Pe;
             break;
           case 2:
           case 3:
           default:
-            b = ue;
+            c = qe;
             break;
         }
         break;
     }
-    const p = n.interpolation !== void 0 ? nn[n.interpolation] : Ne, o = this._getArrayFromAccessor(t);
-    for (let d = 0, f = i.length; d < f; d++) {
-      const k = new b(
-        i[d] + "." + _[s.path],
+    const l = t.interpolation !== void 0 ? ut[t.interpolation] : $e, b = this._getArrayFromAccessor(n);
+    for (let d = 0, f = o.length; d < f; d++) {
+      const x = new c(
+        o[d] + "." + C[s.path],
         e.array,
-        o,
-        p
+        b,
+        l
       );
-      n.interpolation === "CUBICSPLINE" && this._createCubicSplineTrackInterpolant(k), r.push(k);
+      t.interpolation === "CUBICSPLINE" && this._createCubicSplineTrackInterpolant(x), r.push(x);
     }
     return r;
   }
   _getArrayFromAccessor(a) {
     let e = a.array;
     if (a.normalized) {
-      const t = fe(e.constructor), n = new Float32Array(e.length);
+      const n = we(e.constructor), t = new Float32Array(e.length);
       for (let s = 0, r = e.length; s < r; s++)
-        n[s] = e[s] * t;
-      e = n;
+        t[s] = e[s] * n;
+      e = t;
     }
     return e;
   }
   _createCubicSplineTrackInterpolant(a) {
-    a.createInterpolant = function(t) {
-      const n = this instanceof xe ? an : Ce;
-      return new n(this.times, this.values, this.getValueSize() / 3, t);
+    a.createInterpolant = function(n) {
+      const t = this instanceof Ke ? gt : na;
+      return new t(this.times, this.values, this.getValueSize() / 3, n);
     }, a.createInterpolant.isInterpolantFactoryMethodGLTFCubicSpline = !0;
   }
 }
-function ln(l, a, e) {
-  const t = a.attributes, n = new wa();
-  if (t.POSITION !== void 0) {
-    const c = e.json.accessors[t.POSITION], i = c.min, b = c.max;
-    if (i !== void 0 && b !== void 0) {
-      if (n.set(
-        new O(i[0], i[1], i[2]),
-        new O(b[0], b[1], b[2])
-      ), c.normalized) {
-        const p = fe(B[c.componentType]);
-        n.min.multiplyScalar(p), n.max.multiplyScalar(p);
+function Tt(p, a, e) {
+  const n = a.attributes, t = new Pa();
+  if (n.POSITION !== void 0) {
+    const i = e.json.accessors[n.POSITION], o = i.min, c = i.max;
+    if (o !== void 0 && c !== void 0) {
+      if (t.set(
+        new O(o[0], o[1], o[2]),
+        new O(c[0], c[1], c[2])
+      ), i.normalized) {
+        const l = we(Q[i.componentType]);
+        t.min.multiplyScalar(l), t.max.multiplyScalar(l);
       }
     } else {
       console.warn("THREE.GLTFLoader: Missing min/max properties for accessor POSITION.");
@@ -1668,50 +1668,50 @@ function ln(l, a, e) {
     return;
   const s = a.targets;
   if (s !== void 0) {
-    const c = new O(), i = new O();
-    for (let b = 0, p = s.length; b < p; b++) {
-      const o = s[b];
-      if (o.POSITION !== void 0) {
-        const d = e.json.accessors[o.POSITION], f = d.min, k = d.max;
-        if (f !== void 0 && k !== void 0) {
-          if (i.setX(Math.max(Math.abs(f[0]), Math.abs(k[0]))), i.setY(Math.max(Math.abs(f[1]), Math.abs(k[1]))), i.setZ(Math.max(Math.abs(f[2]), Math.abs(k[2]))), d.normalized) {
-            const w = fe(B[d.componentType]);
-            i.multiplyScalar(w);
+    const i = new O(), o = new O();
+    for (let c = 0, l = s.length; c < l; c++) {
+      const b = s[c];
+      if (b.POSITION !== void 0) {
+        const d = e.json.accessors[b.POSITION], f = d.min, x = d.max;
+        if (f !== void 0 && x !== void 0) {
+          if (o.setX(Math.max(Math.abs(f[0]), Math.abs(x[0]))), o.setY(Math.max(Math.abs(f[1]), Math.abs(x[1]))), o.setZ(Math.max(Math.abs(f[2]), Math.abs(x[2]))), d.normalized) {
+            const R = we(Q[d.componentType]);
+            o.multiplyScalar(R);
           }
-          c.max(i);
+          i.max(o);
         } else
           console.warn("THREE.GLTFLoader: Missing min/max properties for accessor POSITION.");
       }
     }
-    n.expandByVector(c);
+    t.expandByVector(i);
   }
-  l.boundingBox = n;
-  const r = new ja();
-  n.getCenter(r.center), r.radius = n.min.distanceTo(n.max) / 2, l.boundingSphere = r;
+  p.boundingBox = t;
+  const r = new Ka();
+  t.getCenter(r.center), r.radius = t.min.distanceTo(t.max) / 2, p.boundingSphere = r;
 }
-function Fe(l, a, e) {
-  const t = a.attributes, n = [];
-  function s(r, c) {
-    return e.getDependency("accessor", r).then(function(i) {
-      l.setAttribute(c, i);
+function Ce(p, a, e) {
+  const n = a.attributes, t = [];
+  function s(r, i) {
+    return e.getDependency("accessor", r).then(function(o) {
+      p.setAttribute(i, o);
     });
   }
-  for (const r in t) {
-    const c = de[r] || r.toLowerCase();
-    c in l.attributes || n.push(s(t[r], c));
+  for (const r in n) {
+    const i = Ee[r] || r.toLowerCase();
+    i in p.attributes || t.push(s(n[r], i));
   }
-  if (a.indices !== void 0 && !l.index) {
-    const r = e.getDependency("accessor", a.indices).then(function(c) {
-      l.setIndex(c);
+  if (a.indices !== void 0 && !p.index) {
+    const r = e.getDependency("accessor", a.indices).then(function(i) {
+      p.setIndex(i);
     });
-    n.push(r);
+    t.push(r);
   }
-  return ke.workingColorSpace !== N && "COLOR_0" in t && console.warn(`THREE.GLTFLoader: Converting vertex colors from "srgb-linear" to "${ke.workingColorSpace}" not supported.`), K(l, a), ln(l, a, e), Promise.all(n).then(function() {
-    return a.targets !== void 0 ? sn(l, a.targets, e) : l;
+  return ye.workingColorSpace !== N && "COLOR_0" in n && console.warn(`THREE.GLTFLoader: Converting vertex colors from "srgb-linear" to "${ye.workingColorSpace}" not supported.`), y(p, a), Tt(p, a, e), Promise.all(t).then(function() {
+    return a.targets !== void 0 ? xt(p, a.targets, e) : p;
   });
 }
-var dn = (function() {
-  var l = "b9H79Tebbbe8Fv9Gbb9Gvuuuuueu9Giuuub9Geueu9Giuuueuixkbeeeddddillviebeoweuec:W:Odkr;Neqo9TW9T9VV95dbH9F9F939H79T9F9J9H229F9Jt9VV7bb8A9TW79O9V9Wt9F9KW9J9V9KW9wWVtW949c919M9MWVbeY9TW79O9V9Wt9F9KW9J9V9KW69U9KW949c919M9MWVbdE9TW79O9V9Wt9F9KW9J9V9KW69U9KW949tWG91W9U9JWbiL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9p9JtblK9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9r919HtbvL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVT949WboY9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVJ9V29VVbrl79IV9Rbwq;lZkdbk;jYi5ud9:du8Jjjjjbcj;kb9Rgv8Kjjjjbc9:hodnalTmbcuhoaiRbbgrc;WeGc:Ge9hmbarcsGgwce0mbc9:hoalcufadcd4cbawEgDadfgrcKcaawEgqaraq0Egk6mbaicefhxcj;abad9Uc;WFbGcjdadca0EhmaialfgPar9Rgoadfhsavaoadz:jjjjbgzceVhHcbhOdndninaeaO9nmeaPax9RaD6mdamaeaO9RaOamfgoae6EgAcsfglc9WGhCabaOad2fhXaAcethQaxaDfhiaOaeaoaeao6E9RhLalcl4cifcd4hKazcj;cbfaAfhYcbh8AazcjdfhEaHh3incbhodnawTmbaxa8Acd4fRbbhokaocFeGh5cbh8Eazcj;cbfhqinaih8Fdndndndna5a8Ecet4ciGgoc9:fPdebdkaPa8F9RaA6mrazcj;cbfa8EaA2fa8FaAz:jjjjb8Aa8FaAfhixdkazcj;cbfa8EaA2fcbaAz:kjjjb8Aa8FhixekaPa8F9RaK6mva8FaKfhidnaCTmbaPai9RcK6mbaocdtc:q1jjbfcj1jjbawEhaczhrcbhlinargoc9Wfghaqfhrdndndndndndnaaa8Fahco4fRbbalcoG4ciGcdtfydbPDbedvivvvlvkar9cb83bbarcwf9cb83bbxlkarcbaiRbdai8Xbb9c:c:qj:bw9:9c:q;c1:I1e:d9c:b:c:e1z9:gg9cjjjjjz:dg8J9qE86bbaqaofgrcGfag9c8F1:NghcKtc8F91aicdfa8J9c8N1:Nfg8KRbbG86bbarcVfcba8KahcjeGcr4fghRbbag9cjjjjjl:dg8J9qE86bbarc7fcbaha8J9c8L1:NfghRbbag9cjjjjjd:dg8J9qE86bbarctfcbaha8J9c8K1:NfghRbbag9cjjjjje:dg8J9qE86bbarc91fcbaha8J9c8J1:NfghRbbag9cjjjj;ab:dg8J9qE86bbarc4fcbaha8J9cg1:NfghRbbag9cjjjja:dg8J9qE86bbarc93fcbaha8J9ch1:NfghRbbag9cjjjjz:dgg9qE86bbarc94fcbahag9ca1:NfghRbbai8Xbe9c:c:qj:bw9:9c:q;c1:I1e:d9c:b:c:e1z9:gg9cjjjjjz:dg8J9qE86bbarc95fag9c8F1:NgicKtc8F91aha8J9c8N1:NfghRbbG86bbarc96fcbahaicjeGcr4fgiRbbag9cjjjjjl:dg8J9qE86bbarc97fcbaia8J9c8L1:NfgiRbbag9cjjjjjd:dg8J9qE86bbarc98fcbaia8J9c8K1:NfgiRbbag9cjjjjje:dg8J9qE86bbarc99fcbaia8J9c8J1:NfgiRbbag9cjjjj;ab:dg8J9qE86bbarc9:fcbaia8J9cg1:NfgiRbbag9cjjjja:dg8J9qE86bbarcufcbaia8J9ch1:NfgiRbbag9cjjjjz:dgg9qE86bbaiag9ca1:NfhixikaraiRblaiRbbghco4g8Ka8KciSg8KE86bbaqaofgrcGfaiclfa8Kfg8KRbbahcl4ciGg8La8LciSg8LE86bbarcVfa8Ka8Lfg8KRbbahcd4ciGg8La8LciSg8LE86bbarc7fa8Ka8Lfg8KRbbahciGghahciSghE86bbarctfa8Kahfg8KRbbaiRbeghco4g8La8LciSg8LE86bbarc91fa8Ka8Lfg8KRbbahcl4ciGg8La8LciSg8LE86bbarc4fa8Ka8Lfg8KRbbahcd4ciGg8La8LciSg8LE86bbarc93fa8Ka8Lfg8KRbbahciGghahciSghE86bbarc94fa8Kahfg8KRbbaiRbdghco4g8La8LciSg8LE86bbarc95fa8Ka8Lfg8KRbbahcl4ciGg8La8LciSg8LE86bbarc96fa8Ka8Lfg8KRbbahcd4ciGg8La8LciSg8LE86bbarc97fa8Ka8Lfg8KRbbahciGghahciSghE86bbarc98fa8KahfghRbbaiRbigico4g8Ka8KciSg8KE86bbarc99faha8KfghRbbaicl4ciGg8Ka8KciSg8KE86bbarc9:faha8KfghRbbaicd4ciGg8Ka8KciSg8KE86bbarcufaha8KfgrRbbaiciGgiaiciSgiE86bbaraifhixdkaraiRbwaiRbbghcl4g8Ka8KcsSg8KE86bbaqaofgrcGfaicwfa8Kfg8KRbbahcsGghahcsSghE86bbarcVfa8KahfghRbbaiRbeg8Kcl4g8La8LcsSg8LE86bbarc7faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarctfaha8KfghRbbaiRbdg8Kcl4g8La8LcsSg8LE86bbarc91faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc4faha8KfghRbbaiRbig8Kcl4g8La8LcsSg8LE86bbarc93faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc94faha8KfghRbbaiRblg8Kcl4g8La8LcsSg8LE86bbarc95faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc96faha8KfghRbbaiRbvg8Kcl4g8La8LcsSg8LE86bbarc97faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc98faha8KfghRbbaiRbog8Kcl4g8La8LcsSg8LE86bbarc99faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc9:faha8KfghRbbaiRbrgicl4g8Ka8KcsSg8KE86bbarcufaha8KfgrRbbaicsGgiaicsSgiE86bbaraifhixekarai8Pbb83bbarcwfaicwf8Pbb83bbaiczfhikdnaoaC9pmbalcdfhlaoczfhraPai9RcL0mekkaoaC6moaimexokaCmva8FTmvkaqaAfhqa8Ecefg8Ecl9hmbkdndndndnawTmbasa8Acd4fRbbgociGPlbedrbkaATmdaza8Afh8Fazcj;cbfhhcbh8EaEhaina8FRbbhraahocbhlinaoahalfRbbgqce4cbaqceG9R7arfgr86bbaoadfhoaAalcefgl9hmbkaacefhaa8Fcefh8FahaAfhha8Ecefg8Ecl9hmbxikkaATmeaza8Afhaazcj;cbfhhcbhoceh8EaYh8FinaEaofhlaa8Vbbhrcbhoinala8FaofRbbcwtahaofRbbgqVc;:FiGce4cbaqceG9R7arfgr87bbaladfhlaLaocefgofmbka8FaQfh8FcdhoaacdfhaahaQfhha8EceGhlcbh8EalmbxdkkaATmbcbaocl49Rh8Eaza8AfRbbhqcwhoa3hlinalRbbaotaqVhqalcefhlaocwfgoca9hmbkcbhhaEh8FaYhainazcj;cbfahfRbbhrcwhoaahlinalRbbaotarVhralaAfhlaocwfgoca9hmbkara8E93aq7hqcbhoa8Fhlinalaqao486bbalcefhlaocwfgoca9hmbka8Fadfh8FaacefhaahcefghaA9hmbkkaEclfhEa3clfh3a8Aclfg8Aad6mbkaXazcjdfaAad2z:jjjjb8AazazcjdfaAcufad2fadz:jjjjb8AaAaOfhOaihxaimbkc9:hoxdkcbc99aPax9RakSEhoxekc9:hokavcj;kbf8Kjjjjbaok:XseHu8Jjjjjbc;ae9Rgv8Kjjjjbc9:hodnaeci9UgrcHfal0mbcuhoaiRbbgwc;WeGc;Ge9hmbawcsGgDce0mbavc;abfcFecjez:kjjjb8AavcUf9cu83ibavc8Wf9cu83ibavcyf9cu83ibavcaf9cu83ibavcKf9cu83ibavczf9cu83ibav9cu83iwav9cu83ibaialfc9WfhqaicefgwarfhldnaeTmbcmcsaDceSEhkcbhxcbhmcbhrcbhicbhoindnalaq9nmbc9:hoxikdndnawRbbgDc;Ve0mbavc;abfaoaDcu7gPcl4fcsGcitfgsydlhzasydbhHdndnaDcsGgsak9pmbavaiaPfcsGcdtfydbaxasEhDaxasTgOfhxxekdndnascsSmbcehOasc987asamffcefhDxekalcefhDal8SbbgscFeGhPdndnascu9mmbaDhlxekalcvfhlaPcFbGhPcrhsdninaD8SbbgOcFbGastaPVhPaOcu9kmeaDcefhDascrfgsc8J9hmbxdkkaDcefhlkcehOaPce4cbaPceG9R7amfhDkaDhmkavc;abfaocitfgsaDBdbasazBdlavaicdtfaDBdbavc;abfaocefcsGcitfgsaHBdbasaDBdlaocdfhoaOaifhidnadcd9hmbabarcetfgsaH87ebasclfaD87ebascdfaz87ebxdkabarcdtfgsaHBdbascwfaDBdbasclfazBdbxekdnaDcpe0mbaxcefgOavaiaqaDcsGfRbbgscl49RcsGcdtfydbascz6gPEhDavaias9RcsGcdtfydbaOaPfgzascsGgOEhsaOThOdndnadcd9hmbabarcetfgHax87ebaHclfas87ebaHcdfaD87ebxekabarcdtfgHaxBdbaHcwfasBdbaHclfaDBdbkavaicdtfaxBdbavc;abfaocitfgHaDBdbaHaxBdlavaicefgicsGcdtfaDBdbavc;abfaocefcsGcitfgHasBdbaHaDBdlavaiaPfgicsGcdtfasBdbavc;abfaocdfcsGcitfgDaxBdbaDasBdlaocifhoaiaOfhiazaOfhxxekaxcbalRbbgHEgAaDc;:eSgDfhzaHcsGhCaHcl4hXdndnaHcs0mbazcefhOxekazhOavaiaX9RcsGcdtfydbhzkdndnaCmbaOcefhxxekaOhxavaiaH9RcsGcdtfydbhOkdndnaDTmbalcefhDxekalcdfhDal8SbegPcFeGhsdnaPcu9kmbalcofhAascFbGhscrhldninaD8SbbgPcFbGaltasVhsaPcu9kmeaDcefhDalcrfglc8J9hmbkaAhDxekaDcefhDkasce4cbasceG9R7amfgmhAkdndnaXcsSmbaDhsxekaDcefhsaD8SbbglcFeGhPdnalcu9kmbaDcvfhzaPcFbGhPcrhldninas8SbbgDcFbGaltaPVhPaDcu9kmeascefhsalcrfglc8J9hmbkazhsxekascefhskaPce4cbaPceG9R7amfgmhzkdndnaCcsSmbashlxekascefhlas8SbbgDcFeGhPdnaDcu9kmbascvfhOaPcFbGhPcrhDdninal8SbbgscFbGaDtaPVhPascu9kmealcefhlaDcrfgDc8J9hmbkaOhlxekalcefhlkaPce4cbaPceG9R7amfgmhOkdndnadcd9hmbabarcetfgDaA87ebaDclfaO87ebaDcdfaz87ebxekabarcdtfgDaABdbaDcwfaOBdbaDclfazBdbkavc;abfaocitfgDazBdbaDaABdlavaicdtfaABdbavc;abfaocefcsGcitfgDaOBdbaDazBdlavaicefgicsGcdtfazBdbavc;abfaocdfcsGcitfgDaABdbaDaOBdlavaiaHcz6aXcsSVfgicsGcdtfaOBdbaiaCTaCcsSVfhiaocifhokawcefhwaocsGhoaicsGhiarcifgrae6mbkkcbc99alaqSEhokavc;aef8Kjjjjbaok:clevu8Jjjjjbcz9Rhvdnaecvfal9nmbc9:skdnaiRbbc;:eGc;qeSmbcuskav9cb83iwaicefhoaialfc98fhrdnaeTmbdnadcdSmbcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcdtfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgiBdbalaiBdbawcefgwae9hmbxdkkcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcetfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgi87ebalaiBdbawcefgwae9hmbkkcbc99aoarSEk:Lvoeue99dud99eud99dndnadcl9hmbaeTmeindndnabcdfgd8Sbb:Yab8Sbbgi:Ygl:l:tabcefgv8Sbbgo:Ygr:l:tgwJbb;:9cawawNJbbbbawawJbbbb9GgDEgq:mgkaqaicb9iEalMgwawNakaqaocb9iEarMgqaqNMM:r:vglNJbbbZJbbb:;aDEMgr:lJbbb9p9DTmbar:Ohixekcjjjj94hikadai86bbdndnaqalNJbbbZJbbb:;aqJbbbb9GEMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkavad86bbdndnawalNJbbbZJbbb:;awJbbbb9GEMgw:lJbbb9p9DTmbaw:Ohdxekcjjjj94hdkabad86bbabclfhbaecufgembxdkkaeTmbindndnabclfgd8Ueb:Yab8Uebgi:Ygl:l:tabcdfgv8Uebgo:Ygr:l:tgwJb;:FSawawNJbbbbawawJbbbb9GgDEgq:mgkaqaicb9iEalMgwawNakaqaocb9iEarMgqaqNMM:r:vglNJbbbZJbbb:;aDEMgr:lJbbb9p9DTmbar:Ohixekcjjjj94hikadai87ebdndnaqalNJbbbZJbbb:;aqJbbbb9GEMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkavad87ebdndnawalNJbbbZJbbb:;awJbbbb9GEMgw:lJbbb9p9DTmbaw:Ohdxekcjjjj94hdkabad87ebabcwfhbaecufgembkkk::ioiue99dud99dud99dnaeTmbcbhiabhlindndnal8Uebgv:YgoJ:ji:1Salcof8UebgrciVgw:Y:vgDNJbbbZJbbb:;avcu9kEMgq:lJbbb9p9DTmbaq:Ohkxekcjjjj94hkkalclf8Uebhvalcdf8UebhxabaiarcefciGfcetfak87ebdndnax:YgqaDNJbbbZJbbb:;axcu9kEMgm:lJbbb9p9DTmbam:Ohxxekcjjjj94hxkabaiarciGfgkcd7cetfax87ebdndnav:YgmaDNJbbbZJbbb:;avcu9kEMgP:lJbbb9p9DTmbaP:Ohvxekcjjjj94hvkabaiarcufciGfcetfav87ebdndnawaw2:ZgPaPMaoaoN:taqaqN:tamamN:tgoJbbbbaoJbbbb9GE:raDNJbbbZMgD:lJbbb9p9DTmbaD:Ohrxekcjjjj94hrkabakcetfar87ebalcwfhlaiclfhiaecufgembkkk9mbdnadcd4ae2gdTmbinababydbgecwtcw91:Yaece91cjjj98Gcjjj;8if::NUdbabclfhbadcufgdmbkkk:Tvirud99eudndnadcl9hmbaeTmeindndnabRbbgiabcefgl8Sbbgvabcdfgo8Sbbgrf9R:YJbbuJabcifgwRbbgdce4adVgDcd4aDVgDcl4aDVgD:Z:vgqNJbbbZMgk:lJbbb9p9DTmbak:Ohxxekcjjjj94hxkaoax86bbdndnaraif:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohoxekcjjjj94hokalao86bbdndnavaifar9R:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohixekcjjjj94hikabai86bbdndnaDadcetGadceGV:ZaqNJbbbZMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkawad86bbabclfhbaecufgembxdkkaeTmbindndnab8Vebgiabcdfgl8Uebgvabclfgo8Uebgrf9R:YJbFu9habcofgw8Vebgdce4adVgDcd4aDVgDcl4aDVgDcw4aDVgD:Z:vgqNJbbbZMgk:lJbbb9p9DTmbak:Ohxxekcjjjj94hxkaoax87ebdndnaraif:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohoxekcjjjj94hokalao87ebdndnavaifar9R:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohixekcjjjj94hikabai87ebdndnaDadcetGadceGV:ZaqNJbbbZMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkawad87ebabcwfhbaecufgembkkk9teiucbcbyd:K1jjbgeabcifc98GfgbBd:K1jjbdndnabZbcztgd9nmbcuhiabad9RcFFifcz4nbcuSmekaehikaik;teeeudndnaeabVciGTmbabhixekdndnadcz9pmbabhixekabhiinaiaeydbBdbaiaeydlBdlaiaeydwBdwaiaeydxBdxaeczfheaiczfhiadc9Wfgdcs0mbkkadcl6mbinaiaeydbBdbaeclfheaiclfhiadc98fgdci0mbkkdnadTmbinaiaeRbb86bbaicefhiaecefheadcufgdmbkkabk:3eedudndnabciGTmbabhixekaecFeGc:b:c:ew2hldndnadcz9pmbabhixekabhiinaialBdxaialBdwaialBdlaialBdbaiczfhiadc9Wfgdcs0mbkkadcl6mbinaialBdbaiclfhiadc98fgdci0mbkkdnadTmbinaiae86bbaicefhiadcufgdmbkkabkk81dbcjwk8Kbbbbdbbblbbbwbbbbbbbebbbdbbblbbbwbbbbc:Kwkl8WNbb", a = "b9H79TebbbeKl9Gbb9Gvuuuuueu9Giuuub9Geueuixkbbebeeddddilve9Weeeviebeoweuec:q:6dkr;Neqo9TW9T9VV95dbH9F9F939H79T9F9J9H229F9Jt9VV7bb8A9TW79O9V9Wt9F9KW9J9V9KW9wWVtW949c919M9MWVbdY9TW79O9V9Wt9F9KW9J9V9KW69U9KW949c919M9MWVblE9TW79O9V9Wt9F9KW9J9V9KW69U9KW949tWG91W9U9JWbvL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9p9JtboK9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9r919HtbrL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVT949WbwY9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVJ9V29VVbDl79IV9Rbqq:Ctklbzik9:evu8Jjjjjbcz9Rhbcbheincbhdcbhiinabcwfadfaicjuaead4ceGglE86bbaialfhiadcefgdcw9hmbkaec:q:yjjbfai86bbaecitc:q1jjbfab8Piw83ibaecefgecjd9hmbkk:183lYud97dur978Jjjjjbcj;kb9Rgv8Kjjjjbc9:hodnalTmbcuhoaiRbbgrc;WeGc:Ge9hmbarcsGgwce0mbc9:hoalcufadcd4cbawEgDadfgrcKcaawEgqaraq0Egk6mbaicefhxavaialfgmar9Rgoad;8qbbcj;abad9Uc;WFbGcjdadca0EhPdndndnadTmbaoadfhscbhzinaeaz9nmdamax9RaD6miabazad2fhHaxaDfhOaPaeaz9RazaPfae6EgAcsfgocl4cifcd4hCavcj;cbfaoc9WGgXcetfhQavcj;cbfaXci2fhLavcj;cbfaXfhKcbhYaoc;ab6h8AincbhodnawTmbaxaYcd4fRbbhokaocFeGhEcbh3avcj;cbfh5indndndndnaEa3cet4ciGgoc9:fPdebdkamaO9RaX6mwavcj;cbfa3aX2faOaX;8qbbaOaAfhOxdkavcj;cbfa3aX2fcbaX;8kbxekamaO9RaC6moaoclVcbawEhraOaCfhocbhidna8Ambamao9Rc;Gb6mbcbhlina5alfhidndndndndndnaOalco4fRbbgqciGarfPDbedibledibkaipxbbbbbbbbbbbbbbbbpklbxlkaiaopbblaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLg8Ecdp:mea8EpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9og8Fpxiiiiiiiiiiiiiiiip8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaaaoclffahc:q:yjjbfRbbfhoxikaiaopbbwaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9og8Fpxssssssssssssssssp8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaaaocwffahc:q:yjjbfRbbfhoxdkaiaopbbbpklbaoczfhoxekaiaopbbdaoRbbgacitc:q1jjbfpbibaac:q:yjjbfRbbgapsaoRbeghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPpklbaaaocdffahc:q:yjjbfRbbfhokdndndndndndnaqcd4ciGarfPDbedibledibkaiczfpxbbbbbbbbbbbbbbbbpklbxlkaiczfaopbblaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLg8Ecdp:mea8EpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9og8Fpxiiiiiiiiiiiiiiiip8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaaaoclffahc:q:yjjbfRbbfhoxikaiczfaopbbwaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9og8Fpxssssssssssssssssp8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaaaocwffahc:q:yjjbfRbbfhoxdkaiczfaopbbbpklbaoczfhoxekaiczfaopbbdaoRbbgacitc:q1jjbfpbibaac:q:yjjbfRbbgapsaoRbeghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPpklbaaaocdffahc:q:yjjbfRbbfhokdndndndndndnaqcl4ciGarfPDbedibledibkaicafpxbbbbbbbbbbbbbbbbpklbxlkaicafaopbblaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLg8Ecdp:mea8EpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9og8Fpxiiiiiiiiiiiiiiiip8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaaaoclffahc:q:yjjbfRbbfhoxikaicafaopbbwaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9og8Fpxssssssssssssssssp8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaaaocwffahc:q:yjjbfRbbfhoxdkaicafaopbbbpklbaoczfhoxekaicafaopbbdaoRbbgacitc:q1jjbfpbibaac:q:yjjbfRbbgapsaoRbeghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPpklbaaaocdffahc:q:yjjbfRbbfhokdndndndndndnaqco4arfPDbedibledibkaic8Wfpxbbbbbbbbbbbbbbbbpklbxlkaic8Wfaopbblaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLg8Ecdp:mea8EpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9og8Fpxiiiiiiiiiiiiiiiip8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngicitc:q1jjbfpbibaic:q:yjjbfRbbgipsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Ngqcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaiaoclffaqc:q:yjjbfRbbfhoxikaic8Wfaopbbwaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9og8Fpxssssssssssssssssp8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngicitc:q1jjbfpbibaic:q:yjjbfRbbgipsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Ngqcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaiaocwffaqc:q:yjjbfRbbfhoxdkaic8Wfaopbbbpklbaoczfhoxekaic8WfaopbbdaoRbbgicitc:q1jjbfpbibaic:q:yjjbfRbbgipsaoRbegqcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPpklbaiaocdffaqc:q:yjjbfRbbfhokalc;abfhialcjefaX0meaihlamao9Rc;Fb0mbkkdnaiaX9pmbaici4hlinamao9RcK6mwa5aifhqdndndndndndnaOaico4fRbbalcoG4ciGarfPDbedibledibkaqpxbbbbbbbbbbbbbbbbpkbbxlkaqaopbblaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLg8Ecdp:mea8EpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9og8Fpxiiiiiiiiiiiiiiiip8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spkbbaaaoclffahc:q:yjjbfRbbfhoxikaqaopbbwaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9og8Fpxssssssssssssssssp8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spkbbaaaocwffahc:q:yjjbfRbbfhoxdkaqaopbbbpkbbaoczfhoxekaqaopbbdaoRbbgacitc:q1jjbfpbibaac:q:yjjbfRbbgapsaoRbeghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPpkbbaaaocdffahc:q:yjjbfRbbfhokalcdfhlaiczfgiaX6mbkkaohOaoTmoka5aXfh5a3cefg3cl9hmbkdndndndnawTmbasaYcd4fRbbglciGPlbedwbkaXTmdavcjdfaYfhlavaYfpbdbhgcbhoinalavcj;cbfaofpblbg8JaKaofpblbg8KpmbzeHdOiAlCvXoQrLg8LaQaofpblbg8MaLaofpblbg8NpmbzeHdOiAlCvXoQrLgypmbezHdiOAlvCXorQLg8Ecep9Ta8Epxeeeeeeeeeeeeeeeeg8Fp9op9Hp9rg8Eagp9Uggp9Abbbaladfglaga8Ea8Epmlvorlvorlvorlvorp9Uggp9Abbbaladfglaga8Ea8EpmwDqkwDqkwDqkwDqkp9Uggp9Abbbaladfglaga8Ea8EpmxmPsxmPsxmPsxmPsp9Uggp9Abbbaladfglaga8LaypmwDKYqk8AExm35Ps8E8Fg8Ecep9Ta8Ea8Fp9op9Hp9rg8Ep9Uggp9Abbbaladfglaga8Ea8Epmlvorlvorlvorlvorp9Uggp9Abbbaladfglaga8Ea8EpmwDqkwDqkwDqkwDqkp9Uggp9Abbbaladfglaga8Ea8EpmxmPsxmPsxmPsxmPsp9Uggp9Abbbaladfglaga8Ja8KpmwKDYq8AkEx3m5P8Es8Fg8Ja8Ma8NpmwKDYq8AkEx3m5P8Es8Fg8KpmbezHdiOAlvCXorQLg8Ecep9Ta8Ea8Fp9op9Hp9rg8Ep9Uggp9Abbbaladfglaga8Ea8Epmlvorlvorlvorlvorp9Uggp9Abbbaladfglaga8Ea8EpmwDqkwDqkwDqkwDqkp9Uggp9Abbbaladfglaga8Ea8EpmxmPsxmPsxmPsxmPsp9Uggp9Abbbaladfglaga8Ja8KpmwDKYqk8AExm35Ps8E8Fg8Ecep9Ta8Ea8Fp9op9Hp9rg8Ep9Ug8Fp9Abbbaladfgla8Fa8Ea8Epmlvorlvorlvorlvorp9Ug8Fp9Abbbaladfgla8Fa8Ea8EpmwDqkwDqkwDqkwDqkp9Ug8Fp9Abbbaladfgla8Fa8Ea8EpmxmPsxmPsxmPsxmPsp9Uggp9AbbbaladfhlaoczfgoaX6mbxikkaXTmeavcjdfaYfhlavaYfpbdbhgcbhoinalavcj;cbfaofpblbg8JaKaofpblbg8KpmbzeHdOiAlCvXoQrLg8LaQaofpblbg8MaLaofpblbg8NpmbzeHdOiAlCvXoQrLgypmbezHdiOAlvCXorQLg8Ecep:nea8Epxebebebebebebebebg8Fp9op:bep9rg8Eagp:oeggp9Abbbaladfglaga8Ea8Epmlvorlvorlvorlvorp:oeggp9Abbbaladfglaga8Ea8EpmwDqkwDqkwDqkwDqkp:oeggp9Abbbaladfglaga8Ea8EpmxmPsxmPsxmPsxmPsp:oeggp9Abbbaladfglaga8LaypmwDKYqk8AExm35Ps8E8Fg8Ecep:nea8Ea8Fp9op:bep9rg8Ep:oeggp9Abbbaladfglaga8Ea8Epmlvorlvorlvorlvorp:oeggp9Abbbaladfglaga8Ea8EpmwDqkwDqkwDqkwDqkp:oeggp9Abbbaladfglaga8Ea8EpmxmPsxmPsxmPsxmPsp:oeggp9Abbbaladfglaga8Ja8KpmwKDYq8AkEx3m5P8Es8Fg8Ja8Ma8NpmwKDYq8AkEx3m5P8Es8Fg8KpmbezHdiOAlvCXorQLg8Ecep:nea8Ea8Fp9op:bep9rg8Ep:oeggp9Abbbaladfglaga8Ea8Epmlvorlvorlvorlvorp:oeggp9Abbbaladfglaga8Ea8EpmwDqkwDqkwDqkwDqkp:oeggp9Abbbaladfglaga8Ea8EpmxmPsxmPsxmPsxmPsp:oeggp9Abbbaladfglaga8Ja8KpmwDKYqk8AExm35Ps8E8Fg8Ecep:nea8Ea8Fp9op:bep9rg8Ep:oeg8Fp9Abbbaladfgla8Fa8Ea8Epmlvorlvorlvorlvorp:oeg8Fp9Abbbaladfgla8Fa8Ea8EpmwDqkwDqkwDqkwDqkp:oeg8Fp9Abbbaladfgla8Fa8Ea8EpmxmPsxmPsxmPsxmPsp:oeggp9AbbbaladfhlaoczfgoaX6mbxdkkaXTmbcbhocbalcl4gl9Rc8FGhiavcjdfaYfhravaYfpbdbh8Finaravcj;cbfaofpblbggaKaofpblbg8JpmbzeHdOiAlCvXoQrLg8KaQaofpblbg8LaLaofpblbg8MpmbzeHdOiAlCvXoQrLg8NpmbezHdiOAlvCXorQLg8Eaip:Rea8Ealp:Sep9qg8Ea8Fp9rg8Fp9Abbbaradfgra8Fa8Ea8Epmlvorlvorlvorlvorp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmwDqkwDqkwDqkwDqkp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmxmPsxmPsxmPsxmPsp9rg8Fp9Abbbaradfgra8Fa8Ka8NpmwDKYqk8AExm35Ps8E8Fg8Eaip:Rea8Ealp:Sep9qg8Ep9rg8Fp9Abbbaradfgra8Fa8Ea8Epmlvorlvorlvorlvorp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmwDqkwDqkwDqkwDqkp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmxmPsxmPsxmPsxmPsp9rg8Fp9Abbbaradfgra8Faga8JpmwKDYq8AkEx3m5P8Es8Fgga8La8MpmwKDYq8AkEx3m5P8Es8Fg8JpmbezHdiOAlvCXorQLg8Eaip:Rea8Ealp:Sep9qg8Ep9rg8Fp9Abbbaradfgra8Fa8Ea8Epmlvorlvorlvorlvorp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmwDqkwDqkwDqkwDqkp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmxmPsxmPsxmPsxmPsp9rg8Fp9Abbbaradfgra8Faga8JpmwDKYqk8AExm35Ps8E8Fg8Eaip:Rea8Ealp:Sep9qg8Ep9rg8Fp9Abbbaradfgra8Fa8Ea8Epmlvorlvorlvorlvorp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmwDqkwDqkwDqkwDqkp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmxmPsxmPsxmPsxmPsp9rg8Fp9AbbbaradfhraoczfgoaX6mbkkaYclfgYad6mbkaHavcjdfaAad2;8qbbavavcjdfaAcufad2fad;8qbbaAazfhzc9:hoaOhxaOmbxlkkaeTmbaDalfhrcbhocuhlinaralaD9RglfaD6mdaPaeao9RaoaPfae6Eaofgoae6mbkaial9Rhxkcbc99amax9RakSEhoxekc9:hokavcj;kbf8Kjjjjbaokwbz:bjjjbk:TseHu8Jjjjjbc;ae9Rgv8Kjjjjbc9:hodnaeci9UgrcHfal0mbcuhoaiRbbgwc;WeGc;Ge9hmbawcsGgDce0mbavc;abfcFecje;8kbavcUf9cu83ibavc8Wf9cu83ibavcyf9cu83ibavcaf9cu83ibavcKf9cu83ibavczf9cu83ibav9cu83iwav9cu83ibaialfc9WfhqaicefgwarfhldnaeTmbcmcsaDceSEhkcbhxcbhmcbhrcbhicbhoindnalaq9nmbc9:hoxikdndnawRbbgDc;Ve0mbavc;abfaoaDcu7gPcl4fcsGcitfgsydlhzasydbhHdndnaDcsGgsak9pmbavaiaPfcsGcdtfydbaxasEhDaxasTgOfhxxekdndnascsSmbcehOasc987asamffcefhDxekalcefhDal8SbbgscFeGhPdndnascu9mmbaDhlxekalcvfhlaPcFbGhPcrhsdninaD8SbbgOcFbGastaPVhPaOcu9kmeaDcefhDascrfgsc8J9hmbxdkkaDcefhlkcehOaPce4cbaPceG9R7amfhDkaDhmkavc;abfaocitfgsaDBdbasazBdlavaicdtfaDBdbavc;abfaocefcsGcitfgsaHBdbasaDBdlaocdfhoaOaifhidnadcd9hmbabarcetfgsaH87ebasclfaD87ebascdfaz87ebxdkabarcdtfgsaHBdbascwfaDBdbasclfazBdbxekdnaDcpe0mbaxcefgOavaiaqaDcsGfRbbgscl49RcsGcdtfydbascz6gPEhDavaias9RcsGcdtfydbaOaPfgzascsGgOEhsaOThOdndnadcd9hmbabarcetfgHax87ebaHclfas87ebaHcdfaD87ebxekabarcdtfgHaxBdbaHcwfasBdbaHclfaDBdbkavaicdtfaxBdbavc;abfaocitfgHaDBdbaHaxBdlavaicefgicsGcdtfaDBdbavc;abfaocefcsGcitfgHasBdbaHaDBdlavaiaPfgicsGcdtfasBdbavc;abfaocdfcsGcitfgDaxBdbaDasBdlaocifhoaiaOfhiazaOfhxxekaxcbalRbbgHEgAaDc;:eSgDfhzaHcsGhCaHcl4hXdndnaHcs0mbazcefhOxekazhOavaiaX9RcsGcdtfydbhzkdndnaCmbaOcefhxxekaOhxavaiaH9RcsGcdtfydbhOkdndnaDTmbalcefhDxekalcdfhDal8SbegPcFeGhsdnaPcu9kmbalcofhAascFbGhscrhldninaD8SbbgPcFbGaltasVhsaPcu9kmeaDcefhDalcrfglc8J9hmbkaAhDxekaDcefhDkasce4cbasceG9R7amfgmhAkdndnaXcsSmbaDhsxekaDcefhsaD8SbbglcFeGhPdnalcu9kmbaDcvfhzaPcFbGhPcrhldninas8SbbgDcFbGaltaPVhPaDcu9kmeascefhsalcrfglc8J9hmbkazhsxekascefhskaPce4cbaPceG9R7amfgmhzkdndnaCcsSmbashlxekascefhlas8SbbgDcFeGhPdnaDcu9kmbascvfhOaPcFbGhPcrhDdninal8SbbgscFbGaDtaPVhPascu9kmealcefhlaDcrfgDc8J9hmbkaOhlxekalcefhlkaPce4cbaPceG9R7amfgmhOkdndnadcd9hmbabarcetfgDaA87ebaDclfaO87ebaDcdfaz87ebxekabarcdtfgDaABdbaDcwfaOBdbaDclfazBdbkavc;abfaocitfgDazBdbaDaABdlavaicdtfaABdbavc;abfaocefcsGcitfgDaOBdbaDazBdlavaicefgicsGcdtfazBdbavc;abfaocdfcsGcitfgDaABdbaDaOBdlavaiaHcz6aXcsSVfgicsGcdtfaOBdbaiaCTaCcsSVfhiaocifhokawcefhwaocsGhoaicsGhiarcifgrae6mbkkcbc99alaqSEhokavc;aef8Kjjjjbaok:clevu8Jjjjjbcz9Rhvdnaecvfal9nmbc9:skdnaiRbbc;:eGc;qeSmbcuskav9cb83iwaicefhoaialfc98fhrdnaeTmbdnadcdSmbcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcdtfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgiBdbalaiBdbawcefgwae9hmbxdkkcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcetfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgi87ebalaiBdbawcefgwae9hmbkkcbc99aoarSEk:2Pliur97eue978Jjjjjbc8W9Rhiaec98Ghldndnadcl9hmbdnalTmbcbhvabhdinadadpbbbgocKp:RecKp:Sep;6egraocwp:RecKp:Sep;6earp;Geaoczp:RecKp:Sep;6egwp;Gep;Kep;LegDpxbbbbbbbbbbbbbbbbp:2egqarpxbbbjbbbjbbbjbbbjgkp9op9rp;Kegrpxbb;:9cbb;:9cbb;:9cbb;:9cararp;MeaDaDp;Meawaqawakp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFbbbFbbbFbbbFbbbp9oaopxbbbFbbbFbbbFbbbFp9op9qarawp;Meaqp;Kecwp:RepxbFbbbFbbbFbbbFbbp9op9qaDawp;Meaqp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qpkbbadczfhdavclfgval6mbkkalaeSmeaipxbbbbbbbbbbbbbbbbgqpklbaiabalcdtfgdaeciGglcdtgv;8qbbdnalTmbaiaipblbgocKp:RecKp:Sep;6egraocwp:RecKp:Sep;6earp;Geaoczp:RecKp:Sep;6egwp;Gep;Kep;LegDaqp:2egqarpxbbbjbbbjbbbjbbbjgkp9op9rp;Kegrpxbb;:9cbb;:9cbb;:9cbb;:9cararp;MeaDaDp;Meawaqawakp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFbbbFbbbFbbbFbbbp9oaopxbbbFbbbFbbbFbbbFp9op9qarawp;Meaqp;Kecwp:RepxbFbbbFbbbFbbbFbbp9op9qaDawp;Meaqp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qpklbkadaiav;8qbbskaipxFubbFubbFubbFubbgxpklbdnalTmbcbhvabhdinadczfgmampbbbgopxbbbbbbFFbbbbbbFFgkp9oadpbbbgDaopmbediwDqkzHOAKY8AEgwczp:Reczp:Sep;6egraipblbaDaopmlvorxmPsCXQL358E8Fp9op;6eawczp:Sep;6egwp;Gearp;Gep;Kep;Legopxbbbbbbbbbbbbbbbbp:2egqarpxbbbjbbbjbbbjbbbjgPp9op9rp;Kegrpxb;:FSb;:FSb;:FSb;:FSararp;Meaoaop;MeawaqawaPp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFFbbFFbbFFbbFFbbp9oaoawp;Meaqp;Keczp:Rep9qgoarawp;Meaqp;KepxFFbbFFbbFFbbFFbbp9ogrpmwDKYqk8AExm35Ps8E8Fp9qpkbbadaDakp9oaoarpmbezHdiOAlvCXorQLp9qpkbbadcafhdavclfgval6mbkkalaeSmbaiczfpxbbbbbbbbbbbbbbbbgopklbaiaopklbaiabalcitfgdaeciGglcitgv;8qbbaiaxpkladnalTmbaiaipblzgopxbbbbbbFFbbbbbbFFgkp9oaipblbgDaopmbediwDqkzHOAKY8AEgwczp:Reczp:Sep;6egraipblaaDaopmlvorxmPsCXQL358E8Fp9op;6eawczp:Sep;6egwp;Gearp;Gep;Kep;Legopxbbbbbbbbbbbbbbbbp:2egqarpxbbbjbbbjbbbjbbbjgPp9op9rp;Kegrpxb;:FSb;:FSb;:FSb;:FSararp;Meaoaop;MeawaqawaPp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFFbbFFbbFFbbFFbbp9oaoawp;Meaqp;Keczp:Rep9qgoarawp;Meaqp;KepxFFbbFFbbFFbbFFbbp9ogrpmwDKYqk8AExm35Ps8E8Fp9qpklzaiaDakp9oaoarpmbezHdiOAlvCXorQLp9qpklbkadaiav;8qbbkk:Iwllue97euo978Jjjjjbca9Rhidnaec98GglTmbcbhvabhoinaocKfpx:ji:1S:ji:1S:ji:1S:ji:1SaopbbbgraoczfgwpbbbgDpmlvorxmPsCXQL358E8Fgqczp:Segkpxibbbibbbibbbibbbp9qgxp;6ep;Negmaxaxp:1ep;7egxaxp;KearaDpmbediwDqkzHOAKY8AEgxczp:Reczp:Sep;6egrarp;Meaxczp:Sep;6egDaDp;Meaqczp:Reczp:Sep;6egqaqp;Mep;Kep;Kep;Lepxbbbbbbbbbbbbbbbbp:4ep;Jep;Mepxbbn0bbn0bbn0bbn0gxp;KepxFFbbFFbbFFbbFFbbgPp9oamaDp;Meaxp;Keczp:Rep9qgDamarp;Meaxp;KeaPp9oamaqp;Meaxp;Keczp:Rep9qgxpmwDKYqk8AExm35Ps8E8Fgrp5eakclp:RegmpEi:T:j83ibawarp5bampEd:T:j83ibaocwfaDaxpmbezHdiOAlvCXorQLgxp5eampEe:T:j83ibaoaxp5bampEb:T:j83ibaocafhoavclfgval6mbkkdnalaeSmbaiczfpxbbbbbbbbbbbbbbbbgmpklbaiampklbaiabalcitfgoaeciGgvcitgw;8qbbdnavTmbaipx:ji:1S:ji:1S:ji:1S:ji:1SaipblbgraipblzgDpmlvorxmPsCXQL358E8Fgqczp:Segkpxibbbibbbibbbibbbp9qgxp;6ep;Negmaxaxp:1ep;7egxaxp;KearaDpmbediwDqkzHOAKY8AEgxczp:Reczp:Sep;6egrarp;Meaxczp:Sep;6egDaDp;Meaqczp:Reczp:Sep;6egqaqp;Mep;Kep;Kep;Lepxbbbbbbbbbbbbbbbbp:4ep;Jep;Mepxbbn0bbn0bbn0bbn0gxp;KepxFFbbFFbbFFbbFFbbgPp9oamaDp;Meaxp;Keczp:Rep9qgDamarp;Meaxp;KeaPp9oamaqp;Meaxp;Keczp:Rep9qgxpmwDKYqk8AExm35Ps8E8Fgrp5eakclp:RegmpEi:T:j83iKaiarp5bampEd:T:j83izaiaDaxpmbezHdiOAlvCXorQLgxp5eampEe:T:j83iwaiaxp5bampEb:T:j83ibkaoaiaw;8qbbkk;uddiue978Jjjjjbc;ab9Rhidnadcd4ae2glc98GgvTmbcbheabhdinadadpbbbgocwp:Recwp:Sep;6eaocep:SepxbbjFbbjFbbjFbbjFp9opxbbjZbbjZbbjZbbjZp:Uep;Mepkbbadczfhdaeclfgeav6mbkkdnavalSmbaic8WfpxbbbbbbbbbbbbbbbbgopklbaicafaopklbaiczfaopklbaiaopklbaiabavcdtfgdalciGgecdtgv;8qbbdnaeTmbaiaipblbgocwp:Recwp:Sep;6eaocep:SepxbbjFbbjFbbjFbbjFp9opxbbjZbbjZbbjZbbjZp:Uep;Mepklbkadaiav;8qbbkk:CPvdue97euw97eu8Jjjjjbc8W9Rhiaec98Ghldndnadcl9hmbaipxbbbbbbbbbbbbbbbbgvpklbdnalTmbcbhoabhdinadpbbbhradpxbbuJbbuJbbuJbbuJaipblbarcKp:Tep9qgwcep:Seawp9qgDcdp:SeaDp9qgDclp:SeaDp9qgqp;6ep;NegDarcwp:RecKp:SegkarpxFbbbFbbbFbbbFbbbgxp9ogmp:Uep;6ep;Mepxbbn0bbn0bbn0bbn0gPp;Kecwp:RepxbFbbbFbbbFbbbFbbp9oaDamakp:Xearczp:RecKp:Segrp:Uep;6ep;MeaPp;Keaxp9op9qaDamakarp:Uep:Xep;6ep;MeaPp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qaDaqawcep:Rep9oawpxebbbebbbebbbebbbp9op9qp;6ep;MeaPp;KecKp:Rep9qpkbbadczfhdaoclfgoal6mbkkalaeSmeaiavpklaaicafabalcdtfgdaeciGglcdtgo;8qbbaiavpklbdnalTmbaipblahraipxbbuJbbuJbbuJbbuJaipblbarcKp:Tep9qgwcep:Seawp9qgDcdp:SeaDp9qgDclp:SeaDp9qgqp;6ep;NegDarcwp:RecKp:SegkarpxFbbbFbbbFbbbFbbbgxp9ogmp:Uep;6ep;Mepxbbn0bbn0bbn0bbn0gPp;Kecwp:RepxbFbbbFbbbFbbbFbbp9oaDamakp:Xearczp:RecKp:Segrp:Uep;6ep;MeaPp;Keaxp9op9qaDamakarp:Uep:Xep;6ep;MeaPp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qaDaqawcep:Rep9oawpxebbbebbbebbbebbbp9op9qp;6ep;MeaPp;KecKp:Rep9qpklakadaicafao;8qbbskaipxbbbbbbbbbbbbbbbbgvpklbdnalTmbcbhoabhdinadczfgspxbFu9hbFu9hbFu9hbFu9hadpbbbgDaspbbbgPpmlvorxmPsCXQL358E8Fgmczp:Teaipblbp9qgrcep:Searp9qgwcdp:Seawp9qgwclp:Seawp9qgwcwp:Seawp9qgqp;6ep;NegwaDaPpmbediwDqkzHOAKY8AEgDpxFFbbFFbbFFbbFFbbgPp9ogkaDczp:Segxp:Ueamczp:Reczp:Segmp:Xep;6ep;Mepxbbn0bbn0bbn0bbn0gDp;KeaPp9oawakaxamp:Uep:Xep;6ep;MeaDp;Keczp:Rep9qgxawaqarcep:Rep9oarpxebbbebbbebbbebbbp9op9qp;6ep;MeaDp;Keczp:Reawamakp:Uep;6ep;MeaDp;KeaPp9op9qgrpmwDKYqk8AExm35Ps8E8FpkbbadaxarpmbezHdiOAlvCXorQLpkbbadcafhdaoclfgoal6mbkkalaeSmbaiczfpxbbbbbbbbbbbbbbbbgrpklbaiarpklbaiabalcitfgdaeciGglcitgo;8qbbaiavpkladnalTmbaipxbFu9hbFu9hbFu9hbFu9haipblbgDaipblzgPpmlvorxmPsCXQL358E8Fgmczp:Teaipblap9qgrcep:Searp9qgwcdp:Seawp9qgwclp:Seawp9qgwcwp:Seawp9qgqp;6ep;NegwaDaPpmbediwDqkzHOAKY8AEgDpxFFbbFFbbFFbbFFbbgPp9ogkaDczp:Segxp:Ueamczp:Reczp:Segmp:Xep;6ep;Mepxbbn0bbn0bbn0bbn0gDp;KeaPp9oawakaxamp:Uep:Xep;6ep;MeaDp;Keczp:Rep9qgxawaqarcep:Rep9oarpxebbbebbbebbbebbbp9op9qp;6ep;MeaDp;Keczp:Reawamakp:Uep;6ep;MeaDp;KeaPp9op9qgrpmwDKYqk8AExm35Ps8E8FpklzaiaxarpmbezHdiOAlvCXorQLpklbkadaiao;8qbbkk9teiucbcbydj1jjbgeabcifc98GfgbBdj1jjbdndnabZbcztgd9nmbcuhiabad9RcFFifcz4nbcuSmekaehikaikkkebcjwklz:Dbb", e = new Uint8Array([
+var Ft = (function() {
+  var p = "b9H79Tebbbe8Fv9Gbb9Gvuuuuueu9Giuuub9Geueu9Giuuueuixkbeeeddddillviebeoweuec:W:Odkr;Neqo9TW9T9VV95dbH9F9F939H79T9F9J9H229F9Jt9VV7bb8A9TW79O9V9Wt9F9KW9J9V9KW9wWVtW949c919M9MWVbeY9TW79O9V9Wt9F9KW9J9V9KW69U9KW949c919M9MWVbdE9TW79O9V9Wt9F9KW9J9V9KW69U9KW949tWG91W9U9JWbiL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9p9JtblK9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9r919HtbvL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVT949WboY9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVJ9V29VVbrl79IV9Rbwq;lZkdbk;jYi5ud9:du8Jjjjjbcj;kb9Rgv8Kjjjjbc9:hodnalTmbcuhoaiRbbgrc;WeGc:Ge9hmbarcsGgwce0mbc9:hoalcufadcd4cbawEgDadfgrcKcaawEgqaraq0Egk6mbaicefhxcj;abad9Uc;WFbGcjdadca0EhmaialfgPar9Rgoadfhsavaoadz:jjjjbgzceVhHcbhOdndninaeaO9nmeaPax9RaD6mdamaeaO9RaOamfgoae6EgAcsfglc9WGhCabaOad2fhXaAcethQaxaDfhiaOaeaoaeao6E9RhLalcl4cifcd4hKazcj;cbfaAfhYcbh8AazcjdfhEaHh3incbhodnawTmbaxa8Acd4fRbbhokaocFeGh5cbh8Eazcj;cbfhqinaih8Fdndndndna5a8Ecet4ciGgoc9:fPdebdkaPa8F9RaA6mrazcj;cbfa8EaA2fa8FaAz:jjjjb8Aa8FaAfhixdkazcj;cbfa8EaA2fcbaAz:kjjjb8Aa8FhixekaPa8F9RaK6mva8FaKfhidnaCTmbaPai9RcK6mbaocdtc:q1jjbfcj1jjbawEhaczhrcbhlinargoc9Wfghaqfhrdndndndndndnaaa8Fahco4fRbbalcoG4ciGcdtfydbPDbedvivvvlvkar9cb83bbarcwf9cb83bbxlkarcbaiRbdai8Xbb9c:c:qj:bw9:9c:q;c1:I1e:d9c:b:c:e1z9:gg9cjjjjjz:dg8J9qE86bbaqaofgrcGfag9c8F1:NghcKtc8F91aicdfa8J9c8N1:Nfg8KRbbG86bbarcVfcba8KahcjeGcr4fghRbbag9cjjjjjl:dg8J9qE86bbarc7fcbaha8J9c8L1:NfghRbbag9cjjjjjd:dg8J9qE86bbarctfcbaha8J9c8K1:NfghRbbag9cjjjjje:dg8J9qE86bbarc91fcbaha8J9c8J1:NfghRbbag9cjjjj;ab:dg8J9qE86bbarc4fcbaha8J9cg1:NfghRbbag9cjjjja:dg8J9qE86bbarc93fcbaha8J9ch1:NfghRbbag9cjjjjz:dgg9qE86bbarc94fcbahag9ca1:NfghRbbai8Xbe9c:c:qj:bw9:9c:q;c1:I1e:d9c:b:c:e1z9:gg9cjjjjjz:dg8J9qE86bbarc95fag9c8F1:NgicKtc8F91aha8J9c8N1:NfghRbbG86bbarc96fcbahaicjeGcr4fgiRbbag9cjjjjjl:dg8J9qE86bbarc97fcbaia8J9c8L1:NfgiRbbag9cjjjjjd:dg8J9qE86bbarc98fcbaia8J9c8K1:NfgiRbbag9cjjjjje:dg8J9qE86bbarc99fcbaia8J9c8J1:NfgiRbbag9cjjjj;ab:dg8J9qE86bbarc9:fcbaia8J9cg1:NfgiRbbag9cjjjja:dg8J9qE86bbarcufcbaia8J9ch1:NfgiRbbag9cjjjjz:dgg9qE86bbaiag9ca1:NfhixikaraiRblaiRbbghco4g8Ka8KciSg8KE86bbaqaofgrcGfaiclfa8Kfg8KRbbahcl4ciGg8La8LciSg8LE86bbarcVfa8Ka8Lfg8KRbbahcd4ciGg8La8LciSg8LE86bbarc7fa8Ka8Lfg8KRbbahciGghahciSghE86bbarctfa8Kahfg8KRbbaiRbeghco4g8La8LciSg8LE86bbarc91fa8Ka8Lfg8KRbbahcl4ciGg8La8LciSg8LE86bbarc4fa8Ka8Lfg8KRbbahcd4ciGg8La8LciSg8LE86bbarc93fa8Ka8Lfg8KRbbahciGghahciSghE86bbarc94fa8Kahfg8KRbbaiRbdghco4g8La8LciSg8LE86bbarc95fa8Ka8Lfg8KRbbahcl4ciGg8La8LciSg8LE86bbarc96fa8Ka8Lfg8KRbbahcd4ciGg8La8LciSg8LE86bbarc97fa8Ka8Lfg8KRbbahciGghahciSghE86bbarc98fa8KahfghRbbaiRbigico4g8Ka8KciSg8KE86bbarc99faha8KfghRbbaicl4ciGg8Ka8KciSg8KE86bbarc9:faha8KfghRbbaicd4ciGg8Ka8KciSg8KE86bbarcufaha8KfgrRbbaiciGgiaiciSgiE86bbaraifhixdkaraiRbwaiRbbghcl4g8Ka8KcsSg8KE86bbaqaofgrcGfaicwfa8Kfg8KRbbahcsGghahcsSghE86bbarcVfa8KahfghRbbaiRbeg8Kcl4g8La8LcsSg8LE86bbarc7faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarctfaha8KfghRbbaiRbdg8Kcl4g8La8LcsSg8LE86bbarc91faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc4faha8KfghRbbaiRbig8Kcl4g8La8LcsSg8LE86bbarc93faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc94faha8KfghRbbaiRblg8Kcl4g8La8LcsSg8LE86bbarc95faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc96faha8KfghRbbaiRbvg8Kcl4g8La8LcsSg8LE86bbarc97faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc98faha8KfghRbbaiRbog8Kcl4g8La8LcsSg8LE86bbarc99faha8LfghRbba8KcsGg8Ka8KcsSg8KE86bbarc9:faha8KfghRbbaiRbrgicl4g8Ka8KcsSg8KE86bbarcufaha8KfgrRbbaicsGgiaicsSgiE86bbaraifhixekarai8Pbb83bbarcwfaicwf8Pbb83bbaiczfhikdnaoaC9pmbalcdfhlaoczfhraPai9RcL0mekkaoaC6moaimexokaCmva8FTmvkaqaAfhqa8Ecefg8Ecl9hmbkdndndndnawTmbasa8Acd4fRbbgociGPlbedrbkaATmdaza8Afh8Fazcj;cbfhhcbh8EaEhaina8FRbbhraahocbhlinaoahalfRbbgqce4cbaqceG9R7arfgr86bbaoadfhoaAalcefgl9hmbkaacefhaa8Fcefh8FahaAfhha8Ecefg8Ecl9hmbxikkaATmeaza8Afhaazcj;cbfhhcbhoceh8EaYh8FinaEaofhlaa8Vbbhrcbhoinala8FaofRbbcwtahaofRbbgqVc;:FiGce4cbaqceG9R7arfgr87bbaladfhlaLaocefgofmbka8FaQfh8FcdhoaacdfhaahaQfhha8EceGhlcbh8EalmbxdkkaATmbcbaocl49Rh8Eaza8AfRbbhqcwhoa3hlinalRbbaotaqVhqalcefhlaocwfgoca9hmbkcbhhaEh8FaYhainazcj;cbfahfRbbhrcwhoaahlinalRbbaotarVhralaAfhlaocwfgoca9hmbkara8E93aq7hqcbhoa8Fhlinalaqao486bbalcefhlaocwfgoca9hmbka8Fadfh8FaacefhaahcefghaA9hmbkkaEclfhEa3clfh3a8Aclfg8Aad6mbkaXazcjdfaAad2z:jjjjb8AazazcjdfaAcufad2fadz:jjjjb8AaAaOfhOaihxaimbkc9:hoxdkcbc99aPax9RakSEhoxekc9:hokavcj;kbf8Kjjjjbaok:XseHu8Jjjjjbc;ae9Rgv8Kjjjjbc9:hodnaeci9UgrcHfal0mbcuhoaiRbbgwc;WeGc;Ge9hmbawcsGgDce0mbavc;abfcFecjez:kjjjb8AavcUf9cu83ibavc8Wf9cu83ibavcyf9cu83ibavcaf9cu83ibavcKf9cu83ibavczf9cu83ibav9cu83iwav9cu83ibaialfc9WfhqaicefgwarfhldnaeTmbcmcsaDceSEhkcbhxcbhmcbhrcbhicbhoindnalaq9nmbc9:hoxikdndnawRbbgDc;Ve0mbavc;abfaoaDcu7gPcl4fcsGcitfgsydlhzasydbhHdndnaDcsGgsak9pmbavaiaPfcsGcdtfydbaxasEhDaxasTgOfhxxekdndnascsSmbcehOasc987asamffcefhDxekalcefhDal8SbbgscFeGhPdndnascu9mmbaDhlxekalcvfhlaPcFbGhPcrhsdninaD8SbbgOcFbGastaPVhPaOcu9kmeaDcefhDascrfgsc8J9hmbxdkkaDcefhlkcehOaPce4cbaPceG9R7amfhDkaDhmkavc;abfaocitfgsaDBdbasazBdlavaicdtfaDBdbavc;abfaocefcsGcitfgsaHBdbasaDBdlaocdfhoaOaifhidnadcd9hmbabarcetfgsaH87ebasclfaD87ebascdfaz87ebxdkabarcdtfgsaHBdbascwfaDBdbasclfazBdbxekdnaDcpe0mbaxcefgOavaiaqaDcsGfRbbgscl49RcsGcdtfydbascz6gPEhDavaias9RcsGcdtfydbaOaPfgzascsGgOEhsaOThOdndnadcd9hmbabarcetfgHax87ebaHclfas87ebaHcdfaD87ebxekabarcdtfgHaxBdbaHcwfasBdbaHclfaDBdbkavaicdtfaxBdbavc;abfaocitfgHaDBdbaHaxBdlavaicefgicsGcdtfaDBdbavc;abfaocefcsGcitfgHasBdbaHaDBdlavaiaPfgicsGcdtfasBdbavc;abfaocdfcsGcitfgDaxBdbaDasBdlaocifhoaiaOfhiazaOfhxxekaxcbalRbbgHEgAaDc;:eSgDfhzaHcsGhCaHcl4hXdndnaHcs0mbazcefhOxekazhOavaiaX9RcsGcdtfydbhzkdndnaCmbaOcefhxxekaOhxavaiaH9RcsGcdtfydbhOkdndnaDTmbalcefhDxekalcdfhDal8SbegPcFeGhsdnaPcu9kmbalcofhAascFbGhscrhldninaD8SbbgPcFbGaltasVhsaPcu9kmeaDcefhDalcrfglc8J9hmbkaAhDxekaDcefhDkasce4cbasceG9R7amfgmhAkdndnaXcsSmbaDhsxekaDcefhsaD8SbbglcFeGhPdnalcu9kmbaDcvfhzaPcFbGhPcrhldninas8SbbgDcFbGaltaPVhPaDcu9kmeascefhsalcrfglc8J9hmbkazhsxekascefhskaPce4cbaPceG9R7amfgmhzkdndnaCcsSmbashlxekascefhlas8SbbgDcFeGhPdnaDcu9kmbascvfhOaPcFbGhPcrhDdninal8SbbgscFbGaDtaPVhPascu9kmealcefhlaDcrfgDc8J9hmbkaOhlxekalcefhlkaPce4cbaPceG9R7amfgmhOkdndnadcd9hmbabarcetfgDaA87ebaDclfaO87ebaDcdfaz87ebxekabarcdtfgDaABdbaDcwfaOBdbaDclfazBdbkavc;abfaocitfgDazBdbaDaABdlavaicdtfaABdbavc;abfaocefcsGcitfgDaOBdbaDazBdlavaicefgicsGcdtfazBdbavc;abfaocdfcsGcitfgDaABdbaDaOBdlavaiaHcz6aXcsSVfgicsGcdtfaOBdbaiaCTaCcsSVfhiaocifhokawcefhwaocsGhoaicsGhiarcifgrae6mbkkcbc99alaqSEhokavc;aef8Kjjjjbaok:clevu8Jjjjjbcz9Rhvdnaecvfal9nmbc9:skdnaiRbbc;:eGc;qeSmbcuskav9cb83iwaicefhoaialfc98fhrdnaeTmbdnadcdSmbcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcdtfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgiBdbalaiBdbawcefgwae9hmbxdkkcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcetfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgi87ebalaiBdbawcefgwae9hmbkkcbc99aoarSEk:Lvoeue99dud99eud99dndnadcl9hmbaeTmeindndnabcdfgd8Sbb:Yab8Sbbgi:Ygl:l:tabcefgv8Sbbgo:Ygr:l:tgwJbb;:9cawawNJbbbbawawJbbbb9GgDEgq:mgkaqaicb9iEalMgwawNakaqaocb9iEarMgqaqNMM:r:vglNJbbbZJbbb:;aDEMgr:lJbbb9p9DTmbar:Ohixekcjjjj94hikadai86bbdndnaqalNJbbbZJbbb:;aqJbbbb9GEMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkavad86bbdndnawalNJbbbZJbbb:;awJbbbb9GEMgw:lJbbb9p9DTmbaw:Ohdxekcjjjj94hdkabad86bbabclfhbaecufgembxdkkaeTmbindndnabclfgd8Ueb:Yab8Uebgi:Ygl:l:tabcdfgv8Uebgo:Ygr:l:tgwJb;:FSawawNJbbbbawawJbbbb9GgDEgq:mgkaqaicb9iEalMgwawNakaqaocb9iEarMgqaqNMM:r:vglNJbbbZJbbb:;aDEMgr:lJbbb9p9DTmbar:Ohixekcjjjj94hikadai87ebdndnaqalNJbbbZJbbb:;aqJbbbb9GEMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkavad87ebdndnawalNJbbbZJbbb:;awJbbbb9GEMgw:lJbbb9p9DTmbaw:Ohdxekcjjjj94hdkabad87ebabcwfhbaecufgembkkk::ioiue99dud99dud99dnaeTmbcbhiabhlindndnal8Uebgv:YgoJ:ji:1Salcof8UebgrciVgw:Y:vgDNJbbbZJbbb:;avcu9kEMgq:lJbbb9p9DTmbaq:Ohkxekcjjjj94hkkalclf8Uebhvalcdf8UebhxabaiarcefciGfcetfak87ebdndnax:YgqaDNJbbbZJbbb:;axcu9kEMgm:lJbbb9p9DTmbam:Ohxxekcjjjj94hxkabaiarciGfgkcd7cetfax87ebdndnav:YgmaDNJbbbZJbbb:;avcu9kEMgP:lJbbb9p9DTmbaP:Ohvxekcjjjj94hvkabaiarcufciGfcetfav87ebdndnawaw2:ZgPaPMaoaoN:taqaqN:tamamN:tgoJbbbbaoJbbbb9GE:raDNJbbbZMgD:lJbbb9p9DTmbaD:Ohrxekcjjjj94hrkabakcetfar87ebalcwfhlaiclfhiaecufgembkkk9mbdnadcd4ae2gdTmbinababydbgecwtcw91:Yaece91cjjj98Gcjjj;8if::NUdbabclfhbadcufgdmbkkk:Tvirud99eudndnadcl9hmbaeTmeindndnabRbbgiabcefgl8Sbbgvabcdfgo8Sbbgrf9R:YJbbuJabcifgwRbbgdce4adVgDcd4aDVgDcl4aDVgD:Z:vgqNJbbbZMgk:lJbbb9p9DTmbak:Ohxxekcjjjj94hxkaoax86bbdndnaraif:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohoxekcjjjj94hokalao86bbdndnavaifar9R:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohixekcjjjj94hikabai86bbdndnaDadcetGadceGV:ZaqNJbbbZMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkawad86bbabclfhbaecufgembxdkkaeTmbindndnab8Vebgiabcdfgl8Uebgvabclfgo8Uebgrf9R:YJbFu9habcofgw8Vebgdce4adVgDcd4aDVgDcl4aDVgDcw4aDVgD:Z:vgqNJbbbZMgk:lJbbb9p9DTmbak:Ohxxekcjjjj94hxkaoax87ebdndnaraif:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohoxekcjjjj94hokalao87ebdndnavaifar9R:YaqNJbbbZMgk:lJbbb9p9DTmbak:Ohixekcjjjj94hikabai87ebdndnaDadcetGadceGV:ZaqNJbbbZMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkawad87ebabcwfhbaecufgembkkk9teiucbcbyd:K1jjbgeabcifc98GfgbBd:K1jjbdndnabZbcztgd9nmbcuhiabad9RcFFifcz4nbcuSmekaehikaik;teeeudndnaeabVciGTmbabhixekdndnadcz9pmbabhixekabhiinaiaeydbBdbaiaeydlBdlaiaeydwBdwaiaeydxBdxaeczfheaiczfhiadc9Wfgdcs0mbkkadcl6mbinaiaeydbBdbaeclfheaiclfhiadc98fgdci0mbkkdnadTmbinaiaeRbb86bbaicefhiaecefheadcufgdmbkkabk:3eedudndnabciGTmbabhixekaecFeGc:b:c:ew2hldndnadcz9pmbabhixekabhiinaialBdxaialBdwaialBdlaialBdbaiczfhiadc9Wfgdcs0mbkkadcl6mbinaialBdbaiclfhiadc98fgdci0mbkkdnadTmbinaiae86bbaicefhiadcufgdmbkkabkk81dbcjwk8Kbbbbdbbblbbbwbbbbbbbebbbdbbblbbbwbbbbc:Kwkl8WNbb", a = "b9H79TebbbeKl9Gbb9Gvuuuuueu9Giuuub9Geueuixkbbebeeddddilve9Weeeviebeoweuec:q:6dkr;Neqo9TW9T9VV95dbH9F9F939H79T9F9J9H229F9Jt9VV7bb8A9TW79O9V9Wt9F9KW9J9V9KW9wWVtW949c919M9MWVbdY9TW79O9V9Wt9F9KW9J9V9KW69U9KW949c919M9MWVblE9TW79O9V9Wt9F9KW9J9V9KW69U9KW949tWG91W9U9JWbvL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9p9JtboK9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9r919HtbrL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVT949WbwY9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVJ9V29VVbDl79IV9Rbqq:Ctklbzik9:evu8Jjjjjbcz9Rhbcbheincbhdcbhiinabcwfadfaicjuaead4ceGglE86bbaialfhiadcefgdcw9hmbkaec:q:yjjbfai86bbaecitc:q1jjbfab8Piw83ibaecefgecjd9hmbkk:183lYud97dur978Jjjjjbcj;kb9Rgv8Kjjjjbc9:hodnalTmbcuhoaiRbbgrc;WeGc:Ge9hmbarcsGgwce0mbc9:hoalcufadcd4cbawEgDadfgrcKcaawEgqaraq0Egk6mbaicefhxavaialfgmar9Rgoad;8qbbcj;abad9Uc;WFbGcjdadca0EhPdndndnadTmbaoadfhscbhzinaeaz9nmdamax9RaD6miabazad2fhHaxaDfhOaPaeaz9RazaPfae6EgAcsfgocl4cifcd4hCavcj;cbfaoc9WGgXcetfhQavcj;cbfaXci2fhLavcj;cbfaXfhKcbhYaoc;ab6h8AincbhodnawTmbaxaYcd4fRbbhokaocFeGhEcbh3avcj;cbfh5indndndndnaEa3cet4ciGgoc9:fPdebdkamaO9RaX6mwavcj;cbfa3aX2faOaX;8qbbaOaAfhOxdkavcj;cbfa3aX2fcbaX;8kbxekamaO9RaC6moaoclVcbawEhraOaCfhocbhidna8Ambamao9Rc;Gb6mbcbhlina5alfhidndndndndndnaOalco4fRbbgqciGarfPDbedibledibkaipxbbbbbbbbbbbbbbbbpklbxlkaiaopbblaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLg8Ecdp:mea8EpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9og8Fpxiiiiiiiiiiiiiiiip8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaaaoclffahc:q:yjjbfRbbfhoxikaiaopbbwaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9og8Fpxssssssssssssssssp8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaaaocwffahc:q:yjjbfRbbfhoxdkaiaopbbbpklbaoczfhoxekaiaopbbdaoRbbgacitc:q1jjbfpbibaac:q:yjjbfRbbgapsaoRbeghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPpklbaaaocdffahc:q:yjjbfRbbfhokdndndndndndnaqcd4ciGarfPDbedibledibkaiczfpxbbbbbbbbbbbbbbbbpklbxlkaiczfaopbblaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLg8Ecdp:mea8EpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9og8Fpxiiiiiiiiiiiiiiiip8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaaaoclffahc:q:yjjbfRbbfhoxikaiczfaopbbwaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9og8Fpxssssssssssssssssp8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaaaocwffahc:q:yjjbfRbbfhoxdkaiczfaopbbbpklbaoczfhoxekaiczfaopbbdaoRbbgacitc:q1jjbfpbibaac:q:yjjbfRbbgapsaoRbeghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPpklbaaaocdffahc:q:yjjbfRbbfhokdndndndndndnaqcl4ciGarfPDbedibledibkaicafpxbbbbbbbbbbbbbbbbpklbxlkaicafaopbblaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLg8Ecdp:mea8EpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9og8Fpxiiiiiiiiiiiiiiiip8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaaaoclffahc:q:yjjbfRbbfhoxikaicafaopbbwaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9og8Fpxssssssssssssssssp8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaaaocwffahc:q:yjjbfRbbfhoxdkaicafaopbbbpklbaoczfhoxekaicafaopbbdaoRbbgacitc:q1jjbfpbibaac:q:yjjbfRbbgapsaoRbeghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPpklbaaaocdffahc:q:yjjbfRbbfhokdndndndndndnaqco4arfPDbedibledibkaic8Wfpxbbbbbbbbbbbbbbbbpklbxlkaic8Wfaopbblaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLg8Ecdp:mea8EpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9og8Fpxiiiiiiiiiiiiiiiip8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngicitc:q1jjbfpbibaic:q:yjjbfRbbgipsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Ngqcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaiaoclffaqc:q:yjjbfRbbfhoxikaic8Wfaopbbwaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9og8Fpxssssssssssssssssp8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngicitc:q1jjbfpbibaic:q:yjjbfRbbgipsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Ngqcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spklbaiaocwffaqc:q:yjjbfRbbfhoxdkaic8Wfaopbbbpklbaoczfhoxekaic8WfaopbbdaoRbbgicitc:q1jjbfpbibaic:q:yjjbfRbbgipsaoRbegqcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPpklbaiaocdffaqc:q:yjjbfRbbfhokalc;abfhialcjefaX0meaihlamao9Rc;Fb0mbkkdnaiaX9pmbaici4hlinamao9RcK6mwa5aifhqdndndndndndnaOaico4fRbbalcoG4ciGarfPDbedibledibkaqpxbbbbbbbbbbbbbbbbpkbbxlkaqaopbblaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLg8Ecdp:mea8EpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9og8Fpxiiiiiiiiiiiiiiiip8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spkbbaaaoclffahc:q:yjjbfRbbfhoxikaqaopbbwaopbbbg8Eclp:mea8EpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9og8Fpxssssssssssssssssp8Jg8Ep5b9cjF;8;4;W;G;ab9:9cU1:Ngacitc:q1jjbfpbibaac:q:yjjbfRbbgapsa8Ep5e9cjF;8;4;W;G;ab9:9cU1:Nghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPa8Fa8Ep9spkbbaaaocwffahc:q:yjjbfRbbfhoxdkaqaopbbbpkbbaoczfhoxekaqaopbbdaoRbbgacitc:q1jjbfpbibaac:q:yjjbfRbbgapsaoRbeghcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPpkbbaaaocdffahc:q:yjjbfRbbfhokalcdfhlaiczfgiaX6mbkkaohOaoTmoka5aXfh5a3cefg3cl9hmbkdndndndnawTmbasaYcd4fRbbglciGPlbedwbkaXTmdavcjdfaYfhlavaYfpbdbhgcbhoinalavcj;cbfaofpblbg8JaKaofpblbg8KpmbzeHdOiAlCvXoQrLg8LaQaofpblbg8MaLaofpblbg8NpmbzeHdOiAlCvXoQrLgypmbezHdiOAlvCXorQLg8Ecep9Ta8Epxeeeeeeeeeeeeeeeeg8Fp9op9Hp9rg8Eagp9Uggp9Abbbaladfglaga8Ea8Epmlvorlvorlvorlvorp9Uggp9Abbbaladfglaga8Ea8EpmwDqkwDqkwDqkwDqkp9Uggp9Abbbaladfglaga8Ea8EpmxmPsxmPsxmPsxmPsp9Uggp9Abbbaladfglaga8LaypmwDKYqk8AExm35Ps8E8Fg8Ecep9Ta8Ea8Fp9op9Hp9rg8Ep9Uggp9Abbbaladfglaga8Ea8Epmlvorlvorlvorlvorp9Uggp9Abbbaladfglaga8Ea8EpmwDqkwDqkwDqkwDqkp9Uggp9Abbbaladfglaga8Ea8EpmxmPsxmPsxmPsxmPsp9Uggp9Abbbaladfglaga8Ja8KpmwKDYq8AkEx3m5P8Es8Fg8Ja8Ma8NpmwKDYq8AkEx3m5P8Es8Fg8KpmbezHdiOAlvCXorQLg8Ecep9Ta8Ea8Fp9op9Hp9rg8Ep9Uggp9Abbbaladfglaga8Ea8Epmlvorlvorlvorlvorp9Uggp9Abbbaladfglaga8Ea8EpmwDqkwDqkwDqkwDqkp9Uggp9Abbbaladfglaga8Ea8EpmxmPsxmPsxmPsxmPsp9Uggp9Abbbaladfglaga8Ja8KpmwDKYqk8AExm35Ps8E8Fg8Ecep9Ta8Ea8Fp9op9Hp9rg8Ep9Ug8Fp9Abbbaladfgla8Fa8Ea8Epmlvorlvorlvorlvorp9Ug8Fp9Abbbaladfgla8Fa8Ea8EpmwDqkwDqkwDqkwDqkp9Ug8Fp9Abbbaladfgla8Fa8Ea8EpmxmPsxmPsxmPsxmPsp9Uggp9AbbbaladfhlaoczfgoaX6mbxikkaXTmeavcjdfaYfhlavaYfpbdbhgcbhoinalavcj;cbfaofpblbg8JaKaofpblbg8KpmbzeHdOiAlCvXoQrLg8LaQaofpblbg8MaLaofpblbg8NpmbzeHdOiAlCvXoQrLgypmbezHdiOAlvCXorQLg8Ecep:nea8Epxebebebebebebebebg8Fp9op:bep9rg8Eagp:oeggp9Abbbaladfglaga8Ea8Epmlvorlvorlvorlvorp:oeggp9Abbbaladfglaga8Ea8EpmwDqkwDqkwDqkwDqkp:oeggp9Abbbaladfglaga8Ea8EpmxmPsxmPsxmPsxmPsp:oeggp9Abbbaladfglaga8LaypmwDKYqk8AExm35Ps8E8Fg8Ecep:nea8Ea8Fp9op:bep9rg8Ep:oeggp9Abbbaladfglaga8Ea8Epmlvorlvorlvorlvorp:oeggp9Abbbaladfglaga8Ea8EpmwDqkwDqkwDqkwDqkp:oeggp9Abbbaladfglaga8Ea8EpmxmPsxmPsxmPsxmPsp:oeggp9Abbbaladfglaga8Ja8KpmwKDYq8AkEx3m5P8Es8Fg8Ja8Ma8NpmwKDYq8AkEx3m5P8Es8Fg8KpmbezHdiOAlvCXorQLg8Ecep:nea8Ea8Fp9op:bep9rg8Ep:oeggp9Abbbaladfglaga8Ea8Epmlvorlvorlvorlvorp:oeggp9Abbbaladfglaga8Ea8EpmwDqkwDqkwDqkwDqkp:oeggp9Abbbaladfglaga8Ea8EpmxmPsxmPsxmPsxmPsp:oeggp9Abbbaladfglaga8Ja8KpmwDKYqk8AExm35Ps8E8Fg8Ecep:nea8Ea8Fp9op:bep9rg8Ep:oeg8Fp9Abbbaladfgla8Fa8Ea8Epmlvorlvorlvorlvorp:oeg8Fp9Abbbaladfgla8Fa8Ea8EpmwDqkwDqkwDqkwDqkp:oeg8Fp9Abbbaladfgla8Fa8Ea8EpmxmPsxmPsxmPsxmPsp:oeggp9AbbbaladfhlaoczfgoaX6mbxdkkaXTmbcbhocbalcl4gl9Rc8FGhiavcjdfaYfhravaYfpbdbh8Finaravcj;cbfaofpblbggaKaofpblbg8JpmbzeHdOiAlCvXoQrLg8KaQaofpblbg8LaLaofpblbg8MpmbzeHdOiAlCvXoQrLg8NpmbezHdiOAlvCXorQLg8Eaip:Rea8Ealp:Sep9qg8Ea8Fp9rg8Fp9Abbbaradfgra8Fa8Ea8Epmlvorlvorlvorlvorp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmwDqkwDqkwDqkwDqkp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmxmPsxmPsxmPsxmPsp9rg8Fp9Abbbaradfgra8Fa8Ka8NpmwDKYqk8AExm35Ps8E8Fg8Eaip:Rea8Ealp:Sep9qg8Ep9rg8Fp9Abbbaradfgra8Fa8Ea8Epmlvorlvorlvorlvorp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmwDqkwDqkwDqkwDqkp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmxmPsxmPsxmPsxmPsp9rg8Fp9Abbbaradfgra8Faga8JpmwKDYq8AkEx3m5P8Es8Fgga8La8MpmwKDYq8AkEx3m5P8Es8Fg8JpmbezHdiOAlvCXorQLg8Eaip:Rea8Ealp:Sep9qg8Ep9rg8Fp9Abbbaradfgra8Fa8Ea8Epmlvorlvorlvorlvorp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmwDqkwDqkwDqkwDqkp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmxmPsxmPsxmPsxmPsp9rg8Fp9Abbbaradfgra8Faga8JpmwDKYqk8AExm35Ps8E8Fg8Eaip:Rea8Ealp:Sep9qg8Ep9rg8Fp9Abbbaradfgra8Fa8Ea8Epmlvorlvorlvorlvorp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmwDqkwDqkwDqkwDqkp9rg8Fp9Abbbaradfgra8Fa8Ea8EpmxmPsxmPsxmPsxmPsp9rg8Fp9AbbbaradfhraoczfgoaX6mbkkaYclfgYad6mbkaHavcjdfaAad2;8qbbavavcjdfaAcufad2fad;8qbbaAazfhzc9:hoaOhxaOmbxlkkaeTmbaDalfhrcbhocuhlinaralaD9RglfaD6mdaPaeao9RaoaPfae6Eaofgoae6mbkaial9Rhxkcbc99amax9RakSEhoxekc9:hokavcj;kbf8Kjjjjbaokwbz:bjjjbk:TseHu8Jjjjjbc;ae9Rgv8Kjjjjbc9:hodnaeci9UgrcHfal0mbcuhoaiRbbgwc;WeGc;Ge9hmbawcsGgDce0mbavc;abfcFecje;8kbavcUf9cu83ibavc8Wf9cu83ibavcyf9cu83ibavcaf9cu83ibavcKf9cu83ibavczf9cu83ibav9cu83iwav9cu83ibaialfc9WfhqaicefgwarfhldnaeTmbcmcsaDceSEhkcbhxcbhmcbhrcbhicbhoindnalaq9nmbc9:hoxikdndnawRbbgDc;Ve0mbavc;abfaoaDcu7gPcl4fcsGcitfgsydlhzasydbhHdndnaDcsGgsak9pmbavaiaPfcsGcdtfydbaxasEhDaxasTgOfhxxekdndnascsSmbcehOasc987asamffcefhDxekalcefhDal8SbbgscFeGhPdndnascu9mmbaDhlxekalcvfhlaPcFbGhPcrhsdninaD8SbbgOcFbGastaPVhPaOcu9kmeaDcefhDascrfgsc8J9hmbxdkkaDcefhlkcehOaPce4cbaPceG9R7amfhDkaDhmkavc;abfaocitfgsaDBdbasazBdlavaicdtfaDBdbavc;abfaocefcsGcitfgsaHBdbasaDBdlaocdfhoaOaifhidnadcd9hmbabarcetfgsaH87ebasclfaD87ebascdfaz87ebxdkabarcdtfgsaHBdbascwfaDBdbasclfazBdbxekdnaDcpe0mbaxcefgOavaiaqaDcsGfRbbgscl49RcsGcdtfydbascz6gPEhDavaias9RcsGcdtfydbaOaPfgzascsGgOEhsaOThOdndnadcd9hmbabarcetfgHax87ebaHclfas87ebaHcdfaD87ebxekabarcdtfgHaxBdbaHcwfasBdbaHclfaDBdbkavaicdtfaxBdbavc;abfaocitfgHaDBdbaHaxBdlavaicefgicsGcdtfaDBdbavc;abfaocefcsGcitfgHasBdbaHaDBdlavaiaPfgicsGcdtfasBdbavc;abfaocdfcsGcitfgDaxBdbaDasBdlaocifhoaiaOfhiazaOfhxxekaxcbalRbbgHEgAaDc;:eSgDfhzaHcsGhCaHcl4hXdndnaHcs0mbazcefhOxekazhOavaiaX9RcsGcdtfydbhzkdndnaCmbaOcefhxxekaOhxavaiaH9RcsGcdtfydbhOkdndnaDTmbalcefhDxekalcdfhDal8SbegPcFeGhsdnaPcu9kmbalcofhAascFbGhscrhldninaD8SbbgPcFbGaltasVhsaPcu9kmeaDcefhDalcrfglc8J9hmbkaAhDxekaDcefhDkasce4cbasceG9R7amfgmhAkdndnaXcsSmbaDhsxekaDcefhsaD8SbbglcFeGhPdnalcu9kmbaDcvfhzaPcFbGhPcrhldninas8SbbgDcFbGaltaPVhPaDcu9kmeascefhsalcrfglc8J9hmbkazhsxekascefhskaPce4cbaPceG9R7amfgmhzkdndnaCcsSmbashlxekascefhlas8SbbgDcFeGhPdnaDcu9kmbascvfhOaPcFbGhPcrhDdninal8SbbgscFbGaDtaPVhPascu9kmealcefhlaDcrfgDc8J9hmbkaOhlxekalcefhlkaPce4cbaPceG9R7amfgmhOkdndnadcd9hmbabarcetfgDaA87ebaDclfaO87ebaDcdfaz87ebxekabarcdtfgDaABdbaDcwfaOBdbaDclfazBdbkavc;abfaocitfgDazBdbaDaABdlavaicdtfaABdbavc;abfaocefcsGcitfgDaOBdbaDazBdlavaicefgicsGcdtfazBdbavc;abfaocdfcsGcitfgDaABdbaDaOBdlavaiaHcz6aXcsSVfgicsGcdtfaOBdbaiaCTaCcsSVfhiaocifhokawcefhwaocsGhoaicsGhiarcifgrae6mbkkcbc99alaqSEhokavc;aef8Kjjjjbaok:clevu8Jjjjjbcz9Rhvdnaecvfal9nmbc9:skdnaiRbbc;:eGc;qeSmbcuskav9cb83iwaicefhoaialfc98fhrdnaeTmbdnadcdSmbcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcdtfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgiBdbalaiBdbawcefgwae9hmbxdkkcbhwindnaoar6mbc9:skaocefhlao8SbbgicFeGhddndnaicu9mmbalhoxekaocvfhoadcFbGhdcrhidninal8SbbgDcFbGaitadVhdaDcu9kmealcefhlaicrfgic8J9hmbxdkkalcefhokabawcetfadc8Etc8F91adcd47avcwfadceGcdtVglydbfgi87ebalaiBdbawcefgwae9hmbkkcbc99aoarSEk:2Pliur97eue978Jjjjjbc8W9Rhiaec98Ghldndnadcl9hmbdnalTmbcbhvabhdinadadpbbbgocKp:RecKp:Sep;6egraocwp:RecKp:Sep;6earp;Geaoczp:RecKp:Sep;6egwp;Gep;Kep;LegDpxbbbbbbbbbbbbbbbbp:2egqarpxbbbjbbbjbbbjbbbjgkp9op9rp;Kegrpxbb;:9cbb;:9cbb;:9cbb;:9cararp;MeaDaDp;Meawaqawakp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFbbbFbbbFbbbFbbbp9oaopxbbbFbbbFbbbFbbbFp9op9qarawp;Meaqp;Kecwp:RepxbFbbbFbbbFbbbFbbp9op9qaDawp;Meaqp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qpkbbadczfhdavclfgval6mbkkalaeSmeaipxbbbbbbbbbbbbbbbbgqpklbaiabalcdtfgdaeciGglcdtgv;8qbbdnalTmbaiaipblbgocKp:RecKp:Sep;6egraocwp:RecKp:Sep;6earp;Geaoczp:RecKp:Sep;6egwp;Gep;Kep;LegDaqp:2egqarpxbbbjbbbjbbbjbbbjgkp9op9rp;Kegrpxbb;:9cbb;:9cbb;:9cbb;:9cararp;MeaDaDp;Meawaqawakp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFbbbFbbbFbbbFbbbp9oaopxbbbFbbbFbbbFbbbFp9op9qarawp;Meaqp;Kecwp:RepxbFbbbFbbbFbbbFbbp9op9qaDawp;Meaqp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qpklbkadaiav;8qbbskaipxFubbFubbFubbFubbgxpklbdnalTmbcbhvabhdinadczfgmampbbbgopxbbbbbbFFbbbbbbFFgkp9oadpbbbgDaopmbediwDqkzHOAKY8AEgwczp:Reczp:Sep;6egraipblbaDaopmlvorxmPsCXQL358E8Fp9op;6eawczp:Sep;6egwp;Gearp;Gep;Kep;Legopxbbbbbbbbbbbbbbbbp:2egqarpxbbbjbbbjbbbjbbbjgPp9op9rp;Kegrpxb;:FSb;:FSb;:FSb;:FSararp;Meaoaop;MeawaqawaPp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFFbbFFbbFFbbFFbbp9oaoawp;Meaqp;Keczp:Rep9qgoarawp;Meaqp;KepxFFbbFFbbFFbbFFbbp9ogrpmwDKYqk8AExm35Ps8E8Fp9qpkbbadaDakp9oaoarpmbezHdiOAlvCXorQLp9qpkbbadcafhdavclfgval6mbkkalaeSmbaiczfpxbbbbbbbbbbbbbbbbgopklbaiaopklbaiabalcitfgdaeciGglcitgv;8qbbaiaxpkladnalTmbaiaipblzgopxbbbbbbFFbbbbbbFFgkp9oaipblbgDaopmbediwDqkzHOAKY8AEgwczp:Reczp:Sep;6egraipblaaDaopmlvorxmPsCXQL358E8Fp9op;6eawczp:Sep;6egwp;Gearp;Gep;Kep;Legopxbbbbbbbbbbbbbbbbp:2egqarpxbbbjbbbjbbbjbbbjgPp9op9rp;Kegrpxb;:FSb;:FSb;:FSb;:FSararp;Meaoaop;MeawaqawaPp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFFbbFFbbFFbbFFbbp9oaoawp;Meaqp;Keczp:Rep9qgoarawp;Meaqp;KepxFFbbFFbbFFbbFFbbp9ogrpmwDKYqk8AExm35Ps8E8Fp9qpklzaiaDakp9oaoarpmbezHdiOAlvCXorQLp9qpklbkadaiav;8qbbkk:Iwllue97euo978Jjjjjbca9Rhidnaec98GglTmbcbhvabhoinaocKfpx:ji:1S:ji:1S:ji:1S:ji:1SaopbbbgraoczfgwpbbbgDpmlvorxmPsCXQL358E8Fgqczp:Segkpxibbbibbbibbbibbbp9qgxp;6ep;Negmaxaxp:1ep;7egxaxp;KearaDpmbediwDqkzHOAKY8AEgxczp:Reczp:Sep;6egrarp;Meaxczp:Sep;6egDaDp;Meaqczp:Reczp:Sep;6egqaqp;Mep;Kep;Kep;Lepxbbbbbbbbbbbbbbbbp:4ep;Jep;Mepxbbn0bbn0bbn0bbn0gxp;KepxFFbbFFbbFFbbFFbbgPp9oamaDp;Meaxp;Keczp:Rep9qgDamarp;Meaxp;KeaPp9oamaqp;Meaxp;Keczp:Rep9qgxpmwDKYqk8AExm35Ps8E8Fgrp5eakclp:RegmpEi:T:j83ibawarp5bampEd:T:j83ibaocwfaDaxpmbezHdiOAlvCXorQLgxp5eampEe:T:j83ibaoaxp5bampEb:T:j83ibaocafhoavclfgval6mbkkdnalaeSmbaiczfpxbbbbbbbbbbbbbbbbgmpklbaiampklbaiabalcitfgoaeciGgvcitgw;8qbbdnavTmbaipx:ji:1S:ji:1S:ji:1S:ji:1SaipblbgraipblzgDpmlvorxmPsCXQL358E8Fgqczp:Segkpxibbbibbbibbbibbbp9qgxp;6ep;Negmaxaxp:1ep;7egxaxp;KearaDpmbediwDqkzHOAKY8AEgxczp:Reczp:Sep;6egrarp;Meaxczp:Sep;6egDaDp;Meaqczp:Reczp:Sep;6egqaqp;Mep;Kep;Kep;Lepxbbbbbbbbbbbbbbbbp:4ep;Jep;Mepxbbn0bbn0bbn0bbn0gxp;KepxFFbbFFbbFFbbFFbbgPp9oamaDp;Meaxp;Keczp:Rep9qgDamarp;Meaxp;KeaPp9oamaqp;Meaxp;Keczp:Rep9qgxpmwDKYqk8AExm35Ps8E8Fgrp5eakclp:RegmpEi:T:j83iKaiarp5bampEd:T:j83izaiaDaxpmbezHdiOAlvCXorQLgxp5eampEe:T:j83iwaiaxp5bampEb:T:j83ibkaoaiaw;8qbbkk;uddiue978Jjjjjbc;ab9Rhidnadcd4ae2glc98GgvTmbcbheabhdinadadpbbbgocwp:Recwp:Sep;6eaocep:SepxbbjFbbjFbbjFbbjFp9opxbbjZbbjZbbjZbbjZp:Uep;Mepkbbadczfhdaeclfgeav6mbkkdnavalSmbaic8WfpxbbbbbbbbbbbbbbbbgopklbaicafaopklbaiczfaopklbaiaopklbaiabavcdtfgdalciGgecdtgv;8qbbdnaeTmbaiaipblbgocwp:Recwp:Sep;6eaocep:SepxbbjFbbjFbbjFbbjFp9opxbbjZbbjZbbjZbbjZp:Uep;Mepklbkadaiav;8qbbkk:CPvdue97euw97eu8Jjjjjbc8W9Rhiaec98Ghldndnadcl9hmbaipxbbbbbbbbbbbbbbbbgvpklbdnalTmbcbhoabhdinadpbbbhradpxbbuJbbuJbbuJbbuJaipblbarcKp:Tep9qgwcep:Seawp9qgDcdp:SeaDp9qgDclp:SeaDp9qgqp;6ep;NegDarcwp:RecKp:SegkarpxFbbbFbbbFbbbFbbbgxp9ogmp:Uep;6ep;Mepxbbn0bbn0bbn0bbn0gPp;Kecwp:RepxbFbbbFbbbFbbbFbbp9oaDamakp:Xearczp:RecKp:Segrp:Uep;6ep;MeaPp;Keaxp9op9qaDamakarp:Uep:Xep;6ep;MeaPp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qaDaqawcep:Rep9oawpxebbbebbbebbbebbbp9op9qp;6ep;MeaPp;KecKp:Rep9qpkbbadczfhdaoclfgoal6mbkkalaeSmeaiavpklaaicafabalcdtfgdaeciGglcdtgo;8qbbaiavpklbdnalTmbaipblahraipxbbuJbbuJbbuJbbuJaipblbarcKp:Tep9qgwcep:Seawp9qgDcdp:SeaDp9qgDclp:SeaDp9qgqp;6ep;NegDarcwp:RecKp:SegkarpxFbbbFbbbFbbbFbbbgxp9ogmp:Uep;6ep;Mepxbbn0bbn0bbn0bbn0gPp;Kecwp:RepxbFbbbFbbbFbbbFbbp9oaDamakp:Xearczp:RecKp:Segrp:Uep;6ep;MeaPp;Keaxp9op9qaDamakarp:Uep:Xep;6ep;MeaPp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qaDaqawcep:Rep9oawpxebbbebbbebbbebbbp9op9qp;6ep;MeaPp;KecKp:Rep9qpklakadaicafao;8qbbskaipxbbbbbbbbbbbbbbbbgvpklbdnalTmbcbhoabhdinadczfgspxbFu9hbFu9hbFu9hbFu9hadpbbbgDaspbbbgPpmlvorxmPsCXQL358E8Fgmczp:Teaipblbp9qgrcep:Searp9qgwcdp:Seawp9qgwclp:Seawp9qgwcwp:Seawp9qgqp;6ep;NegwaDaPpmbediwDqkzHOAKY8AEgDpxFFbbFFbbFFbbFFbbgPp9ogkaDczp:Segxp:Ueamczp:Reczp:Segmp:Xep;6ep;Mepxbbn0bbn0bbn0bbn0gDp;KeaPp9oawakaxamp:Uep:Xep;6ep;MeaDp;Keczp:Rep9qgxawaqarcep:Rep9oarpxebbbebbbebbbebbbp9op9qp;6ep;MeaDp;Keczp:Reawamakp:Uep;6ep;MeaDp;KeaPp9op9qgrpmwDKYqk8AExm35Ps8E8FpkbbadaxarpmbezHdiOAlvCXorQLpkbbadcafhdaoclfgoal6mbkkalaeSmbaiczfpxbbbbbbbbbbbbbbbbgrpklbaiarpklbaiabalcitfgdaeciGglcitgo;8qbbaiavpkladnalTmbaipxbFu9hbFu9hbFu9hbFu9haipblbgDaipblzgPpmlvorxmPsCXQL358E8Fgmczp:Teaipblap9qgrcep:Searp9qgwcdp:Seawp9qgwclp:Seawp9qgwcwp:Seawp9qgqp;6ep;NegwaDaPpmbediwDqkzHOAKY8AEgDpxFFbbFFbbFFbbFFbbgPp9ogkaDczp:Segxp:Ueamczp:Reczp:Segmp:Xep;6ep;Mepxbbn0bbn0bbn0bbn0gDp;KeaPp9oawakaxamp:Uep:Xep;6ep;MeaDp;Keczp:Rep9qgxawaqarcep:Rep9oarpxebbbebbbebbbebbbp9op9qp;6ep;MeaDp;Keczp:Reawamakp:Uep;6ep;MeaDp;KeaPp9op9qgrpmwDKYqk8AExm35Ps8E8FpklzaiaxarpmbezHdiOAlvCXorQLpklbkadaiao;8qbbkk9teiucbcbydj1jjbgeabcifc98GfgbBdj1jjbdndnabZbcztgd9nmbcuhiabad9RcFFifcz4nbcuSmekaehikaikkkebcjwklz:Dbb", e = new Uint8Array([
     0,
     97,
     115,
@@ -1763,7 +1763,7 @@ var dn = (function() {
     15,
     26,
     11
-  ]), t = new Uint8Array([
+  ]), n = new Uint8Array([
     32,
     0,
     65,
@@ -1829,70 +1829,70 @@ var dn = (function() {
     return {
       supported: !1
     };
-  var n = WebAssembly.validate(e) ? c(a) : c(l), s, r = WebAssembly.instantiate(n, {}).then(function(h) {
+  var t = WebAssembly.validate(e) ? i(a) : i(p), s, r = WebAssembly.instantiate(t, {}).then(function(h) {
     s = h.instance, s.exports.__wasm_call_ctors();
   });
-  function c(h) {
-    for (var g = new Uint8Array(h.length), m = 0; m < h.length; ++m) {
-      var u = h.charCodeAt(m);
-      g[m] = u > 96 ? u - 97 : u > 64 ? u - 39 : u + 4;
+  function i(h) {
+    for (var g = new Uint8Array(h.length), u = 0; u < h.length; ++u) {
+      var m = h.charCodeAt(u);
+      g[u] = m > 96 ? m - 97 : m > 64 ? m - 39 : m + 4;
     }
-    for (var E = 0, m = 0; m < h.length; ++m)
-      g[E++] = g[m] < 60 ? t[g[m]] : (g[m] - 60) * 64 + g[++m];
+    for (var E = 0, u = 0; u < h.length; ++u)
+      g[E++] = g[u] < 60 ? n[g[u]] : (g[u] - 60) * 64 + g[++u];
     return g.buffer.slice(0, E);
   }
-  function i(h, g, m, u, E, R, F) {
-    var v = h.exports.sbrk, q = u + 3 & -4, D = v(q * E), M = v(R.length), J = new Uint8Array(h.exports.memory.buffer);
-    J.set(R, M);
-    var I = g(D, u, E, M, R.length);
-    if (I == 0 && F && F(D, q, E), m.set(J.subarray(D, D + u * E)), v(D - v(0)), I != 0)
-      throw new Error("Malformed buffer data: " + I);
+  function o(h, g, u, m, E, F, A) {
+    var S = h.exports.sbrk, L = m + 3 & -4, D = S(L * E), M = S(F.length), I = new Uint8Array(h.exports.memory.buffer);
+    I.set(F, M);
+    var z = g(D, m, E, M, F.length);
+    if (z == 0 && A && A(D, L, E), u.set(I.subarray(D, D + m * E)), S(D - S(0)), z != 0)
+      throw new Error("Malformed buffer data: " + z);
   }
-  var b = {
+  var c = {
     NONE: "",
     OCTAHEDRAL: "meshopt_decodeFilterOct",
     QUATERNION: "meshopt_decodeFilterQuat",
     EXPONENTIAL: "meshopt_decodeFilterExp",
     COLOR: "meshopt_decodeFilterColor"
-  }, p = {
+  }, l = {
     ATTRIBUTES: "meshopt_decodeVertexBuffer",
     TRIANGLES: "meshopt_decodeIndexBuffer",
     INDICES: "meshopt_decodeIndexSequence"
-  }, o = [], d = 0;
+  }, b = [], d = 0;
   function f(h) {
     var g = {
       object: new Worker(h),
       pending: 0,
       requests: {}
     };
-    return g.object.onmessage = function(m) {
-      var u = m.data;
-      g.pending -= u.count, g.requests[u.id][u.action](u.value), delete g.requests[u.id];
+    return g.object.onmessage = function(u) {
+      var m = u.data;
+      g.pending -= m.count, g.requests[m.id][m.action](m.value), delete g.requests[m.id];
     }, g;
   }
-  function k(h) {
-    for (var g = "self.ready = WebAssembly.instantiate(new Uint8Array([" + new Uint8Array(n) + "]), {}).then(function(result) { result.instance.exports.__wasm_call_ctors(); return result.instance; });self.onmessage = " + x.name + ";" + i.toString() + x.toString(), m = new Blob([g], { type: "text/javascript" }), u = URL.createObjectURL(m), E = o.length; E < h; ++E)
-      o[E] = f(u);
-    for (var E = h; E < o.length; ++E)
-      o[E].object.postMessage({});
-    o.length = h, URL.revokeObjectURL(u);
+  function x(h) {
+    for (var g = "self.ready = WebAssembly.instantiate(new Uint8Array([" + new Uint8Array(t) + "]), {}).then(function(result) { result.instance.exports.__wasm_call_ctors(); return result.instance; });self.onmessage = " + k.name + ";" + o.toString() + k.toString(), u = new Blob([g], { type: "text/javascript" }), m = URL.createObjectURL(u), E = b.length; E < h; ++E)
+      b[E] = f(m);
+    for (var E = h; E < b.length; ++E)
+      b[E].object.postMessage({});
+    b.length = h, URL.revokeObjectURL(m);
   }
-  function w(h, g, m, u, E) {
-    for (var R = o[0], F = 1; F < o.length; ++F)
-      o[F].pending < R.pending && (R = o[F]);
-    return new Promise(function(v, q) {
-      var D = new Uint8Array(m), M = ++d;
-      R.pending += h, R.requests[M] = { resolve: v, reject: q }, R.object.postMessage({ id: M, count: h, size: g, source: D, mode: u, filter: E }, [D.buffer]);
+  function R(h, g, u, m, E) {
+    for (var F = b[0], A = 1; A < b.length; ++A)
+      b[A].pending < F.pending && (F = b[A]);
+    return new Promise(function(S, L) {
+      var D = new Uint8Array(u), M = ++d;
+      F.pending += h, F.requests[M] = { resolve: S, reject: L }, F.object.postMessage({ id: M, count: h, size: g, source: D, mode: m, filter: E }, [D.buffer]);
     });
   }
-  function x(h) {
+  function k(h) {
     var g = h.data;
     if (!g.id)
       return self.close();
-    self.ready.then(function(m) {
+    self.ready.then(function(u) {
       try {
-        var u = new Uint8Array(g.count * g.size);
-        i(m, m.exports[g.mode], u, g.count, g.size, g.source, m.exports[g.filter]), self.postMessage({ id: g.id, count: g.count, action: "resolve", value: u }, [u.buffer]);
+        var m = new Uint8Array(g.count * g.size);
+        o(u, u.exports[g.mode], m, g.count, g.size, g.source, u.exports[g.filter]), self.postMessage({ id: g.id, count: g.count, action: "resolve", value: m }, [m.buffer]);
       } catch (E) {
         self.postMessage({ id: g.id, count: g.count, action: "reject", value: E });
       }
@@ -1902,123 +1902,195 @@ var dn = (function() {
     ready: r,
     supported: !0,
     useWorkers: function(h) {
-      k(h);
+      x(h);
     },
-    decodeVertexBuffer: function(h, g, m, u, E) {
-      i(s, s.exports.meshopt_decodeVertexBuffer, h, g, m, u, s.exports[b[E]]);
+    decodeVertexBuffer: function(h, g, u, m, E) {
+      o(s, s.exports.meshopt_decodeVertexBuffer, h, g, u, m, s.exports[c[E]]);
     },
-    decodeIndexBuffer: function(h, g, m, u) {
-      i(s, s.exports.meshopt_decodeIndexBuffer, h, g, m, u);
+    decodeIndexBuffer: function(h, g, u, m) {
+      o(s, s.exports.meshopt_decodeIndexBuffer, h, g, u, m);
     },
-    decodeIndexSequence: function(h, g, m, u) {
-      i(s, s.exports.meshopt_decodeIndexSequence, h, g, m, u);
+    decodeIndexSequence: function(h, g, u, m) {
+      o(s, s.exports.meshopt_decodeIndexSequence, h, g, u, m);
     },
-    decodeGltfBuffer: function(h, g, m, u, E, R) {
-      i(s, s.exports[p[E]], h, g, m, u, s.exports[b[R]]);
+    decodeGltfBuffer: function(h, g, u, m, E, F) {
+      o(s, s.exports[l[E]], h, g, u, m, s.exports[c[F]]);
     },
-    decodeGltfBufferAsync: function(h, g, m, u, E) {
-      return o.length > 0 ? w(h, g, m, p[u], b[E]) : r.then(function() {
-        var R = new Uint8Array(h * g);
-        return i(s, s.exports[p[u]], R, h, g, m, s.exports[b[E]]), R;
+    decodeGltfBufferAsync: function(h, g, u, m, E) {
+      return b.length > 0 ? R(h, g, u, l[m], c[E]) : r.then(function() {
+        var F = new Uint8Array(h * g);
+        return o(s, s.exports[l[m]], F, h, g, u, s.exports[c[E]]), F;
       });
     }
   };
 })();
-const fn = [
+class At extends ea {
+  constructor() {
+    super(), this.name = "RoomEnvironment", this.position.y = -3.5;
+    const a = new ya();
+    a.deleteAttribute("uv");
+    const e = new oe({ side: Oa }), n = new oe(), t = new Re(16777215, 900, 28, 2);
+    t.position.set(0.418, 16.199, 0.3), this.add(t);
+    const s = new H(a, e);
+    s.position.set(-0.757, 13.219, 0.717), s.scale.set(31.713, 28.305, 28.591), this.add(s);
+    const r = new Ve(a, n, 6), i = new je();
+    i.position.set(-10.906, 2.009, 1.846), i.rotation.set(0, -0.195, 0), i.scale.set(2.328, 7.905, 4.651), i.updateMatrix(), r.setMatrixAt(0, i.matrix), i.position.set(-5.607, -0.754, -0.758), i.rotation.set(0, 0.994, 0), i.scale.set(1.97, 1.534, 3.955), i.updateMatrix(), r.setMatrixAt(1, i.matrix), i.position.set(6.167, 0.857, 7.803), i.rotation.set(0, 0.561, 0), i.scale.set(3.927, 6.285, 3.687), i.updateMatrix(), r.setMatrixAt(2, i.matrix), i.position.set(-2.017, 0.018, 6.124), i.rotation.set(0, 0.333, 0), i.scale.set(2.002, 4.566, 2.064), i.updateMatrix(), r.setMatrixAt(3, i.matrix), i.position.set(2.291, -0.756, -2.621), i.rotation.set(0, -0.286, 0), i.scale.set(1.546, 1.552, 1.496), i.updateMatrix(), r.setMatrixAt(4, i.matrix), i.position.set(-2.193, -0.369, -5.547), i.rotation.set(0, 0.516, 0), i.scale.set(3.875, 3.487, 2.986), i.updateMatrix(), r.setMatrixAt(5, i.matrix), this.add(r);
+    const o = new H(a, Y(50));
+    o.position.set(-16.116, 14.37, 8.208), o.scale.set(0.1, 2.428, 2.739), this.add(o);
+    const c = new H(a, Y(50));
+    c.position.set(-16.109, 18.021, -8.207), c.scale.set(0.1, 2.425, 2.751), this.add(c);
+    const l = new H(a, Y(17));
+    l.position.set(14.904, 12.198, -1.832), l.scale.set(0.15, 4.265, 6.331), this.add(l);
+    const b = new H(a, Y(43));
+    b.position.set(-0.462, 8.89, 14.52), b.scale.set(4.38, 5.441, 0.088), this.add(b);
+    const d = new H(a, Y(20));
+    d.position.set(3.235, 11.486, -12.541), d.scale.set(2.5, 2, 0.1), this.add(d);
+    const f = new H(a, Y(100));
+    f.position.set(0, 20, 0), f.scale.set(1, 0.1, 1), this.add(f);
+  }
+  /**
+   * Frees internal resources. This method should be called
+   * when the environment is no longer required.
+   */
+  dispose() {
+    const a = /* @__PURE__ */ new Set();
+    this.traverse((e) => {
+      e.isMesh && (a.add(e.geometry), a.add(e.material));
+    });
+    for (const e of a)
+      e.dispose();
+  }
+}
+function Y(p) {
+  return new Ga({
+    color: 0,
+    emissive: 16777215,
+    emissiveIntensity: p
+  });
+}
+const vt = [
   { id: "living", name: "Living room", anchor: [-4.5, 0.4, 2.4], intro: "Soft forms, quiet light.", products: ["cloud-sofa", "dome-lamp", "travertine-side-table"], spots: [["cloud-sofa", 36, 57], ["dome-lamp", 17, 49], ["travertine-side-table", 20, 72]] },
-  { id: "dining", name: "Dining room", anchor: [-0.1, 0.4, 0.4], intro: "A place to gather.", products: ["arc-dining-table", "halo-pendant", "forma-dining-chair"], spots: [["arc-dining-table", 49, 64], ["halo-pendant", 53, 21], ["forma-dining-chair", 20, 77]] },
+  { id: "dining", name: "Dining room", anchor: [-0.1, 0.4, 0.4], intro: "A place to gather.", products: ["arc-dining-table", "halo-pendant", "cove-dining-chair"], spots: [["arc-dining-table", 49, 64], ["halo-pendant", 53, 21], ["cove-dining-chair", 20, 77]] },
   { id: "bedroom", name: "Bedroom", anchor: [3.8, 0.4, -2.6], intro: "An evening ritual.", products: ["linen-bed", "dome-lamp", "travertine-side-table"], spots: [["linen-bed", 48, 62], ["dome-lamp", 73, 56], ["travertine-side-table", 67, 71]] },
   { id: "terrace", name: "Terrace", anchor: [6, 0.3, 2.5], intro: "Life in the open air.", products: ["olive-lounge-chair"], spots: [["olive-lounge-chair", 70, 72]] }
-], Ae = new Map(fn.map(({ id: l, anchor: a }) => [l, new O(...a)])), hn = [[-4.7, 2, 2.4], [-0.15, 2.1, 0.25], [4.9, 1.6, -2.7], [6.2, 1.4, 2.8]];
-async function un(l, a, e, t) {
-  const s = matchMedia("(max-width: 760px), (pointer: coarse)").matches || (navigator.hardwareConcurrency ?? 8) < 6 || (navigator.deviceMemory ?? 8) < 4, r = Math.min(devicePixelRatio, s ? 1.15 : 1.6), c = new Ra({ alpha: !0, antialias: !s, powerPreference: s ? "low-power" : "high-performance" });
-  c.setClearColor(0, 0), c.setPixelRatio(r), c.toneMapping = Ta, c.toneMappingExposure = 1.03, c.shadowMap.enabled = !0, c.shadowMap.type = Fa, c.shadowMap.autoUpdate = !1, c.shadowMap.needsUpdate = !0, c.domElement.setAttribute("aria-hidden", "true");
-  let i;
+], He = new Map(vt.map(({ id: p, anchor: a }) => [p, new O(...a)])), Dt = [[-4.7, 2, 2.4], [-0.15, 2.1, 0.25], [4.9, 1.6, -2.7], [6.2, 1.4, 2.8]];
+async function Lt(p, a, e, n) {
+  const s = matchMedia("(max-width: 760px), (pointer: coarse)").matches || (navigator.hardwareConcurrency ?? 8) < 6 || (navigator.deviceMemory ?? 8) < 4, r = s ? 14e5 : 3e6, i = new _a({ alpha: !0, antialias: !0, powerPreference: "high-performance" });
+  i.setClearColor(0, 0), i.toneMapping = Na, i.toneMappingExposure = 1.02, i.shadowMap.enabled = !0, i.shadowMap.type = za, i.shadowMap.autoUpdate = !1, i.shadowMap.needsUpdate = !0, i.domElement.setAttribute("aria-hidden", "true");
+  let o;
   try {
-    i = (await new qa().setMeshoptDecoder(dn).loadAsync(a)).scene;
-  } catch (T) {
-    throw c.dispose(), c.forceContextLoss(), T;
+    o = (await new Ba().setMeshoptDecoder(Ft).loadAsync(a)).scene;
+  } catch (j) {
+    throw i.dispose(), i.forceContextLoss(), j;
   }
-  l.append(c.domElement);
-  const b = new Aa(), p = new Ge(-10, 10, 6, -6, 0.1, 90), o = new va(26, 0.97, -0.43), d = new O(0, 0.48, 0), f = d.clone(), k = new O(), w = new qe(16768949, 2.05);
-  w.position.set(-5, 12, 7), w.castShadow = !0, w.shadow.mapSize.setScalar(s ? 768 : 1536), w.shadow.camera.left = -11, w.shadow.camera.right = 11, w.shadow.camera.top = 9, w.shadow.camera.bottom = -9, w.shadow.normalBias = 0.035, w.shadow.bias = -2e-4, i.traverse((T) => {
-    T.isMesh && (T.castShadow = !0, T.receiveShadow = !0);
-  }), b.add(i, w, new Da(16777215, 0.2), new Sa(13162480, 6441261, 0.92));
-  for (const T of hn) {
-    const S = new Le(16758380, 18, 5.6);
-    S.position.set(...T), b.add(S);
+  p.append(i.domElement);
+  const c = new ea(), l = new At(), b = new Ca(i), d = b.fromScene(l, 0.022, 0.1, 60, { size: s ? 32 : 64 });
+  c.environment = d.texture, c.environmentIntensity = 0.34, l.dispose(), b.dispose();
+  const f = new Ze(-10, 10, 6, -6, 0.1, 90), x = new Ha(26, 1.01, -0.47), R = x.clone(), k = new O(0, 0.48, 0), h = k.clone(), g = new O(), u = new Je(16768956, 1.65);
+  u.position.set(-5, 8, 10), u.castShadow = !0, u.shadow.mapSize.setScalar(s ? 768 : 1536), u.shadow.camera.left = -11, u.shadow.camera.right = 11, u.shadow.camera.top = 9, u.shadow.camera.bottom = -9, u.shadow.normalBias = 0.035, u.shadow.bias = -2e-4;
+  let m = !1;
+  o.traverse((j) => {
+    if (!j.isMesh) return;
+    const T = j.material, K = T.name.endsWith("[Baked]") && T.emissiveMap;
+    j.castShadow = !T.transparent, j.receiveShadow = !K, K ? (m = !0, T.emissiveIntensity = 1.11, T.onBeforeCompile = (U) => {
+      U.fragmentShader = U.fragmentShader.replace("#include <emissivemap_fragment>", `
+            #include <emissivemap_fragment>
+            totalEmissiveRadiance *= diffuseColor.rgb;
+          `).replace("#include <lights_fragment_end>", `
+            #include <lights_fragment_end>
+            reflectedLight.directDiffuse *= 0.10;
+            reflectedLight.indirectDiffuse *= 0.16;
+          `);
+    }, T.customProgramCacheKey = () => "maison-diffuse-lightmap") : T.name.startsWith("Olive leaf") && (T.side = Qe);
+  }), i.shadowMap.enabled = !m, c.add(o, u, new Ia(11453928, 4797732, 1.05));
+  for (const j of Dt) {
+    const T = new Re(16758380, 9.5, 4.1);
+    T.position.set(...j), c.add(T);
   }
-  let x = 0, h = 0, g, m = 1, u = 1, E = 1, R = 0, F = 0, v = !1;
-  function q() {
-    if (x = 0, v || !l.clientWidth || !l.clientHeight) return;
-    p.position.setFromSpherical(o).add(f), p.lookAt(f), p.zoom = E, p.updateProjectionMatrix();
-    const T = performance.now();
-    c.render(b, p), ++F > 5 && performance.now() - T > 22 ? R++ : R = Math.max(0, R - 1), R >= 5 && c.getPixelRatio() > 0.85 && (c.setPixelRatio(0.85), c.setSize(m, u, !1), R = 0), e(Array.from(Ae, ([S, z]) => (k.copy(z).project(p), { id: S, x: (k.x + 1) * 50, y: (1 - k.y) * 50 })));
+  let E = 0, F = 0, A, S = 1, L = 1, D = 1, M = 0, I = 0, z = 1, ce, be = !1, W = !1;
+  function Te(j) {
+    Math.abs(i.getPixelRatio() - j) < 0.06 || (i.setPixelRatio(j), i.setSize(S, L, !1));
   }
-  function D() {
-    !x && !v && (x = requestAnimationFrame(q));
+  function le() {
+    be = !0, clearTimeout(ce), ce = setTimeout(() => {
+      be = !1, I = M = 0, Te(z), V();
+    }, 150);
   }
-  function M() {
-    if (!l.clientWidth || !l.clientHeight || v) return;
-    m = l.clientWidth, u = l.clientHeight;
-    const T = m / u, S = Math.max(9.3, T * 5.2);
-    p.left = -S, p.right = S, p.top = S / T, p.bottom = -p.top, c.setSize(m, u, !1), D();
+  function Fe(j) {
+    if (E = 0, !(W || !p.clientWidth || !p.clientHeight)) {
+      if (f.position.setFromSpherical(R).add(h), f.lookAt(h), f.zoom = D, f.updateProjectionMatrix(), i.render(c, f), be && I) {
+        const T = j - I;
+        M = T > 29 && T < 90 ? M + 1 : Math.max(0, M - 1), M >= 4 && (Te(Math.max(0.85, z * 0.74)), M = 0);
+      }
+      I = j, e(Array.from(He, ([T, K]) => (g.copy(K).project(f), { id: T, x: (g.x + 1) * 50, y: (1 - g.y) * 50 })));
+    }
   }
-  function J(T) {
-    T.preventDefault(), t();
+  function V() {
+    !E && !W && (E = requestAnimationFrame(Fe));
   }
-  const I = new ResizeObserver(M);
-  I.observe(l), c.domElement.addEventListener("webglcontextlost", J), M();
-  function Q() {
-    cancelAnimationFrame(h), g == null || g(), g = void 0;
+  function Ae() {
+    if (!p.clientWidth || !p.clientHeight || W) return;
+    S = p.clientWidth, L = p.clientHeight;
+    const j = S / L;
+    z = Math.min(devicePixelRatio, 2.35, Math.sqrt(r / (S * L))), i.setPixelRatio(z);
+    const T = Math.max(9.62, j * 5.85);
+    f.left = -T, f.right = T, f.top = T / j, f.bottom = -f.top, i.setSize(S, L, !1), V();
+  }
+  function ve(j) {
+    j.preventDefault(), n();
+  }
+  const De = new ResizeObserver(Ae);
+  De.observe(p), i.domElement.addEventListener("webglcontextlost", ve), Ae();
+  function te() {
+    cancelAnimationFrame(F), A == null || A(), A = void 0;
   }
   return {
-    redraw: D,
-    rotate(T, S) {
-      o.theta -= T * 6e-3, o.phi = ae.clamp(o.phi - S * 5e-3, 0.43, 1.26), D();
+    redraw: V,
+    rotate(j, T) {
+      le(), R.theta -= j * 6e-3, R.phi = ie.clamp(R.phi - T * 5e-3, 0.43, 1.26), V();
     },
-    zoom(T) {
-      E = ae.clamp(E * Math.exp(-T * 11e-4), 0.76, 1.65), D();
+    zoom(j) {
+      le(), D = ie.clamp(D * Math.exp(-j * 11e-4), 0.76, 1.65), V();
     },
     reset() {
-      Q(), f.copy(d), E = 1, D();
+      te(), h.copy(k), R.copy(x), D = 1, V();
     },
-    flyTo(T, S) {
-      const z = Ae.get(T);
-      if (!z || !S || v) return Promise.resolve();
-      Q();
-      const Z = f.clone(), U = E, $ = performance.now();
-      return new Promise((L) => {
-        g = L;
-        function G(He) {
-          if (v) {
-            L();
+    flyTo(j, T) {
+      const K = He.get(j);
+      if (!K || !T || W) return Promise.resolve();
+      te();
+      const U = h.clone(), X = D, ne = performance.now();
+      return new Promise((q) => {
+        A = q;
+        function _(Se) {
+          if (W) {
+            q();
             return;
           }
-          const ee = Math.min(1, (He - $) / S), he = ee * ee * (3 - 2 * ee);
-          f.lerpVectors(Z, z, he), E = ae.lerp(U, 2.1, he), q(), ee < 1 ? h = requestAnimationFrame(G) : Q();
+          const se = Math.min(1, (Se - ne) / T), Le = se * se * (3 - 2 * se);
+          h.lerpVectors(U, K, Le), D = ie.lerp(X, 2.1, Le), le(), Fe(Se), se < 1 ? F = requestAnimationFrame(_) : te();
         }
-        h = requestAnimationFrame(G);
+        F = requestAnimationFrame(_);
       });
     },
     destroy() {
-      var Z, U, $;
-      v = !0, Q(), (Z = w.shadow.map) == null || Z.dispose(), cancelAnimationFrame(x), I.disconnect();
-      const T = /* @__PURE__ */ new Set(), S = /* @__PURE__ */ new Set(), z = /* @__PURE__ */ new Set();
-      i.traverse((L) => {
-        if (L.geometry && T.add(L.geometry), L.material) for (const G of [L.material].flat()) S.add(G);
+      var U, X, ne;
+      W = !0, clearTimeout(ce), te(), d.dispose(), (U = u.shadow.map) == null || U.dispose(), cancelAnimationFrame(E), De.disconnect();
+      const j = /* @__PURE__ */ new Set(), T = /* @__PURE__ */ new Set(), K = /* @__PURE__ */ new Set();
+      o.traverse((q) => {
+        if (q.geometry && j.add(q.geometry), q.material) for (const _ of [q.material].flat()) T.add(_);
       });
-      for (const L of S) {
-        for (const G of Object.values(L)) G != null && G.isTexture && z.add(G);
-        L.dispose();
+      for (const q of T) {
+        for (const _ of Object.values(q)) _ != null && _.isTexture && K.add(_);
+        q.dispose();
       }
-      for (const L of z)
-        ($ = (U = L.image) == null ? void 0 : U.close) == null || $.call(U), L.dispose();
-      for (const L of T) L.dispose();
-      c.domElement.removeEventListener("webglcontextlost", J), c.domElement.remove(), c.dispose(), c.forceContextLoss();
+      for (const q of K)
+        (ne = (X = q.image) == null ? void 0 : X.close) == null || ne.call(X), q.dispose();
+      for (const q of j) q.dispose();
+      i.domElement.removeEventListener("webglcontextlost", ve), i.domElement.remove(), i.dispose(), i.forceContextLoss();
     }
   };
 }
 export {
-  un as createViewer
+  Lt as createViewer
 };

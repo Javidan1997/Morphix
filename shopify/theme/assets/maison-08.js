@@ -27,6 +27,9 @@ class MaisonHouse {
     this.markers = [...root.querySelectorAll('[data-room-marker]')];
     this.rooms = this.markers.map(marker => marker.dataset.maisonRoom);
     this.listeners = new AbortController();
+    this.pointers = new Map();
+    this.mobileEnter = root.querySelector('[data-mobile-enter-label]');
+    this.enterFormat = root.querySelector('[data-mobile-enter-format]').content.textContent;
 
     this.listen(root, 'click', event => this.onClick(event));
     this.listen(root, 'focusin', event => {
@@ -39,7 +42,7 @@ class MaisonHouse {
     this.listen(this.model, 'pointerdown', event => this.startDrag(event));
     this.listen(this.model, 'pointermove', event => this.moveDrag(event));
     for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-      this.listen(this.model, name, () => { this.drag = null; });
+      this.listen(this.model, name, event => this.endDrag(event));
     }
     this.listen(this.model, 'wheel', event => {
       if (!this.viewer || !this.model.classList.contains('is-live') || event.ctrlKey) return;
@@ -77,6 +80,8 @@ class MaisonHouse {
       card.hidden = card.dataset.roomCard !== room;
       if (!card.hidden) hydrate(card);
     });
+    const name = this.root.querySelector(`[data-room-card="${room}"] p`).textContent;
+    this.mobileEnter.textContent = this.enterFormat.replace('__room__', name);
     const url = this.markers.find(marker => marker.dataset.maisonRoom === room).href;
     this.root.querySelectorAll('[data-maison-enter]').forEach(link => { link.href = url; });
   }
@@ -94,10 +99,12 @@ class MaisonHouse {
     const serial = this.serial = (this.serial || 0) + 1;
     const from = this.root.dataset.room;
     const template = this.root.querySelector(`[data-room-template="${room}"]`);
-    const image = template?.content.querySelector('[data-room-frame] img');
-    if (image) {
+    const picture = template?.content.querySelector('[data-room-frame] picture');
+    const portrait = this.mobile.matches ? picture?.querySelector('source') : null;
+    const imageUrl = portrait?.srcset || picture?.querySelector('img')?.src;
+    if (imageUrl) {
       const preload = new Image();
-      preload.src = image.src;
+      preload.src = imageUrl;
       this.preload = preload;
     }
 
@@ -128,6 +135,7 @@ class MaisonHouse {
     if (room === 'overview') {
       this.mount.replaceChildren();
       this.viewer?.reset();
+      this.select(this.root.dataset.active);
       this.loadOverviewImages();
       document.title = this.root.dataset.overviewTitle;
     } else {
@@ -157,6 +165,7 @@ class MaisonHouse {
     }
     this.loading = true;
     this.toggle.setAttribute('aria-busy', 'true');
+    this.toggle.querySelector('span').textContent = this.root.dataset.loading;
     this.announce(this.root.dataset.loading);
     try {
       const { createViewer } = await import(this.root.dataset.viewer);
@@ -188,6 +197,8 @@ class MaisonHouse {
     this.toggle.querySelector('span').textContent = active ? this.root.dataset.static : this.root.dataset.rotate;
     this.canvas.tabIndex = active ? 0 : -1;
     this.root.querySelector('[data-maison-hint]').hidden = !active;
+    this.root.querySelector('[data-maison-scene-controls]').hidden = !active;
+    if (!active) this.pointers.clear();
     if (active) this.viewer?.redraw();
     if (!active) {
       for (const marker of this.markers) {
@@ -217,29 +228,50 @@ class MaisonHouse {
   }
 
   startDrag(event) {
-    if (!event.isPrimary || event.button !== 0 || event.target.closest('a, button')) return;
-    this.drag = { x: event.clientX, y: event.clientY, active: false };
+    if (event.button !== 0 || event.target.closest('a, button') || this.unavailable) return;
+    const live = this.model.classList.contains('is-live');
+    if (!event.isPrimary && (!live || event.pointerType !== 'touch' || this.pointers.size !== 1)) return;
+    this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, active: false });
+    if (live) this.model.setPointerCapture(event.pointerId);
   }
 
   moveDrag(event) {
-    if (!this.drag) return;
-    const dx = event.clientX - this.drag.x;
-    const dy = event.clientY - this.drag.y;
-    if (!this.drag.active && Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
-    if (!this.drag.active) {
-      if (event.pointerType === 'touch' && !this.viewer && Math.abs(dy) > Math.abs(dx)) { this.drag = null; return; }
-      this.drag.active = true;
+    const pointer = this.pointers.get(event.pointerId);
+    if (!pointer) return;
+    const dx = event.clientX - pointer.x;
+    const dy = event.clientY - pointer.y;
+    if (this.pointers.size === 2) {
+      const other = [...this.pointers.values()].find(value => value !== pointer);
+      const previous = Math.hypot(other.x - pointer.x, other.y - pointer.y);
+      const current = Math.hypot(other.x - event.clientX, other.y - event.clientY);
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      if (previous > 6 && current > 6) this.viewer?.zoom(Math.log(previous / current) * 1250);
+      return;
+    }
+    if (!pointer.active && Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+    if (!pointer.active) {
+      const live = this.model.classList.contains('is-live');
+      if (event.pointerType === 'touch' && !live && Math.abs(dy) > Math.abs(dx)) {
+        this.pointers.delete(event.pointerId);
+        return;
+      }
+      pointer.active = true;
       this.model.setPointerCapture(event.pointerId);
       this.enableViewer();
     }
-    this.drag.x = event.clientX;
-    this.drag.y = event.clientY;
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
     if (this.viewer) this.viewer.rotate(dx, dy);
-    else if (!this.unavailable) {
+    else {
       this.pendingDrag ||= { dx: 0, dy: 0 };
       this.pendingDrag.dx += dx;
       this.pendingDrag.dy += dy;
     }
+  }
+
+  endDrag(event) {
+    this.pointers.delete(event.pointerId);
   }
 
   onViewerKey(event) {
@@ -264,6 +296,21 @@ class MaisonHouse {
     if (target.closest('[data-maison-orbit]')) {
       if (this.model.classList.contains('is-live')) this.setLive(false);
       else this.enableViewer({ focus: event.detail === 0 });
+      return;
+    }
+    const zoom = target.closest('[data-maison-zoom]');
+    if (zoom) {
+      this.viewer?.zoom(Number(zoom.dataset.maisonZoom));
+      return;
+    }
+    if (target.closest('[data-maison-reset]')) {
+      this.viewer?.reset();
+      return;
+    }
+    const tab = target.closest('[data-maison-room-tab]');
+    if (tab && this.mobile.matches) {
+      event.preventDefault();
+      this.select(tab.dataset.maisonRoom);
       return;
     }
     const step = target.closest('[data-maison-step]');
