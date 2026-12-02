@@ -16,8 +16,10 @@
   assign portrait = ''
   assign filename = 'maison-08-' | append: room | append: '.webp'
   assign room_image = filename | asset_url
+  assign room_preview = 'maison-08-' | append: room | append: '-thumb.webp' | asset_url
   if image_setting != blank
     assign room_image = image_setting | image_url: width: 1800
+    assign room_preview = image_setting | image_url: width: 300
   else
     assign portrait = 'maison-08-' | append: room | append: '-portrait.webp' | asset_url
   endif
@@ -44,7 +46,7 @@
 -%}
 <article class="maison-room" data-maison-view="{{ room }}">
   <div class="maison-room-stage">
-    <div class="maison-room-frame{% if portrait != blank %} maison-room-frame--portrait{% endif %}" data-room-frame>
+    <div class="maison-room-frame{% if portrait != blank %} maison-room-frame--portrait{% endif %}" data-room-frame style="--room-preview: url('{{ room_preview | escape }}')">
       <picture>
         {% if portrait != blank %}<source media="(max-width: 760px)" srcset="{{ portrait }}" width="640" height="960">{% endif %}
         <img src="{{ room_image }}" alt="{{ room_key | append: '.alt' | t | escape }}" width="1536" height="1024" fetchpriority="high">

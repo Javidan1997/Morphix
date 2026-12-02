@@ -152,8 +152,9 @@ try {
   await room(page, 'bedroom');
   await page.waitForFunction(() => {
     const image = document.querySelector('[data-room-frame] img');
-    return image?.naturalWidth > 0 && /bedroom-portrait\.webp/.test(image.currentSrc);
+    return image?.complete && image.naturalWidth > 0 && /bedroom-portrait\.webp/.test(image.currentSrc);
   });
+  await page.$eval('[data-room-frame] img', image => image.decode());
   await shot(page, 'bedroom-mobile');
   await page.click('[data-maison-menu]');
   await page.waitForSelector('.maison-nav a[href$="collection"]', { visible: true });
