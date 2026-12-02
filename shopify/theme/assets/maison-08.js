@@ -1,4 +1,5 @@
 import { cart, emit, isDemo, prefersReducedMotion } from 'cfg-core';
+import { MaisonExterior } from './maison-08-exterior.js';
 
 function hydrate(node) {
   node.querySelectorAll('[data-src], [data-srcset]').forEach(element => {
@@ -54,6 +55,14 @@ class MaisonHouse {
     this.listen(window, 'hashchange', () => this.syncHistory());
     this.mobile = matchMedia('(max-width: 760px)');
     this.listen(this.mobile, 'change', () => this.loadOverviewImages());
+    this.exterior = new MaisonExterior(root.querySelector('[data-maison-tower]'), {
+      reduced: prefersReducedMotion,
+      listen: this.listen.bind(this),
+      onMode: mode => {
+        this.root.dataset.time = mode;
+        this.viewer?.setTimeOfDay(mode);
+      },
+    });
     this.loadOverviewImages();
     this.syncHistory();
   }
@@ -89,7 +98,8 @@ class MaisonHouse {
   syncHistory() {
     const suffix = location.hash.startsWith('#room-') ? location.hash.slice(6)
       : location.pathname.match(/\/rooms\/([\w-]+)\/?$/)?.[1];
-    const room = this.rooms.includes(suffix) ? suffix : 'overview';
+    const room = this.rooms.includes(suffix) ? suffix
+      : location.hash === '#residence' ? 'overview' : 'tower';
     if (this.root.dataset.room !== room || this.busy) this.show(room, { focus: false });
   }
 
@@ -110,29 +120,36 @@ class MaisonHouse {
 
     if (!prefersReducedMotion()) {
       const live = this.viewer && this.model.classList.contains('is-live');
-      if (live && from === 'overview' && room !== 'overview') await this.viewer.flyTo(room, 480);
-      else {
-        const surface = from === 'overview' ? this.model : this.mount;
-        const zoom = from === 'overview';
-        this.animation = surface.animate(
-          zoom ? [{ opacity: 1, transform: 'scale(1)' }, { opacity: .2, transform: 'scale(1.055)' }] : [{ opacity: 1 }, { opacity: .15 }],
-          { duration: 240, easing: 'ease-in', fill: 'forwards' },
-        );
-        await this.animation.finished.catch(() => {});
+      const fromTower = from === 'tower';
+      if (fromTower) await this.exterior.approach();
+      else if (live && from === 'overview' && this.rooms.includes(room)) {
+        this.root.classList.add('is-room-flight');
+        await this.viewer.flyTo(room, 780);
       }
+      if (this.serial !== serial || this.listeners.signal.aborted) return;
+
+      const surface = fromTower ? this.exterior.element : from === 'overview' ? this.overview : this.mount;
+      this.animation = surface.animate([{ opacity: 1 }, { opacity: .18 }], { duration: 215, easing: 'ease-in', fill: 'forwards' });
+      await this.animation.finished.catch(() => {});
     }
     if (this.serial !== serial || this.listeners.signal.aborted) return;
     history.pushState(null, '', url);
     this.show(room);
+    if (room === 'overview' && from === 'tower' && this.exterior.liveMode && !prefersReducedMotion()) this.enableViewer();
   }
 
   show(room, { focus = true } = {}) {
     this.serial = (this.serial || 0) + 1;
     this.animation?.cancel();
     this.busy = false;
+    this.root.classList.remove('is-room-flight');
     this.root.dataset.room = room;
     this.overview.hidden = room !== 'overview';
-    if (room === 'overview') {
+    this.exterior.show(room === 'tower');
+    if (room === 'tower') {
+      this.mount.replaceChildren();
+      document.title = this.root.dataset.overviewTitle;
+    } else if (room === 'overview') {
       this.mount.replaceChildren();
       this.viewer?.reset();
       this.select(this.root.dataset.active);
@@ -145,7 +162,7 @@ class MaisonHouse {
       const roomName = this.root.querySelector(`[data-room-card="${room}"] p`).textContent;
       document.title = `${roomName} | MAISON 08`;
     }
-    const surface = room === 'overview' ? this.overview : this.mount;
+    const surface = room === 'tower' ? this.exterior.element : room === 'overview' ? this.overview : this.mount;
     if (focus) {
       const heading = surface.querySelector('h1');
       heading.focus({ preventScroll: true });
@@ -172,6 +189,7 @@ class MaisonHouse {
       const viewer = await createViewer(this.canvas, this.root.dataset.model, markers => this.project(markers), () => this.fail());
       if (this.listeners.signal.aborted) { viewer.destroy(); return; }
       this.viewer = viewer;
+      this.viewer.setTimeOfDay(this.root.dataset.time);
       this.setLive(true);
       if (focus && this.root.dataset.room === 'overview') this.canvas.focus({ preventScroll: true });
       if (this.pendingDrag) {
@@ -293,6 +311,12 @@ class MaisonHouse {
   onClick(event) {
     if (!sameWindow(event)) return;
     const target = event.target;
+    const towerLink = target.closest('[data-tower-enter]');
+    if (towerLink) {
+      event.preventDefault();
+      this.navigate('overview', towerLink.href);
+      return;
+    }
     if (target.closest('[data-maison-orbit]')) {
       if (this.model.classList.contains('is-live')) this.setLive(false);
       else this.enableViewer({ focus: event.detail === 0 });
@@ -340,6 +364,7 @@ class MaisonHouse {
   destroy() {
     this.listeners.abort();
     this.animation?.cancel();
+    this.exterior.destroy();
     this.viewer?.destroy();
   }
 }

@@ -1,0 +1,60 @@
+{% doc %}
+  Renders the building entry with image fallbacks and time-of-day controls.
+  @param {boolean} visible - Show the tower on the main showroom URL.
+  @param {string} residence_url - Opens the residence cutaway.
+  @param {string} heading - Exterior heading.
+  @param {string} subheading - Exterior description.
+{% enddoc %}
+{% assign modes = 'day,dusk,night' | split: ',' %}
+<section class="maison-tower" data-maison-tower data-tower-viewer="{{ 'maison-08-tower.js' | asset_url }}" data-time="dusk"{% unless visible %} hidden{% endunless %}>
+  <div class="maison-tower-visual" data-tower-visual>
+    <div class="maison-tower-still" data-tower-still>
+      {% if visible %}
+        <picture>
+          <source media="(max-width: 760px)" srcset="{{ 'maison-08-tower-dusk-mobile.webp' | asset_url }}" width="720" height="900">
+          <img src="{{ 'maison-08-tower-dusk.webp' | asset_url }}" alt="{{ 'maison.tower.alt' | t | escape }}" width="1536" height="1024" fetchpriority="high" draggable="false">
+        </picture>
+      {% endif %}
+    </div>
+    <canvas class="maison-tower-sea" data-tower-sea aria-hidden="true"></canvas>
+    <div class="maison-tower-weather" style="--maison-clouds: url('{{ 'maison-08-coastal-clouds.webp' | asset_url }}')"></div>
+    <div class="maison-tower-canvas" data-tower-canvas></div>
+    <div class="maison-tower-wash"></div>
+    <a href="{{ residence_url }}" class="maison-tower-marker" data-tower-marker data-tower-enter aria-label="{{ 'maison.tower.enter' | t }}">
+      <i aria-hidden="true"></i><span>{{ 'maison.tower.residence' | t }}</span>
+    </a>
+  </div>
+  <div class="maison-tower-intro">
+    <p class="maison-kicker">{{ 'maison.tower.kicker' | t }}</p>
+    <h1 tabindex="-1">{{ heading | escape }}</h1>
+    <p class="maison-tower-description">{{ subheading | escape }}</p>
+    <a class="maison-button maison-tower-enter" href="{{ residence_url }}" data-tower-enter>{{ 'maison.tower.enter' | t }} {% render 'cfg-icon', name: 'arrow' %}</a>
+  </div>
+  <div class="maison-tower-dock">
+    <div class="maison-tower-time" role="group" aria-label="{{ 'maison.tower.time' | t }}">
+      {% for mode in modes %}
+        {% assign mode_key = 'maison.tower.' | append: mode %}
+        <button type="button" data-tower-mode="{{ mode }}" aria-pressed="{% if mode == 'dusk' %}true{% else %}false{% endif %}">
+          {% case mode %}
+            {% when 'day' %}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+            {% when 'dusk' %}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 16h18m-15-1a6 6 0 0 1 12 0M12 3v3M5 6l2 3m12-3-2 3M6 20h12"/></svg>
+            {% when 'night' %}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14A8 8 0 0 1 10 4a8.3 8.3 0 1 0 10 10Z"/></svg>
+          {% endcase %}
+          <span>{{ mode_key | t }}</span>
+        </button>
+      {% endfor %}
+    </div>
+    <button class="maison-tower-enable" type="button" data-tower-enable aria-pressed="false" data-orbit="{{ 'maison.tower.enable' | t | escape }}" data-cinematic="{{ 'maison.tower.still' | t | escape }}">{{ 'maison.tower.enable' | t }}</button>
+    <span class="maison-tower-hint">{{ 'maison.tower.orbit' | t }}</span>
+  </div>
+  {% for mode in modes %}
+    {% assign photo = 'maison-08-tower-' | append: mode | append: '.webp' %}
+    {% assign portrait = 'maison-08-tower-' | append: mode | append: '-mobile.webp' %}
+    <template data-tower-poster="{{ mode }}">
+      <picture>
+        <source media="(max-width: 760px)" srcset="{{ portrait | asset_url }}" width="720" height="900">
+        <img src="{{ photo | asset_url }}" alt="{{ 'maison.tower.alt' | t | escape }}" width="1536" height="1024" draggable="false">
+      </picture>
+    </template>
+  {% endfor %}
+</section>

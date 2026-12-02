@@ -174,6 +174,20 @@
     "see_house": "See it in the house",
     "images": "Product gallery",
     "product_image": "View product image {{ number }}",
+    "tower": {
+      "kicker": "The shoppable house",
+      "alt": "A limestone and glass residence tower overlooking the waterfront.",
+      "enter": "Enter Residence 08",
+      "residence": "Residence 08",
+      "time": "Time of day",
+      "day": "Day",
+      "dusk": "Dusk",
+      "night": "Night",
+      "enable": "Orbit in 3D",
+      "still": "Cinematic view",
+      "orbit": "Drag to orbit",
+      "back": "Back to the tower"
+    },
     "rooms": {
       "living": {
         "name": "Living room",

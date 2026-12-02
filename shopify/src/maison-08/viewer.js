@@ -1,6 +1,6 @@
 import {
   ACESFilmicToneMapping, DirectionalLight, DoubleSide, HemisphereLight, MathUtils,
-  OrthographicCamera, PCFShadowMap, PMREMGenerator, PointLight, Scene, Spherical, Vector3, WebGLRenderer,
+  OrthographicCamera, PCFShadowMap, PerspectiveCamera, PMREMGenerator, PointLight, Scene, Spherical, Vector3, WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -9,6 +9,17 @@ import { rooms } from './catalog.js';
 
 const anchors = new Map(rooms.map(({ id, anchor }) => [id, new Vector3(...anchor)]));
 const roomLights = [[-4.7, 2.0, 2.4], [-.15, 2.1, .25], [4.9, 1.6, -2.7], [6.2, 1.4, 2.8]];
+const roomViews = {
+  living: { eye: [-4.14, 1.44, 4.10], look: [-4.8, .93, 1.45] },
+  dining: { eye: [1.53, 1.46, 2.63], look: [-.42, 1.06, -.72] },
+  bedroom: { eye: [5.88, 1.39, -.73], look: [4.56, 1.04, -3.51] },
+  terrace: { eye: [6.57, 1.47, 4.24], look: [5.41, 1.13, .92] },
+};
+const perspectives = {
+  day: { exposure: 1.19, bake: 1.19, fill: 1.18, practical: 4.2 },
+  dusk: { exposure: 1.02, bake: 1.11, fill: .96, practical: 9.5 },
+  night: { exposure: .86, bake: .53, fill: .46, practical: 19 },
+};
 
 export async function createViewer(host, modelUrl, onMarkers, onFailure) {
   const compact = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
@@ -44,6 +55,7 @@ export async function createViewer(host, modelUrl, onMarkers, onFailure) {
   environmentScene.dispose();
   pmrem.dispose();
   const camera = new OrthographicCamera(-10, 10, 6, -6, .1, 90);
+  const interiorCamera = new PerspectiveCamera(50, 1, .04, 90);
   const homeView = new Spherical(26, 1.01, -.47);
   const offset = homeView.clone();
   const home = new Vector3(0, .48, 0);
@@ -59,7 +71,7 @@ export async function createViewer(host, modelUrl, onMarkers, onFailure) {
   sunlight.shadow.camera.bottom = -9;
   sunlight.shadow.normalBias = .035;
   sunlight.shadow.bias = -.0002;
-  let hasBakedLighting = false;
+  const bakedMaterials = new Set();
   model.traverse(node => {
     if (!node.isMesh) return;
     const material = node.material;
@@ -67,7 +79,7 @@ export async function createViewer(host, modelUrl, onMarkers, onFailure) {
     node.castShadow = !material.transparent;
     node.receiveShadow = !baked;
     if (baked) {
-      hasBakedLighting = true;
+      bakedMaterials.add(material);
       material.emissiveIntensity = 1.11;
       material.onBeforeCompile = shader => {
         shader.fragmentShader = shader.fragmentShader
@@ -86,13 +98,15 @@ export async function createViewer(host, modelUrl, onMarkers, onFailure) {
       material.side = DoubleSide;
     }
   });
-  renderer.shadowMap.enabled = !hasBakedLighting;
-  scene.add(model, sunlight, new HemisphereLight(0xaec5e8, 0x493524, 1.05));
-  for (const position of roomLights) {
+  renderer.shadowMap.enabled = !bakedMaterials.size;
+  const fill = new HemisphereLight(0xaec5e8, 0x493524, .96);
+  scene.add(model, sunlight, fill);
+  const practicals = roomLights.map(position => {
     const light = new PointLight(0xffb66c, 9.5, 4.1);
     light.position.set(...position);
     scene.add(light);
-  }
+    return light;
+  });
 
   let frame = 0;
   let transition = 0;
@@ -105,6 +119,7 @@ export async function createViewer(host, modelUrl, onMarkers, onFailure) {
   let nativeRatio = 1;
   let interactionEnd;
   let moving = false;
+  let inside = false;
   let destroyed = false;
 
   function pixelRatio(ratio) {
@@ -131,7 +146,7 @@ export async function createViewer(host, modelUrl, onMarkers, onFailure) {
     camera.lookAt(target);
     camera.zoom = zoom;
     camera.updateProjectionMatrix();
-    renderer.render(scene, camera);
+    renderer.render(scene, inside ? interiorCamera : camera);
     if (moving && lastSample) {
       const elapsed = now - lastSample;
       slowFrames = elapsed > 29 && elapsed < 90 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
@@ -156,6 +171,8 @@ export async function createViewer(host, modelUrl, onMarkers, onFailure) {
     width = host.clientWidth;
     height = host.clientHeight;
     const aspect = width / height;
+    interiorCamera.aspect = aspect;
+    interiorCamera.updateProjectionMatrix();
     nativeRatio = Math.min(devicePixelRatio, 2.35, Math.sqrt(pixelBudget / (width * height)));
     renderer.setPixelRatio(nativeRatio);
     const halfWidth = Math.max(9.62, aspect * 5.85);
@@ -198,26 +215,57 @@ export async function createViewer(host, modelUrl, onMarkers, onFailure) {
     },
     reset() {
       cancelFlight();
+      inside = false;
       target.copy(home);
       offset.copy(homeView);
       zoom = 1;
       queueRender();
     },
+    setTimeOfDay(mode) {
+      const mood = perspectives[mode] || perspectives.dusk;
+      renderer.toneMappingExposure = mood.exposure;
+      fill.intensity = mood.fill;
+      for (const material of bakedMaterials) material.emissiveIntensity = mood.bake;
+      for (const light of practicals) light.intensity = mood.practical;
+      queueRender();
+    },
     flyTo(id, duration) {
       const anchor = anchors.get(id);
-      if (!anchor || !duration || destroyed) return Promise.resolve();
+      const path = roomViews[id];
+      if (!anchor || !path || !duration || destroyed) return Promise.resolve();
       cancelFlight();
+      inside = false;
       const from = target.clone();
       const fromZoom = zoom;
       const start = performance.now();
+      const eye = new Vector3(...path.eye);
+      const look = new Vector3(...path.look);
+      const aligned = new Vector3().setFromSpherical(offset).add(anchor);
+      const point = new Vector3();
+      const turn = .36;
+      const switchZoom = 1.62;
+      const startFov = MathUtils.radToDeg(2*Math.atan(camera.top/(switchZoom*offset.radius)));
+
       return new Promise(resolve => {
         finishFlight = resolve;
         function advance(now) {
           if (destroyed) { resolve(); return; }
           const t = Math.min(1, (now - start) / duration);
-          const progress = t * t * (3 - 2 * t);
-          target.lerpVectors(from, anchor, progress);
-          zoom = MathUtils.lerp(fromZoom, 2.1, progress);
+          if (t < turn) {
+            const f = t/turn;
+            const eased = f*f*(3-2*f);
+            target.lerpVectors(from, anchor, eased);
+            zoom = MathUtils.lerp(fromZoom, switchZoom, eased);
+          } else {
+            const f = (t-turn)/(1-turn);
+            const eased = f*f*(3-2*f);
+            inside = true;
+            interiorCamera.position.lerpVectors(aligned, eye, eased);
+            point.lerpVectors(anchor,look,eased);
+            interiorCamera.lookAt(point);
+            interiorCamera.fov = MathUtils.lerp(startFov, 51, eased);
+            interiorCamera.updateProjectionMatrix();
+          }
           trackMotion();
           render(now);
           if (t < 1) transition = requestAnimationFrame(advance);

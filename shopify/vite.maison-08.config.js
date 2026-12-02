@@ -9,7 +9,16 @@ export default defineConfig({
     outDir: local('./theme/assets'),
     emptyOutDir: false,
     minify: 'esbuild',
-    lib: { entry: local('./src/maison-08/viewer.js'), formats: ['es'], fileName: () => 'maison-08-viewer.js' },
-    rollupOptions: { external: id => id === 'three' },
+    lib: {
+      entry: {
+        'maison-08-viewer': local('./src/maison-08/viewer.js'),
+        'maison-08-tower': local('./src/maison-08/tower-viewer.js'),
+      },
+      formats: ['es'], fileName: (_, name) => name + '.js',
+    },
+    rollupOptions: {
+      external: id => id === 'three',
+      output: { chunkFileNames: 'maison-08-[name].js' },
+    },
   },
 });

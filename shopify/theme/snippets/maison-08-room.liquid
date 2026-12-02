@@ -8,6 +8,7 @@
   @param {string} house_link - House overview URL.
 {% enddoc %}
 {%- liquid
+  assign back_url = house_link | append: '#residence'
   assign room_key = 'maison.rooms.' | append: room
   assign name = room_key | append: '.name' | t
   assign image_setting = section.settings[room]
@@ -80,7 +81,7 @@
       {% endfor %}
     </div>
     <div class="maison-room-shade"></div>
-    <a class="maison-room-back maison-link" href="{{ house_link }}" data-maison-room="overview"><span aria-hidden="true">←</span> {{ 'maison.back_house' | t }}</a>
+    <a class="maison-room-back maison-link" href="{{ back_url }}" data-maison-room="overview"><span aria-hidden="true">←</span> {{ 'maison.back_house' | t }}</a>
     {% if room_collection != blank %}<a class="maison-room-collection maison-link" href="{{ room_collection }}">{{ 'maison.shop_room' | t }}</a>{% endif %}
     <dialog class="maison-preview maison-surface" aria-labelledby="maison-preview-title">
       <button type="button" class="maison-preview-close" data-maison-close aria-label="{{ 'cfg.a11y.close' | t }}">×</button>
