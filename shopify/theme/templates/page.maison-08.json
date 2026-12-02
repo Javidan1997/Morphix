@@ -9,8 +9,11 @@
           "settings": {
             "room": "living",
             "handle": "cloud-sofa",
-            "x": 36,
-            "y": 57
+            "x": 37,
+            "y": 54,
+            "portrait_position": true,
+            "mobile_x": 46,
+            "mobile_y": 51
           }
         },
         "living-dome-lamp": {
@@ -18,8 +21,11 @@
           "settings": {
             "room": "living",
             "handle": "dome-lamp",
-            "x": 17,
-            "y": 49
+            "x": 11,
+            "y": 35,
+            "portrait_position": true,
+            "mobile_x": 17,
+            "mobile_y": 44
           }
         },
         "living-travertine-side-table": {
@@ -27,8 +33,11 @@
           "settings": {
             "room": "living",
             "handle": "travertine-side-table",
-            "x": 20,
-            "y": 72
+            "x": 11,
+            "y": 57,
+            "portrait_position": true,
+            "mobile_x": 17,
+            "mobile_y": 54
           }
         },
         "dining-arc-dining-table": {
@@ -37,7 +46,10 @@
             "room": "dining",
             "handle": "arc-dining-table",
             "x": 49,
-            "y": 64
+            "y": 56,
+            "portrait_position": true,
+            "mobile_x": 59,
+            "mobile_y": 55
           }
         },
         "dining-halo-pendant": {
@@ -45,8 +57,11 @@
           "settings": {
             "room": "dining",
             "handle": "halo-pendant",
-            "x": 53,
-            "y": 21
+            "x": 50,
+            "y": 17,
+            "portrait_position": true,
+            "mobile_x": 51,
+            "mobile_y": 31
           }
         },
         "dining-cove-dining-chair": {
@@ -54,8 +69,11 @@
           "settings": {
             "room": "dining",
             "handle": "cove-dining-chair",
-            "x": 20,
-            "y": 77
+            "x": 12,
+            "y": 68,
+            "portrait_position": true,
+            "mobile_x": 23,
+            "mobile_y": 65
           }
         },
         "bedroom-linen-bed": {
@@ -63,8 +81,11 @@
           "settings": {
             "room": "bedroom",
             "handle": "linen-bed",
-            "x": 48,
-            "y": 62
+            "x": 44,
+            "y": 56,
+            "portrait_position": true,
+            "mobile_x": 43,
+            "mobile_y": 59
           }
         },
         "bedroom-dome-lamp": {
@@ -72,8 +93,11 @@
           "settings": {
             "room": "bedroom",
             "handle": "dome-lamp",
-            "x": 73,
-            "y": 56
+            "x": 84,
+            "y": 39,
+            "portrait_position": true,
+            "mobile_x": 89,
+            "mobile_y": 50
           }
         },
         "bedroom-travertine-side-table": {
@@ -81,8 +105,11 @@
           "settings": {
             "room": "bedroom",
             "handle": "travertine-side-table",
-            "x": 67,
-            "y": 71
+            "x": 84,
+            "y": 59,
+            "portrait_position": true,
+            "mobile_x": 89,
+            "mobile_y": 62
           }
         },
         "terrace-olive-lounge-chair": {
@@ -90,8 +117,11 @@
           "settings": {
             "room": "terrace",
             "handle": "olive-lounge-chair",
-            "x": 70,
-            "y": 72
+            "x": 66,
+            "y": 68,
+            "portrait_position": true,
+            "mobile_x": 43,
+            "mobile_y": 66
           }
         }
       },

@@ -31,6 +31,7 @@
   endif
   assign marker_x = '24,49,72,84' | split: ','
   assign marker_y = '58,49,28,58' | split: ','
+  assign initial_room_name = 'maison.rooms.living.name' | t
 -%}
 <div class="maison-house" data-maison-house data-room="{{ initial }}" data-active="{{ active }}" data-model="{{ model_url | escape }}" data-viewer="{{ 'maison-08-viewer.js' | asset_url }}" data-overview-title="{{ 'maison.brand' | t }} — {{ 'maison.kicker' | t }}"
   data-rotate="{{ 'maison.rotate' | t | escape }}" data-static="{{ 'maison.static' | t | escape }}"
@@ -62,6 +63,13 @@
             <i aria-hidden="true" data-number="{{ forloop.index }}"></i><span>{{ name }}</span>
           </a>
         {% endfor %}
+        <div class="maison-scene-controls" data-maison-scene-controls hidden role="group" aria-label="{{ 'maison.scene_controls' | t }}">
+          <button type="button" data-maison-zoom="160" aria-label="{{ 'maison.zoom_out' | t }}">−</button>
+          <button type="button" data-maison-zoom="-160" aria-label="{{ 'maison.zoom_in' | t }}">+</button>
+          <button type="button" data-maison-reset aria-label="{{ 'maison.reset_view' | t }}">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>
+          </button>
+        </div>
       </div>
       <aside class="maison-room-card" aria-label="{{ 'maison.selected_room' | t }}">
         {% for room in room_ids %}
@@ -97,14 +105,15 @@
         {% for room in room_ids %}
           {% assign key = 'maison.rooms.' | append: room %}
           {% assign filename = 'maison-08-' | append: room | append: '-thumb.webp' %}
-          <a href="{{ room_path }}{{ room }}" data-maison-room="{{ room }}" data-maison-select="{{ room }}"{% if room == active %} aria-current="true"{% endif %}>
+          <a href="{{ room_path }}{{ room }}" data-maison-room="{{ room }}" data-maison-select="{{ room }}" data-maison-room-tab{% if room == active %} aria-current="true"{% endif %}>
             <img data-src="{{ filename | asset_url }}" width="288" height="192" alt="">
             <span>{{ key | append: '.short' | t }}</span>
           </a>
         {% endfor %}
         <button type="button" data-maison-step="1" aria-label="{{ 'maison.next_selection' | t }}">›</button>
       </nav>
-      <a class="maison-button maison-mobile-enter" href="{{ room_path }}living" data-maison-enter>{{ 'maison.explore' | t }} {% render 'cfg-icon', name: 'arrow' %}</a>
+      <a class="maison-button maison-mobile-enter" href="{{ room_path }}living" data-maison-enter><span data-mobile-enter-label>{{ 'maison.enter_named' | t: name: initial_room_name }}</span> {% render 'cfg-icon', name: 'arrow' %}</a>
+      <template data-mobile-enter-format>{{ 'maison.enter_named' | t: name: '__room__' }}</template>
     </footer>
   </div>
   <div data-room-mount>
@@ -136,7 +145,11 @@
     { "type": "image_picker", "id": "living", "label": "Living room photograph" },
     { "type": "image_picker", "id": "dining", "label": "Dining room photograph" },
     { "type": "image_picker", "id": "bedroom", "label": "Bedroom photograph" },
-    { "type": "image_picker", "id": "terrace", "label": "Terrace photograph" }
+    { "type": "image_picker", "id": "terrace", "label": "Terrace photograph" },
+    { "type": "image_picker", "id": "living_mobile", "label": "Living room portrait" },
+    { "type": "image_picker", "id": "dining_mobile", "label": "Dining room portrait" },
+    { "type": "image_picker", "id": "bedroom_mobile", "label": "Bedroom portrait" },
+    { "type": "image_picker", "id": "terrace_mobile", "label": "Terrace portrait" }
   ],
   "blocks": [{
     "type": "hotspot",
@@ -149,7 +162,10 @@
       { "type": "product", "id": "product", "label": "Product" },
       { "type": "text", "id": "handle", "label": "Fallback product handle" },
       { "type": "range", "id": "x", "label": "Horizontal position", "min": 4, "max": 96, "step": 1, "unit": "%", "default": 50 },
-      { "type": "range", "id": "y", "label": "Vertical position", "min": 4, "max": 96, "step": 1, "unit": "%", "default": 50 }
+      { "type": "range", "id": "y", "label": "Vertical position", "min": 4, "max": 96, "step": 1, "unit": "%", "default": 50 },
+      { "type": "checkbox", "id": "portrait_position", "label": "Set a separate position on the portrait", "default": false },
+      { "type": "range", "id": "mobile_x", "label": "Portrait horizontal position", "min": 4, "max": 96, "step": 1, "unit": "%", "default": 50 },
+      { "type": "range", "id": "mobile_y", "label": "Portrait vertical position", "min": 4, "max": 96, "step": 1, "unit": "%", "default": 50 }
     ]
   }],
   "max_blocks": 20,
