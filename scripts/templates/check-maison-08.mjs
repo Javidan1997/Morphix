@@ -150,7 +150,10 @@ try {
   assert.equal(new URL(page.url()).pathname, '/shopify-templates/maison-08');
   await page.tap('.maison-mobile-enter');
   await room(page, 'bedroom');
-  assert.match(await page.$eval('[data-room-frame] img', image => image.currentSrc), /bedroom-portrait\.webp/);
+  await page.waitForFunction(() => {
+    const image = document.querySelector('[data-room-frame] img');
+    return image?.naturalWidth > 0 && /bedroom-portrait\.webp/.test(image.currentSrc);
+  });
   await shot(page, 'bedroom-mobile');
   await page.click('[data-maison-menu]');
   await page.waitForSelector('.maison-nav a[href$="collection"]', { visible: true });
@@ -183,6 +186,7 @@ try {
   const box = await page.$eval('.maison-model', model => model.getBoundingClientRect().toJSON());
   const touchY = Math.round(box.y + box.height * .29);
   const touchX = Math.round(box.x + box.width * .47);
+  await page.waitForFunction(selector => Boolean(document.querySelector(selector).style.left), {}, marker);
   const mobileX = await page.$eval(marker, element => element.style.left);
   await client.send('Input.dispatchTouchEvent', {
     type: 'touchStart', touchPoints: [{ x: touchX - 22, y: touchY, id: 1 }, { x: touchX + 22, y: touchY, id: 2 }],
