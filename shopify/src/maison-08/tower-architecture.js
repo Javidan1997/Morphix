@@ -6,8 +6,10 @@ import {
 const floors = 19;
 const spacing = 2.05;
 const lower = 3.74;
-const residence = 8;
-export const residencePoint = new Vector3(.35, lower + (residence-1)*spacing + 1.15, 6.10);
+const levels = { overview: 8, 'loft-living': 14, 'penthouse-salon': 19 };
+export const residencePoints = Object.fromEntries(Object.entries(levels).map(([id, floor]) => [
+  id, new Vector3(.32, lower + (floor-1)*spacing + 1.15, floor > 15 ? 5.28 : 6.10),
+]));
 
 function seededRandom(seed) {
   let state = seed;
@@ -79,14 +81,14 @@ export function createTower(scene) {
   const stoneMap = surfaceTexture('stone');
   const glassMap = surfaceTexture('glass');
   const material = (color, extra = {}) => new MeshStandardMaterial({ color, roughness: .72, ...extra });
-  const shell = material('#f0e5d6', { map: stoneMap });
+  const shell = material('#f0e5d6', { map: stoneMap, bumpMap: stoneMap, bumpScale: .023 });
   const soffit = material('#82796b', { map: stoneMap });
   const podiumStone = material('#c7bba6', { map: stoneMap });
   const mullion = material('#3a3c39', { roughness: .44, metalness: .54 });
   const bronze = material('#69564c', { roughness: .52, metalness: .52 });
   const metal = material('#686a66', { roughness: .42, metalness: .63 });
   const shadowline = material('#3b3d3f');
-  const glazing = material('#425e74', { roughness: .30, metalness: .41, map: glassMap });
+  const glazing = material('#425e74', { roughness: .23, metalness: .47, map: glassMap });
   const balustrade = material('#799ea9', { roughness: .29, metalness: .30, transparent: true, opacity: .31, depthWrite: false });
   const lawn = material('#54604b');
   const bark = material('#594d3b');
@@ -102,7 +104,9 @@ export function createTower(scene) {
   ];
   const lampColors = ['#ad8466','#9d6a42','#88563d'].map(value => new Color(value));
   const trimLight = material('#a67a4a', { emissive: '#ffb96d', emissiveIntensity: .55 });
-  const highlight = material('#d3ae6c', { emissive: '#f6bc70', emissiveIntensity: .38, transparent: true, opacity: .72 });
+  const highlights = Object.fromEntries(Object.entries(levels).map(([id, floor]) => [
+    floor, { id, material: material('#d3ae6c', { emissive: '#f6bc70', emissiveIntensity: .38 }) },
+  ]));
   const box = new BoxGeometry();
   const leaves = new IcosahedronGeometry(1, 1);
   const trunk = new CylinderGeometry(.7, 1, 1, 6);
@@ -163,7 +167,7 @@ export function createTower(scene) {
 
   for (let f = 0; f < floors; f++) {
     const y = lower + f*spacing;
-    const isResidence = f === residence-1;
+    const residence = highlights[f+1];
     const taper = f >= 15 ? 1 - (f-14)*.035 : 1;
     const left = -1 + .10*Math.sin(f*.60);
     place(shell,left*.16,y,0,taper,.185,taper,balcony);
@@ -174,11 +178,12 @@ export function createTower(scene) {
     for (let i = 0; i < 10; i++) {
       const x = (-w/2 + (i+.5)*w/10);
       const bay = random();
-      const apartment = isResidence && i >= 2 && i <= 7;
+      const apartment = residence && i >= 2 && i <= 7;
       const pane = apartment || bay < .32 ? practical[(i+f)%3] : glazing;
       const tint = new Color().setScalar(.78+random()*.40);
       place(pane,x,y+1.13,d/2,.96*w/10,1.60,.064,box,tint);
-      place(glazing,x,y+1.13,-d/2,.96*w/10,1.60,.064,box,tint);
+      const rearPane = apartment || bay > .79 ? practical[(i+f+1)%3] : glazing;
+      place(rearPane,x,y+1.13,-d/2,.96*w/10,1.60,.064,box,tint);
       place(mullion,x-w/20,y+1.13,d/2+.048,.038,1.67,.082);
       place(mullion,x-w/20,y+1.13,-d/2-.048,.038,1.67,.082);
       if (i===0 || i===9) place(bronze,x,y+1.11,d/2+.16,.115,1.71,.25);
@@ -193,15 +198,19 @@ export function createTower(scene) {
       place(balustrade,sign*6.93*taper,y+.59,0,.052,.73,9.96*taper);
       place(metal,sign*6.95*taper,y+.979,0,.075,.049,9.97*taper);
     }
-    place(balustrade,-.18,y+.59,5.64*taper,12.9*taper,.72,.047);
-    place(metal,-.18,y+.984,5.65*taper,12.96*taper,.046,.069);
-    for (let i=0;i<8;i++) {
-      place(metal,(-6.15+i*1.73)*taper,y+.61,5.665*taper,.031,.78,.036);
-    }
-    if (isResidence) {
-      place(highlight,.31,y+.17,5.77,9.65,.053,.056);
-      place(highlight,.31,y+2.18,5.77,9.65,.046,.055);
-      for (const x of [-4.50,5.12]) place(highlight,x,y+1.17,5.77,.058,2.08,.057);
+    for (const sign of [-1, 1]) {
+      const edge = sign*5.64*taper;
+      place(balustrade,-.18,y+.59,edge,12.9*taper,.72,.047);
+      place(metal,-.18,y+.984,edge,12.96*taper,.046,.069);
+      for (let i=0;i<8;i++) place(metal,(-6.15+i*1.73)*taper,y+.61,edge,.031,.78,.036);
+      for (const x of [-4.2,0,4.2]) place(trimLight,x*taper,y+1.93,sign*4.82*taper,.17,.024,.12);
+      if (residence) {
+        const reveal = residence.material;
+        const floorEdge = sign*5.77*taper;
+        place(reveal,.31,y+.17,floorEdge,9.65*taper,.040,.048);
+        place(reveal,.31,y+2.08,floorEdge,9.65*taper,.034,.049);
+        for (const x of [-4.50,5.12]) place(reveal,x*taper,y+1.12,floorEdge,.041,1.94,.048);
+      }
     }
     if (f%3===2) {
       for (const x of [-5.50,5.0]) {
@@ -263,13 +272,15 @@ export function createTower(scene) {
   }
 
   return {
-    update(state) {
+    update(state, selected) {
       for (const [index, lamp] of practical.entries()) {
         lamp.emissiveIntensity = state.practical * (1 - .19*index);
         lamp.color.copy(glazing.color).lerp(lampColors[index], Math.min(.86, state.practical*.46));
       }
       trimLight.emissiveIntensity = state.practical * .86;
-      highlight.emissiveIntensity = .30 + state.practical*.26;
+      for (const { id, material } of Object.values(highlights)) {
+        material.emissiveIntensity = (id === selected ? .46 : .11) + state.practical*.19;
+      }
       glazing.color.set('#6f8ba0').lerp(state.horizon,.25);
     },
   };

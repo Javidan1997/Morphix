@@ -565,3 +565,84 @@
 @media (prefers-reduced-motion: reduce) {
   .maison-tower-weather::before { animation: none !important; }
 }
+
+.maison-tower:not([data-live="true"], .is-entering) .maison-tower-visual {
+  animation: maison-tower-establish 24s ease-in-out infinite alternate;
+}
+@keyframes maison-tower-establish {
+  from { translate: 0 0; scale: 1.018; }
+  to { translate: -.45% .39%; scale: 1.041; }
+}
+.maison-tower-residences {
+  display: flex; width: fit-content; gap: 3px; padding: 4px; margin: 0 0 12px;
+  border: 1px solid #ecddc345; border-radius: 25px; background: #111a2ad9; pointer-events: auto;
+}
+.maison-tower-residences button, .maison-tower-controls button {
+  display: inline-grid; place-items: center; color: #f9ead7; background: transparent; border: 0;
+  min-height: 38px; font: 500 12px/1.15 var(--maison-sans); white-space: nowrap; cursor: pointer;
+}
+.maison-tower-residences button { border-radius: 20px; padding: 0 10px; }
+.maison-tower-residences button[aria-pressed="true"] { background: #e7d7b729; color: #fff6e8; box-shadow: inset 0 0 0 1px #efdbc458; }
+.maison-tower-residences button:hover, .maison-tower-controls button:hover { background: #e7d7b733; }
+.maison-tower-marker { left: var(--tower-pin-x, 64%); top: var(--tower-pin-y, 53%); }
+[data-tower-marker="loft-living"] { --tower-pin-y: 32%; }
+[data-tower-marker="penthouse-salon"] { --tower-pin-y: 14%; --tower-pin-x: 63%; }
+.maison-tower[data-selected="overview"] [data-tower-marker="overview"],
+.maison-tower[data-selected="loft-living"] [data-tower-marker="loft-living"],
+.maison-tower[data-selected="penthouse-salon"] [data-tower-marker="penthouse-salon"] { border-color: #ffe7b7bb; box-shadow: 0 0 20px #ffc1812f; }
+.maison-tower[data-live="true"] .maison-tower-visual { touch-action: none; }
+.maison-tower[data-live="true"] .maison-tower-visual:active { cursor: grabbing; }
+.maison-tower-controls {
+  position: absolute; z-index: 3; top: 42%; right: var(--tower-edge); display: grid;
+  padding: 3px; border: 1px solid #edddc450; border-radius: 24px; background: #111a2adb;
+}
+.maison-tower-controls button { width: 42px; min-height: 42px; border-radius: 22px; font-size: 20px; }
+.maison-tower.is-entering .maison-tower-controls { visibility: hidden; }
+
+.maison-residence-room .maison-room-stage { background: #1c1513; }
+.maison-residence-room .maison-room-frame {
+  width: max(100cqw, 177.683cqh); height: max(56.28cqw, 100cqh);
+}
+.maison-residence-room .maison-room-frame > picture { animation: maison-residence-arrive 1.45s cubic-bezier(.19,1,.22,1) both; }
+@keyframes maison-residence-arrive { from { scale: 1.045; } to { scale: 1; } }
+.maison-residence-room .maison-room-shade {
+  background: linear-gradient(180deg, #151416bc, transparent 24%),
+    radial-gradient(ellipse at bottom left, #1b1514dc, #1a171768 27%, transparent 59%);
+}
+.maison-residence-title {
+  position: absolute; z-index: 3; pointer-events: none; bottom: clamp(24px,6vh,64px); left: clamp(22px,4vw,64px);
+  color: #fff2df; max-width: min(40vw, 460px); text-shadow: 0 2px 28px #110b0bba;
+}
+.maison-residence-title .maison-kicker { margin: 0 0 8px; }
+.maison-residence-title h1 {
+  margin: 0; font: 500 clamp(48px,6.9vw,112px)/.86 var(--maison-serif); letter-spacing: -.048em;
+}
+.maison-residence-description { margin: 11px 0 0; max-width: 33ch; font-size: 15px; }
+.maison-residence-chapter {
+  display: flex; align-items: baseline; gap: 9px; margin: 0; color: var(--maison-ivory);
+  font: 500 13px var(--maison-sans); letter-spacing: .16em; text-transform: uppercase;
+}
+@media (max-width: 760px) {
+  .maison-tower-visual { bottom: 153px; }
+  .maison-tower-residences {
+    z-index: 3; position: absolute; inset: auto var(--tower-edge) 115px; margin: 0;
+    width: auto; justify-content: space-between; border-radius: 8px;
+  }
+  .maison-tower-residences button { flex: 1; padding: 0 5px; border-radius: 5px; min-height: 36px; }
+  .maison-tower-marker { left: var(--tower-pin-mobile, 56%); }
+  [data-tower-marker="penthouse-salon"] { --tower-pin-mobile: 54%; }
+  .maison-tower-controls { top: 45%; right: max(6px, calc(var(--tower-edge) - 6px)); }
+  .maison-tower-controls button { width: 38px; min-height: 42px; }
+  .maison-residence-room .maison-room-frame--portrait { width: max(100cqw, 66.667cqh); height: max(150cqw, 100cqh); }
+  .maison-residence-room .maison-room-shade { background: linear-gradient(180deg, #111015ab 0%, transparent 23% 66%, #181519c4 100%); }
+  .maison-residence-title { bottom: 24px; left: var(--maison-mobile-edge); max-width: 85%; }
+  .maison-residence-title h1 { font-size: clamp(51px, 13vw, 84px); }
+  .maison-residence-title .maison-kicker { font-size: 9px; }
+  .maison-residence-description { font-size: 13px; }
+  .maison-residence-chapter { margin-right: auto; display: grid; gap: 3px; font-size: 10px; letter-spacing: .07em; }
+  .maison-residence-chapter span[aria-hidden] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maison-tower:not([data-live="true"], .is-entering) .maison-tower-visual,
+  .maison-residence-room .maison-room-frame > picture { animation: none; }
+}

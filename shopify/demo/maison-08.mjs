@@ -28,9 +28,16 @@ const articles = stories.map(story => ({
   image: `${assets}${ASSET_ROOT}${story.image}.webp`, url: `${base}/journal/${story.id}`,
 }));
 const blog = { title: 'The journal', articles, url: `${base}/journal` };
+const residenceTours = {
+  'loft-14': 'Loft 14 · Conversation room',
+  'loft-14/dining': 'Loft 14 · Dining room',
+  'penthouse-19': 'Penthouse 19 · Salon',
+  'penthouse-19/loggia': 'Penthouse 19 · Loggia',
+};
 
 export const maisonRoutes = [
   ...rooms.flatMap(room => [`maison-08/rooms/${room.id}`, `maison-08/collection/${room.id}`]),
+  ...Object.keys(residenceTours).map(path => `maison-08/residences/${path}`),
   ...items.map(product => `maison-08/products/${product.handle}`),
   'maison-08/collection', 'maison-08/journal', ...articles.map(article => `maison-08/journal/${article.handle}`),
 ];
@@ -44,6 +51,9 @@ export function maisonFixture(path) {
     const room = rooms.find(item => item.id === handle);
     if (!room) return null;
     title = room.name;
+  } else if (page === 'residences') {
+    title = residenceTours[path.slice('residences/'.length)];
+    if (!title) return null;
   } else if (page === 'collection') {
     template = 'collection.maison-08';
     context.collection = handle ? collections[`maison-08-${handle}`] : all;

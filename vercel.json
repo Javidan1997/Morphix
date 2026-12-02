@@ -37,6 +37,14 @@
       "destination": "/shopify-templates/maison-08/:section/:handle.html"
     },
     {
+      "source": "/shopify-templates/maison-08/residences/:residence/:space",
+      "destination": "/shopify-templates/maison-08/residences/:residence/:space.html"
+    },
+    {
+      "source": "/shopify-templates/maison-08/residences/:residence",
+      "destination": "/shopify-templates/maison-08/residences/:residence.html"
+    },
+    {
       "source": "/shopify-templates/maison-08/:page(collection|journal)",
       "destination": "/shopify-templates/maison-08/:page.html"
     },

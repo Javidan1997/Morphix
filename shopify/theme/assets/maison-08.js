@@ -1,5 +1,5 @@
 import { cart, emit, isDemo, prefersReducedMotion } from 'cfg-core';
-import { MaisonExterior } from './maison-08-exterior.js';
+import { MaisonExterior } from 'maison-08-exterior';
 
 function hydrate(node) {
   node.querySelectorAll('[data-src], [data-srcset]').forEach(element => {
@@ -27,6 +27,11 @@ class MaisonHouse {
     this.toggle = root.querySelector('[data-maison-orbit]');
     this.markers = [...root.querySelectorAll('[data-room-marker]')];
     this.rooms = this.markers.map(marker => marker.dataset.maisonRoom);
+    this.templates = new Map([...root.querySelectorAll('[data-room-template]')].map(template => [template.dataset.roomTemplate, template]));
+    this.paths = new Map([...this.templates].flatMap(([room, template]) => {
+      const url = new URL(template.dataset.roomUrl, location.href);
+      return url.hash ? [] : [[url.pathname, room]];
+    }));
     this.listeners = new AbortController();
     this.pointers = new Map();
     this.mobileEnter = root.querySelector('[data-mobile-enter-label]');
@@ -97,8 +102,8 @@ class MaisonHouse {
 
   syncHistory() {
     const suffix = location.hash.startsWith('#room-') ? location.hash.slice(6)
-      : location.pathname.match(/\/rooms\/([\w-]+)\/?$/)?.[1];
-    const room = this.rooms.includes(suffix) ? suffix
+      : this.paths.get(location.pathname.replace(/\/$/, ''));
+    const room = this.templates.has(suffix) ? suffix
       : location.hash === '#residence' ? 'overview' : 'tower';
     if (this.root.dataset.room !== room || this.busy) this.show(room, { focus: false });
   }
@@ -108,7 +113,7 @@ class MaisonHouse {
     this.busy = true;
     const serial = this.serial = (this.serial || 0) + 1;
     const from = this.root.dataset.room;
-    const template = this.root.querySelector(`[data-room-template="${room}"]`);
+    const template = this.templates.get(room);
     const picture = template?.content.querySelector('[data-room-frame] picture');
     const portrait = this.mobile.matches ? picture?.querySelector('source') : null;
     const imageUrl = portrait?.srcset || picture?.querySelector('img')?.src;
@@ -121,7 +126,7 @@ class MaisonHouse {
     if (!prefersReducedMotion()) {
       const live = this.viewer && this.model.classList.contains('is-live');
       const fromTower = from === 'tower';
-      if (fromTower) await this.exterior.approach();
+      if (fromTower) await this.exterior.approach(room);
       else if (live && from === 'overview' && this.rooms.includes(room)) {
         this.root.classList.add('is-room-flight');
         await this.viewer.flyTo(room, 780);
@@ -156,10 +161,12 @@ class MaisonHouse {
       this.loadOverviewImages();
       document.title = this.root.dataset.overviewTitle;
     } else {
-      this.select(room);
-      const template = this.root.querySelector(`[data-room-template="${room}"]`);
+      if (this.rooms.includes(room)) this.select(room);
+      const template = this.templates.get(room);
       this.mount.replaceChildren(template.content.cloneNode(true));
-      const roomName = this.root.querySelector(`[data-room-card="${room}"] p`).textContent;
+      const residence = this.mount.querySelector('[data-maison-title]');
+      const roomName = residence ? `${residence.textContent} · ${residence.dataset.maisonTitle}`
+        : this.root.querySelector(`[data-room-card="${room}"] p`).textContent;
       document.title = `${roomName} | MAISON 08`;
     }
     const surface = room === 'tower' ? this.exterior.element : room === 'overview' ? this.overview : this.mount;
@@ -314,7 +321,9 @@ class MaisonHouse {
     const towerLink = target.closest('[data-tower-enter]');
     if (towerLink) {
       event.preventDefault();
-      this.navigate('overview', towerLink.href);
+      const destination = towerLink.dataset.towerEnter;
+      this.exterior.select(destination);
+      this.navigate(destination, towerLink.href);
       return;
     }
     if (target.closest('[data-maison-orbit]')) {

@@ -36,7 +36,8 @@
       {
         "imports": {
           "cfg-core": "{{ 'cfg-core.js' | asset_url }}",
-          "three": "{{ 'three.module.min.js' | asset_url }}"
+          "three": "{{ 'three.module.min.js' | asset_url }}"{% if brand == 'maison-08' %},
+          "maison-08-exterior": "{{ 'maison-08-exterior.js' | asset_url }}"{% endif %}
         }
       }
     </script>

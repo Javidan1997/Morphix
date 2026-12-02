@@ -1,13 +1,15 @@
 {% doc %}
   Renders the building entry with image fallbacks and time-of-day controls.
   @param {boolean} visible - Show the tower on the main showroom URL.
-  @param {string} residence_url - Opens the residence cutaway.
+  @param {string} house_link - The tower URL.
+  @param {string} [base] - Public concept route.
   @param {string} heading - Exterior heading.
   @param {string} subheading - Exterior description.
 {% enddoc %}
 {% assign modes = 'day,dusk,night' | split: ',' %}
-<section class="maison-tower" data-maison-tower data-tower-viewer="{{ 'maison-08-tower.js' | asset_url }}" data-time="dusk"{% unless visible %} hidden{% endunless %}>
-  <div class="maison-tower-visual" data-tower-visual>
+{% assign residences = 'overview,loft-living,penthouse-salon' | split: ',' %}
+<section class="maison-tower" data-maison-tower data-tower-viewer="{{ 'maison-08-tower.js' | asset_url }}" data-time="dusk" data-selected="overview"{% unless visible %} hidden{% endunless %}>
+  <div class="maison-tower-visual" data-tower-visual role="group" aria-label="{{ 'maison.tower.controls' | t | escape }}" tabindex="-1">
     <div class="maison-tower-still" data-tower-still>
       {% if visible %}
         <picture>
@@ -20,15 +22,34 @@
     <div class="maison-tower-weather" style="--maison-clouds: url('{{ 'maison-08-coastal-clouds.webp' | asset_url }}')"></div>
     <div class="maison-tower-canvas" data-tower-canvas></div>
     <div class="maison-tower-wash"></div>
-    <a href="{{ residence_url }}" class="maison-tower-marker" data-tower-marker data-tower-enter aria-label="{{ 'maison.tower.enter' | t }}">
-      <i aria-hidden="true"></i><span>{{ 'maison.tower.residence' | t }}</span>
-    </a>
+    {% for id in residences %}
+      {% assign key = 'maison.tower.residences.' | append: id %}
+      {% capture residence_url %}{% render 'maison-08-tour-url', id: id, base: base, house_link: house_link %}{% endcapture %}
+      <a href="{{ residence_url | strip }}" class="maison-tower-marker" data-tower-marker="{{ id }}" data-tower-enter="{{ id }}" aria-label="{{ key | append: '.enter' | t | escape }}">
+        <i aria-hidden="true"></i><span>{{ key | append: '.name' | t }}</span>
+      </a>
+    {% endfor %}
   </div>
   <div class="maison-tower-intro">
     <p class="maison-kicker">{{ 'maison.tower.kicker' | t }}</p>
     <h1 tabindex="-1">{{ heading | escape }}</h1>
     <p class="maison-tower-description">{{ subheading | escape }}</p>
-    <a class="maison-button maison-tower-enter" href="{{ residence_url }}" data-tower-enter>{{ 'maison.tower.enter' | t }} {% render 'cfg-icon', name: 'arrow' %}</a>
+    <div class="maison-tower-residences" role="group" aria-label="{{ 'maison.tower.choose' | t | escape }}">
+      {% for id in residences %}
+        {% assign key = 'maison.tower.residences.' | append: id %}
+        <button type="button" data-tower-select="{{ id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+          {{ key | append: '.name' | t }}
+        </button>
+      {% endfor %}
+    </div>
+    <a class="maison-button maison-tower-enter" href="{{ house_link }}#residence" data-tower-enter="overview"><span>{{ 'maison.tower.residences.overview.enter' | t }}</span> {% render 'cfg-icon', name: 'arrow' %}</a>
+  </div>
+  <div class="maison-tower-controls" data-tower-controls role="group" aria-label="{{ 'maison.scene_controls' | t }}" hidden>
+    <button type="button" data-tower-zoom="-160" aria-label="{{ 'maison.zoom_in' | t }}">+</button>
+    <button type="button" data-tower-zoom="160" aria-label="{{ 'maison.zoom_out' | t }}">−</button>
+    <button type="button" data-tower-reset aria-label="{{ 'maison.reset_view' | t }}">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>
+    </button>
   </div>
   <div class="maison-tower-dock">
     <div class="maison-tower-time" role="group" aria-label="{{ 'maison.tower.time' | t }}">

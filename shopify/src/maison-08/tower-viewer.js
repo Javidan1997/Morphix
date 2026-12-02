@@ -4,12 +4,11 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { blendConditions, conditions, createAtmosphere } from './tower-atmosphere.js';
-import { createTower, residencePoint } from './tower-architecture.js';
+import { createTower, residencePoints } from './tower-architecture.js';
 
 const ease = value => value * value * (3 - 2 * value);
 const overviewTarget = new Vector3(0, 20.8, 0);
-const dollyPosition = residencePoint.clone().add(new Vector3(.55, .06, 2.4));
-const dollyTarget = residencePoint.clone().add(new Vector3(-.20, -.08, -2.7));
+const shortestAngle = (from, to) => MathUtils.euclideanModulo(to - from + Math.PI, 2*Math.PI) - Math.PI;
 
 export function createTowerViewer(host, mode, options) {
   const renderer = new WebGLRenderer({ alpha: false, antialias: true, powerPreference: 'high-performance' });
@@ -22,7 +21,7 @@ export function createTowerViewer(host, mode, options) {
   const reduced = options.reduced;
   const modest = coarse || mobile.matches || (navigator.hardwareConcurrency ?? 8) < 6;
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.13;
+  renderer.toneMappingExposure = 1.10;
   const shadows = !mobile.matches && !coarse;
   renderer.shadowMap.enabled = shadows;
   renderer.shadowMap.type = PCFShadowMap;
@@ -30,7 +29,7 @@ export function createTowerViewer(host, mode, options) {
   const ambient = new HemisphereLight(0xc7ddff, 0x65513c, 1.25);
   const sun = new DirectionalLight(0xffe0b1, 2.4);
   sun.castShadow = shadows;
-  sun.shadow.mapSize.set(modest ? 768 : 1024, modest ? 768 : 1024);
+  sun.shadow.mapSize.set(modest ? 768 : 1536, modest ? 768 : 1536);
   sun.shadow.camera.left = -35;
   sun.shadow.camera.right = 35;
   sun.shadow.camera.top = 32;
@@ -39,7 +38,9 @@ export function createTowerViewer(host, mode, options) {
   sun.shadow.bias = -.0003;
   sun.shadow.normalBias = .08;
   sun.target.position.set(0,20,0);
-  const fixtures = [[-5,2.15,8.4], [4.6,2.4,8.8], [.20,residencePoint.y - .7,5.72]].map(([x,y,z]) => {
+  const fixtures = [[-5,2.15,8.4], [4.6,2.4,8.8], ...Object.values(residencePoints).map(point => [
+    point.x, point.y - .66, point.z - .35,
+  ])].map(([x,y,z]) => {
     const light = new PointLight(0xffad68, 0, 11, 2);
     light.position.set(x,y,z);
     return light;
@@ -56,10 +57,11 @@ export function createTowerViewer(host, mode, options) {
 
   const sky = createAtmosphere(scene, !modest);
   const tower = createTower(scene);
-  const orbit = new Spherical(73, Math.PI / 2 - .045, .38);
-  const origin = new Vector3();
+  const orbit = new Spherical();
+  const goal = new Spherical();
   const target = overviewTarget.clone();
   const marker = new Vector3();
+  const projected = Object.fromEntries(Object.keys(residencePoints).map(id => [id, { x: 0, y: 0 }]));
   let width = 0;
   let height = 0;
   let visible = true;
@@ -67,6 +69,9 @@ export function createTowerViewer(host, mode, options) {
   let frame = 0;
   let disposed = false;
   let lastDraw = 0;
+  let lastTick = 0;
+  let moving = false;
+  let selected = options.selected;
   let time = blendConditions(conditions[mode], conditions[mode], 1);
   let lighting;
   let lastShadow = 0;
@@ -81,32 +86,63 @@ export function createTowerViewer(host, mode, options) {
     sun.color.copy(time.sun);
     sun.intensity = time.direct;
     sun.position.copy(time.direction).multiplyScalar(71).add(sun.target.position);
-    scene.environmentIntensity = .19 + time.fill*.17;
+    scene.environmentIntensity = .24 + time.fill*.19;
     scene.fog.color.copy(time.horizon).multiplyScalar(.68);
     if (shadows && (force || now-lastShadow > 115)) {
       renderer.shadowMap.needsUpdate = true;
       lastShadow = now;
     }
-    fixtures.forEach((light, index) => { light.intensity = time.practical * (index === 2 ? 8.0 : 33.0); });
-    tower.update(time);
+    fixtures.forEach((light, index) => { light.intensity = time.practical * (index > 1 ? 6.1 : 30); });
+    tower.update(time, selected);
   }
 
-  function resetCamera() {
-    orbit.radius = mobile.matches ? 78 : 81;
-    orbit.phi = Math.PI/2 - .046;
-    orbit.theta = mobile.matches ? .31 : .39;
+  function frameCamera(shift = 1) {
+    const offset = mobile.matches ? 0 : Math.round(width*.134*shift);
+    camera.setViewOffset(width, height, -offset, 0, width, height);
+  }
+
+  function positionCamera() {
     camera.position.setFromSpherical(orbit).add(overviewTarget);
     target.copy(overviewTarget);
     camera.lookAt(target);
+  }
+
+  function resetCamera(immediately = false) {
+    goal.set(mobile.matches ? 78 : 81, Math.PI/2 - .056, orbit.theta + shortestAngle(orbit.theta, mobile.matches ? .31 : .39));
+    moving = !immediately;
+    if (immediately) {
+      orbit.copy(goal);
+      positionCamera();
+    }
+    if (width) frameCamera();
     entering = false;
   }
 
   function tick(now) {
     frame = 0;
     if (!visible || !inViewport || disposed || document.hidden || !width) return;
-    if (!flight && !lighting && now - lastDraw < (modest ? 48 : 30)) {
+    const motion = moving || flight || lighting;
+    if (!motion && now - lastDraw < (modest ? 53 : 35)) {
       if (!reduced()) schedule();
       return;
+    }
+    if (motion && !reduced() && modest && lastDraw && now - lastDraw < 29) {
+      schedule();
+      return;
+    }
+    const seconds = Math.min(.22, (now - lastTick)/1000);
+    lastTick = now;
+    if (moving && !flight) {
+      const settled = Math.abs(goal.theta-orbit.theta) < .0007 && Math.abs(goal.phi-orbit.phi) < .0007 && Math.abs(goal.radius-orbit.radius) < .036;
+      if (reduced() || settled) {
+        orbit.copy(goal);
+        moving = false;
+      } else {
+        orbit.theta = MathUtils.damp(orbit.theta, goal.theta, 10.5, seconds);
+        orbit.phi = MathUtils.damp(orbit.phi, goal.phi, 10.5, seconds);
+        orbit.radius = MathUtils.damp(orbit.radius, goal.radius, 10.5, seconds);
+      }
+      positionCamera();
     }
     if (lighting) {
       const progress = Math.min(1, (now - lighting.start) / 1250);
@@ -115,13 +151,15 @@ export function createTowerViewer(host, mode, options) {
       if (progress >= 1) lighting = null;
     }
     if (flight) {
-      const progress = Math.min(1, (now - flight.start) / 1050);
+      const progress = Math.min(1, (now - flight.start) / 1470);
       const momentum = ease(progress);
-      camera.position.lerpVectors(flight.position, dollyPosition, momentum);
-      target.lerpVectors(flight.target, dollyTarget, momentum);
+      const angle = flight.theta + shortestAngle(flight.theta, .11) * ease(Math.min(1, progress*1.45));
+      const radius = MathUtils.lerp(flight.radius, 2.45, momentum);
+      const elevation = MathUtils.lerp(flight.elevation, .115, momentum);
+      camera.position.set(Math.sin(angle)*radius, elevation, Math.cos(angle)*radius).add(flight.point);
+      target.lerpVectors(overviewTarget, flight.focus, ease(Math.min(1, progress*1.22)));
       camera.lookAt(target);
-      const shift = Math.round(width * (mobile.matches ? 0 : .134) * (1 - momentum));
-      camera.setViewOffset(width,height,-shift,0,width,height);
+      frameCamera(1 - momentum);
       if (progress >= 1) {
         flight.resolve();
         flight = null;
@@ -130,9 +168,14 @@ export function createTowerViewer(host, mode, options) {
     sky.update(time, reduced() ? 0 : (now-started)/1000);
     renderer.render(scene, camera);
     lastDraw = now;
-    marker.copy(residencePoint).project(camera);
-    options.onMarker((marker.x + 1)*50, (1-marker.y)*50);
-    if (!reduced() || flight || lighting) schedule();
+    for (const [id, point] of Object.entries(residencePoints)) {
+      const angle = entering ? .11 : orbit.theta;
+      marker.set(point.x + Math.sin(angle)*5.1, point.y, Math.cos(angle)*point.z).project(camera);
+      projected[id].x = (marker.x + 1)*50;
+      projected[id].y = (1-marker.y)*50;
+    }
+    options.onMarkers(projected);
+    if (!reduced() || flight || lighting || moving) schedule();
   }
 
   function schedule() {
@@ -143,12 +186,12 @@ export function createTowerViewer(host, mode, options) {
     if (!host.clientWidth || !host.clientHeight) return;
     width = host.clientWidth;
     height = host.clientHeight;
-    const budget = modest ? 760_000 : 1_650_000;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, modest ? 1.6 : 1.85, Math.sqrt(budget/(width*height))));
+    const budget = modest ? 920_000 : 2_050_000;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, modest ? 1.8 : 2, Math.sqrt(budget/(width*height))));
     renderer.setSize(width,height,false);
     camera.aspect = width/height;
     camera.fov = mobile.matches ? 42 : 41;
-    camera.setViewOffset(width,height,mobile.matches ? 0 : -Math.round(width*.134),0,width,height);
+    frameCamera();
     camera.updateProjectionMatrix();
     lastDraw = 0;
     schedule();
@@ -172,7 +215,7 @@ export function createTowerViewer(host, mode, options) {
   document.addEventListener('visibilitychange',schedule);
   canvas.setAttribute('aria-hidden','true');
   host.append(canvas);
-  resetCamera();
+  resetCamera(true);
   applyTime(performance.now(), true);
   resize();
   return {
@@ -186,21 +229,46 @@ export function createTowerViewer(host, mode, options) {
       lastDraw = 0;
       schedule();
     },
-    orbit(dx) {
-      if (entering) return;
-      orbit.theta = MathUtils.clamp(orbit.theta - dx*.004, -.75, .80);
-      origin.setFromSpherical(orbit).add(overviewTarget);
-      camera.position.copy(origin);
-      camera.lookAt(target);
+    select(id) {
+      if (selected === id) return;
+      selected = id;
+      tower.update(time, selected);
       lastDraw = 0;
       schedule();
     },
-    approach() {
-      if (!visible || !inViewport || reduced()) return Promise.resolve();
+    orbit(dx, dy) {
+      if (entering) return;
+      goal.theta -= dx*.006;
+      goal.phi = MathUtils.clamp(goal.phi - dy*.0045, .88, 1.74);
+      moving = true;
+      lastDraw = 0;
+      schedule();
+    },
+    zoom(delta) {
+      if (entering) return;
+      goal.radius = MathUtils.clamp(goal.radius * Math.exp(delta*.001), mobile.matches ? 33 : 30, 120);
+      moving = true;
+      lastDraw = 0;
+      schedule();
+    },
+    reset() {
+      if (entering) return;
+      resetCamera();
+      lastDraw = 0;
+      schedule();
+    },
+    approach(id) {
+      const point = residencePoints[id];
+      if (!point || !visible || !inViewport || reduced()) return Promise.resolve();
       cancelFlight();
       entering = true;
+      const relative = camera.position.clone().sub(point);
       return new Promise(resolve => {
-        flight = { start: performance.now(), position: camera.position.clone(), target: target.clone(), resolve };
+        flight = {
+          start: performance.now(), point, theta: Math.atan2(relative.x, relative.z),
+          radius: Math.hypot(relative.x, relative.z), elevation: relative.y,
+          focus: point.clone().add(new Vector3(-.15, -.04, -2.8)), resolve,
+        };
         schedule();
       });
     },
@@ -208,7 +276,8 @@ export function createTowerViewer(host, mode, options) {
       visible = active;
       cancelFlight();
       if (active) {
-        resetCamera();
+        entering = false;
+        positionCamera();
         resize();
       } else {
         cancelAnimationFrame(frame);
