@@ -55,7 +55,9 @@ try {
   assert.equal(await page.$$('.tpl-card').then(cards => cards.length), 8);
   await open(page, '');
   assert.equal(await page.$eval('.maison-tower h1', element => element.textContent), 'A residence above the water.');
-  assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').some(entry => /maison-08-(tower\.js|viewer\.js|house\.glb)/.test(entry.name))), false);
+  await page.waitForSelector('[data-maison-tower][data-live="true"] [data-tower-canvas] canvas', { visible: true, timeout: 40000 });
+  await shot(page, 'tower-default-3d');
+  await page.click('[data-tower-enable]');
   await page.waitForFunction(() => {
     const canvas = document.querySelector('[data-tower-sea]');
     const pixels = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
@@ -68,10 +70,6 @@ try {
   await page.click('.maison-tower-enter');
   await room(page, 'loft-living');
   assert.equal(await page.$eval('.maison-residence-title h1', heading => heading.textContent), 'Loft 14');
-  await page.$eval('[data-room-frame] img', image => image.decode());
-  await shot(page, 'loft-desktop');
-  assert.equal(await page.$('[data-residence-canvas] canvas'), null, 'Loft geometry is lazy loaded');
-  await page.click('[data-residence-orbit]');
   await page.waitForSelector('.is-residence-live [data-residence-canvas] canvas', { visible: true, timeout: 25000 });
   const loftLamp = '[data-residence-product="dome-lamp"]';
   await page.waitForFunction(selector => Boolean(document.querySelector(selector)?.style.left), {}, loftLamp);
@@ -83,8 +81,11 @@ try {
   await page.keyboard.press('Escape');
   await page.waitForSelector('[data-residence-orbit][aria-pressed="false"]');
   assert.equal(await page.$('[data-residence-canvas] canvas'), null, 'Returning to still mode releases WebGL');
+  await page.$eval('[data-room-frame] img', image => image.decode());
+  await shot(page, 'loft-desktop');
   await page.click('.maison-room-next');
   await room(page, 'loft-dining');
+  await page.waitForSelector('.is-residence-live [data-residence-canvas] canvas', { visible: true, timeout: 25000 });
   assert.match(new URL(page.url()).pathname, /\/residences\/loft-14\/dining$/);
   await page.click('[data-maison-spot="loft-dining-arc-dining-table"]');
   await page.waitForSelector('.maison-preview[open]');
@@ -97,7 +98,6 @@ try {
   await page.click('[data-tower-select="penthouse-salon"]');
   await page.click('.maison-tower-enter');
   await room(page, 'penthouse-salon');
-  await page.click('[data-residence-orbit]');
   await page.waitForSelector('.is-residence-live [data-residence-canvas] canvas', { visible: true, timeout: 25000 });
   await page.waitForSelector('[data-residence-product="cloud-sofa"]:not([hidden])');
   await shot(page, 'penthouse-cutaway');
@@ -113,6 +113,8 @@ try {
   await page.click('[data-room-mount] [data-maison-room="tower"]');
   await room(page, 'tower');
   await page.click('[data-tower-select="overview"]');
+  await page.waitForSelector('[data-maison-tower][data-live="true"] [data-tower-canvas] canvas', { visible: true, timeout: 40000 });
+  await page.click('[data-tower-enable]');
   await page.click('[data-tower-mode="day"]');
   await page.waitForFunction(() => {
     const photo = document.querySelector('[data-tower-still] picture:last-child img');
@@ -152,12 +154,11 @@ try {
   await open(page, '/collection');
   await open(page);
   assert.equal(await page.$eval('.maison-overview h1', element => element.textContent), 'A home worth exploring.');
-  assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').some(entry => /maison-08-(viewer\.js|house\.glb)/.test(entry.name))), false);
+  await page.waitForSelector('.maison-model.is-live canvas', { visible: true, timeout: 45000 });
   await shot(page, 'house-desktop');
 
   await page.hover('[data-room-marker][data-maison-room="dining"]');
   await page.waitForSelector('[data-room-card="dining"]:not([hidden])');
-  await page.click('[data-maison-orbit]');
   await page.waitForSelector('.maison-model.is-live canvas', { visible: true, timeout: 20000 });
   const marker = '[data-room-marker][data-maison-room="dining"]';
   await page.waitForFunction(selector => Boolean(document.querySelector(selector).style.left), {}, marker);
@@ -193,6 +194,7 @@ try {
   await room(page, 'dining');
   await page.click('[data-maison-room="overview"]');
   await room(page, 'overview');
+  await page.waitForSelector('.maison-model.is-live canvas', { visible: true, timeout: 45000 });
   await page.click('[data-maison-orbit]');
   await page.waitForSelector('.maison-model:not(.is-live)');
 
@@ -231,6 +233,7 @@ try {
     offline: false, latency: 100, downloadThroughput: 180000, uploadThroughput: 75000,
   });
   await open(page, '');
+  await page.waitForSelector('[data-maison-tower][data-live="true"] [data-tower-canvas] canvas', { visible: true, timeout: 45000 });
   const profile = await page.evaluate(() => ({
     poster: document.querySelector('[data-tower-still] img').currentSrc,
     images: performance.getEntriesByType('resource').filter(entry => entry.initiatorType === 'img').reduce((total, entry) => total + entry.encodedBodySize, 0),
@@ -239,12 +242,16 @@ try {
   }));
   assert.match(profile.poster, /tower-dusk-mobile\.webp/);
   assert(profile.images > 0 && profile.images < 150 * 1024, JSON.stringify(profile));
-  assert.equal(profile.thirdDimension, false);
+  assert.equal(profile.thirdDimension, true);
+  await shot(page, 'tower-3d-mobile-default');
+  await page.tap('[data-tower-enable]');
   assert.equal(await page.$eval('.maison-tower-weather', layer => getComputedStyle(layer, '::before').animationName), 'none');
   await shot(page, 'tower-poster-mobile');
   await page.tap('[data-tower-select="penthouse-salon"]');
   await page.tap('.maison-tower-enter');
   await room(page, 'penthouse-salon');
+  await page.waitForSelector('.is-residence-live [data-residence-canvas] canvas', { visible: true, timeout: 45000 });
+  await page.tap('[data-residence-orbit]');
   await page.waitForFunction(() => document.querySelector('[data-room-frame] img').currentSrc.includes('penthouse-salon-portrait.webp'));
   await page.$eval('[data-room-frame] img', image => image.decode());
   await shot(page, 'penthouse-mobile');
@@ -256,6 +263,7 @@ try {
   await page.tap('[data-tower-select="overview"]');
   await page.tap('.maison-tower-enter');
   await room(page, 'overview');
+  await page.waitForSelector('.maison-model.is-live canvas', { visible: true, timeout: 45000 });
   await shot(page, 'house-mobile');
   const bedroomTab = '[data-maison-room-tab][data-maison-room="bedroom"]';
   await page.tap(bedroomTab);
@@ -294,7 +302,6 @@ try {
   await client.send('Network.emulateNetworkConditions', {
     offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
   });
-  await page.tap('[data-maison-orbit]');
   await page.waitForSelector('.maison-model.is-live canvas', { visible: true, timeout: 25000 });
   const ratio = await page.$eval('.maison-model canvas', canvas => canvas.width / canvas.clientWidth);
   assert(ratio >= 1.9, `Phone canvas density was ${ratio}`);
@@ -331,7 +338,6 @@ try {
   const page = await fallback.newPage();
   await page.setViewport({ width: 1280, height: 800 });
   await open(page, '');
-  await page.click('[data-tower-enable]');
   await page.waitForSelector('[data-maison-tower][data-failed="true"]');
   await page.click('[data-tower-mode="night"]');
   await page.waitForFunction(() => {
@@ -340,7 +346,6 @@ try {
   });
   await page.click('.maison-tower-enter');
   await room(page, 'overview');
-  await page.click('[data-maison-orbit]');
   await page.waitForSelector('[data-maison-orbit]:disabled');
   assert(await page.$eval('.maison-model img', element => element.complete && element.naturalWidth > 0));
   await chooseRoom(page, 'terrace');

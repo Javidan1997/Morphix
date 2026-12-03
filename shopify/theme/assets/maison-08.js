@@ -70,6 +70,7 @@ class MaisonHouse {
     });
     this.loadOverviewImages();
     this.syncHistory();
+    this.startDefault3D();
   }
 
   listen(element, name, handler, options = {}) {
@@ -113,7 +114,6 @@ class MaisonHouse {
     this.busy = true;
     const serial = this.serial = (this.serial || 0) + 1;
     const from = this.root.dataset.room;
-    const continue3D = Boolean(this.residenceViewer) || (from === 'tower' && this.exterior.liveMode);
     const template = this.templates.get(room);
     const picture = template?.content.querySelector('[data-room-frame] picture');
     const portrait = this.mobile.matches ? picture?.querySelector('source') : null;
@@ -141,9 +141,6 @@ class MaisonHouse {
     if (this.serial !== serial || this.listeners.signal.aborted) return;
     history.pushState(null, '', url);
     this.show(room);
-    if (room === 'overview' && from === 'tower' && this.exterior.liveMode && !prefersReducedMotion()) this.enableViewer();
-    const residenceToggle = this.mount.querySelector('[data-residence-orbit]');
-    if (residenceToggle && continue3D && !prefersReducedMotion()) this.enableResidenceViewer(residenceToggle, false);
   }
 
   show(room, { focus = true } = {}) {
@@ -181,6 +178,19 @@ class MaisonHouse {
       if (header.getBoundingClientRect().bottom < 0) header.scrollIntoView();
     }
     if (!prefersReducedMotion()) surface.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 290, easing: 'ease-out' });
+    this.startDefault3D();
+  }
+
+  startDefault3D() {
+    const room = this.root.dataset.room;
+    if (room === 'tower') {
+      if (!this.exterior.liveMode) this.exterior.enable();
+    } else if (room === 'overview') {
+      this.enableViewer();
+    } else {
+      const button = this.mount.querySelector('[data-residence-orbit]');
+      if (button) this.enableResidenceViewer(button, false);
+    }
   }
 
   async enableViewer({ focus = false } = {}) {

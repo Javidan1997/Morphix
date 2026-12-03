@@ -8,7 +8,7 @@ import { createTower, residencePoints } from './tower-architecture.js';
 import { createWaterfrontLife } from './tower-life.js';
 
 const ease = value => value * value * (3 - 2 * value);
-const overviewTarget = new Vector3(0, 19.7, 0);
+const overviewTarget = new Vector3(0, 18.5, 0);
 const shortestAngle = (from, to) => MathUtils.euclideanModulo(to - from + Math.PI, 2*Math.PI) - Math.PI;
 
 export function createTowerViewer(host, mode, options) {
@@ -110,7 +110,7 @@ export function createTowerViewer(host, mode, options) {
   }
 
   function resetCamera(immediately = false) {
-    goal.set(mobile.matches ? 89 : 98, Math.PI/2 - .145, orbit.theta + shortestAngle(orbit.theta, mobile.matches ? .31 : .39));
+    goal.set(mobile.matches ? 94 : 112, Math.PI/2 - .23, orbit.theta + shortestAngle(orbit.theta, mobile.matches ? .31 : .39));
     moving = !immediately;
     if (immediately) {
       orbit.copy(goal);
@@ -194,7 +194,7 @@ export function createTowerViewer(host, mode, options) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, modest ? 1.8 : 2, Math.sqrt(budget/(width*height))));
     renderer.setSize(width,height,false);
     camera.aspect = width/height;
-    camera.fov = mobile.matches ? 42 : 41;
+    camera.fov = mobile.matches ? 44 : 45;
     frameCamera();
     camera.updateProjectionMatrix();
     lastDraw = 0;
@@ -250,7 +250,7 @@ export function createTowerViewer(host, mode, options) {
     },
     zoom(delta) {
       if (entering) return;
-      goal.radius = MathUtils.clamp(goal.radius * Math.exp(delta*.001), mobile.matches ? 33 : 30, 120);
+      goal.radius = MathUtils.clamp(goal.radius * Math.exp(delta*.001), mobile.matches ? 33 : 30, 145);
       moving = true;
       lastDraw = 0;
       schedule();

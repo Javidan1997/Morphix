@@ -54,3 +54,21 @@ test('the waterfront district spans both directions and its park rides animate',
   assert.equal(rotor.rotation.z,0);
   assert.ok(car.position.equals(initial),'reduced motion freezes the rides');
 });
+
+test('the yacht club extends the promenade into the sea with animated moored yachts', () => {
+  const scene=new Scene();const life=createWaterfrontLife(scene,false);
+  life.update({practical:1.35},0);
+  const marina=scene.getObjectByName('MAISON Yacht Club');
+  assert.ok(marina,'clubhouse and floating pontoons');
+  const vessels=marina.children.filter(child=>child.name==='Moored yacht');
+  assert.equal(vessels.length,8);
+  const bounds=new Box3().setFromObject(marina);
+  assert.ok(bounds.min.z<27.5&&bounds.max.z>60,'connected gangway and marina berths');
+  const first=vessels[0];const initial=first.position.clone();
+  life.update({practical:2.3},3);
+  assert.notEqual(first.position.y,initial.y);
+  assert.equal(first.position.x,initial.x);assert.equal(first.position.z,initial.z);
+  life.update({practical:1.35},0);assert.ok(first.position.equals(initial));
+  const mobile=new Scene();createWaterfrontLife(mobile,true);
+  assert.equal(mobile.getObjectByName('MAISON Yacht Club').children.filter(child=>child.name==='Moored yacht').length,6);
+});

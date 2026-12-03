@@ -4,6 +4,7 @@ import {
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createParkAttractions } from './park-attractions.js';
+import { createMarinaDistrict } from './marina-district.js';
 
 // A deliberately small, asset-free waterfront diorama. Every actor shares geometry and materials.
 export function createWaterfrontLife(scene, modest = false) {
@@ -89,9 +90,11 @@ export function createWaterfrontLife(scene, modest = false) {
     for (let i = 0; i < 9; i++) place(roadMark, [end-1.2+i*.30,.101,20.05], [.16,.015,5.65]);
   }
   // Low coastal balustrade, regularly spaced lamps and benches, with landscaping outside the lobby.
-  place(metal, [0,1.00,27.02], [coastWidth,.075,.075]);
-  place(metal, [0,.52,27.02], [coastWidth,.046,.046]);
-  for (let x = -114; x <= 114; x += 4.25) place(metal, [x,.54,27.02], [.065,1,.065]);
+  for(const sign of [-1,1]){
+    const length=(coastWidth-10.5)/2,center=sign*(halfCoast+5.25)/2;
+    place(metal,[center,1.00,27.02],[length,.075,.075]);place(metal,[center,.52,27.02],[length,.046,.046]);
+  }
+  for (let x = -114; x <= 114; x += 4.25) if(Math.abs(x)>5.4)place(metal, [x,.54,27.02], [.065,1,.065]);
   for (let x = -110; x <= 110; x += 11) {
     place(metal,[x,1.62,23.75],[.10,3.08,.10],cylinder);
     place(metal,[x,3.19,23.52],[.08,.07,.55]);
@@ -110,10 +113,6 @@ export function createWaterfrontLife(scene, modest = false) {
   place(pathStone,[28,.18,5.6],[2.5,.1,13],round);
   place(pathStone,[-42,.18,-12.9],[34,.1,1.5],round);
   place(pathStone,[46,.18,-12.9],[42,.1,1.5],round);
-  for (const x of [-83,-72,76,86]) {
-    place(grass,[x,.05,-1],[10,.18,22],round);
-    place(pathStone,[x,.18,10.2],[9.8,.1,1.6],round);
-  }
   function parkTree(x,z,height=3.6) {
     place(bark,[x,height*.45+.12,z],[.19,height*.86,.19],cylinder);
     for(let i=0;i<4;i++){
@@ -121,7 +120,7 @@ export function createWaterfrontLife(scene, modest = false) {
       place(foliage,[x+Math.cos(angle)*height*.16,height*(.75+i*.10),z+Math.sin(angle)*height*.16],[height*.60,height*.48,height*.54],leaf);
     }
   }
-  for(const [x,z,h] of [[-55,-10.9,4.2],[-46,-10.3,3.7],[-37,-11.2,4.4],[-28,-10.5,3.4],[-56,8.2,3.7],[-46,9.6,3.1],[-28,9.4,4], [28,-11.1,3.2],[40,-11.6,3.7],[54,-11.2,4.1],[64,-9.8,3.7],[29,9.9,3.6],[43,10.9,3.1],[62,9.9,4.1],[-78,-6,3.8],[-78,4.1,4.3],[82,-7,4.2],[82,3.9,3.5]])parkTree(x,z,h);
+  for(const [x,z,h] of [[-55,-10.9,4.2],[-46,-10.3,3.7],[-37,-11.2,4.4],[-28,-10.5,3.4],[-56,8.2,3.7],[-46,9.6,3.1],[-28,9.4,4], [28,-11.1,3.2],[40,-11.6,3.7],[54,-11.2,4.1],[64,-9.8,3.7],[29,9.9,3.6],[43,10.9,3.1],[62,9.9,4.1]])parkTree(x,z,h);
   for(const x of [-55,-46,-28,28,42,57,65]){
     place(metal,[x,1.31,13.0],[.07,2.4,.07],cylinder);
     place(lamp,[x,2.51,13.0],[.20,.22,.20],sphere);
@@ -168,6 +167,7 @@ export function createWaterfrontLife(scene, modest = false) {
   }
 
   const attractions=createParkAttractions(root,modest);
+  const marina=createMarinaDistrict(root,modest);
   function routeFor(side) {
     const inner=side*21,outer=side*98,z=coastZ+side*1.62,back=mainlandZ-side*1.55;
     const corners=[[inner,0,z-2.3],[inner,0,back+2.3],[inner+side*2.3,0,back],[outer-side*2.3,0,back],[outer,0,back+2.3],[outer,0,z-2.3],[outer-side*2.3,0,z],[inner+side*2.3,0,z]];
@@ -237,7 +237,7 @@ export function createWaterfrontLife(scene, modest = false) {
       wake.rotation.set(-Math.PI/2,0,sign*.18);
     }
     group.rotation.y = index%2 ? -Math.PI/2 : Math.PI/2;
-    boats.push({group, direction:index%2 ? -1 : 1, phase:101+index*5, z:33+index*13});
+    boats.push({group, direction:index%2 ? -1 : 1, phase:101+index*5, z:68+index*12});
   }
   for(let i=0;i<(modest?1:2);i++) createBoat(i);
 
@@ -262,6 +262,7 @@ export function createWaterfrontLife(scene, modest = false) {
         group.rotation.z=Math.sin(elapsed*.72+phase)*.024;
       }
       attractions.update(state,elapsed);
+      marina.update(state,elapsed);
     },
   };
 }
