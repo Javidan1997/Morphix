@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowCounterClockwise, BoundingBox, Check, CirclesFour, Crosshair, Target, VirtualReality } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, ArrowCounterClockwise, BoundingBox, Check, CirclesFour, Crosshair, SteeringWheel, Target, VirtualReality } from '@phosphor-icons/react';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { CameraAngles, CloseButton, GarageDock, Panel, tabs } from './components';
 import { colors, defaultFeatures, initial, paints, parseBuild, shareBuild, storageId, type Configuration, type Features, type Tab, type View } from './configuration';
@@ -33,7 +33,7 @@ export function Motor() {
   const [progress,setProgress]=useState(0);
   const [ready,setReady]=useState(false);
   const [failed,setFailed]=useState(false);
-  const [renderedEnvironment,setRenderedEnvironment]=useState<Configuration['environment']>('signature');
+  const [renderedEnvironment,setRenderedEnvironment]=useState<Configuration['environment']>(()=>config.environment);
   const [retry,setRetry]=useState(0);
   const [toast,setToast]=useState('');
   const [share,setShare]=useState('');
@@ -222,10 +222,13 @@ export function Motor() {
         {!ready&&!failed&&<div className="motor-loading" role="status"><span>{progress>=.95?'Preparing vehicle materials':'Loading the showroom'}</span><progress max="1" value={progress}/></div>}
         {failed&&<div className="motor-fallback" role="status"><span>WebGL is unavailable on this device.</span><button type="button" className="motor-secondary" onClick={()=>{setProgress(0);setFailed(false);setRetry(value=>value+1);}}>Retry 3D</button></div>}
         {tab==='showroom'&&<div className="motor-intro">
-          <h1>Engineered<br/>to be yours.</h1>
-          <i className="motor-accent-rule"/>
-          <p>A mid-engine supercar, shaped around your vision.</p>
-          <button className="motor-primary" type="button" onClick={()=>go('exterior')}>Start configuring <ArrowRight size={19}/></button>
+          <p className="motor-model-series">A90 Series</p>
+          <h1>Toyota<br/><strong>GR Supra</strong></h1>
+          <p className="motor-tagline">Engineered to be yours.</p>
+          <div className="motor-intro-actions">
+            <button className="motor-primary" type="button" onClick={()=>go('exterior')}>Start configuring <ArrowRight size={18}/></button>
+            <button className="motor-text" type="button" onClick={()=>go('interior')}><SteeringWheel size={19}/> Explore cockpit</button>
+          </div>
         </div>}
         {tab!=='showroom'&&tab!=='interior'&&ready&&<CameraAngles view={view} onView={camera} features={features} toggleLights={()=>setFeature('headlights',!features.headlights)}/>}
         {tab==='engineering'&&features.exploded>0&&<div className="motor-exploded-key"><BoundingBox size={16}/>Assembly view <strong>{Math.round(features.exploded*100)}%</strong></div>}
@@ -236,6 +239,10 @@ export function Motor() {
         onView={camera} go={go} graphics={graphics} setGraphics={setGraphics} save={save} share={()=>void copy()} reset={reset}
         collapsed={collapsed} setCollapsed={()=>setCollapsed(!collapsed)}/>}
     </main>
+    <footer className="motor-credits">
+      <span>Independent Configuro demo</span>
+      <span>Supra model by <a href="https://sketchfab.com/3d-models/30528ef37af844919074498f979b9515">lbrtwlk</a>, adapted by <a href="https://modvision3d.com/legal/credits">ModVision</a> and Configuro · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    </footer>
     <div className="motor-toast" role="status" aria-live="polite">{toast&&<><Check size={16}/>{toast}</>}</div>
     {share&&<div className="motor-share-fallback"><label>Configuration link<input value={share} readOnly onFocus={event=>event.target.select()}/></label><CloseButton onClick={()=>setShare('')}/></div>}
     <dialog ref={dialog} className="motor-dialog" aria-labelledby="motor-xr-title">
@@ -247,7 +254,7 @@ export function Motor() {
           <button type="button" className="motor-secondary" disabled={nativeBusy||!ready} onClick={()=>void prepareNative()}>{nativeBusy?'Preparing configured USDZ…':'Prepare Apple Quick Look'}</button>:
           <a href={nativeUrl} rel="ar" className="motor-secondary motor-quicklook" aria-label="Open configured vehicle in Quick Look"><img src="/shopify-templates/covers/motor-01-800.webp" alt="Open configured vehicle in Quick Look" width="36" height="27"/></a>)}
         {nativeError&&<p>Quick Look couldn’t prepare this build. Try again after the interactive vehicle loads.</p>}
-        {capabilities.sceneViewer&&<><a className="motor-secondary" href={sceneViewerLink}>Open standard build in Scene Viewer</a><small>Scene Viewer opens the Racing green vehicle with standard finishes. Your build stays saved in this tab.</small></>}
+        {capabilities.sceneViewer&&<><a className="motor-secondary" href={sceneViewerLink}>Open standard build in Scene Viewer</a><small>Scene Viewer opens the red Supra with factory wheels. Your custom build stays in this tab.</small></>}
         {!capabilities.ar&&!capabilities.quickLook&&!capabilities.sceneViewer&&<p>AR placement is available on compatible phones and tablets. You can keep exploring the interactive showroom on this device.</p>}
       </>:<>
         <p>Walk around the platform, teleport across the showroom, or sit in the driver or passenger seat. Point your controller at the floating controls to change materials.</p>

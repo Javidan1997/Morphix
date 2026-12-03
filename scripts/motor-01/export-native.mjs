@@ -1,4 +1,6 @@
-import { writeFile } from 'node:fs/promises';
+import { mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import puppeteer from 'puppeteer-core';
 
 const origin=process.env.BASE || 'http://localhost:3000';
@@ -31,7 +33,9 @@ try{
       return {glb:await encode(glb),usdz:await encode(usdz)};
     }finally{viewer.destroy();}
   });
-  await writeFile('public/motor-01-assets/native-stock.glb',Buffer.from(files.glb,'base64'));
-  await writeFile('/tmp/motor01/check.usdz',Buffer.from(files.usdz,'base64'));
-  console.log('Exported the stock GLB and generated a Quick Look USDZ for validation.');
+  const directory=await mkdtemp(join(tmpdir(),'motor-01-export-'));
+  const quickLook=join(directory,'check.usdz');
+  await writeFile('public/motor-01-assets/supra-stock.glb',Buffer.from(files.glb,'base64'));
+  await writeFile(quickLook,Buffer.from(files.usdz,'base64'));
+  console.log('Exported the stock GLB. Quick Look validation archive:',quickLook);
 } finally {await browser.close();}
