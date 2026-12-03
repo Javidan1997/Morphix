@@ -16,7 +16,10 @@
     "templates:check-maison-08": "node scripts/templates/check-maison-08.mjs",
     "theme:viewer": "vite build -c shopify/vite.viewer.config.js",
     "templates:check-motion": "node scripts/templates/check-motion.mjs",
-    "templates:capture-motion": "node scripts/templates/capture-motion.mjs"
+    "templates:capture-motion": "node scripts/templates/capture-motion.mjs",
+    "typecheck:twincore": "tsc -p tsconfig.twincore.json",
+    "test:twincore": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/twincore/telemetry.test.mts",
+    "check:twincore": "node scripts/twincore/check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
@@ -27,11 +30,15 @@
     "three": "^0.183.2"
   },
   "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.183.1",
     "@vitejs/plugin-react": "^4.7.0",
     "ffmpeg-static": "^5.3.0",
     "liquidjs": "^10.30.1",
     "puppeteer-core": "^24.43.1",
     "sharp": "^0.34.5",
+    "typescript": "~5.9",
     "vite": "^6.4.1"
   }
 }

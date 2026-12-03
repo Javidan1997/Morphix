@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { TEMPLATES_PATH, templateFilters, templates } from "../data/templateGallery";
+import { TEMPLATES_PATH, galleryTemplates, templateFilters } from "../data/templateGallery";
 
 const COPY = {
   en: {
-    eyebrow: "Shopify templates",
-    title: `${templates.length} concept stores. Each one ships as real theme code.`,
+    eyebrow: "Configuro templates",
+    title: "Interactive demos and Shopify concept stores.",
     subtitle:
-      "Every demo is an invented brand with its own design, rendered from the same Online Store 2.0 theme you could install on a Shopify development store today — sections, blocks, JSON templates and metafields included.",
+      "Explore TWINCORE’s simulated industrial campus and eight original concept stores built with installable Shopify Online Store 2.0 theme code.",
     points: [
       ["OS 2.0 sections", "Custom sections and blocks with full schema, editable in the theme editor."],
       ["One codebase", "The public demo runs the exact CSS and JavaScript the Shopify theme ships."],
@@ -17,7 +17,7 @@ const COPY = {
     open: "Open demo",
     hook: "Engineering",
     empty: "No templates in this category yet.",
-    note: "Concept demos: invented brands, generated imagery, sample testimonials. Cart and forms work visually; nothing is sent and checkout is off.",
+    note: "All demos use fictional brands or facilities. TWINCORE simulates its readings in the browser. The Shopify demos use sample content and a demo cart.",
     studioTitle: "Want to sketch your own layout first?",
     studioCopy: "Template Studio lets you stack sections, swap palettes and send the result to us.",
     studioCta: "Open Template Studio",
@@ -25,10 +25,10 @@ const COPY = {
     ctaCopy: "We build custom Shopify sections, configurators and B2B flows on your existing theme.",
   },
   az: {
-    eyebrow: "Shopify şablonları",
-    title: `${templates.length} konsept mağaza. Hər biri real tema kodu ilə.`,
+    eyebrow: "Configuro şablonları",
+    title: "İnteraktiv demolar və Shopify konsept mağazaları.",
     subtitle:
-      "Hər demo öz dizaynı olan uydurma brenddir və bu gün Shopify development mağazasına quraşdıra biləcəyiniz eyni Online Store 2.0 temasından render olunur.",
+      "TWINCORE sənaye kampusunun simulyasiyası və Shopify Online Store 2.0 mövzusu ilə qurulmuş səkkiz orijinal konsept mağazanı kəşf edin.",
     points: [
       ["OS 2.0 bölmələri", "Tam schema ilə xüsusi bölmələr və bloklar, tema redaktorunda redaktə olunur."],
       ["Bir kod bazası", "İctimai demo Shopify temasının eyni CSS və JavaScript fayllarını işlədir."],
@@ -38,7 +38,7 @@ const COPY = {
     open: "Demonu aç",
     hook: "Mühəndislik",
     empty: "Bu kateqoriyada hələ şablon yoxdur.",
-    note: "Konsept demolar: uydurma brendlər, generasiya olunmuş təsvirlər, nümunə rəylər. Səbət və formalar vizual işləyir; heç nə göndərilmir.",
+    note: "Demolar uydurma brendlər və obyektlər əsasında hazırlanıb. TWINCORE ölçmələri brauzerdə simulyasiya edir. Shopify demoları nümunə məzmun və demo səbətdən istifadə edir.",
     studioTitle: "Əvvəlcə öz layout-unuzu qurmaq istəyirsiniz?",
     studioCopy: "Şablon Studiyasında bölmələri yığın, palitranı dəyişin və nəticəni bizə göndərin.",
     studioCta: "Şablon Studiyasını aç",
@@ -51,7 +51,7 @@ function TemplateGallery({ content, language }) {
   const t = COPY[language] || COPY.en;
   const [filter, setFilter] = useState("all");
   const visible = useMemo(
-    () => (filter === "all" ? templates : templates.filter((item) => item.filters.includes(filter))),
+    () => (filter === "all" ? galleryTemplates : galleryTemplates.filter((item) => item.filters.includes(filter))),
     [filter],
   );
 
@@ -90,7 +90,7 @@ function TemplateGallery({ content, language }) {
           </div>
 
           <p className="tpl-count" aria-live="polite">
-            {visible.length} / {templates.length}
+            {visible.length} / {galleryTemplates.length}
           </p>
 
           {visible.length ? (
@@ -98,7 +98,7 @@ function TemplateGallery({ content, language }) {
               {visible.map((item, i) => (
                 <li className="tpl-card reveal" key={item.slug} style={{ "--tpl-accent": item.accent, transitionDelay: `${(i % 2) * 0.08}s` }}>
                   {/* Demos are standalone HTML pages, so these are full page loads. */}
-                  <a className="tpl-card-cover" href={`${TEMPLATES_PATH}/${item.slug}`} tabIndex={-1} aria-hidden="true">
+                  <a className="tpl-card-cover" href={item.path || `${TEMPLATES_PATH}/${item.slug}`} tabIndex={-1} aria-hidden="true">
                     <img
                       src={`${TEMPLATES_PATH}/covers/${item.slug}-800.webp`}
                       srcSet={`${TEMPLATES_PATH}/covers/${item.slug}-800.webp 800w, ${TEMPLATES_PATH}/covers/${item.slug}-1200.webp 1200w`}
@@ -118,7 +118,7 @@ function TemplateGallery({ content, language }) {
                     <p className="tpl-card-hook">
                       <span>{t.hook}</span> {item.hook}
                     </p>
-                    <a className="primary-button tpl-card-cta" href={`${TEMPLATES_PATH}/${item.slug}`}>
+                    <a className="primary-button tpl-card-cta" href={item.path || `${TEMPLATES_PATH}/${item.slug}`}>
                       {t.open}
                       <span className="visually-hidden">: {item.name}</span>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">

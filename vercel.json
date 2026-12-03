@@ -17,6 +17,10 @@
   ],
   "rewrites": [
     {
+      "source": "/twincore",
+      "destination": "/twincore/index.html"
+    },
+    {
       "source": "/pergola-configurator",
       "destination": "/pergola-configurator.html"
     },

@@ -52,7 +52,7 @@ try {
   const gallery = await page.goto(`${origin}/shopify-templates`, { waitUntil: 'domcontentloaded' });
   assert.equal(gallery.status(), 200);
   await page.waitForSelector('.tpl-card-cta[href="/shopify-templates/maison-08"]');
-  assert.equal(await page.$$('.tpl-card').then(cards => cards.length), 8);
+  assert.equal(await page.$$('.tpl-card-cta[href^="/shopify-templates/"]').then(cards => cards.length), 8);
   await open(page, '');
   assert.equal(await page.$eval('.maison-tower h1', element => element.textContent), 'A residence above the water.');
   await page.waitForSelector('[data-maison-tower][data-live="true"] [data-tower-canvas] canvas', { visible: true, timeout: 40000 });
