@@ -19,7 +19,10 @@
     "templates:capture-motion": "node scripts/templates/capture-motion.mjs",
     "typecheck:twincore": "tsc -p tsconfig.twincore.json",
     "test:twincore": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/twincore/telemetry.test.mts",
-    "check:twincore": "node scripts/twincore/check.mjs"
+    "check:twincore": "node scripts/twincore/check.mjs",
+    "typecheck:motor-01": "tsc -p tsconfig.motor-01.json",
+    "test:motor-01": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/motor-01/configuration.test.mts",
+    "check:motor-01": "node scripts/motor-01/check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

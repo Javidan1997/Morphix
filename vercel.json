@@ -17,6 +17,10 @@
   ],
   "rewrites": [
     {
+      "source": "/templates/motor-01",
+      "destination": "/templates/motor-01/index.html"
+    },
+    {
       "source": "/twincore",
       "destination": "/twincore/index.html"
     },

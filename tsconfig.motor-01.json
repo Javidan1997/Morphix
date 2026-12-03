@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.twincore.json",
+  "compilerOptions": { "types": ["vite/client", "webxr"] },
+  "include": ["src/motor-01"]
+}

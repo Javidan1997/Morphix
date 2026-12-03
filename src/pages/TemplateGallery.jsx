@@ -7,7 +7,7 @@ const COPY = {
     eyebrow: "Configuro templates",
     title: "Interactive demos and Shopify concept stores.",
     subtitle:
-      "Explore TWINCORE’s simulated industrial campus and eight original concept stores built with installable Shopify Online Store 2.0 theme code.",
+      "Explore the MOTOR 01 automotive configurator, TWINCORE’s industrial digital twin, and eight original Shopify Online Store 2.0 concept stores.",
     points: [
       ["OS 2.0 sections", "Custom sections and blocks with full schema, editable in the theme editor."],
       ["One codebase", "The public demo runs the exact CSS and JavaScript the Shopify theme ships."],
@@ -28,7 +28,7 @@ const COPY = {
     eyebrow: "Configuro şablonları",
     title: "İnteraktiv demolar və Shopify konsept mağazaları.",
     subtitle:
-      "TWINCORE sənaye kampusunun simulyasiyası və Shopify Online Store 2.0 mövzusu ilə qurulmuş səkkiz orijinal konsept mağazanı kəşf edin.",
+      "MOTOR 01 avtomobil konfiquratorunu, TWINCORE sənaye simulyasiyasını və səkkiz orijinal Shopify Online Store 2.0 konsept mağazasını kəşf edin.",
     points: [
       ["OS 2.0 bölmələri", "Tam schema ilə xüsusi bölmələr və bloklar, tema redaktorunda redaktə olunur."],
       ["Bir kod bazası", "İctimai demo Shopify temasının eyni CSS və JavaScript fayllarını işlədir."],
