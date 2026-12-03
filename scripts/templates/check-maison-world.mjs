@@ -25,11 +25,32 @@ test('each residence is a spatial apartment with its catalog hotspot anchors', (
 test('waterfront actors animate deterministically and reduced motion uses a fixed pose', () => {
   const scene=new Scene();const life=createWaterfrontLife(scene,false);
   const actors=scene.children[0].children.filter(child=>/Animated|yacht/.test(child.name));
-  assert.equal(actors.length,20);
+  assert.equal(actors.length,25);
   life.update({practical:1.35},0); const before=actors.map(child=>child.position.clone());
   life.update({practical:2.30},2); assert.ok(actors.every((child,i)=>child.position.distanceTo(before[i])>.01));
   life.update({practical:.10},0); assert.ok(actors.every((child,i)=>child.position.equals(before[i])));
   for(const actor of actors) assert.ok(actor.position.toArray().every(Number.isFinite));
   const low=new Scene();createWaterfrontLife(low,true);
   assert.ok(low.children[0].children.filter(child=>/Animated|yacht/.test(child.name)).length<actors.length);
+});
+
+test('the waterfront district spans both directions and its park rides animate', () => {
+  const scene=new Scene();const life=createWaterfrontLife(scene,false);
+  life.update({practical:1.4},0);
+  const bounds=new Box3().setFromObject(scene);
+  assert.ok(bounds.min.x < -116 && bounds.max.x > 116,'extended highway and mainland');
+  const connectors=scene.children[0].children.filter(child=>child.name==='Animated mainland connector traffic');
+  assert.equal(connectors.length,2);
+  const rotor=scene.getObjectByName('Observation wheel rotor');
+  const gondola=scene.getObjectByName('Upright observation cabin');
+  const car=scene.getObjectByName('Coaster train car 1');
+  assert.ok(rotor&&gondola&&car);
+  const initial=car.position.clone();
+  life.update({practical:2.3},7);
+  assert.ok(rotor.rotation.z>.5);
+  assert.ok(Math.abs(rotor.rotation.z+gondola.rotation.z)<1e-7,'gondolas stay upright');
+  assert.ok(car.position.distanceTo(initial)>1,'train moves on the closed track');
+  life.update({practical:1.4},0);
+  assert.equal(rotor.rotation.z,0);
+  assert.ok(car.position.equals(initial),'reduced motion freezes the rides');
 });

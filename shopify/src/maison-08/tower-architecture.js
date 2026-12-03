@@ -265,11 +265,12 @@ export function createTower(scene) {
 
   place(waterfront,0,-.40,-97,290,.46,119);
   for (let i=0;i<19;i++) tree(-57+i*6.0,-34,1.65+random()*.9);
-  for (const [x,z,w,d,h] of [
+  for (const [x,originalZ,w,d,h] of [
     [-50,-26,9,7,13],[-39,-31,10,10,22],[-31,-39,7,8,15],[-22,-50,7,7,13],[-67,-57,11,9,25],
     [24,-56,10,8,11],[35,-49,13,12,20],[47,-41,9,10,19],[53,-67,11,10,29],[65,-34,13,12,16],
     [-79,-36,13,10,19],[77,-49,11,12,25],
   ]) {
+    const z=originalZ-10; // Leave a continuous shore road and promenade in front of the city blocks.
     place(distant,x,h/2-.14,z,w,h,d,box,new Color().setScalar(.73+random()*.38));
     place(distantGlass,x,h-.35,z,w*.95,.35,d*.95);
     place(distant,x,h-.24,z-1.2,w*.44,.96,d*.34);

@@ -8,7 +8,7 @@ import { createTower, residencePoints } from './tower-architecture.js';
 import { createWaterfrontLife } from './tower-life.js';
 
 const ease = value => value * value * (3 - 2 * value);
-const overviewTarget = new Vector3(0, 20.8, 0);
+const overviewTarget = new Vector3(0, 19.7, 0);
 const shortestAngle = (from, to) => MathUtils.euclideanModulo(to - from + Math.PI, 2*Math.PI) - Math.PI;
 
 export function createTowerViewer(host, mode, options) {
@@ -110,7 +110,7 @@ export function createTowerViewer(host, mode, options) {
   }
 
   function resetCamera(immediately = false) {
-    goal.set(mobile.matches ? 83 : 91, Math.PI/2 - .135, orbit.theta + shortestAngle(orbit.theta, mobile.matches ? .31 : .39));
+    goal.set(mobile.matches ? 89 : 98, Math.PI/2 - .145, orbit.theta + shortestAngle(orbit.theta, mobile.matches ? .31 : .39));
     moving = !immediately;
     if (immediately) {
       orbit.copy(goal);
