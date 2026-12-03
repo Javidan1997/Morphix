@@ -50,7 +50,11 @@ export function Viewport(props:Props) {
           for(const [id,pin] of pins.current) {
             const point=positions.get(id);
             pin.style.visibility=point?.visible?'visible':'hidden';
-            if(point?.visible) pin.style.transform=`translate3d(${point.x*element.clientWidth/100}px,${point.y*element.clientHeight/100}px,0)`;
+            if(point?.visible) {
+              const compact=element.clientWidth<550;
+              pin.classList.toggle('tc-pin-left',point.x>(compact?73:84) || (compact&&id==='loading'&&point.x>19));
+              pin.style.transform=`translate3d(${point.x*element.clientWidth/100}px,${point.y*element.clientHeight/100}px,0)`;
+            }
           }
         },
       });
@@ -129,7 +133,10 @@ export function Viewport(props:Props) {
         <button type="button" className={pan?'active':''} aria-label="Pan camera" aria-pressed={pan} title="Pan" onClick={()=>{setPan(true);viewer.current?.pan(true);}} disabled={failed}><ArrowsOutCardinal size={17}/></button>
         <div className="tc-scene-menu">
           <button type="button" aria-label="Camera presets" aria-expanded={menu==='camera'} title="Camera presets" disabled={failed} onClick={()=>setMenu(menu==='camera'?null:'camera')}><Crosshair size={18}/></button>
-          {menu==='camera' && <div className="tc-popover tc-popover-right">{presets.map(preset=><button type="button" key={preset.id} onClick={()=>{viewer.current?.preset(preset.id);setMenu(null);}}>{preset.label}</button>)}</div>}
+          {menu==='camera' && <div className="tc-popover tc-popover-right">
+            {presets.map(preset=><button type="button" key={preset.id} onClick={()=>{viewer.current?.preset(preset.id);setMenu(null);}}>{preset.label}</button>)}
+            {selected && <button type="button" onClick={()=>{viewer.current?.focusAsset(selected);setMenu(null);}}>Equipment close-up</button>}
+          </div>}
         </div>
         <button type="button" aria-label="Toggle scene labels" aria-pressed={labels} title="Scene labels" onClick={()=>setLabels(!labels)} disabled={failed}><Stack size={17}/></button>
         <button type="button" aria-label={full||expanded?'Exit fullscreen':'Enter fullscreen'} title={full||expanded?'Exit fullscreen':'Fullscreen'} onClick={fullscreen}>{full||expanded?<ArrowsIn size={17}/>:<ArrowsOut size={17}/>}</button>
