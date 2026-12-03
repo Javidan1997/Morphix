@@ -69,7 +69,7 @@ export const pageSeo = {
     "/shopify-templates": {
       title: `Interactive Demos & ${templates.length} Shopify Concept Stores | Configuro`,
       description:
-        "Explore the TWINCORE industrial digital twin and eight original Shopify storefronts with installable Online Store 2.0 theme code.",
+        "Explore the MOTOR 01 automotive configurator, the TWINCORE industrial digital twin, and eight Shopify storefronts with installable Online Store 2.0 themes.",
       keywords: "Shopify templates, Shopify theme development, Shopify configurator, Shopify B2B, Shopify subscriptions, Online Store 2.0 sections",
       itemList: true,
       ogImage: "https://configuro.studio/shopify-templates/og/shopify-templates.jpg",
@@ -187,7 +187,7 @@ export const pageSeo = {
     "/shopify-templates": {
       title: "İnteraktiv Demolar və Shopify Konsept Mağazaları | Configuro",
       description:
-        "TWINCORE sənaye kampusunun simulyasiyası və quraşdırıla bilən Online Store 2.0 mövzusu ilə səkkiz orijinal Shopify mağazası.",
+        "MOTOR 01 avtomobil konfiquratoru, TWINCORE sənaye kampusunun simulyasiyası və quraşdırıla bilən Online Store 2.0 mövzuları ilə səkkiz Shopify mağazası.",
       keywords: "Shopify şablonları, Shopify tema hazırlanması, Shopify konfiqurator",
       itemList: true,
       ogImage: "https://configuro.studio/shopify-templates/og/shopify-templates.jpg",

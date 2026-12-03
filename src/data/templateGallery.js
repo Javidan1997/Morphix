@@ -15,6 +15,7 @@ export const templateFilters = [
   { id: "fashion", label: "Fashion" },
   { id: "motion", label: "Scroll storytelling" },
   { id: "industrial", label: "Industrial digital twin" },
+  { id: "automotive", label: "Automotive configurator" },
 ];
 
 export const templates = [
@@ -141,6 +142,19 @@ export const templates = [
 ];
 
 export const interactiveTemplates = [
+  {
+    slug: "motor-01",
+    name: "MOTOR 01",
+    path: "/templates/motor-01/",
+    sector: "Automotive configurator",
+    oneLiner: "Configure a mid-engine supercar, explore its cockpit, and see your build in three cinematic environments.",
+    tags: ["Interactive 3D", "Product configuration", "AR & VR"],
+    filters: ["automotive", "configurator", "premium"],
+    hook: "Live paint and upholstery, movable vehicle parts, and a shareable build",
+    accent: "#c88e68",
+    title: "MOTOR 01 — Engineered to be yours. | Configuro",
+    description: "An interactive automotive design studio. Configure a mid-engine supercar in three cinematic environments.",
+  },
   {
     slug: "twincore",
     name: "TWINCORE",
