@@ -10,7 +10,7 @@ TWINCORE is a standalone Configuro application at `/twincore/`. The gallery list
 - **Analytics** compares live readings and simulated historical trends. Use the equipment, metric, and period selectors.
 - **Maintenance** shows fictional service records that can be filtered by equipment or searched. Open a record for the service notes or follow its link to the machine.
 
-Drag to orbit. Use right-drag, the Pan camera button, or two-finger movement to pan. Scroll or pinch to zoom, or use the dedicated buttons. The camera menu offers isometric, top-down, and eye-level presets. When the scene is focused, arrow keys orbit, plus and minus zoom, and Home resets. The frame supports fullscreen and reduced-motion preferences. If WebGL fails, equipment, telemetry, and navigation remain available through the dashboard.
+Drag to orbit. Use right-drag, the Pan camera button, or two-finger movement to pan. Scroll or pinch to zoom, or use the dedicated buttons. The camera menu offers isometric, top-down, and eye-level presets. Select equipment to enable its close-up. When the scene is focused, arrow keys orbit, plus and minus zoom, and Home resets. The frame supports fullscreen and reduced-motion preferences. If WebGL fails, equipment, telemetry, and navigation remain available through the dashboard.
 
 ## Implementation
 

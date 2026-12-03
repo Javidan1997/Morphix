@@ -320,6 +320,17 @@ export function mountViewer(host: HTMLElement, options:Options) {
       canvas.classList.toggle('is-panning',enabled);
     },
     preset(preset:CameraPreset) { if(view===requested) fly(cameraPose(view,preset)); },
+    focusAsset(id:string) {
+      if(view!==requested || view==='campus') return;
+      const asset=active.hits.find(entry=>entry.id===id);
+      if(!asset) return;
+      const target=asset.position.clone();
+      const span=Math.max(asset.size.x,asset.size.y,asset.size.z);
+      const compact=host.clientWidth<580;
+      const distance=T.MathUtils.clamp(span*(compact?4.8:3.7),10,36);
+      const eye=new T.Vector3(.53,.42,.75).setLength(distance).add(target);
+      fly({eye,target});
+    },
     zoom(multiplier:number) {
       if(flight) return;
       const current=camera.position.distanceTo(controls.target);

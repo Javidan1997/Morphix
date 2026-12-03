@@ -66,6 +66,14 @@ try {
   await page.waitForSelector('.tc-asset-heading');
   assert.match(await page.$eval('h1',heading=>heading.textContent),/CV-204/);
   await shot(page,'twincore-warehouse');
+  const wideMotor=await page.$eval(pin('CV-204'),element=>element.style.transform);
+  await page.click('[aria-label="Camera presets"]');
+  await page.click('.tc-popover button:last-child');
+  await page.waitForFunction((selector,before)=>{
+    const marker=document.querySelector(selector);
+    return marker?.style.visibility==='visible' && marker.style.transform!==before;
+  },{timeout:time},pin('CV-204'),wideMotor);
+  await shot(page,'twincore-equipment-close-up');
   await page.click('[aria-label="Search all equipment"]');
   await page.type('[aria-label="Search equipment"]','Hydraulic');
   await page.waitForFunction(()=>document.querySelectorAll('.tc-asset-rows button').length===1);
@@ -116,6 +124,7 @@ try {
   await mobile.goto(url,{waitUntil:'domcontentloaded'});
   await viewPin(mobile,'warehouse');
   assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert(await mobile.$eval('[data-pin="loading"]',element=>element.classList.contains('tc-pin-left')));
   await shot(mobile,'twincore-mobile');
   await mobile.tap(pin('warehouse'));
   await viewPin(mobile,'CV-204');
