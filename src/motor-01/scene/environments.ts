@@ -12,6 +12,7 @@ function night(reflections:boolean, modest:boolean) {
   const white=new T.MeshBasicMaterial({color:new T.Color('#fff3df').multiplyScalar(2.8)});
   box(group,walls,0,2.45,-6.5,19.2,5.42,.41);
   box(group,walls,-9.45,2.45,0,.43,5.42,13.4);
+  box(group,walls,9.45,2.45,0,.43,5.42,13.4);
   box(group,walls,0,5.17,0,19,.84,13.4);
   for(let i=-5;i<=5;i++) {
     box(group,black,i*1.58,2.57,-6.254,.019,5.2,.04);
@@ -19,6 +20,7 @@ function night(reflections:boolean, modest:boolean) {
   }
   box(group,copper,0,.04,-6.245,19,.024,.06);
   box(group,copper,-9.20,.04,-.12,.04,.027,13.0);
+  box(group,copper,9.20,.04,-.12,.04,.027,13.0);
   for(const x of [-3.6,0,3.6]) {
     box(group,black,x,4.27,0,2.04,.14,4.7);
     box(group,white,x,4.191,0,1.94,.025,4.61);
@@ -93,10 +95,12 @@ function riviera(reflections:boolean,modest:boolean) {
     box(group,glass,x+.80,.706,-7.19,1.59,.55,.029);
   }
   box(group,trim,.21,1.02,-7.18,22.1,.052,.086);
-  for(let i=-5;i<=5;i++) {
-    const light=new T.PointLight('#ffa74f',.95,2.1,2);
-    light.position.set(i*1.74,.15,-6.88);group.add(light);
-    box(group,beam,i*1.74,-.069,-6.9,.32,.031,.16);
+  for(let i=-5;i<=5;i++)box(group,beam,i*1.74,-.069,-6.9,.32,.031,.16);
+  if(!modest){
+    for(const x of [-4.8,4.8]){
+      const light=new T.PointLight('#ffa74f',2.5,3.5,2);
+      light.position.set(x,.15,-6.88);group.add(light);
+    }
   }
   box(group,limestone,-7.8,2.48,-2.93,3.17,4.74,7.38);
   box(group,limestone,-6.46,4.5,-2.94,7.16,.475,7.62);

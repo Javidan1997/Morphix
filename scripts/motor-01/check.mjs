@@ -61,6 +61,7 @@ try{
   await page.click('[aria-label="Fullscreen"]');
   await page.waitForSelector('[aria-label="Exit fullscreen"]');
   await page.click('[aria-label="Exit fullscreen"]');
+  await page.waitForFunction(()=>!document.fullscreenElement&&!document.querySelector('.motor-stage.is-expanded'));
   await page.click('[aria-label="Riviera"]');
   await page.waitForSelector('[data-environment="riviera"]');
   await snap(page,'motor-riviera');

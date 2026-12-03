@@ -263,7 +263,7 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
   }
 
   function kick(duration=950) {
-    updateUntil=performance.now()+duration;
+    updateUntil=reduced.matches?0:performance.now()+duration;
     renderer.shadowMap.needsUpdate=true;
     schedule();
   }
