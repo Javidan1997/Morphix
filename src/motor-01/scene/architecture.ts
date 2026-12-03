@@ -105,7 +105,7 @@ export function baseStage(id:Environment,reflections:boolean,modest:boolean):Set
   const turntable=new T.Group();group.add(turntable);
   const concrete=grain(id==='riviera'?'stone':'concrete',5);
   const floor=new T.MeshStandardMaterial({color:id==='night'?'#262629':id==='riviera'?'#8c7863':'#53453b',map:concrete,bumpMap:concrete,bumpScale:.026,roughness:id==='night'?.26:.46,metalness:id==='night'?.44:.17});
-  const stageStone=new T.MeshStandardMaterial({color:id==='riviera'?'#827261':'#4d4036',map:concrete,roughness:.37,metalness:.14});
+  const stageStone=new T.MeshStandardMaterial({color:id==='night'?'#2b292e':id==='riviera'?'#827261':'#4d4036',map:concrete,roughness:id==='night'?.49:.37,metalness:.14});
   const satin=new T.MeshStandardMaterial({color:'#302b28',metalness:.64,roughness:.4});
   const copper=new T.MeshBasicMaterial({color:new T.Color('#ffbd79').multiplyScalar(1.23)});
   box(group,floor,0,-.37,0,36,.34,34);
@@ -188,4 +188,12 @@ export function contactShadow(root:T.Group) {
   const material=new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
   const patch=new T.Mesh(new T.PlaneGeometry(3.08,5.36),material);
   patch.rotation.x=-Math.PI/2;patch.position.y=.009;patch.renderOrder=2;root.add(patch);
+  const tireShadows=new T.PlaneGeometry(.66,.49);
+  const tireMaterial=material.clone();
+  tireMaterial.opacity=.48;
+  for(const [x,z] of [[-.765,1.22],[.765,1.22],[-.779,-1.267],[.779,-1.267]]){
+    const tire=new T.Mesh(tireShadows,tireMaterial);
+    tire.rotation.x=-Math.PI/2;tire.position.set(x,.011,z);tire.renderOrder=2;
+    root.add(tire);
+  }
 }

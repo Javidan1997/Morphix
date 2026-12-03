@@ -1,32 +1,30 @@
-# MOTOR 01
+# MOTOR 01 · GR Supra A90
 
-MOTOR 01 is a standalone React, TypeScript, and Three.js configurator at `/templates/motor-01/`. The Configuro gallery lists it under **Automotive configurator**. The interactive viewport loads the same 4.60 m Tevy vehicle in the Signature Showroom, Riviera, and Night Studio.
+MOTOR 01 is the independent Toyota GR Supra configurator at `/templates/motor-01/`. The Configuro gallery lists it as an automotive configurator. The same Supra appears in the Night Studio, Signature Showroom, and Riviera.
 
-## Explore the configurator
+## Controls
 
-- **Showroom** starts with a camera move into the Signature Showroom. Drag and pinch on touch screens. On desktop, scroll to zoom and right-drag to pan. The camera also accepts arrow keys, +, −, and Home when focused.
-- **Exterior** sets paint, finish, exterior carbon, spoiler, window tint, and lamp state.
-- **Wheels** sets the rim design and caliper color. The close-up shows the actual wheel assembly.
-- **Interior** provides driver, passenger, and dash presets. Upholstery, seat material, stitching, trim, and lighting update on the vehicle.
-- **Engineering** exposes the door, bonnet, and rear-deck pivots. The separation slider moves the modeled body, glazing, cabin, underbody, wheel assemblies, and panels. The source asset supplies these layers as meshes, with limited internals below the body.
-- **Summary** saves builds to local storage, copies a shareable URL, and restores the default configuration.
+- **Showroom** opens in Night Studio with Ignition red paint and factory wheels. Drag to orbit, use the scroll wheel or pinch to zoom, and right-drag to pan. The viewer also supports arrow keys, plus, minus, and Home.
+- **Exterior** controls body paint, finish, window tint, lamp state, and carbon accents.
+- **Wheels** has four wheel profiles, caliper colors, and a close-up camera.
+- **Cockpit** provides driver, passenger, and dashboard views. Change the upholstery, seat material, trim, and ambient lighting.
+- **Engineering** opens the doors, hood, and hatch and separates the modeled body, cabin, powertrain, and wheels. Hinge locations were set for this asset. Its rear lip is part of the hatch, and it has no separate stitching surfaces.
+- **Summary** saves to local storage, creates a shareable URL, and resets to the Supra defaults. Compatible choices from existing MOTOR 01 builds still load. Legacy spoiler and stitching fields are ignored.
 
-## Implementation
+## Model and rendering
 
-`configuration.ts` validates defaults, stored builds, and share URLs. `scene/vehicle.ts` maps actual GLB node and material names to the controls. The four rims use the source Y-spoke mesh and three original replacements. The cabin adds a digital instrument texture and interior light accents. The original GLB defines the exterior proportions and modeled cockpit detail.
+The web viewer uses two Meshopt-compressed GLBs with embedded WebP texture maps. The initial 2.7 MiB model contains 277,569 triangles. The higher-detail 3.7 MiB model contains 463,159 triangles. Adaptive mode loads high detail on capable desktop devices after drawing the initial model. Both keep the named mesh and material groups used by the configurator.
 
-The showroom uses PBR surfaces, Tevy’s material and occlusion textures, HDR environment reflections, area lights, soft contact shadows, and ACES color grading. GPU-capable renderers add a blurred planar stage reflection and restrained bloom. The renderer limits pixel budget, resizes on device rotation, and pauses outside the viewport. LOD0 has 159,952 triangles and ships at 6.7 MiB. LOD1 has 44,632 triangles and ships at 2.0 MiB. Both preserve the configuration pivots, Meshopt compression, and Basis/KTX2 textures. All devices start with LOD1. Adaptive mode upgrades to LOD0 after the first render on capable desktop hardware. Engineering offers Adaptive, Performance, and High graphics settings.
-
-The two alternate environments load as separate code chunks. HDR lighting uses resized 1K Radiance textures, with 2K photographic panoramas for distant scenery. Foreground architecture, stage, vegetation, cliffs, boats, and animated Riviera water are WebGL objects. The gallery cover and WebGL fallback are derived from the actual configurator render.
+The camera uses actual Supra cockpit and wheel locations. The three stages use PBR materials, HDR lighting, soft contact shadows, and ACES tone mapping. The Night Studio lighting is tuned around the red clearcoat. Compatible renderers add planar stage reflections and restrained bloom. Phone viewports use a compact scrollable configuration panel with an expandable vehicle viewport. The WebGL fallback uses captures of the Supra.
 
 ## AR and VR
 
-- **WebXR AR** checks immersive AR support and starts only after **Start AR with this build**. The browser supplies hit-test poses, and the app places the configured geometry at its existing metre scale. Place again to move the vehicle. Rotate, reset, and exit are available in the overlay where supported. The app consumes poses in the browser.
-- **Apple Quick Look** exports a configured USDZ on demand. Tap the Quick Look link after the asset is prepared. The export approximates the dielectric glass with transparency and omits the interactive hinges, lighting effects, and environment. The generated archive was validated in the development environment.
-- **Android Scene Viewer** opens the bundled Racing green stock build from a public HTTPS URL. The web configurator retains the current selections. The native viewer provides placement and viewing with its own controls.
-- **WebXR VR** uses the headset pose and controller rays. Select the floor to teleport. Floating buttons change paint and upholstery, move to either seat, and exit. The desktop camera animation is suspended during the session.
+- WebXR AR checks device support and requests the camera only when the user starts AR. Hit-test poses drive placement at model scale.
+- Apple Quick Look exports the current build as USDZ with simplified glass. Native export omits interactive hinges and the environment.
+- Android Scene Viewer opens the red Supra with factory wheels through the bundled `supra-stock.glb`. The browser retains the current build.
+- WebXR VR uses headset views and controller rays for teleporting, materials, and the two seats.
 
-**Hardware validation remains open.** Desktop and mobile Chromium cover capability gating, a rejected session, fallback interaction, and export validation. The development environment has no iPhone, ARCore phone, or VR headset for confirming native viewers or immersive sessions. Test surface tracking, placement, rotation, cockpit entry, teleport, material selection, and return to the desktop camera on the corresponding devices before promoting those modes as verified.
+Physical-device XR verification remains open. Chromium can exercise capability detection, consent gating, session failure, export, and the standard viewer fallback. Confirm Quick Look, Scene Viewer, full-scale placement, and the headset experience on their target devices before marking those modes verified.
 
 ## Verify and build
 
@@ -35,23 +33,34 @@ npm run typecheck:motor-01
 npm run test:motor-01
 npm run dev -- --host 0.0.0.0
 BASE=http://localhost:5173 npm run check:motor-01
+BASE=http://localhost:5173 node scripts/motor-01/export-native.mjs
 npm run build
 ```
 
-Use `CHROMIUM_PATH` for a different browser binary, and `EVIDENCE_DIR` to save browser screenshots. The production Vite entry emits `dist/templates/motor-01/index.html` through the existing Pages workflow. The autonomous configurator requires no backend.
+Use `CHROMIUM_PATH` to choose a different browser and `EVIDENCE_DIR` to save screenshots. The export script writes the Android stock GLB and reports the path to a temporary USDZ archive.
 
 ## Asset provenance
 
 | Asset | Source and license |
 | --- | --- |
-| Tevy Mid-Engine Supercar v2, LOD0 and LOD1, including automotive material maps and cockpit | Tevy, CC0 1.0. The Android stock GLB is an export derived from LOD1. [Model, source downloads, and license](https://tevy.dev/models/supercar) |
-| Signature HDR and panorama | Glasshouse Sunset. Photography by Greg Zaal, processing by Jarod Guest. Poly Haven CC0. [Asset](https://polyhaven.com/a/glasshouse_sunset) |
+| Toyota Supra MK5 A90 | lbrtwlk, CC BY 4.0. [Original on Sketchfab](https://sketchfab.com/3d-models/toyota-supra-mk5-a90-30528ef37af844919074498f979b9515) · [License](https://creativecommons.org/licenses/by/4.0/) |
+| Supra GLB used here | The credited ModVision adaptation of the same model. Configuro packed two mesh detail levels, added panel pivots and selectable materials, and re-exported the stock build for native AR. [ModVision attribution](https://modvision3d.com/legal/credits) · [Source GLB](https://assets.modvision3d.com/models/car-models/library/toyota-supra-a90-lbrtwlk.glb) |
+| Signature HDR and panorama | Glasshouse Sunset by Greg Zaal and Jarod Guest. Poly Haven CC0. [Asset](https://polyhaven.com/a/glasshouse_sunset) |
 | Riviera HDR and panorama | Victoria Sunset by Greg Zaal. Poly Haven CC0. [Asset](https://polyhaven.com/a/victoria_sunset) |
 | Night Studio HDR | Studio Small 08 by Sergej Majboroda. Poly Haven CC0. [Asset](https://polyhaven.com/a/studio_small_08) |
-| Environment modeling, custom wheel rims, material samples, dashboard graphics, and gallery capture | Original Configuro implementation and procedural assets. The gallery capture includes the Tevy model and the Poly Haven environment. |
-| Rendering, export, and decoding | Three.js and Meshoptimizer, MIT. Basis Universal transcoder, Apache 2.0. [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) · [Meshoptimizer](https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md) · [Basis Universal](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE) |
-| Typeface and icons | Configuro’s existing Geist and Cormorant SIL OFL assets, and Phosphor MIT icons. |
+| Vehicle dimensions | Toyota’s 2021 technical specification. [Toyota Media](https://media.toyota.co.uk/the-toyota-gr-supra-2-0/) |
+| Environments, alternate rim geometry, material swatches, and captures | Configuro implementation. The captures include the licensed Supra geometry and Poly Haven lighting. |
+| Rendering and decoding | Three.js and Meshoptimizer, MIT. Geist is SIL OFL and Phosphor icons are MIT. |
 
-The free alternatives were reviewed for licensing and published model documentation. Vinish lists commercial use under CC BY 4.0. Innerscene lists its generic mid-engine asset under CC0. Tevy’s downloaded asset combined named component pivots, an authored interior, and already-compressed LODs. MOTOR 01 uses the Tevy model throughout.
+MOTOR 01 is an independent Configuro demonstration. Toyota and GR Supra identify the modeled vehicle.
 
-To rebuild the Android asset, start the Vite development server and run `node scripts/motor-01/export-native.mjs`. The script renders the compatible model and validates the export pipeline by generating a sample USDZ in the temporary directory. To regenerate the display panoramas, download the source HDR files as `signature.hdr` and `riviera.hdr`, then run `python scripts/motor-01/prepare-hdri.py /path/to/hdr public/motor-01-assets` with NumPy, Pillow, and FFmpeg installed.
+## Replace or rebuild the model
+
+`scene/vehicle.ts` binds named geometry and materials to the interface. Keep the source names when repacking. To regenerate the web models with gltfpack 0.23:
+
+```sh
+gltfpack -i supra-source.glb -o public/motor-01-assets/supra-lod0.glb -kn -km -cc -si 0.53 -se 0.007 -vn 10
+gltfpack -i supra-source.glb -o public/motor-01-assets/supra-lod1.glb -kn -km -cc -si 0.22 -se 0.008 -sv -vn 10
+```
+
+Update the binding and camera poses when changing geometry, then regenerate the native asset and fallback images from the updated viewer. Rebuild the display panoramas with `scripts/motor-01/prepare-hdri.py`.

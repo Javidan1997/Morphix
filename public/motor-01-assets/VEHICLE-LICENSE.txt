@@ -1,0 +1,11 @@
+Toyota Supra MK5 A90 by lbrtwlk
+https://sketchfab.com/3d-models/toyota-supra-mk5-a90-30528ef37af844919074498f979b9515
+
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Modified for ModVision
+https://modvision3d.com/legal/credits
+
+Further modifications by Configuro include mesh simplification and compression,
+door and panel pivots, interactive material changes, and native AR conversion.

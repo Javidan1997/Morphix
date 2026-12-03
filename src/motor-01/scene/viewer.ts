@@ -23,14 +23,14 @@ interface Callbacks {
 }
 
 const poses:Record<View,{ eye:[number,number,number]; target:[number,number,number] }> = {
-  showroom:{eye:[-4.25,1.57,5.70],target:[0,.56,.14]},
-  front:{eye:[-2.3,1.47,7.18],target:[0,.54,.20]},
-  side:{eye:[-7.8,1.76,.16],target:[0,.56,0]},
-  rear:{eye:[-5.22,1.77,-6.70],target:[0,.61,-.29]},
-  wheel:{eye:[-2.29,.72,2.74],target:[-.85,.32,1.29]},
-  driver:{eye:[.357,1.015,-.425],target:[.355,.815,.617]},
-  passenger:{eye:[-.75,1.015,-.48],target:[.258,.743,.36]},
-  dash:{eye:[.021,.926,-.319],target:[.071,.785,.581]},
+  showroom:{eye:[-4.3,1.57,4.9],target:[0,.55,.03]},
+  front:{eye:[-1.6,1.40,6.97],target:[0,.55,.08]},
+  side:{eye:[-7.4,1.54,.06],target:[0,.55,0]},
+  rear:{eye:[-4.7,1.62,-5.92],target:[0,.59,-.24]},
+  wheel:{eye:[-2.35,.66,2.48],target:[-.84,.335,1.223]},
+  driver:{eye:[-.423,1.04,-.454],target:[-.38,.83,.633]},
+  passenger:{eye:[.512,1.037,-.434],target:[-.15,.74,.24]},
+  dash:{eye:[.035,.979,-.414],target:[-.08,.779,.515]},
   exploded:{eye:[-6.33,2.83,7.35],target:[0,.98,.14]},
 };
 
@@ -81,7 +81,7 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
   controls.minDistance=3.2;controls.maxDistance=16.4;
   controls.zoomToCursor=true;
   const car=new T.Group();contactShadow(car);
-  const models=modelLoader(renderer,software);
+  const models=modelLoader(modest);
   const sets=new Map<Environment,SetPiece>();
   const hdrs=new Map<Environment,Promise<T.DataTexture>>();
   const backgrounds=new Map<Environment,Promise<T.Texture>>();
@@ -155,17 +155,19 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
   function light(id:Environment) {
     const dark=id==='night',coast=id==='riviera';
     scene.background=new T.Color(dark?'#111215':coast?'#686052':'#7d726a');
-    scene.environmentIntensity=dark ? .72 : coast ? .86 : .67;
+    scene.environmentIntensity=dark ? .78 : coast ? .86 : .67;
     scene.backgroundIntensity=coast ? .9 : .80;
     scene.backgroundRotation.set(0,coast?.58:-.63,0);
     scene.environmentRotation.copy(scene.backgroundRotation);
-    renderer.toneMappingExposure=dark ? 1.09 : coast ? 1.02 : 1.015;
+    renderer.toneMappingExposure=dark ? 1.03 : coast ? 1.02 : 1.015;
     sun.position.set(coast?-7.2:-6.55,coast?5.65:8.25,coast?-5.32:-3.18);
     sun.color.set(coast?'#ffc28c':'#ffc79c');sun.intensity=dark ? .51 : coast ? 2.6 : 1.94;
-    fill.intensity=dark ? .68 : .89;
-    soft.intensity=dark ? 10.7 : coast ? 3.5 : 5.2;
-    edge.intensity=dark ? 6.5 : 3.25;
-    grille.intensity=dark ? 2.1 : 2.9;
+    fill.intensity=dark ? .54 : .89;
+    soft.width=dark ? 1.8 : 2.8;
+    soft.height=dark ? 4.2 : 5.6;
+    soft.intensity=dark ? 6.05 : coast ? 3.5 : 5.2;
+    edge.intensity=dark ? 4.8 : 3.25;
+    grille.intensity=dark ? 1.8 : 2.9;
     renderer.shadowMap.needsUpdate=true;
   }
 
@@ -209,7 +211,8 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
     if(!w||!h)return;
     camera.aspect=w/h;
     const offset=Math.round(w*viewShift);
-    if(offset)camera.setViewOffset(w,h,-offset,0,w,h);
+    const lower=landing&&w<680 ? Math.round(h*.043) : 0;
+    if(offset||lower)camera.setViewOffset(w,h,-offset,-lower,w,h);
     else if(camera.view?.enabled)camera.clearViewOffset();
     camera.updateProjectionMatrix();
   }
@@ -221,13 +224,13 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
     const eye=new T.Vector3(...pose.eye);
     const target=new T.Vector3(...pose.target);
     const narrow=w<680||coarse;
-    const fov= cabin?(narrow?58:55):wheel?34:narrow?41:34;
+    const fov= cabin?(narrow?66:60):wheel?34:narrow?43:34;
     if(!cabin&&!wheel){
       const aspect=w/Math.max(1,h);
-      const factor= aspect<1.18?T.MathUtils.lerp(1.38,1.02,T.MathUtils.clamp((aspect-.72)/.46,0,1)):1.0;
+      const factor= aspect<1.18?T.MathUtils.lerp(isLanding?1.52:1.36,1.02,T.MathUtils.clamp((aspect-.69)/.49,0,1)):1.0;
       eye.sub(target).multiplyScalar(factor).add(target);
     }
-    const shift=isLanding&&!narrow ? .169 : 0;
+    const shift=isLanding&&!narrow ? .137 : 0;
     const yaw=car.rotation.y+stage.turntable.rotation.y;
     if(next!=='showroom'&&next!=='exploded'&&Math.abs(yaw)>.0001) {
       eye.applyAxisAngle(axis,yaw);target.applyAxisAngle(axis,yaw);
@@ -453,7 +456,7 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
       resizeObserver.disconnect();intersection.disconnect();document.removeEventListener('visibilitychange',schedule);
       reduced.removeEventListener('change',schedule);canvas.removeEventListener('webglcontextlost',reportLoss);
       const release=()=>{
-        controls.dispose();models.dispose();sun.shadow.dispose();
+        controls.dispose();sun.shadow.dispose();
         for(const set of sets.values())set.reflectors.forEach(reflect=>reflect.dispose());
         const worlds=new T.Group();for(const set of sets.values())worlds.add(set.group);
         disposeObjects(worlds);

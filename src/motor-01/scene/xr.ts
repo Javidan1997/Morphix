@@ -93,7 +93,7 @@ export async function mountXR(settings:Settings):Promise<XRCommands> {
   session.addEventListener('end',cleanup,{once:true});
 
   function sit(side:number) {
-    const eye = new T.Vector3(side*.36,1.005,-.43);
+    const eye = new T.Vector3(side*.423,1.04,-.454);
     rig.rotation.y=Math.PI;
     if(visiblePose)eye.sub(visiblePose.clone().applyAxisAngle(new T.Vector3(0,1,0),Math.PI));
     rig.position.copy(eye);
@@ -134,8 +134,8 @@ export async function mountXR(settings:Settings):Promise<XRCommands> {
       basket.add(surface,placement);
     } else {
       const entries=[
-        ['Next paint',settings.onPaint],['Next upholstery',settings.onLeather],['Driver seat',()=>sit(1)],
-        ['Passenger seat',()=>sit(-1)],['Exit VR',()=>void exit()],
+        ['Next paint',settings.onPaint],['Next upholstery',settings.onLeather],['Driver seat',()=>sit(-1)],
+        ['Passenger seat',()=>sit(1)],['Exit VR',()=>void exit()],
       ] as const;
       entries.forEach(([label,action],i)=>{
         const button=menuButton(label,.67);
@@ -202,7 +202,7 @@ export async function detectXR():Promise<Capabilities> {
 }
 
 export function sceneViewerUrl(origin:string) {
-  const source=new URL('/motor-01-assets/native-stock.glb',origin).href;
+  const source=new URL('/motor-01-assets/supra-stock.glb',origin).href;
   const fallback=new URL('/templates/motor-01/',origin).href;
   return `intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(source)}&mode=ar_preferred&resizable=false&title=MOTOR%2001#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(fallback)};end;`;
 }

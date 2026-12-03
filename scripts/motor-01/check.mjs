@@ -41,19 +41,22 @@ try{
   await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
   await enter(page);
   assert.match(await page.title(),/MOTOR 01/);
-  assert(assets.has(base+'/motor-01-assets/tevy-lod1.glb'));
+  assert.match(await page.$eval('h1',heading=>heading.innerText),/Toyota\s+GR Supra/);
+  assert(assets.has(base+'/motor-01-assets/supra-lod1.glb'));
   assert(await page.$eval('canvas',canvas=>canvas.width*canvas.height<750000));
   await snap(page,'motor-showroom');
   await readButton(page,'Start configuring').click();
   await page.waitForSelector('[data-tab="exterior"]');
-  for(const label of ['Obsidian black','Pearl white','Metallic silver','Burgundy red','Copper','Midnight blue','Racing green'])await press(page,label);
+  for(const label of ['Obsidian black','Pearl white','Metallic silver','Burgundy red','Copper','Midnight blue','Racing green','Ignition red'])await press(page,label);
   for(const name of ['Gloss','Satin','Matte','Metallic']){
     await readButton(page,name).click();
     assert.equal(await page.$$eval('.motor-choices button[aria-pressed="true"]',buttons=>buttons[0].textContent.trim()),name);
   }
-  for(const label of ['Carbon fiber trim','Active rear spoiler','Privacy glass','Headlights','Taillights']) {
+  for(const label of ['Carbon fiber trim','Privacy glass','Headlights','Taillights']) {
     await switchInput(page,label).click();
   }
+  await page.click('[aria-label="Signature Showroom"]');
+  await page.waitForSelector('[data-environment="signature"]');
   await page.click('[aria-label="Night Studio"]');
   await page.waitForSelector('[data-environment="night"]');
   await snap(page,'motor-night');
@@ -80,7 +83,6 @@ try{
   await navigate(page,'interior');
   for(const color of ['Graphite','Ivory','Burgundy','Cognac'])await press(page,color);
   await readButton(page,'Suede inserts').click();
-  await press(page,'Silver');
   await readButton(page,'Brushed aluminium').click();
   await press(page,'Ice');
   for(const name of ['Driver','Dash','Passenger'])await readButton(page,name).click();
@@ -140,8 +142,10 @@ try{
   await mobile.waitForFunction(()=>window.requestedXR===1);
   assert(await mobile.$eval('.motor-ar-overlay',overlay=>overlay.hidden));
   await navigate(mobile,'exterior');
+  const viewerHeight=await mobile.$eval('.motor-stage',stage=>stage.clientHeight);
   await mobile.tap('[aria-label="Collapse configuration"]');
   assert(await mobile.$('.motor-panel.is-collapsed'));
+  assert(await mobile.$eval('.motor-stage',stage=>stage.clientHeight)>viewerHeight);
   await mobile.tap('[aria-label="Expand configuration"]');
   await mobile.tap('[aria-label="Copper"]');
   assert.equal(await mobile.$eval('[aria-label="Copper"]',button=>button.getAttribute('aria-pressed')),'true');
