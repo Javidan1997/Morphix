@@ -23,8 +23,9 @@ async function navigate(page,name){
   await page.waitForSelector(`.motor-app[data-tab="${name}"]`);
 }
 async function press(page,label) {
-  await page.click(`button[aria-label="${label}"]`);
-  assert.equal(await page.$eval(`button[aria-label="${label}"]`,button=>button.getAttribute('aria-pressed')),'true');
+  const selector=`button[aria-label="${label}"]`;
+  await page.locator(selector).click();
+  await page.waitForSelector(`${selector}[aria-pressed="true"]`);
 }
 
 try{
@@ -116,6 +117,7 @@ try{
   await page.keyboard.press('Escape');
   await readButton(page,'Reset configuration').click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('configuro.motor01.build.v1')),null);
+  assert.equal(new URL(page.url()).searchParams.has('build'),false);
   assert.deepEqual(errors,[]);
 
   const mobile=await browser.newPage();

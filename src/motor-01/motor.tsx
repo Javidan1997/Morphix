@@ -178,6 +178,11 @@ export function Motor() {
     setConfig({...initial});setFeatures({...defaultFeatures});setView(labels[tab]);setShare('');
     if(nativeUrl){URL.revokeObjectURL(nativeUrl);setNativeUrl('');}
     try{localStorage.removeItem(storageId);}catch{}
+    const url=new URL(location.href);
+    if(url.searchParams.has('build')){
+      url.searchParams.delete('build');
+      history.replaceState(history.state,'',url);
+    }
     notify('Original configuration restored.');
   }
   function openXR(mode:'ar'|'vr') {
