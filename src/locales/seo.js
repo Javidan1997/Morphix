@@ -1,4 +1,4 @@
-import { templates } from "../data/templateGallery.js";
+import { galleryTemplates, templates } from "../data/templateGallery.js";
 
 // Per-page SEO metadata. Every route gets a unique, keyword-rich title and
 // description (search engines penalise duplicate titles across pages).
@@ -67,9 +67,9 @@ export const pageSeo = {
       keywords: "3D website template, configurator template, product launch template",
     },
     "/shopify-templates": {
-      title: `Shopify Templates — ${templates.length} Concept Stores with Real Theme Code | Configuro`,
+      title: `Interactive Demos & ${templates.length} Shopify Concept Stores | Configuro`,
       description:
-        "Eight concept Shopify storefronts — an interactive shoppable house, luxury furniture, editorial fashion, a 3D pergola configurator, subscriptions, B2B wholesale, IT hardware and jewellery — built as an Online Store 2.0 theme.",
+        "Explore the TWINCORE industrial digital twin and eight original Shopify storefronts with installable Online Store 2.0 theme code.",
       keywords: "Shopify templates, Shopify theme development, Shopify configurator, Shopify B2B, Shopify subscriptions, Online Store 2.0 sections",
       itemList: true,
       ogImage: "https://configuro.studio/shopify-templates/og/shopify-templates.jpg",
@@ -185,9 +185,9 @@ export const pageSeo = {
       keywords: "3D sayt şablonu, konfiqurator şablonu",
     },
     "/shopify-templates": {
-      title: "Shopify Şablonları — Real Tema Kodu ilə 5 Konsept Mağaza | Configuro",
+      title: "İnteraktiv Demolar və Shopify Konsept Mağazaları | Configuro",
       description:
-        "Beş konsept Shopify mağazası — 3D perqola konfiquratoru, abunəlikli qida əlavəsi səhifəsi, B2B portal, IT avadanlıq kataloqu və zərgərlik buraxılışı — hər biri Online Store 2.0 teması kimi.",
+        "TWINCORE sənaye kampusunun simulyasiyası və quraşdırıla bilən Online Store 2.0 mövzusu ilə səkkiz orijinal Shopify mağazası.",
       keywords: "Shopify şablonları, Shopify tema hazırlanması, Shopify konfiqurator",
       itemList: true,
       ogImage: "https://configuro.studio/shopify-templates/og/shopify-templates.jpg",
@@ -263,12 +263,12 @@ export function buildJsonLd(pathname, seo) {
       graph.push({
         "@type": "ItemList",
         "@id": `${url}#templates`,
-        name: "Shopify concept templates",
-        itemListElement: templates.map((t, i) => ({
+        name: "Configuro concept demos",
+        itemListElement: galleryTemplates.map((t, i) => ({
           "@type": "ListItem",
           position: i + 1,
           name: `${t.name} — ${t.sector}`,
-          url: `${ORIGIN}/shopify-templates/${t.slug}`,
+          url: `${ORIGIN}${t.path || `/shopify-templates/${t.slug}`}`,
         })),
       });
     }

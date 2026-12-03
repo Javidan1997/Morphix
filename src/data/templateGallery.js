@@ -14,6 +14,7 @@ export const templateFilters = [
   { id: "furniture", label: "Furniture" },
   { id: "fashion", label: "Fashion" },
   { id: "motion", label: "Scroll storytelling" },
+  { id: "industrial", label: "Industrial digital twin" },
 ];
 
 export const templates = [
@@ -139,6 +140,24 @@ export const templates = [
   },
 ];
 
-// Demos live under their own page, separate from the existing /templates builder.
+export const interactiveTemplates = [
+  {
+    slug: "twincore",
+    name: "TWINCORE",
+    path: "/twincore/",
+    sector: "Industrial digital twin",
+    oneLiner: "Orbit a smart logistics campus, step inside a robotic assembly line and follow equipment telemetry as it changes.",
+    tags: ["Interactive 3D", "Simulated telemetry", "Industrial software"],
+    filters: ["industrial"],
+    hook: "Three.js campus + synchronized telemetry, asset inspection and event monitoring",
+    accent: "#42d9cd",
+    title: "TWINCORE — Industrial Digital Twin | Configuro",
+    description: "A live 3D manufacturing and logistics campus with simulated equipment telemetry, operational events, and machine-level inspection.",
+  },
+];
+
+export const galleryTemplates = [...interactiveTemplates, ...templates];
+
+// Shopify demos share this path. Interactive applications have their own entries.
 export const TEMPLATES_PATH = "/shopify-templates";
 export const templateUrl = (slug) => `${TEMPLATE_ORIGIN}${TEMPLATES_PATH}/${slug}`;

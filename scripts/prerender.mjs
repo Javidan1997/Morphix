@@ -15,6 +15,7 @@ const dist = join(root, "dist");
 
 const { pageSeo, buildJsonLd } = await import("../src/locales/seo.js");
 const { insights } = await import("../src/data/insights.js");
+const { interactiveTemplates } = await import("../src/data/templateGallery.js");
 
 const ORIGIN = "https://configuro.studio";
 const template = readFileSync(join(dist, "index.html"), "utf8");
@@ -268,6 +269,9 @@ for (const path of Object.keys(en)) {
 }
 for (const a of insights) {
   sitemapUrls.push({ loc: `${ORIGIN}/insights/${a.slug}`, priority: "0.7", freq: "monthly", lastmod: a.date });
+}
+for (const demo of interactiveTemplates) {
+  sitemapUrls.push({ loc: `${ORIGIN}${demo.path}`, priority: "0.7", freq: "monthly", lastmod: buildDate });
 }
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
