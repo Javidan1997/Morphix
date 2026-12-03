@@ -113,6 +113,7 @@ class MaisonHouse {
     this.busy = true;
     const serial = this.serial = (this.serial || 0) + 1;
     const from = this.root.dataset.room;
+    const continue3D = Boolean(this.residenceViewer) || (from === 'tower' && this.exterior.liveMode);
     const template = this.templates.get(room);
     const picture = template?.content.querySelector('[data-room-frame] picture');
     const portrait = this.mobile.matches ? picture?.querySelector('source') : null;
@@ -141,10 +142,13 @@ class MaisonHouse {
     history.pushState(null, '', url);
     this.show(room);
     if (room === 'overview' && from === 'tower' && this.exterior.liveMode && !prefersReducedMotion()) this.enableViewer();
+    const residenceToggle = this.mount.querySelector('[data-residence-orbit]');
+    if (residenceToggle && continue3D && !prefersReducedMotion()) this.enableResidenceViewer(residenceToggle, false);
   }
 
   show(room, { focus = true } = {}) {
     this.serial = (this.serial || 0) + 1;
+    this.closeResidenceViewer();
     this.animation?.cancel();
     this.busy = false;
     this.root.classList.remove('is-room-flight');
@@ -315,9 +319,135 @@ class MaisonHouse {
     event.preventDefault();
   }
 
+  async enableResidenceViewer(button, focus) {
+    const article = button.closest('[data-maison-view]');
+    if (!article || !this.root.dataset.residenceViewer || this.residenceTask || this.residenceViewer) return;
+    const host = article.querySelector('[data-residence-canvas]');
+    const task = { article, button, host, controller: new AbortController(), pointers: new Map() };
+    this.residenceTask = task;
+    button.setAttribute('aria-busy', 'true');
+    button.querySelector('span').textContent = this.root.dataset.loading;
+    const current = () => this.residenceTask === task && article.isConnected && !this.listeners.signal.aborted;
+    const update = positions => {
+      if (!current()) return;
+      for (const marker of article.querySelectorAll('[data-residence-product]')) {
+        const point = positions[marker.dataset.residenceProduct];
+        marker.hidden = !point?.visible;
+        if (point?.visible) {
+          marker.style.left = `${point.x.toFixed(2)}%`;
+          marker.style.top = `${point.y.toFixed(2)}%`;
+        }
+      }
+    };
+    const failed = () => {
+      if (!current()) return;
+      this.closeResidenceViewer();
+      button.disabled = true;
+      button.querySelector('span').textContent = this.root.dataset.unavailableShort;
+      this.announce(this.root.dataset.unavailable);
+    };
+    try {
+      const { createResidenceViewer } = await import(this.root.dataset.residenceViewer);
+      if (!current()) return;
+      this.residenceViewer = createResidenceViewer(host, article.dataset.maisonView, {
+        onMarkers: update, onFailure: failed, reduced: prefersReducedMotion,
+      });
+      article.classList.add('is-residence-live');
+      article.querySelector('[data-residence-controls]').hidden = false;
+      article.querySelector('[data-residence-hint]').hidden = false;
+      button.setAttribute('aria-pressed', 'true');
+      button.querySelector('span').textContent = this.root.dataset.static;
+      host.tabIndex = 0;
+      this.residenceViewer.redraw();
+      this.announce(this.root.dataset.drag);
+      const listen = (type, handler, options = {}) => host.addEventListener(type, handler, { ...options, signal: task.controller.signal });
+      listen('pointerdown', event => {
+        if (event.button !== 0 || task.pointers.size >= 2) return;
+        task.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        host.setPointerCapture(event.pointerId);
+      });
+      listen('pointermove', event => {
+        const point = task.pointers.get(event.pointerId);
+        if (!point || !this.residenceViewer) return;
+        if (task.pointers.size === 2) {
+          const other = [...task.pointers.values()].find(value => value !== point);
+          const before = Math.hypot(point.x-other.x,point.y-other.y);
+          const after = Math.hypot(event.clientX-other.x,event.clientY-other.y);
+          if (before > 8 && after > 8) this.residenceViewer.zoom(Math.log(before/after)*1150);
+        } else this.residenceViewer.rotate(event.clientX-point.x,event.clientY-point.y);
+        point.x = event.clientX; point.y = event.clientY;
+      });
+      for (const type of ['pointerup','pointercancel','lostpointercapture']) listen(type, event => task.pointers.delete(event.pointerId));
+      listen('wheel', event => {
+        if (event.ctrlKey) return;
+        event.preventDefault();
+        const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 160 : 1);
+        this.residenceViewer?.zoom(Math.max(-450, Math.min(450, delta)));
+      }, { passive: false });
+      listen('keydown', event => {
+        const viewer = this.residenceViewer;
+        if (!viewer || event.target !== host) return;
+        switch(event.key) {
+          case 'ArrowLeft': viewer.rotate(28,0); break;
+          case 'ArrowRight': viewer.rotate(-28,0); break;
+          case 'ArrowUp': viewer.rotate(0,20); break;
+          case 'ArrowDown': viewer.rotate(0,-20); break;
+          case '+': case '=': viewer.zoom(-140); break;
+          case '-': viewer.zoom(140); break;
+          case 'Home': viewer.reset(); break;
+          case 'Escape': this.closeResidenceViewer(); button.focus(); break;
+          default: return;
+        }
+        event.preventDefault();
+      });
+      if (focus) host.focus({ preventScroll: true });
+    } catch(error) {
+      console.warn('MAISON 08 residence viewer:', error);
+      failed();
+    } finally {
+      button.removeAttribute('aria-busy');
+    }
+  }
+
+  closeResidenceViewer() {
+    const task = this.residenceTask;
+    this.residenceTask = null;
+    task?.controller.abort();
+    this.residenceViewer?.destroy();
+    this.residenceViewer = null;
+    if (!task) return;
+    const { article, button, host } = task;
+    article.classList.remove('is-residence-live');
+    article.querySelector('[data-residence-controls]').hidden = true;
+    article.querySelector('[data-residence-hint]').hidden = true;
+    button.removeAttribute('aria-busy');
+    button.setAttribute('aria-pressed', 'false');
+    button.querySelector('span').textContent = this.root.dataset.rotate;
+    host.tabIndex = -1;
+    for (const marker of article.querySelectorAll('[data-residence-product]')) {
+      marker.hidden = false;
+      marker.style.removeProperty('left'); marker.style.removeProperty('top');
+    }
+  }
+
   onClick(event) {
     if (!sameWindow(event)) return;
     const target = event.target;
+    const residenceToggle = target.closest('[data-residence-orbit]');
+    if (residenceToggle) {
+      if (this.residenceViewer) this.closeResidenceViewer();
+      else this.enableResidenceViewer(residenceToggle, event.detail === 0);
+      return;
+    }
+    const residenceZoom = target.closest('[data-residence-zoom]');
+    if (residenceZoom) {
+      this.residenceViewer?.zoom(Number(residenceZoom.dataset.residenceZoom));
+      return;
+    }
+    if (target.closest('[data-residence-reset]')) {
+      this.residenceViewer?.reset();
+      return;
+    }
     const towerLink = target.closest('[data-tower-enter]');
     if (towerLink) {
       event.preventDefault();
@@ -371,6 +501,7 @@ class MaisonHouse {
   }
 
   destroy() {
+    this.closeResidenceViewer();
     this.listeners.abort();
     this.animation?.cancel();
     this.exterior.destroy();
@@ -439,3 +570,4 @@ document.addEventListener('change', event => {
 });
 
 if (isDemo) cart.get().then(state => emit('cfg:cart', state));
+

@@ -13,6 +13,7 @@ export default defineConfig({
       entry: {
         'maison-08-viewer': local('./src/maison-08/viewer.js'),
         'maison-08-tower': local('./src/maison-08/tower-viewer.js'),
+        'maison-08-residences': local('./src/maison-08/residence-viewer.js'),
       },
       formats: ['es'], fileName: (_, name) => name + '.js',
     },
@@ -22,3 +23,4 @@ export default defineConfig({
     },
   },
 });
+

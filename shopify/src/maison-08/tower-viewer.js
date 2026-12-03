@@ -5,6 +5,7 @@ import {
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { blendConditions, conditions, createAtmosphere } from './tower-atmosphere.js';
 import { createTower, residencePoints } from './tower-architecture.js';
+import { createWaterfrontLife } from './tower-life.js';
 
 const ease = value => value * value * (3 - 2 * value);
 const overviewTarget = new Vector3(0, 20.8, 0);
@@ -57,6 +58,7 @@ export function createTowerViewer(host, mode, options) {
 
   const sky = createAtmosphere(scene, !modest);
   const tower = createTower(scene);
+  const waterfront = createWaterfrontLife(scene, modest);
   const orbit = new Spherical();
   const goal = new Spherical();
   const target = overviewTarget.clone();
@@ -108,7 +110,7 @@ export function createTowerViewer(host, mode, options) {
   }
 
   function resetCamera(immediately = false) {
-    goal.set(mobile.matches ? 78 : 81, Math.PI/2 - .056, orbit.theta + shortestAngle(orbit.theta, mobile.matches ? .31 : .39));
+    goal.set(mobile.matches ? 83 : 91, Math.PI/2 - .135, orbit.theta + shortestAngle(orbit.theta, mobile.matches ? .31 : .39));
     moving = !immediately;
     if (immediately) {
       orbit.copy(goal);
@@ -165,7 +167,9 @@ export function createTowerViewer(host, mode, options) {
         flight = null;
       }
     }
-    sky.update(time, reduced() ? 0 : (now-started)/1000);
+    const elapsed = reduced() ? 0 : (now-started)/1000;
+    sky.update(time, elapsed);
+    waterfront.update(time, elapsed);
     renderer.render(scene, camera);
     lastDraw = now;
     for (const [id, point] of Object.entries(residencePoints)) {
@@ -313,3 +317,4 @@ export function createTowerViewer(host, mode, options) {
     },
   };
 }
+

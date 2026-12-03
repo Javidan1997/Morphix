@@ -54,7 +54,7 @@
   endif
 -%}
 <div class="maison-house" data-maison-house data-room="{% if show_tower %}tower{% else %}{{ initial }}{% endif %}" data-active="{{ active }}" data-model="{{ model_url | escape }}" data-viewer="{{ 'maison-08-viewer.js' | asset_url }}" data-overview-title="{{ 'maison.brand' | t }} — {{ 'maison.kicker' | t }}"
-  data-rotate="{{ 'maison.rotate' | t | escape }}" data-static="{{ 'maison.static' | t | escape }}"
+  data-residence-viewer="{{ 'maison-08-residences.js' | asset_url }}" data-rotate="{{ 'maison.rotate' | t | escape }}" data-static="{{ 'maison.static' | t | escape }}"
   data-drag="{{ 'maison.drag' | t | escape }}" data-loading="{{ 'maison.loading' | t | escape }}"
   data-unavailable="{{ 'maison.unavailable' | t | escape }}" data-unavailable-short="{{ 'maison.unavailable_short' | t | escape }}">
   {% render 'maison-08-tower', visible: show_tower, base: maison_base, house_link: house_link, heading: section.settings.tower_heading, subheading: section.settings.tower_subheading %}
@@ -208,3 +208,4 @@
   "presets": [{ "name": "MAISON 08 house" }]
 }
 {% endschema %}
+

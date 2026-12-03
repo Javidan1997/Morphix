@@ -97,6 +97,9 @@ export function createTower(scene) {
   const seams = material('#a68d68', { roughness: .41, metalness: .32 });
   const waterfront = material('#474d48');
   const distantGlass = material('#526276', { roughness: .46, metalness: .34 });
+  const teak = material('#a17e57', { roughness: .76 });
+  const outdoorFabric = material('#c7b9a1');
+  const ceramic = material('#a79b83');
   const practical = [
     material('#906a46', { emissive: '#ffad60', emissiveIntensity: .65, roughness: .42 }),
     material('#aa8965', { emissive: '#ffa156', emissiveIntensity: .65, roughness: .38 }),
@@ -164,6 +167,16 @@ export function createTower(scene) {
     }
   }
   for (const x of [-13.2,13.2,-11.5,11.5]) tree(x,5.7,2.8+random()*.8);
+  // Recessed entrance canopy, stair nosings and planters give the tower a readable human scale.
+  place(shell,0,3.05,8.62,6.7,.20,2.15);
+  place(soffit,0,2.91,8.62,6.58,.09,2.02);
+  for(const sign of [-1,1]) {
+    place(bronze,sign*2.97,1.63,9.43,.15,2.9,.15);
+    place(podiumStone,sign*4.3,.48,8.83,1.48,.46,.91);
+    for(let i=0;i<4;i++) place(foliage,sign*4.3-.45+i*.30,.87,8.83,.36,.43,.36,leaves);
+  }
+  for(let i=0;i<3;i++) place(shell,0,.33+i*.08,10.32-i*.35,5.55,.14,.46);
+  for(const x of [-2.1,0,2.1]) place(trimLight,x,2.87,8.84,.13,.038,.13);
 
   for (let f = 0; f < floors; f++) {
     const y = lower + f*spacing;
@@ -218,6 +231,19 @@ export function createTower(scene) {
         for (let j=0;j<4;j++) place(foliage,x*taper-.42+j*.27,y+.65,5.02*taper,.25,.34+.14*random(),.26,leaves);
       }
     }
+    if (f%3===1 || residence) {
+      // Furnished balconies, placed inside the balustrades rather than pasted onto the facade.
+      for(const side of [-1,1]) {
+        const x=(side===-1?-4.7:4.5)*taper, z=(side===-1?4.91:-4.86)*taper;
+        place(teak,x,y+.31,z,.77,.18,.64);
+        place(outdoorFabric,x,y+.43,z,.71,.12,.56);
+        place(outdoorFabric,x,y+.58,z-side*.23,.71,.34,.13);
+        place(metal,x-.46,y+.32,z+.21,.035,.30,.035);
+        place(metal,x+.46,y+.32,z+.21,.035,.30,.035);
+        place(ceramic,x+1.02*taper,y+.36,z,.42,.35,.42,trunk);
+        place(foliage,x+1.02*taper,y+.66,z,.57,.48,.57,leaves);
+      }
+    }
   }
   const top = lower + (floors-1)*spacing;
   for (const x of [-3.55, .85]) {
@@ -246,10 +272,13 @@ export function createTower(scene) {
   ]) {
     place(distant,x,h/2-.14,z,w,h,d,box,new Color().setScalar(.73+random()*.38));
     place(distantGlass,x,h-.35,z,w*.95,.35,d*.95);
+    place(distant,x,h-.24,z-1.2,w*.44,.96,d*.34);
+    place(shadowline,x,h+.18,z-1.2,w*.49,.12,d*.39);
     for (let y=1.8;y<h-.6;y+=1.75) {
       for (let j=0;j<5;j++) {
         const xx=x-w*.43+j*w*.215;
         place(random()<.21 ? practical[2] : distantGlass,xx,y,z+d*.501,w*.143,.52,.062);
+        if(j%2===0) place(distantGlass,x+w*.502,y,z-d*.40+j*d*.20,.062,.52,d*.143);
       }
     }
   }
@@ -285,3 +314,4 @@ export function createTower(scene) {
     },
   };
 }
+

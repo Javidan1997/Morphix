@@ -78,6 +78,9 @@
         {% if portrait != blank %}<source media="(max-width: 760px)" srcset="{{ portrait }}" width="640" height="960">{% endif %}
         <img src="{{ room_image }}" alt="{{ room_key | append: '.alt' | t | escape }}" width="{{ image_width }}" height="{{ image_height }}" fetchpriority="high">
       </picture>
+      {% if residence_key != blank %}
+        <div class="maison-residence-canvas" data-residence-canvas tabindex="-1" role="group" aria-label="{{ 'maison.model_controls' | t | escape }}"></div>
+      {% endif %}
       {% for block in section.blocks %}
         {% if block.settings.room != room %}{% continue %}{% endif %}
         {% assign item = block.settings.product | default: all_products[block.settings.handle] %}
@@ -90,7 +93,7 @@
             assign mobile_y = block.settings.mobile_y
           endif
         -%}
-        <a class="maison-hotspot" href="{{ item.url }}" style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%; --mx: {{ mobile_x }}%; --my: {{ mobile_y }}%" data-maison-spot="{{ block.id }}" aria-label="{{ 'maison.preview' | t: name: item.title | escape }}" {{ block.shopify_attributes }}>
+        <a class="maison-hotspot" href="{{ item.url }}" style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%; --mx: {{ mobile_x }}%; --my: {{ mobile_y }}%" data-maison-spot="{{ block.id }}"{% if residence_key != blank %} data-residence-product="{{ block.settings.handle | default: item.handle | escape }}"{% endif %} aria-label="{{ 'maison.preview' | t: name: item.title | escape }}" {{ block.shopify_attributes }}>
           <span aria-hidden="true">+</span>
         </a>
         <template data-maison-preview="{{ block.id }}">
@@ -109,6 +112,15 @@
     <div class="maison-room-shade"></div>
     <a class="maison-room-back maison-link" href="{{ back_url }}" data-maison-room="{{ back_room }}"><span aria-hidden="true">←</span> {{ back_label }}</a>
     {% if residence_key != blank %}
+      <div class="maison-residence-tools">
+        <button type="button" data-residence-orbit aria-pressed="false"><span>{{ 'maison.rotate' | t }}</span></button>
+        <div class="maison-residence-scene-controls" data-residence-controls hidden role="group" aria-label="{{ 'maison.scene_controls' | t | escape }}">
+          <button type="button" data-residence-zoom="-160" aria-label="{{ 'maison.zoom_in' | t }}">+</button>
+          <button type="button" data-residence-zoom="160" aria-label="{{ 'maison.zoom_out' | t }}">−</button>
+          <button type="button" data-residence-reset aria-label="{{ 'maison.reset_view' | t }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button>
+        </div>
+        <span class="maison-residence-hint" data-residence-hint hidden>{{ 'maison.drag' | t }} · {{ 'maison.zoom' | t }}</span>
+      </div>
       <div class="maison-residence-title">
         <p class="maison-kicker">{{ residence_key | append: '.material' | t }}</p>
         <h1 tabindex="-1" data-maison-title="{{ name | escape }}">{{ residence_name }}</h1>
@@ -135,3 +147,4 @@
     <a class="maison-room-next" href="{{ next_url | strip }}" data-maison-room="{{ next_id }}">{{ 'maison.next' | t: name: next_name }} <span aria-hidden="true">→</span></a>
   </footer>
 </article>
+
