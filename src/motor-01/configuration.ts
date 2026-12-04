@@ -10,10 +10,11 @@ export const paints = {
 } as const;
 
 export const finishes = {
-  metallic: { label: 'Metallic', roughness: .24, metalness: .66, coat: 1, coatRoughness: .075 },
-  gloss: { label: 'Gloss', roughness: .19, metalness: .12, coat: .84, coatRoughness: .068 },
-  satin: { label: 'Satin', roughness: .44, metalness: .49, coat: .42, coatRoughness: .29 },
-  matte: { label: 'Matte', roughness: .73, metalness: .24, coat: .09, coatRoughness: .56 },
+  metallic: { label: 'Metallic', roughness: .25, metalness: .47, coat: .9, coatRoughness: .083, pearl: 0 },
+  gloss: { label: 'Gloss', roughness: .24, metalness: .09, coat: .76, coatRoughness: .094, pearl: 0 },
+  pearl: { label: 'Pearlescent', roughness: .26, metalness: .29, coat: .9, coatRoughness: .087, pearl: .24 },
+  satin: { label: 'Satin', roughness: .44, metalness: .36, coat: .42, coatRoughness: .29, pearl: 0 },
+  matte: { label: 'Matte', roughness: .73, metalness: .18, coat: .09, coatRoughness: .56, pearl: 0 },
 } as const;
 
 export const wheels = {
@@ -35,30 +36,59 @@ export const environments = {
 export type Environment = keyof typeof environments;
 export const seatMaterials = { nappa:'Nappa leather', leather:'Full leather', suede:'Suede inserts' } as const;
 export const trims = { carbon:'Carbon fiber', aluminium:'Brushed aluminium', graphite:'Satin graphite' } as const;
+export const aeroStyles = { factory:'Factory', lip:'Carbon ducktail', wing:'GT wing' } as const;
+export const rimFinishes = {
+  factory:{ label:'Original', color:'#85868a' },
+  silver:{ label:'Machined silver', color:'#adb7c4' },
+  graphite:{ label:'Satin graphite', color:'#494c56' },
+  bronze:{ label:'Dark bronze', color:'#96704d' },
+} as const;
+export const seatInserts = { match:'Match upholstery', cognac:'Cognac insert', graphite:'Graphite insert', ivory:'Ivory insert', burgundy:'Burgundy insert' } as const;
+export const steeringTrims = { leather:'Leather', suede:'Suede' } as const;
+export const displays = { road:'Road', track:'Track', off:'Off' } as const;
+
+export const ranges = {
+  rideHeight:{ min:-30, max:10, step:5 },
+  frontOffset:{ min:0, max:12, step:3 },
+  rearOffset:{ min:0, max:12, step:3 },
+  tintLevel:{ min:25, max:75, step:5 },
+  ambientLevel:{ min:0, max:100, step:5 },
+} as const;
+export type RangeField = keyof typeof ranges;
 
 export interface Configuration {
   paint: keyof typeof paints;
   finish: keyof typeof finishes;
+  aero: keyof typeof aeroStyles;
   wheel: Wheel;
+  rimFinish: keyof typeof rimFinishes;
   caliper: keyof typeof calipers;
   upholstery: keyof typeof colors;
   seat: keyof typeof seatMaterials;
+  inserts: keyof typeof seatInserts;
+  steering: keyof typeof steeringTrims;
+  display: keyof typeof displays;
   trim: keyof typeof trims;
   ambient: keyof typeof ambient;
   environment: Environment;
   carbon: boolean;
   tint: boolean;
+  tintLevel: number;
+  rideHeight: number;
+  frontOffset: number;
+  rearOffset: number;
+  ambientLevel: number;
 }
 
 export const initial: Configuration = {
-  paint:'red', finish:'gloss', wheel:'y', caliper:'red',
-  upholstery:'graphite', seat:'suede', trim:'aluminium', ambient:'off',
-  environment:'night', carbon:false, tint:false,
+  paint:'red', finish:'gloss', aero:'factory', wheel:'y', rimFinish:'factory', caliper:'red',
+  upholstery:'graphite', seat:'suede', inserts:'match', steering:'leather', display:'road', trim:'aluminium', ambient:'off',
+  environment:'night', carbon:false, tint:false, tintLevel:60, rideHeight:0, frontOffset:0, rearOffset:0, ambientLevel:60,
 };
 
 const keys = {
-  paint:paints, finish:finishes, wheel:wheels, caliper:calipers, upholstery:colors,
-  seat:seatMaterials, trim:trims, ambient, environment:environments,
+  paint:paints, finish:finishes, aero:aeroStyles, wheel:wheels, rimFinish:rimFinishes, caliper:calipers, upholstery:colors,
+  seat:seatMaterials, inserts:seatInserts, steering:steeringTrims, display:displays, trim:trims, ambient, environment:environments,
 };
 const switches = ['carbon','tint'] as const;
 export const storageId = 'configuro.motor01.build.v1';
@@ -74,6 +104,12 @@ export function normalize(value: unknown): Configuration {
   for (const key of switches) {
     const option = data[key];
     if (typeof option === 'boolean') result[key] = option;
+  }
+  for (const key of Object.keys(ranges) as RangeField[]) {
+    const value = data[key];
+    if (typeof value !== 'number' || !Number.isFinite(value)) continue;
+    const { min, max, step } = ranges[key];
+    result[key] = Math.min(max, Math.max(min, Math.round(value / step) * step));
   }
   return result;
 }

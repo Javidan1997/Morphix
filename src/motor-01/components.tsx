@@ -1,7 +1,7 @@
 import { Check, CaretDown, ArrowRight, Cube, CornersOut, CornersIn, ArrowsClockwise, ArrowCounterClockwise, Minus, Plus, SteeringWheel, Car, Sun, Waves, Moon, Stack, Headlights, ShareNetwork, FloppyDisk, VirtualReality, Target, X } from '@phosphor-icons/react';
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
-import { ambient, calipers, colors, environments, finishes, paints, seatMaterials, trims, wheels, type Configuration, type Features, type Tab, type View, type Wheel } from './configuration';
-import { wheelArtwork } from './scene/wheels';
+import { aeroStyles, ambient, calipers, colors, displays, environments, finishes, paints, ranges, rimFinishes, seatInserts, seatMaterials, steeringTrims, trims, wheels, type Configuration, type Features, type RangeField, type Tab, type View, type Wheel } from './configuration';
+import { wheelArtwork } from './wheel-artwork';
 
 export const tabs: readonly {id:Tab;label:string}[]=[
   {id:'showroom',label:'Showroom'}, {id:'exterior',label:'Exterior'}, {id:'wheels',label:'Wheels'},
@@ -39,6 +39,41 @@ export function Toggle({label,detail,enabled,onChange}:{label:string;detail?:str
 const paintLabels=Object.fromEntries(Object.entries(paints).map(([id,item])=>[id,item.label])) as Record<keyof typeof paints,string>;
 const paintColors=Object.fromEntries(Object.entries(paints).map(([id,item])=>[id,item.chip])) as Record<keyof typeof paints,string>;
 const finishLabels=Object.fromEntries(Object.entries(finishes).map(([id,item])=>[id,item.label])) as Record<keyof typeof finishes,string>;
+const rimLabels=Object.fromEntries(Object.entries(rimFinishes).map(([id,item])=>[id,item.label])) as Record<keyof typeof rimFinishes,string>;
+const rimColors=Object.fromEntries(Object.entries(rimFinishes).map(([id,item])=>[id,item.color])) as Record<keyof typeof rimFinishes,string>;
+
+function millimetres(value: number) {
+  return value < 0 ? `−${Math.abs(value)} mm` : `${value > 0 ? '+' : ''}${value} mm`;
+}
+
+function TuningRange({ setting, label, value, change }: {
+  setting: RangeField; label: string; value: number; change(value: number): void;
+}) {
+  const limits = ranges[setting];
+  const formatted = setting === 'ambientLevel' || setting === 'tintLevel' ? `${value}%` : millimetres(value);
+  return <label className="motor-tuning-range">
+    <span>{label}<output>{formatted}</output></span>
+    <input type="range" {...limits} value={value} aria-label={label} aria-valuetext={formatted} onChange={event=>change(event.target.valueAsNumber)}/>
+  </label>;
+}
+
+export function LoadPanel({title, detail, progress, cover=false}: {
+  title:string; detail:string; progress?:number | null; cover?:boolean;
+}) {
+  const amount = typeof progress === 'number' && progress > 0 ? Math.round(progress * 100) : undefined;
+  return <div className={`motor-loading${cover ? ' motor-loading-cover' : ''}`} role="status" aria-live="polite">
+    <div className="motor-loader" data-indeterminate={amount === undefined}>
+      <span className="motor-loader-gauge" aria-hidden="true"><i/></span>
+      <div className="motor-loader-copy">
+        {cover && <span className="motor-loader-brand">MOTOR <b>01</b></span>}
+        <strong>{title}</strong>
+        <span>{detail}</span>
+        <div className="motor-loader-line" aria-hidden="true"><i style={amount === undefined ? undefined : {width:`${amount}%`}}/></div>
+        {amount !== undefined && <span className="motor-loader-percentage" aria-hidden="true">{amount}%</span>}
+      </div>
+    </div>
+  </div>;
+}
 
 type Edit=<K extends keyof Configuration>(key:K,value:Configuration[K])=>void;
 interface PanelProps {
@@ -69,40 +104,50 @@ function WheelChoices({selection,change}:{selection:Wheel;change(value:Wheel):vo
 
 export function Panel({tab,config,edit,features,setFeature,view,onView,go,graphics,setGraphics,save,share,reset,collapsed,setCollapsed}:PanelProps) {
   const names={exterior:'Exterior',wheels:'Wheels',interior:'Cockpit',engineering:'Engineering',summary:'Your configuration'};
-  function continueTo(target:Tab,label:string) {
-    return <button className="motor-primary motor-next" onClick={()=>go(target)}>{label}<ArrowRight size={18}/></button>;
-  }
+  const next: {to:Tab; label:string} | null = tab === 'exterior' ? {to:'wheels', label:'Tune wheels'} : tab === 'wheels' ? {to:'interior', label:'Tune cockpit'} :
+    tab === 'interior' || tab === 'engineering' ? {to:'summary', label:'Review build'} : null;
   return <aside className={`motor-panel${collapsed?' is-collapsed':''}`} aria-label={names[tab]}>
     <header className="motor-panel-header">
       <div><p>GR Supra A90</p><h1>{names[tab]}</h1></div>
       <button className="motor-icon motor-collapse" type="button" aria-label={collapsed?'Expand configuration':'Collapse configuration'} aria-expanded={!collapsed} onClick={setCollapsed}><CaretDown size={18}/></button>
     </header>
-    <div className="motor-panel-scroll">
+    <div className="motor-panel-scroll" key={tab}>
       {tab==='exterior'&&<>
         <Field title="Paint" value={paints[config.paint].label}><Chips type="paint" items={paintColors} labels={paintLabels} value={config.paint} onChange={value=>edit('paint',value)}/></Field>
         <Field title="Finish"><Choices items={finishLabels} value={config.finish} onChange={value=>edit('finish',value)}/></Field>
         <Field title="Exterior trim">
           <Toggle label="Carbon fiber trim" detail="Splitter, sills and diffuser" enabled={config.carbon} onChange={value=>edit('carbon',value)}/>
           <Toggle label="Privacy glass" enabled={config.tint} onChange={value=>edit('tint',value)}/>
+          {config.tint && <TuningRange setting="tintLevel" label="Side and rear tint" value={config.tintLevel} change={value=>edit('tintLevel', value)}/>}
         </Field>
+        <Field title="Rear aero" value={aeroStyles[config.aero]}><Choices items={aeroStyles} value={config.aero} onChange={value=>{edit('aero',value);onView('rear');}}/></Field>
         <Field title="Lighting">
           <Toggle label="Headlights" enabled={features.headlights} onChange={value=>setFeature('headlights',value)}/>
           <Toggle label="Taillights" enabled={features.taillights} onChange={value=>setFeature('taillights',value)}/>
         </Field>
-        {continueTo('wheels','Continue to wheels')}
       </>}
       {tab==='wheels'&&<>
         <Field title="Wheel design" value={wheels[config.wheel].label}><WheelChoices selection={config.wheel} change={value=>edit('wheel',value)}/></Field>
+        <Field title="Rim finish" value={rimLabels[config.rimFinish]}><Chips items={rimColors} labels={rimLabels} value={config.rimFinish} onChange={value=>edit('rimFinish',value)}/></Field>
         <Field title="Brake calipers" value={titleCase(config.caliper)}><Chips items={calipers} value={config.caliper} onChange={value=>edit('caliper',value)}/></Field>
+        <Field title="Stance">
+          <TuningRange setting="rideHeight" label="Ride height" value={config.rideHeight} change={value=>edit('rideHeight',value)}/>
+          <TuningRange setting="frontOffset" label="Front offset per side" value={config.frontOffset} change={value=>edit('frontOffset',value)}/>
+          <TuningRange setting="rearOffset" label="Rear offset per side" value={config.rearOffset} change={value=>edit('rearOffset',value)}/>
+        </Field>
         <Field title="Camera"><Choices<'wheel'|'showroom'> items={{wheel:'Wheel detail',showroom:'Whole vehicle'}} value={view==='wheel'?'wheel':'showroom'} onChange={onView}/></Field>
-        {continueTo('interior','Continue to cockpit')}
       </>}
       {tab==='interior'&&<>
         <Field title="Upholstery" value={titleCase(config.upholstery)}><Chips type="swatch" items={colors} value={config.upholstery} onChange={value=>edit('upholstery',value)}/></Field>
         <Field title="Seat material"><Choices items={seatMaterials} value={config.seat} onChange={value=>edit('seat',value)}/></Field>
+        <Field title="Seat inserts"><Choices items={seatInserts} value={config.inserts} onChange={value=>edit('inserts',value)}/></Field>
+        <Field title="Steering wheel grip"><Choices items={steeringTrims} value={config.steering} onChange={value=>edit('steering',value)}/></Field>
         <Field title="Cabin trim"><Choices items={trims} value={config.trim} onChange={value=>edit('trim',value)}/></Field>
-        <Field title="Ambient lighting" value={titleCase(config.ambient)}><Chips items={ambient} value={config.ambient} onChange={value=>edit('ambient',value)}/></Field>
-        {continueTo('summary','Review configuration')}
+        <Field title="Infotainment"><Choices items={displays} value={config.display} onChange={value=>edit('display',value)}/></Field>
+        <Field title="Ambient lighting" value={titleCase(config.ambient)}>
+          <Chips items={ambient} value={config.ambient} onChange={value=>edit('ambient',value)}/>
+          {config.ambient !== 'off' && <TuningRange setting="ambientLevel" label="Cabin brightness" value={config.ambientLevel} change={value=>edit('ambientLevel',value)}/>}
+        </Field>
       </>}
       {tab==='engineering'&&<>
         <Field title="Exploded view" value={features.exploded?`${Math.round(features.exploded*100)}%`:'Assembled'}>
@@ -121,8 +166,9 @@ export function Panel({tab,config,edit,features,setFeature,view,onView,go,graphi
         <Field title="Graphics quality"><Choices items={{auto:'Adaptive',performance:'Performance',quality:'High'}} value={graphics} onChange={setGraphics}/></Field>
       </>}
       {tab==='summary'&&<>
-        <Field title="Exterior"><dl className="motor-data"><div><dt>Paint</dt><dd>{paints[config.paint].label}</dd></div><div><dt>Finish</dt><dd>{finishes[config.finish].label}</dd></div><div><dt>Wheels</dt><dd>{wheels[config.wheel].label}</dd></div><div><dt>Calipers</dt><dd>{titleCase(config.caliper)}</dd></div><div><dt>Carbon fiber</dt><dd>{config.carbon?'Selected':'Standard trim'}</dd></div><div><dt>Glass</dt><dd>{config.tint?'Privacy glass':'Standard'}</dd></div></dl></Field>
-        <Field title="Cockpit"><dl className="motor-data"><div><dt>Upholstery</dt><dd>{titleCase(config.upholstery)}</dd></div><div><dt>Seat material</dt><dd>{seatMaterials[config.seat]}</dd></div><div><dt>Trim</dt><dd>{trims[config.trim]}</dd></div><div><dt>Ambient lighting</dt><dd>{titleCase(config.ambient)}</dd></div></dl></Field>
+        <Field title="Exterior"><dl className="motor-data"><div><dt>Paint</dt><dd>{paints[config.paint].label}</dd></div><div><dt>Finish</dt><dd>{finishes[config.finish].label}</dd></div><div><dt>Rear aero</dt><dd>{aeroStyles[config.aero]}</dd></div><div><dt>Carbon fiber</dt><dd>{config.carbon?'Selected':'Standard trim'}</dd></div><div><dt>Glass</dt><dd>{config.tint?`${config.tintLevel}% tint`:'Standard'}</dd></div></dl></Field>
+        <Field title="Wheels and stance"><dl className="motor-data"><div><dt>Wheels</dt><dd>{wheels[config.wheel].label}</dd></div><div><dt>Rim finish</dt><dd>{rimLabels[config.rimFinish]}</dd></div><div><dt>Calipers</dt><dd>{titleCase(config.caliper)}</dd></div><div><dt>Ride height</dt><dd>{millimetres(config.rideHeight)}</dd></div><div><dt>Front / rear offset</dt><dd>{millimetres(config.frontOffset)} / {millimetres(config.rearOffset)}</dd></div></dl></Field>
+        <Field title="Cockpit"><dl className="motor-data"><div><dt>Upholstery</dt><dd>{titleCase(config.upholstery)}</dd></div><div><dt>Seat material</dt><dd>{seatMaterials[config.seat]}</dd></div><div><dt>Seat inserts</dt><dd>{seatInserts[config.inserts]}</dd></div><div><dt>Steering grip</dt><dd>{steeringTrims[config.steering]}</dd></div><div><dt>Trim</dt><dd>{trims[config.trim]}</dd></div><div><dt>Display</dt><dd>{displays[config.display]}</dd></div><div><dt>Ambient lighting</dt><dd>{config.ambient==='off'?'Off':`${titleCase(config.ambient)} · ${config.ambientLevel}%`}</dd></div></dl></Field>
         <div className="motor-summary-actions">
           <button type="button" className="motor-primary" onClick={save}><FloppyDisk size={17}/>Save configuration</button>
           <button type="button" className="motor-secondary" onClick={share}><ShareNetwork size={17}/>Share configuration</button>
@@ -130,6 +176,7 @@ export function Panel({tab,config,edit,features,setFeature,view,onView,go,graphi
         </div>
       </>}
     </div>
+    {next && <div className="motor-panel-footer"><button className="motor-primary motor-next" onClick={()=>go(next.to)}>{next.label}<ArrowRight size={18}/></button></div>}
   </aside>;
 }
 

@@ -16,6 +16,8 @@ interface Callbacks {
   ready():void;
   error(error:unknown):void;
   stage(id:Environment):void;
+  stageLoading?(id:Environment|null):void;
+  detailLoading?(active:boolean):void;
   xr(mode:'ar'|'vr'|null):void;
   xrStatus(message:string):void;
   selectPaint():void;
@@ -80,7 +82,8 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
   controls.maxPolarAngle=Math.PI*.487;controls.minPolarAngle=.085;
   controls.minDistance=3.2;controls.maxDistance=16.4;
   controls.zoomToCursor=true;
-  const car=new T.Group();contactShadow(car);
+  const car=new T.Group();
+  const placeShadows=contactShadow(car);
   const models=modelLoader(modest);
   const sets=new Map<Environment,SetPiece>();
   const hdrs=new Map<Environment,Promise<T.DataTexture>>();
@@ -90,6 +93,8 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
   scene.add(stage.group);stage.turntable.add(car);
   let current:Environment='signature';
   let requested:Environment='signature';
+  let stagePending=false;
+  let firstFrame=false;
   let vehicle:VehicleRig|undefined;
   let options=initial;
   let features={...defaultFeatures};
@@ -119,6 +124,9 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
         texture.mapping=T.EquirectangularReflectionMapping;
         if(destroyed)texture.dispose();
         return texture;
+      }).catch(error=>{
+        hdrs.delete(id);
+        throw error;
       });
       hdrs.set(id,pending);
     }
@@ -133,67 +141,74 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
         texture.colorSpace=T.SRGBColorSpace;
         if(destroyed)texture.dispose();
         return texture;
+      }).catch(error=>{
+        backgrounds.delete(id);
+        throw error;
       });
       backgrounds.set(id,pending);
     }
     return pending;
   }
 
-  function stageLighting(id:Environment,token:number) {
-    void hdr(id).then(map=>{
-      if(destroyed||token!==serial||xr)return;
-      scene.environment=map;
-      if(id!=='night'&&!backgrounds.has(id))scene.background=map;
-      schedule();
-    }).catch(()=>{});
-    if(id!=='night')void panorama(id).then(image=>{
-      if(destroyed||token!==serial||xr)return;
-      scene.background=image;schedule();
-    }).catch(()=>{});
-  }
-
   function light(id:Environment) {
     const dark=id==='night',coast=id==='riviera';
-    scene.background=new T.Color(dark?'#111215':coast?'#686052':'#7d726a');
-    scene.environmentIntensity=dark ? .78 : coast ? .86 : .67;
+    scene.background=new T.Color(dark?'#0c1017':coast?'#686052':'#7d726a');
+    scene.environmentIntensity=dark ? .54 : coast ? .84 : .67;
     scene.backgroundIntensity=coast ? .9 : .80;
-    scene.backgroundRotation.set(0,coast?.58:-.63,0);
+    scene.backgroundRotation.set(0,dark?1.58:coast?.58:-.63,0);
     scene.environmentRotation.copy(scene.backgroundRotation);
     renderer.toneMappingExposure=dark ? 1.03 : coast ? 1.02 : 1.015;
     sun.position.set(coast?-7.2:-6.55,coast?5.65:8.25,coast?-5.32:-3.18);
     sun.color.set(coast?'#ffc28c':'#ffc79c');sun.intensity=dark ? .51 : coast ? 2.6 : 1.94;
-    fill.intensity=dark ? .54 : .89;
-    soft.width=dark ? 1.8 : 2.8;
-    soft.height=dark ? 4.2 : 5.6;
-    soft.intensity=dark ? 6.05 : coast ? 3.5 : 5.2;
-    edge.intensity=dark ? 4.8 : 3.25;
-    grille.intensity=dark ? 1.8 : 2.9;
+    fill.intensity=dark ? .46 : .89;
+    soft.width=dark ? .92 : 2.8;
+    soft.height=dark ? 4.8 : 5.6;
+    soft.position.set(dark?-4.15:-3.1,4.45,dark?-.15:1.9);
+    soft.lookAt(0,.41,.2);
+    soft.color.set(dark?'#e8efff':'#fff1d9');
+    soft.intensity=dark ? 4.8 : coast ? 3.5 : 5.2;
+    edge.color.set(dark?'#f8dbca':'#bcccff');
+    edge.intensity=dark ? 4.65 : 3.25;
+    grille.intensity=dark ? 1.24 : 2.9;
     renderer.shadowMap.needsUpdate=true;
   }
 
-  async function changeStage(id:Environment) {
-    if(requested===id)return;
+  async function changeStage(id:Environment,first=false) {
+    if(requested===id&&!first)return;
     requested=id;
     const token=++serial;
+    stagePending=true;
+    callbacks.stageLoading?.(id);
     try {
-      let set=sets.get(id);
-      if(!set&&id!=='signature') {
-        const {makeAlternative}=await import('./environments');
-        if(destroyed||token!==serial)return;
-        set=makeAlternative(id,!software,modest);
+      const [environment,background,alternatives]=await Promise.all([
+        hdr(id).catch(()=>null),
+        id==='night' ? null : panorama(id).catch(()=>null),
+        id==='signature'||sets.has(id) ? null : import('./environments'),
+      ]);
+      if(destroyed||token!==serial)return;
+      const set=sets.get(id)??(alternatives&&id!=='signature' ? alternatives.makeAlternative(id,!software,modest) : null);
+      if(!set)throw new Error('Stage unavailable');
+      if(set!==stage){
         sets.set(id,set);
+        car.rotation.y+=stage.turntable.rotation.y;
+        scene.remove(stage.group);
+        stage=set;stage.turntable.rotation.y=0;
+        scene.add(stage.group);stage.turntable.add(car);
       }
-      if(!set||destroyed||token!==serial)return;
-      car.rotation.y+=stage.turntable.rotation.y;
-      scene.remove(stage.group);
-      stage=set;stage.turntable.rotation.y=0;
-      scene.add(stage.group);stage.turntable.add(car);
       current=id;
-      light(id);callbacks.stage(id);schedule();
+      light(id);
+      if(environment)scene.environment=environment;
+      if(background)scene.background=background;
+      callbacks.stage(id);
       setReflectionVisibility();
-      stageLighting(id,token);
     } catch {
-      if(!destroyed&&token===serial){callbacks.stage(current);schedule();}
+      if(!destroyed&&token===serial){requested=current;callbacks.stage(current);}
+    } finally {
+      if(!destroyed&&token===serial){
+        stagePending=false;
+        callbacks.stageLoading?.(null);
+        schedule();
+      }
     }
   }
 
@@ -203,6 +218,7 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
   function applyOptions(next:Configuration) {
     options=next;
     vehicle?.apply(next);
+    placeShadows(next.frontOffset, next.rearOffset);
     void changeStage(next.environment);
     kick();
   }
@@ -301,6 +317,10 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
     stage.tick?.(water?now/1000:0);
     if(composer && graphics!=='performance')composer.render();
     else renderer.render(scene,camera);
+    if(vehicle&&!stagePending&&!firstFrame){
+      firstFrame=true;
+      callbacks.ready();
+    }
     if(running)schedule();
   }
 
@@ -331,10 +351,11 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
     } finally {graphicsLoading=false;}
   }
 
-  function loadVehicle(level:0|1){
+  function loadVehicle(level:0|1,visible=false){
     if(loadedLevel===level||loadingLevel!==undefined)return;
     loadingLevel=level;
     const first=!vehicle;
+    if(!first&&visible)callbacks.detailLoading?.(true);
     void models.load(level,first?callbacks.progress:undefined).then(model=>{
       if(destroyed){disposeObjects(model.root);return;}
       if(xr){disposeObjects(model.root);return;}
@@ -342,7 +363,7 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
       vehicle=model;car.add(model.root);
       loadedLevel=level;
       model.apply(options);model.animate(features,1,true);
-      callbacks.progress(1);callbacks.ready();
+      if(first)callbacks.progress(1);
       if(first&&landing&&!reduced.matches){
         camera.position.multiplyScalar(1.12);camera.position.x+=.47;
         setDolly('showroom',true);
@@ -351,8 +372,9 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
       kick();
     }).catch(error=>{if(!destroyed&&!vehicle)callbacks.error(error);}).finally(()=>{
       loadingLevel=undefined;
+      if(!destroyed&&visible)callbacks.detailLoading?.(false);
       if(!destroyed&&loadedLevel===level&&desiredLevel()!==level) {
-        upgradeTimer=window.setTimeout(()=>loadVehicle(desiredLevel()),1100);
+        upgradeTimer=window.setTimeout(()=>loadVehicle(desiredLevel(),graphics!=='auto'),1100);
       }
     });
   }
@@ -360,8 +382,8 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
   function start(){
     light('signature');
     resize();
-    if(options.environment!=='signature')void changeStage(options.environment);
-    else stageLighting('signature',serial);
+    placeShadows(options.frontOffset,options.rearOffset);
+    void changeStage(options.environment,true);
     loadVehicle(1);
   }
   start();
@@ -440,7 +462,7 @@ export function createViewer(host:HTMLElement,initial:Configuration,callbacks:Ca
     },
     quality(next:Graphics){
       graphics=next;setReflectionVisibility();
-      loadVehicle(desiredLevel());
+      loadVehicle(desiredLevel(),next!=='auto');
       if(next==='quality')void bloom().catch(()=>{});
       resize();
     },

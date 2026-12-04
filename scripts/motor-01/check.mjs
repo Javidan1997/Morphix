@@ -27,9 +27,16 @@ async function press(page,label) {
   await page.locator(selector).click();
   await page.waitForSelector(`${selector}[aria-pressed="true"]`);
 }
+async function rangeEnd(page,label,key,expected) {
+  const input=await page.$(`input[aria-label="${label}"]`);
+  await input.focus();
+  await page.keyboard.press(key);
+  assert.equal(await input.evaluate(element=>element.valueAsNumber),expected);
+}
 
 try{
   const page=await browser.newPage();
+  page.setDefaultTimeout(60000);
   const errors=[];
   const assets=new Set();
   page.on('pageerror',error=>errors.push(error.message));
@@ -48,13 +55,18 @@ try{
   await readButton(page,'Start configuring').click();
   await page.waitForSelector('[data-tab="exterior"]');
   for(const label of ['Obsidian black','Pearl white','Metallic silver','Burgundy red','Copper','Midnight blue','Racing green','Ignition red'])await press(page,label);
-  for(const name of ['Gloss','Satin','Matte','Metallic']){
-    await readButton(page,name).click();
+  console.log('Verified all exterior paint swatches.');
+  for(const name of ['Gloss','Satin','Matte','Metallic','Pearlescent']){
+    await readButton(page,name).click().catch(error=>{throw new Error(`Could not select ${name} finish`,{cause:error});});
     assert.equal(await page.$$eval('.motor-choices button[aria-pressed="true"]',buttons=>buttons[0].textContent.trim()),name);
   }
   for(const label of ['Carbon fiber trim','Privacy glass','Headlights','Taillights']) {
     await switchInput(page,label).click();
   }
+  await rangeEnd(page,'Side and rear tint','End',75);
+  await readButton(page,'GT wing').click();
+  assert.equal(await page.$eval('.motor-angles button[aria-pressed="true"]:not([aria-label])',button=>button.textContent),'Rear');
+  console.log('Verified finish, lighting, privacy glass and rear aero controls.');
   await page.click('[aria-label="Signature Showroom"]');
   await page.waitForSelector('[data-environment="signature"]');
   await page.click('[aria-label="Night Studio"]');
@@ -78,14 +90,24 @@ try{
     assert.equal(await button.evaluate(item=>item.getAttribute('aria-pressed')),'true');
   }
   await press(page,'Red');
+  await press(page,'Dark bronze');
+  await rangeEnd(page,'Ride height','Home',-30);
+  await rangeEnd(page,'Front offset per side','End',12);
+  await rangeEnd(page,'Rear offset per side','End',12);
+  console.log('Verified rims, brakes and stance controls.');
   await snap(page,'motor-wheels');
 
   await navigate(page,'interior');
   for(const color of ['Graphite','Ivory','Burgundy','Cognac'])await press(page,color);
   await readButton(page,'Suede inserts').click();
+  await readButton(page,'Ivory insert').click();
+  await readButton(page,'Suede').click();
   await readButton(page,'Brushed aluminium').click();
+  await readButton(page,'Track').click();
   await press(page,'Ice');
+  await rangeEnd(page,'Cabin brightness','End',100);
   for(const name of ['Driver','Dash','Passenger'])await readButton(page,name).click();
+  console.log('Verified cockpit materials, electronics and views.');
   await snap(page,'motor-interior');
 
   await navigate(page,'engineering');
@@ -107,6 +129,17 @@ try{
   assert.equal(saved.trim,'aluminium');
   assert.equal(saved.tint,true);
   assert.equal(saved.environment,'riviera');
+  assert.equal(saved.finish,'pearl');
+  assert.equal(saved.aero,'wing');
+  assert.equal(saved.rimFinish,'bronze');
+  assert.equal(saved.rideHeight,-30);
+  assert.equal(saved.frontOffset,12);
+  assert.equal(saved.rearOffset,12);
+  assert.equal(saved.tintLevel,75);
+  assert.equal(saved.inserts,'ivory');
+  assert.equal(saved.steering,'suede');
+  assert.equal(saved.display,'track');
+  assert.equal(saved.ambientLevel,100);
   await readButton(page,'Share configuration').click();
   await page.waitForFunction(()=>/copied|Select the link/.test(document.querySelector('.motor-toast').textContent));
   const shareLink=await page.$eval('.motor-share-fallback input',input=>input.value).catch(()=>null);

@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowCounterClockwise, BoundingBox, Check, CirclesFour, Crosshair, SteeringWheel, Target, VirtualReality } from '@phosphor-icons/react';
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { CameraAngles, CloseButton, GarageDock, Panel, tabs } from './components';
-import { colors, defaultFeatures, initial, paints, parseBuild, shareBuild, storageId, type Configuration, type Features, type Tab, type View } from './configuration';
+import { CameraAngles, CloseButton, GarageDock, LoadPanel, Panel, tabs } from './components';
+import { colors, defaultFeatures, environments, initial, paints, parseBuild, shareBuild, storageId, type Configuration, type Environment, type Features, type Tab, type View } from './configuration';
 import type { Graphics, Viewer } from './scene/viewer';
 import type { Capabilities } from './scene/xr';
 
@@ -15,7 +15,10 @@ function readTab():Tab {
 function readConfiguration() {
   let stored:string|null=null;
   try{stored=localStorage.getItem(storageId);}catch{}
-  return parseBuild(location.search,stored);
+  return {
+    config:parseBuild(location.search,stored),
+    restored:Boolean(new URLSearchParams(location.search).get('build')??stored),
+  };
 }
 function nextKey<T extends string>(values:Record<T,unknown>,current:T):T {
   const keys=Object.keys(values) as T[];
@@ -24,13 +27,16 @@ function nextKey<T extends string>(values:Record<T,unknown>,current:T):T {
 let toastTime=0;
 
 export function Motor() {
-  const [config,setConfig]=useState(readConfiguration);
+  const [startup]=useState(readConfiguration);
+  const [config,setConfig]=useState(startup.config);
   const [features,setFeatures]=useState<Features>(defaultFeatures);
   const [tab,setTab]=useState<Tab>(readTab);
   const [view,setView]=useState<View>(()=>labels[readTab()]);
   const [graphics,setGraphics]=useState<Graphics>('auto');
   const [collapsed,setCollapsed]=useState(false);
   const [progress,setProgress]=useState(0);
+  const [loadingStage,setLoadingStage]=useState<Environment|null>(null);
+  const [loadingDetail,setLoadingDetail]=useState(false);
   const [ready,setReady]=useState(false);
   const [failed,setFailed]=useState(false);
   const [renderedEnvironment,setRenderedEnvironment]=useState<Configuration['environment']>(()=>config.environment);
@@ -74,6 +80,8 @@ export function Motor() {
         ready(){setReady(true);setFailed(false);},
         error(error){if(mounted){setFailed(true);setReady(false);}console.warn('MOTOR 01 showroom',error);},
         stage:setRenderedEnvironment,
+        stageLoading:setLoadingStage,
+        detailLoading:setLoadingDetail,
         xr:setXRMode,
         xrStatus(message){setXRMessage(message);if(!last.current.xrMode)notify(message);},
         selectPaint(){setConfig(current=>({...current,paint:nextKey(paints,current.paint)}));},
@@ -188,15 +196,16 @@ export function Motor() {
   function openXR(mode:'ar'|'vr') {
     setXRPanel(mode);setNativeError(false);dialog.current?.showModal();
   }
+  const xrReady=ready&&!failed&&!loadingStage&&!loadingDetail;
   function startXR(mode:'ar'|'vr') {
-    if(!overlay.current||!viewer.current||!ready)return;
+    if(!overlay.current||!viewer.current||!xrReady)return;
     if(mode==='ar'&&!capabilities.ar||mode==='vr'&&!capabilities.vr)return;
     dialog.current?.close();
     void viewer.current.beginXR(mode,overlay.current);
   }
   async function prepareNative(){
     const garage=viewer.current;
-    if(!garage||!ready||nativeBusy)return;
+    if(!garage||!xrReady||nativeBusy)return;
     const selected=last.current.config;
     setNativeBusy(true);
     try{
@@ -217,9 +226,14 @@ export function Motor() {
     </header>
     <main className={`motor-layout${collapsed?' motor-layout-collapsed':''}`}>
       <section className={`motor-stage${expanded?' is-expanded':''}${failed?' is-failed':''}`} aria-label="MOTOR 01 interactive showroom" ref={stage}>
-        <div className="motor-canvas" ref={host} tabIndex={failed?-1:0} role="group" aria-label="3D vehicle. Use arrow keys to orbit, plus and minus to zoom, Home to reset." onKeyDown={keys}/>
+        <div className="motor-canvas" ref={host} tabIndex={failed?-1:0} role="group" aria-label="3D vehicle. Use arrow keys to orbit, plus and minus to zoom, Home to reset." aria-busy={!failed&&(!ready||Boolean(loadingStage)||loadingDetail)} onKeyDown={keys}/>
         <div className="motor-vignette" aria-hidden="true"/>
-        {!ready&&!failed&&<div className="motor-loading" role="status"><span>{progress>=.95?'Preparing vehicle materials':'Loading the showroom'}</span><progress max="1" value={progress}/></div>}
+        {!ready&&!failed&&<LoadPanel cover
+          title={startup.restored?'Restoring your build':'Preparing the Supra'}
+          detail={progress>=.95?(loadingStage?`Lighting ${environments[loadingStage].title}`:'Applying materials and tuning'):progress>0?'Downloading vehicle geometry':'Starting the 3D showroom'}
+          progress={progress>0&&progress<.95?progress:null}/>}
+        {ready&&!failed&&loadingStage&&<LoadPanel title={environments[loadingStage].title} detail="Preparing the set and lighting"/>}
+        {ready&&!failed&&!loadingStage&&loadingDetail&&<LoadPanel title="Updating render quality" detail="Preparing vehicle geometry"/>}
         {failed&&<div className="motor-fallback" role="status"><span>WebGL is unavailable on this device.</span><button type="button" className="motor-secondary" onClick={()=>{setProgress(0);setFailed(false);setRetry(value=>value+1);}}>Retry 3D</button></div>}
         {tab==='showroom'&&<div className="motor-intro">
           <p className="motor-model-series">A90 Series</p>
@@ -249,16 +263,17 @@ export function Motor() {
       <div className="motor-dialog-top"><h2 id="motor-xr-title">{xrPanel==='ar'?'View in your space':'Explore in VR'}</h2><CloseButton onClick={()=>dialog.current?.close()}/></div>
       {xrPanel==='ar'?<>
         <p>Place a full-scale MOTOR 01 on a level surface. Walk around it and adjust its position.</p>
-        {capabilities.ar&&<button type="button" className="motor-primary" disabled={!ready} onClick={()=>startXR('ar')}><Target size={18}/> Start AR with this build</button>}
+        {capabilities.ar&&<button type="button" className="motor-primary" disabled={!xrReady} onClick={()=>startXR('ar')}><Target size={18}/> Start AR with this build</button>}
         {capabilities.quickLook&&(!nativeUrl?
-          <button type="button" className="motor-secondary" disabled={nativeBusy||!ready} onClick={()=>void prepareNative()}>{nativeBusy?'Preparing configured USDZ…':'Prepare Apple Quick Look'}</button>:
+          nativeBusy?<LoadPanel title="Exporting your build" detail="Preparing Apple Quick Look"/>:
+          <button type="button" className="motor-secondary" disabled={!xrReady} onClick={()=>void prepareNative()}>Prepare Apple Quick Look</button>:
           <a href={nativeUrl} rel="ar" className="motor-secondary motor-quicklook" aria-label="Open configured vehicle in Quick Look"><img src="/shopify-templates/covers/motor-01-800.webp" alt="Open configured vehicle in Quick Look" width="36" height="27"/></a>)}
         {nativeError&&<p>Quick Look couldn’t prepare this build. Try again after the interactive vehicle loads.</p>}
         {capabilities.sceneViewer&&<><a className="motor-secondary" href={sceneViewerLink}>Open standard build in Scene Viewer</a><small>Scene Viewer opens the red Supra with factory wheels. Your custom build stays in this tab.</small></>}
         {!capabilities.ar&&!capabilities.quickLook&&!capabilities.sceneViewer&&<p>AR placement is available on compatible phones and tablets. You can keep exploring the interactive showroom on this device.</p>}
       </>:<>
         <p>Walk around the platform, teleport across the showroom, or sit in the driver or passenger seat. Point your controller at the floating controls to change materials.</p>
-        {capabilities.vr?<button type="button" className="motor-primary" disabled={!ready} onClick={()=>startXR('vr')}><VirtualReality size={19}/> Enter VR showroom</button>:
+        {capabilities.vr?<button type="button" className="motor-primary" disabled={!xrReady} onClick={()=>startXR('vr')}><VirtualReality size={19}/> Enter VR showroom</button>:
           <p>Connect a WebXR-compatible headset and open the showroom in its browser to enter VR.</p>}
       </>}
       <button type="button" className="motor-text" onClick={()=>dialog.current?.close()}>Return to showroom</button>
