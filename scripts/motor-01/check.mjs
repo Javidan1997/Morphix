@@ -19,7 +19,7 @@ const clickButton=(page,label)=>activate(page,`::-p-xpath(//button[normalize-spa
 const clickSwitch=(page,label)=>activate(page,`::-p-xpath(//label[contains(@class,'motor-switch-row') and normalize-space(span/text())=${JSON.stringify(label)}]/input)`);
 async function enter(page,url=base+route) {
   const result=await page.goto(url,{waitUntil:'domcontentloaded'});
-  assert.equal(result.status(),200);
+  assert([200,304].includes(result.status()),`Unexpected status ${result.status()} for ${url}`);
   await page.waitForFunction(()=>document.querySelector('.motor-stage canvas')&&!document.querySelector('.motor-loading'),{timeout:95000});
   assert.equal(await page.$('.motor-fallback'),null);
 }
@@ -182,9 +182,10 @@ try{
   await navigate(mobile,'exterior');
   const viewerHeight=await mobile.$eval('.motor-stage',stage=>stage.clientHeight);
   await mobile.tap('[aria-label="Collapse configuration"]');
-  assert(await mobile.$('.motor-panel.is-collapsed'));
-  assert(await mobile.$eval('.motor-stage',stage=>stage.clientHeight)>viewerHeight);
+  await mobile.waitForSelector('.motor-panel.is-collapsed');
+  await mobile.waitForFunction(height=>document.querySelector('.motor-stage').clientHeight>height,{},viewerHeight);
   await mobile.tap('[aria-label="Expand configuration"]');
+  await mobile.waitForSelector('.motor-panel.is-collapsed',{hidden:true});
   await mobile.tap('[aria-label="Copper"]');
   assert.equal(await mobile.$eval('[aria-label="Copper"]',button=>button.getAttribute('aria-pressed')),'true');
   assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
