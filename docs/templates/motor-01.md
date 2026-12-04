@@ -5,9 +5,9 @@ MOTOR 01 is the independent Toyota GR Supra configurator at `/templates/motor-01
 ## Controls
 
 - **Showroom** opens in Night Studio with Ignition red paint and factory wheels. Drag to orbit, use the scroll wheel or pinch to zoom, and right-drag to pan. The viewer also supports arrow keys, plus, minus, and Home.
-- **Exterior** controls body paint, finish, window tint, lamp state, and carbon accents.
-- **Wheels** has four wheel profiles, caliper colors, and a close-up camera.
-- **Cockpit** provides driver, passenger, and dashboard views. Change the upholstery, seat material, trim, and ambient lighting.
+- **Exterior** controls body paint, metallic, gloss, pearlescent, satin, and matte finishes, carbon accents, and rear aero. Select a factory hatch, carbon ducktail, or GT wing. Privacy glass applies an adjustable shade to the side and rear windows.
+- **Wheels** has four wheel profiles, four rim finishes, caliper colors, and a close-up camera. Ride height runs from −30 to +10 mm in 5 mm steps. Front and rear wheel position can move independently outwards by up to 12 mm. These controls show the visual fitment.
+- **Cockpit** provides driver, passenger, and dashboard views. Choose leather or suede inserts, contrast insert color, steering grip, cabin trim, ambient light color and intensity, and road or track display graphics.
 - **Engineering** opens the doors, hood, and hatch and separates the modeled body, cabin, powertrain, and wheels. Hinge locations were set for this asset. Its rear lip is part of the hatch, and it has no separate stitching surfaces.
 - **Summary** saves to local storage, creates a shareable URL, and resets to the Supra defaults. Compatible choices from existing MOTOR 01 builds still load. Legacy spoiler and stitching fields are ignored.
 
@@ -15,7 +15,9 @@ MOTOR 01 is the independent Toyota GR Supra configurator at `/templates/motor-01
 
 The web viewer uses two Meshopt-compressed GLBs with embedded WebP texture maps. The initial 2.7 MiB model contains 277,569 triangles. The higher-detail 3.7 MiB model contains 463,159 triangles. Adaptive mode loads high detail on capable desktop devices after drawing the initial model. Both keep the named mesh and material groups used by the configurator.
 
-The camera uses actual Supra cockpit and wheel locations. The three stages use PBR materials, HDR lighting, soft contact shadows, and ACES tone mapping. The Night Studio lighting is tuned around the red clearcoat. Compatible renderers add planar stage reflections and restrained bloom. Phone viewports use a compact scrollable configuration panel with an expandable vehicle viewport. The WebGL fallback uses captures of the Supra.
+The camera uses actual Supra cockpit and wheel locations. The three stages use PBR materials, HDR lighting, soft contact shadows, and ACES tone mapping. Night Studio uses separate key and rim lighting. The cabin materials preserve the source leather and suede grain, and metallic or pearlescent paint adds a generated micro-normal map. Compatible renderers add planar stage reflections and restrained bloom. Phone viewports use a compact scrollable configuration panel with an expandable vehicle viewport. The WebGL fallback uses captures of the Supra.
+
+The loading gauge reports vehicle download progress when the transfer provides a total. It also identifies saved or shared build restoration, environment changes, explicit quality changes, and native AR export. Cached paint and trim changes apply directly. Reduced-motion settings pause the gauge animation and shorten the scene transitions.
 
 ## AR and VR
 
@@ -49,7 +51,7 @@ Use `CHROMIUM_PATH` to choose a different browser and `EVIDENCE_DIR` to save scr
 | Riviera HDR and panorama | Victoria Sunset by Greg Zaal. Poly Haven CC0. [Asset](https://polyhaven.com/a/victoria_sunset) |
 | Night Studio HDR | Studio Small 08 by Sergej Majboroda. Poly Haven CC0. [Asset](https://polyhaven.com/a/studio_small_08) |
 | Vehicle dimensions | Toyota’s 2021 technical specification. [Toyota Media](https://media.toyota.co.uk/the-toyota-gr-supra-2-0/) |
-| Environments, alternate rim geometry, material swatches, and captures | Configuro implementation. The captures include the licensed Supra geometry and Poly Haven lighting. |
+| Environments, alternate rim and rear aero geometry, material swatches, instrument screens, and captures | Configuro implementation. The captures include the licensed Supra geometry and Poly Haven lighting. |
 | Rendering and decoding | Three.js and Meshoptimizer, MIT. Geist is SIL OFL and Phosphor icons are MIT. |
 
 MOTOR 01 is an independent Configuro demonstration. Toyota and GR Supra identify the modeled vehicle.

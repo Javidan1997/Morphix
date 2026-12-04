@@ -104,14 +104,14 @@ export function baseStage(id:Environment,reflections:boolean,modest:boolean):Set
   const group=new T.Group();group.name=id;
   const turntable=new T.Group();group.add(turntable);
   const concrete=grain(id==='riviera'?'stone':'concrete',5);
-  const floor=new T.MeshStandardMaterial({color:id==='night'?'#262629':id==='riviera'?'#8c7863':'#53453b',map:concrete,bumpMap:concrete,bumpScale:.026,roughness:id==='night'?.26:.46,metalness:id==='night'?.44:.17});
-  const stageStone=new T.MeshStandardMaterial({color:id==='night'?'#2b292e':id==='riviera'?'#827261':'#4d4036',map:concrete,roughness:id==='night'?.49:.37,metalness:.14});
+  const floor=new T.MeshStandardMaterial({color:id==='night'?'#24292f':id==='riviera'?'#8c7863':'#53453b',map:concrete,bumpMap:concrete,bumpScale:id==='night'?.009:.026,roughness:id==='night'?.51:.46,metalness:.17});
+  const stageStone=new T.MeshStandardMaterial({color:id==='night'?'#35393f':id==='riviera'?'#827261':'#4d4036',map:concrete,bumpMap:concrete,bumpScale:.012,roughness:id==='night'?.46:.37,metalness:.12});
   const satin=new T.MeshStandardMaterial({color:'#302b28',metalness:.64,roughness:.4});
-  const copper=new T.MeshBasicMaterial({color:new T.Color('#ffbd79').multiplyScalar(1.23)});
+  const copper=new T.MeshBasicMaterial({color:new T.Color(id==='night'?'#dfb38f':'#ffbd79').multiplyScalar(1.42)});
   box(group,floor,0,-.37,0,36,.34,34);
   cyl(turntable,satin,0,-.139,0,3.53,.21);
   cyl(turntable,stageStone,0,-.031,0,3.49,.06);
-  const ring=new T.Mesh(new T.TorusGeometry(3.505,.0125,8,144),copper);
+  const ring=new T.Mesh(new T.TorusGeometry(3.535,.0085,8,144),copper);
   ring.rotation.x=-Math.PI/2;ring.position.y=-.144;turntable.add(ring);
   const segment=new T.MeshBasicMaterial({color:'#e3b998',transparent:true,opacity:.4});
   for(let i=0;i<12;i++) {
@@ -126,7 +126,7 @@ export function baseStage(id:Environment,reflections:boolean,modest:boolean):Set
   }
   const mirrors:Reflector[]=[];
   if(reflections) {
-    const stage=reflection(3.48,.001,id==='night'?'#595759':'#65564d',id==='night'?.46:.27,modest);
+    const stage=reflection(3.48,.001,id==='night'?'#565e68':'#65564d',id==='night'?.39:.27,modest);
     group.add(stage);mirrors.push(stage);
   }
   return {group,turntable,reflectors:mirrors};
@@ -191,9 +191,13 @@ export function contactShadow(root:T.Group) {
   const tireShadows=new T.PlaneGeometry(.66,.49);
   const tireMaterial=material.clone();
   tireMaterial.opacity=.48;
-  for(const [x,z] of [[-.765,1.22],[.765,1.22],[-.779,-1.267],[.779,-1.267]]){
+  const tires=[[-.765,1.22],[.765,1.22],[-.779,-1.267],[.779,-1.267]].map(([x,z])=>{
     const tire=new T.Mesh(tireShadows,tireMaterial);
     tire.rotation.x=-Math.PI/2;tire.position.set(x,.011,z);tire.renderOrder=2;
     root.add(tire);
-  }
+    return {tire,x,z};
+  });
+  return (frontOffset:number,rearOffset:number)=>{
+    for (const {tire,x,z} of tires) tire.position.x=x+Math.sign(x)*(z>0?frontOffset:rearOffset)*.001;
+  };
 }

@@ -1,12 +1,13 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { ambient, calipers, colors, finishes, paints, type Configuration, type Features, type Wheel } from '../configuration';
+import { ambient, calipers, colors, finishes, paints, rimFinishes, wheels as wheelStyles, type Configuration, type Features, type Wheel } from '../configuration';
+import { displayMap, paintFlakes, supraAero, trimUvs, upholsteryMap } from './supra-details';
 import { makeRim } from './wheels';
 
 export const assetRoot = '/motor-01-assets/';
 type Material = T.MeshStandardMaterial | T.MeshPhysicalMaterial;
-type Part = { object: T.Group; travel: T.Vector3 };
+type Part = { object: T.Group; travel: T.Vector3; base: T.Vector3; setup: T.Vector3; assembled: T.Vector3; wheel?: 'front' | 'rear' };
 const wheelCorners = ['fl', 'fr', 'rl', 'rr'] as const;
 const cabinParts = ['dashboard','seat-l','seat-r','steering-wheel','interior-trim','interior-carpet'];
 const lowerParts = /^(rear-differential|driveshaft|fuel-tank|halfshaft|hub-|lower-arm|shock-rear|spring-rear|steering-rack|strut-front|subframe|sway-bar|toe-link|tie-rod|transmission|upper-arm|exhaust-tip|muffler)/;
@@ -63,14 +64,17 @@ function makeVehicle(root: T.Group, software: boolean) {
   }
 
   const parts: Part[] = [];
-  function group(name: string, members: T.Object3D[], pivot: [number, number, number], travel: [number, number, number]) {
+  function group(name: string, members: T.Object3D[], pivot: [number, number, number], travel: [number, number, number], wheel?: Part['wheel']) {
     const moving = new T.Group();
     moving.name = name;
     root.add(moving);
     moving.position.set(...pivot);
     moving.updateWorldMatrix(true, false);
     for (const member of members) moving.attach(member);
-    parts.push({ object: moving, travel: new T.Vector3(...travel) });
+    parts.push({
+      object: moving, travel: new T.Vector3(...travel), wheel,
+      base: moving.position.clone(), setup: moving.position.clone(), assembled: moving.position.clone(),
+    });
     return moving;
   }
 
@@ -86,7 +90,7 @@ function makeVehicle(root: T.Group, software: boolean) {
     const center = new T.Box3().setFromObject(rim).getCenter(new T.Vector3());
     const sign = Math.sign(center.x);
     const hub = group(`Wheel assembly ${corner}`, [rim, ...['tire','rotor','caliper'].map(name => component(`${name}-${corner}`))],
-      [center.x, center.y, center.z], [sign * .58, .02, center.z > 0 ? .08 : -.08]);
+      [center.x, center.y, center.z], [sign * .58, .02, center.z > 0 ? .08 : -.08], corner.startsWith('f') ? 'front' : 'rear');
     const stock: T.Mesh[] = [];
     rim.traverse(node => {
       if (node instanceof T.Mesh && materialList(node).some(material => rimSurfaces.has(material.name))) stock.push(node);
@@ -98,8 +102,6 @@ function makeVehicle(root: T.Group, software: boolean) {
   group('Powertrain and chassis', [...nodes.values()].filter(node => lowerParts.test(node.name)), [0, 0, 0], [0, -.08, 0]);
   group('Front engine bay', ['engine-bay','engine-cover','strut-brace','hood-hinge-l','hood-hinge-r','intercooler','intercooler-pipe-l','intercooler-pipe-r','radiator','radiator-hose'].map(component), [0, 0, 0], [0, .12, .06]);
   group('Body skin', [...nodes.values()].filter(node => node.parent === root), [0, 0, 0], [0, .76, 0]);
-  const closedPositions = new Map(parts.map(({object}) => [object.name, object.position.clone()]));
-
   const materials = new Map<string, Material>();
   const opaqueWindows: T.MeshPhysicalMaterial[] = [];
   root.traverse(object => {
@@ -125,35 +127,100 @@ function makeVehicle(root: T.Group, software: boolean) {
     }
   });
 
+  const replaceMaterials = (member: string, accepts: (name: string) => boolean, replacement: T.Material, uv = false) => {
+    component(member).traverse(node => {
+      if (!(node instanceof T.Mesh) || !materialList(node).some(item => accepts(item.name))) return;
+      const updated = materialList(node).map(item => accepts(item.name) ? replacement : item);
+      node.material = Array.isArray(node.material) ? updated : updated[0];
+      if (uv) trimUvs(node);
+    });
+  };
+  const frontGlass = opaqueWindows[0].clone();
+  frontGlass.name = 'Front windscreen';
+  frontGlass.color.set('#aebcc3');
+  frontGlass.opacity = .19;
+  replaceMaterials('windshield', name => name === 'MV_WindowTint', frontGlass);
+
   const carbon = new T.MeshPhysicalMaterial({
     map: carbonMap(), roughness: .33, metalness: .26, clearcoat: .64, clearcoatRoughness: .24,
   });
   carbon.name = 'Configuro carbon weave';
   const exteriorTrim: { mesh: T.Mesh; original: T.Material | T.Material[] }[] = [];
   for (const name of carbonParts) component(name).traverse(node => {
-    if (node instanceof T.Mesh) exteriorTrim.push({ mesh: node, original: node.material });
-  });
-
-  const cabinTrim = materials.get('MV_BrushedAlu')?.clone() ?? new T.MeshStandardMaterial();
-  cabinTrim.name = 'Cabin trim finish';
-  for (const name of ['dashboard','interior-trim']) component(name).traverse(node => {
     if (!(node instanceof T.Mesh)) return;
-    const updated = materialList(node).map(material => material.name === 'MV_BrushedAlu' ? cabinTrim : material);
-    node.material = Array.isArray(node.material) ? updated : updated[0];
+    trimUvs(node);
+    exteriorTrim.push({ mesh: node, original: node.material });
   });
 
-  const cabinLight = new T.PointLight('#ffb182', 0, 1.9, 2);
-  cabinLight.name = 'Cabin ambient light';
-  cabinLight.position.set(.05, .99, -.20);
-  cabin.add(cabinLight);
-  const upholstery = ['MV_Leather','MV_Alcantara'].flatMap(name => {
-    const material = materials.get(name);
-    return material ? [{ material, normal: material.normalMap }] : [];
+  const cabinTrim = new T.MeshPhysicalMaterial({clearcoat:.38,clearcoatRoughness:.24});
+  cabinTrim.name = 'Cabin trim finish';
+  replaceMaterials('dashboard', name => name === 'MV_DarkMetal', cabinTrim, true);
+  const originalLeather = materials.get('MV_Leather')!;
+  const originalSuede = materials.get('MV_Alcantara')!;
+  const insert = originalSuede.clone();
+  insert.name = 'Seat insert';
+  for (const seat of ['seat-l','seat-r']) replaceMaterials(seat, name => name === 'MV_Alcantara', insert);
+  const steering = originalLeather.clone();
+  steering.name = 'Steering wheel grip';
+  replaceMaterials('steering-wheel', name => name === 'MV_Leather' || name === 'MV_Alcantara', steering);
+
+  const monitors = new Set<T.MeshStandardMaterial>();
+  component('dashboard').traverse(mesh => {
+    if (!(mesh instanceof T.Mesh)) return;
+    if (!materialList(mesh).some(item => item.name === 'MV_Monitor')) return;
+    const screen = new T.MeshStandardMaterial({color:'#141722',roughness:.33,metalness:.12});
+    screen.name = 'Infotainment screen';
+    const screenMaterials = materialList(mesh).map(item => item.name === 'MV_Monitor' ? screen : item);
+    mesh.material = Array.isArray(mesh.material) ? screenMaterials : screenMaterials[0];
+    const attr = mesh.geometry.getAttribute('position');
+    const uv = new Float32Array(attr.count * 2);
+    const point = new T.Vector3();
+    mesh.updateWorldMatrix(true, false);
+    for (let index = 0; index < attr.count; index++) {
+      point.fromBufferAttribute(attr, index).applyMatrix4(mesh.matrixWorld);
+      uv[index * 2] = T.MathUtils.clamp((.143 - point.x) / .281, 0, 1);
+      uv[index * 2 + 1] = T.MathUtils.clamp((point.y - .797) / .169, 0, 1);
+    }
+    mesh.geometry.setAttribute('uv', new T.BufferAttribute(uv, 2));
+    monitors.add(screen);
   });
+  const screens = { road: displayMap('road'), track: displayMap('track'), off: null };
+
+  const aero = supraAero(carbon);
+  root.add(aero.lip, aero.wing);
+  hatch.attach(aero.lip);
+  hatch.attach(aero.wing);
+
+  const cabinLight = new T.Group();
+  cabinLight.name = 'Cabin ambient lights';
+  const ambientTubes = new T.MeshBasicMaterial({color:'#ffb182'});
+  for (const side of [-1, 1]) {
+    const footwell = new T.PointLight('#ffb182', 0, .78, 2);
+    footwell.position.set(side * .46, .46, .27);
+    cabinLight.add(footwell);
+  }
+  const cabinStrip = new T.Mesh(new T.BoxGeometry(.48, .005, .008), ambientTubes);
+  cabinStrip.position.set(.25, .662, .236);
+  cabinLight.add(cabinStrip);
+  cabin.add(cabinLight);
+  const leatherNormal = originalLeather.normalMap;
+  const suedeNormal = originalSuede.normalMap;
+  const leatherMap = upholsteryMap(originalLeather.map, false);
+  const suedeMap = upholsteryMap(originalSuede.map, true);
   const repeatRims = new Map<Wheel,T.Group>();
   let configuration: Configuration | undefined;
   let separation = 0;
   const paint = materials.get('mv-body-paint');
+  if (paint) {
+    root.traverse(object => {
+      if (object instanceof T.Mesh && materialList(object).includes(paint)) trimUvs(object);
+    });
+    paint.normalMap = paintFlakes();
+  }
+  const wheelMaterials = [...rimSurfaces].flatMap(name => {
+    const material = materials.get(name);
+    return material ? [{ material, color: material.color.clone(), metalness: material.metalness, roughness: material.roughness }] : [];
+  });
   const caliper = materials.get('caliper-red');
   const brightLamps = ['MV_DRLJewel','MV_HalogenLamp'].flatMap(name => {
     const material = materials.get(name);
@@ -171,32 +238,41 @@ function makeVehicle(root: T.Group, software: boolean) {
       paint.color.set(paints[next.paint].color);
       paint.roughness = finish.roughness;
       paint.metalness = finish.metalness;
+      paint.normalScale.setScalar(next.finish === 'metallic' || next.finish === 'pearl' ? .16 : 0);
       if (paint instanceof T.MeshPhysicalMaterial) {
         paint.clearcoat = finish.coat;
         paint.clearcoatRoughness = finish.coatRoughness;
+        if (paint.iridescence !== finish.pearl && (paint.iridescence === 0 || finish.pearl === 0)) paint.needsUpdate = true;
+        paint.iridescence = finish.pearl;
+        paint.iridescenceIOR = 1.36;
+        paint.iridescenceThicknessRange = [130, 275];
       }
     }
     caliper?.color.set(calipers[next.caliper]);
     for (const window of opaqueWindows) {
       window.color.set(next.tint ? '#435766' : '#75858b');
-      window.opacity = next.tint ? .62 : .265;
+      window.opacity = next.tint ? next.tintLevel / 100 : .235;
     }
-    if (!previous || next.upholstery !== previous.upholstery || next.seat !== previous.seat) {
-      for (const [index, {material, normal}] of upholstery.entries()) {
-        const suede = index === 1 && next.seat === 'suede';
-        material.color.set(colors[next.upholstery]).multiplyScalar(suede ? .64 : 1);
-        material.roughness = suede ? .96 : next.seat === 'nappa' ? .54 : .71;
-        material.map = null;
-        material.normalMap = suede ? normal : upholstery[0].normal;
-        material.normalScale.setScalar(suede ? .67 : .42);
+    if (!previous || next.upholstery !== previous.upholstery || next.seat !== previous.seat || next.inserts !== previous.inserts || next.steering !== previous.steering) {
+      const install = (material: Material, color: string, suede: boolean, plush = false) => {
+        material.color.set(color);
+        material.roughness = suede ? .96 : plush ? .62 : .71;
+        material.map = suede ? suedeMap : leatherMap;
+        material.normalMap = suede ? suedeNormal : leatherNormal;
+        material.normalScale.setScalar(suede ? .76 : .74);
         material.needsUpdate = true;
-      }
+      };
+      const upholstery = colors[next.upholstery];
+      install(originalLeather, upholstery, false, next.seat === 'nappa');
+      install(originalSuede, upholstery, true);
+      install(insert, next.inserts === 'match' ? upholstery : colors[next.inserts], next.seat === 'suede', next.seat === 'nappa');
+      install(steering, '#333337', next.steering === 'suede');
     }
     if (!previous || previous.carbon !== next.carbon) for (const {mesh, original} of exteriorTrim) {
       mesh.material = next.carbon ? carbon : original;
     }
     if (!previous || previous.trim !== next.trim) {
-      cabinTrim.color.set(next.trim === 'aluminium' ? '#b2abad' : '#4d4849');
+      cabinTrim.color.set(next.trim === 'aluminium' ? '#aba8ab' : next.trim === 'carbon' ? '#d0cdce' : '#39383f');
       cabinTrim.metalness = next.trim === 'aluminium' ? .82 : .3;
       cabinTrim.roughness = next.trim === 'graphite' ? .62 : .32;
       cabinTrim.map = next.trim === 'carbon' ? carbon.map : null;
@@ -216,14 +292,50 @@ function makeVehicle(root: T.Group, software: boolean) {
       }
       wheel.custom.get(next.wheel)!.visible = true;
     }
-    cabinLight.color.set(ambient[next.ambient]);
-    cabinLight.intensity = next.ambient === 'off' ? 0 : 1.2;
+    if (!previous || next.wheel !== previous.wheel || next.rimFinish !== previous.rimFinish) {
+      const customFinish = next.rimFinish !== 'factory' ? rimFinishes[next.rimFinish] : null;
+      for (const {material, color, metalness, roughness} of wheelMaterials) {
+        material.color.copy(color);
+        if (customFinish) material.color.set(customFinish.color).multiplyScalar(material.name === 'MV_RimBlack' ? .64 : 1);
+        material.metalness = customFinish ? .76 : metalness;
+        material.roughness = customFinish ? (next.rimFinish === 'silver' ? .21 : .37) : roughness;
+      }
+      repeatRims.get(next.wheel)?.traverse(node => {
+        if (!(node instanceof T.Mesh)) return;
+        const material = materialList(node)[0] as T.MeshStandardMaterial;
+        material.color.set(customFinish?.color ?? wheelStyles[next.wheel].tone);
+        material.roughness = next.rimFinish === 'silver' ? .21 : .33;
+      });
+    }
+    if (!previous || next.display !== previous.display) for (const screen of monitors) {
+      screen.emissiveMap = screens[next.display];
+      screen.emissive.set(next.display === 'off' ? '#000000' : '#ffffff');
+      screen.emissiveIntensity = next.display === 'off' ? 0 : .97;
+      screen.needsUpdate = true;
+    }
+    aero.lip.visible = next.aero === 'lip';
+    aero.wing.visible = next.aero === 'wing';
+    for (const part of parts) {
+      part.setup.copy(part.base);
+      if (part.wheel) part.setup.x += Math.sign(part.base.x) * (part.wheel === 'front' ? next.frontOffset : next.rearOffset) * .001;
+      else part.setup.y += next.rideHeight * .001;
+    }
+    const cabinIntensity = next.ambient === 'off' ? 0 : next.ambientLevel / 100;
+    cabinStrip.visible = cabinIntensity > 0;
+    ambientTubes.color.set(ambient[next.ambient]).multiplyScalar(.48 + cabinIntensity);
+    for (const light of cabinLight.children) if (light instanceof T.PointLight) {
+      light.color.set(ambient[next.ambient]);
+      light.intensity = cabinIntensity * .84;
+    }
   }
 
   function animate(features: Features, dt: number, reduced: boolean) {
     const blend = reduced ? 1 : 1 - Math.exp(-dt * 8);
     separation = T.MathUtils.lerp(separation, features.exploded, blend);
-    for (const {object, travel} of parts) object.position.copy(closedPositions.get(object.name)!).addScaledVector(travel, separation);
+    for (const {object, travel, assembled, setup} of parts) {
+      assembled.lerp(setup, blend);
+      object.position.copy(assembled).addScaledVector(travel, separation);
+    }
     doors[0].rotation.y = T.MathUtils.lerp(doors[0].rotation.y, features.left ? -1.06 : 0, blend);
     doors[1].rotation.y = T.MathUtils.lerp(doors[1].rotation.y, features.right ? 1.06 : 0, blend);
     hood.rotation.x = T.MathUtils.lerp(hood.rotation.x, features.bonnet ? -.91 : 0, blend);
@@ -234,7 +346,7 @@ function makeVehicle(root: T.Group, software: boolean) {
 
   function cloneAssembled() {
     const clone = root.clone(true);
-    for (const [name, position] of closedPositions) clone.getObjectByName(name)?.position.copy(position);
+    for (const {object, setup} of parts) clone.getObjectByName(object.name)?.position.copy(setup);
     for (const node of [...doors, hood, hatch]) clone.getObjectByName(node.name)?.rotation.set(0, 0, 0);
     clone.getObjectByName(cabinLight.name)?.removeFromParent();
     return clone;
