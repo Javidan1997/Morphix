@@ -182,9 +182,10 @@ try{
   await navigate(mobile,'exterior');
   const viewerHeight=await mobile.$eval('.motor-stage',stage=>stage.clientHeight);
   await mobile.tap('[aria-label="Collapse configuration"]');
-  assert(await mobile.$('.motor-panel.is-collapsed'));
-  assert(await mobile.$eval('.motor-stage',stage=>stage.clientHeight)>viewerHeight);
+  await mobile.waitForSelector('.motor-panel.is-collapsed');
+  await mobile.waitForFunction(height=>document.querySelector('.motor-stage').clientHeight>height,{},viewerHeight);
   await mobile.tap('[aria-label="Expand configuration"]');
+  await mobile.waitForSelector('.motor-panel.is-collapsed',{hidden:true});
   await mobile.tap('[aria-label="Copper"]');
   assert.equal(await mobile.$eval('[aria-label="Copper"]',button=>button.getAttribute('aria-pressed')),'true');
   assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
