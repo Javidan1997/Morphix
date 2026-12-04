@@ -19,7 +19,7 @@ const clickButton=(page,label)=>activate(page,`::-p-xpath(//button[normalize-spa
 const clickSwitch=(page,label)=>activate(page,`::-p-xpath(//label[contains(@class,'motor-switch-row') and normalize-space(span/text())=${JSON.stringify(label)}]/input)`);
 async function enter(page,url=base+route) {
   const result=await page.goto(url,{waitUntil:'domcontentloaded'});
-  assert.equal(result.status(),200);
+  assert([200,304].includes(result.status()),`Unexpected status ${result.status()} for ${url}`);
   await page.waitForFunction(()=>document.querySelector('.motor-stage canvas')&&!document.querySelector('.motor-loading'),{timeout:95000});
   assert.equal(await page.$('.motor-fallback'),null);
 }
