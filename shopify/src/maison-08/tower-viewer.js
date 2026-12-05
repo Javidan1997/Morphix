@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { blendConditions, conditions, createAtmosphere } from './tower-atmosphere.js';
 import { createTower, residencePoints } from './tower-architecture.js';
 import { createWaterfrontLife } from './tower-life.js';
+import { installCaptureStudio, isCaptureMode } from './capture-director.js';
 
 const ease = value => value * value * (3 - 2 * value);
 const overviewTarget = new Vector3(0, 18.5, 0);
@@ -79,6 +80,8 @@ export function createTowerViewer(host, mode, options) {
   let lastShadow = 0;
   let flight;
   let entering = false;
+  let capturing = false;
+  let captureStudio;
   const started = performance.now();
 
   function applyTime(now = performance.now(), force = false) {
@@ -122,7 +125,7 @@ export function createTowerViewer(host, mode, options) {
 
   function tick(now) {
     frame = 0;
-    if (!visible || !inViewport || disposed || document.hidden || !width) return;
+    if (capturing || !visible || !inViewport || disposed || document.hidden || !width) return;
     const motion = moving || flight || lighting;
     if (!motion && now - lastDraw < (modest ? 53 : 35)) {
       if (!reduced()) schedule();
@@ -183,11 +186,11 @@ export function createTowerViewer(host, mode, options) {
   }
 
   function schedule() {
-    if (!frame && visible && inViewport && !disposed && !document.hidden) frame = requestAnimationFrame(tick);
+    if (!capturing && !frame && visible && inViewport && !disposed && !document.hidden) frame = requestAnimationFrame(tick);
   }
 
   function resize() {
-    if (!host.clientWidth || !host.clientHeight) return;
+    if (capturing || !host.clientWidth || !host.clientHeight) return;
     width = host.clientWidth;
     height = host.clientHeight;
     const budget = modest ? 920_000 : 2_050_000;
@@ -222,6 +225,58 @@ export function createTowerViewer(host, mode, options) {
   resetCamera(true);
   applyTime(performance.now(), true);
   resize();
+  // Separate capture camera: the live orbit, target and storefront controls are preserved.
+  if (isCaptureMode(location)) {
+    const captureCamera = new PerspectiveCamera(45, 1, .12, 360);
+    let liveTime, liveRatio, liveWidth, liveHeight;
+    captureStudio = installCaptureStudio({
+      begin({ width: w, height: h }) {
+        if (disposed || !visible || flight || entering || capturing) throw new Error('Return to the tower and wait for its camera to settle.');
+        if (w > renderer.capabilities.maxTextureSize || h > renderer.capabilities.maxTextureSize) throw new Error('Capture dimensions exceed GPU limits.');
+        liveTime = time;
+        liveRatio = renderer.getPixelRatio();
+        liveWidth = width;
+        liveHeight = height;
+        capturing = true;
+        cancelAnimationFrame(frame);
+        frame = 0;
+        try {
+          renderer.setPixelRatio(1);
+          renderer.setSize(w, h, false);
+          captureCamera.aspect = w / h;
+        } catch (error) {
+          restoreCapture();
+          throw error;
+        }
+      },
+      renderFrame(pose) {
+        if (disposed || !visible || renderer.getContext().isContextLost()) throw new Error('Capture interrupted: tower hidden or WebGL context lost.');
+        time = blendConditions(conditions[pose.mode], conditions[pose.mode], 1);
+        applyTime(pose.time * 1000, true);
+        captureCamera.position.set(...pose.eye);
+        captureCamera.lookAt(...pose.look);
+        captureCamera.fov = pose.fov;
+        captureCamera.updateProjectionMatrix();
+        sky.update(time, pose.time);
+        waterfront.update(time, pose.time);
+        renderer.render(scene, captureCamera);
+        return canvas;
+      },
+      end: restoreCapture,
+    });
+    function restoreCapture() {
+      if (!capturing) return;
+      capturing = false;
+      if (disposed) return;
+      time = liveTime;
+      applyTime(performance.now(), true);
+      renderer.setPixelRatio(liveRatio);
+      renderer.setSize(liveWidth, liveHeight, false);
+      lastTick = performance.now();
+      lastDraw = 0;
+      resize();
+    }
+  }
   return {
     setMode(next) {
       if (!conditions[next]) return;
@@ -278,6 +333,7 @@ export function createTowerViewer(host, mode, options) {
     },
     show(active) {
       visible = active;
+      captureStudio?.setVisible(active);
       cancelFlight();
       if (active) {
         entering = false;
@@ -290,6 +346,7 @@ export function createTowerViewer(host, mode, options) {
     },
     destroy() {
       disposed = true;
+      captureStudio?.destroy();
       cancelFlight();
       cancelAnimationFrame(frame);
       observer.disconnect();
@@ -317,4 +374,5 @@ export function createTowerViewer(host, mode, options) {
     },
   };
 }
+
 
