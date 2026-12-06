@@ -146,6 +146,7 @@ export function installCaptureStudio(adapter) {
     status.textContent = 'Checking encoder…';
     try {
       const result = await exportShot({ adapter, shot: preset, width, height, fps: rate, signal: controller.signal,
+        timeoutMs: width * height >= 2_000_000 || rate === 60 ? 2_100_000 : 600_000,
         onProgress(done, total) { progress.max = total; progress.value = done; status.textContent = `Rendered ${done} / ${total} frames`; } });
       if (destroyed) return;
       if (url) URL.revokeObjectURL(url);

@@ -22,7 +22,7 @@ const shots = requested.map(id => {
 const [width, height] = size.split('x').map(Number);
 const out = resolve(process.env.CAPTURE_OUT || 'capture-output');
 await mkdir(out, { recursive: true });
-const renderTimeout = 660_000;
+const renderTimeout = width * height >= 2_000_000 || fps === 60 ? 2_160_000 : 660_000;
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
   headless: true,

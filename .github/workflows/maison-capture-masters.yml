@@ -1,0 +1,70 @@
+name: MAISON 08 cinematic master footage
+
+on:
+  push:
+    branches: [configuro/maison-08-capture-master]
+    paths:
+      - 'shopify/src/maison-08/**'
+      - 'scripts/templates/render-maison-capture.mjs'
+      - '.github/workflows/maison-capture-masters.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maison-masters-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: [waterfront-reveal, marina-glide, street-rise, facade-slide, aerial-orbit, night-dolly]
+    env:
+      BASE: http://127.0.0.1:5173
+      CAPTURE_SIZE: 1920x1080
+      CAPTURE_FPS: '60'
+      CAPTURE_SHOTS: ${{ matrix.shot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:maison-capture
+      - run: npm run theme:maison-08
+      - name: Prepare rendering tools
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          command -v google-chrome
+          command -v ffmpeg
+          command -v ffprobe
+          echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Render exact frames and verify MP4
+        run: |
+          npm run dev -- --host 127.0.0.1 > /tmp/maison-vite.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS "$BASE/shopify-templates/maison-08?capture=1" >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS "$BASE/shopify-templates/maison-08?capture=1" >/dev/null
+          node scripts/templates/render-maison-capture.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maison-master-${{ matrix.shot }}
+          path: capture-output/
+          if-no-files-found: warn
+          retention-days: 3
