@@ -38,7 +38,10 @@ try {
   const gallery=await page.goto(`${origin}/shopify-templates`,{waitUntil:'domcontentloaded'});
   assert.equal(gallery.status(),200);
   await page.waitForSelector('.tpl-card-cta[href="/twincore/"]');
-  await page.locator('.work-filter button').filter(button=>button.textContent.trim()==='Industrial digital twin').click();
+  const filterIndex=await page.$eval('.work-filter button', buttons=>buttons.findIndex(button=>button.textContent.trim()==='Industrial digital twin'));
+  assert(filterIndex>=0,'Industrial digital twin filter must exist');
+  const filter=(await page.$('.work-filter button'))[filterIndex];
+  await filter.click();
   await page.waitForFunction(()=>document.querySelectorAll('.tpl-card').length===1);
   assert.equal(await page.$eval('.tpl-card-title',title=>title.textContent),'TWINCORE');
   await page.click('.tpl-card-cta[href="/twincore/"]');
