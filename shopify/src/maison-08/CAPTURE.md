@@ -27,3 +27,15 @@ ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,he
 ```
 
 Expect 1080×1920, 60/1 and 240 frames for that four-second preset. Use the same commands in macOS/Linux shells or Windows PowerShell with FFmpeg on PATH. Inspect the first/middle/last frames for framing, scene motion and real rendered pixels before editing. This is a source-capture feature, not a publishing system.
+
+## Headless capture and CI
+
+With the dev server already running, this command drives the same Capture Studio through the local storefront. It requires Chrome/Chromium, FFmpeg and FFprobe on PATH. For example, on Linux:
+
+```sh
+CHROMIUM_PATH=/usr/bin/google-chrome CAPTURE_SIZE=720x1280 CAPTURE_FPS=24 node scripts/templates/render-maison-capture.mjs
+```
+
+Choose `CAPTURE_SIZE=1920x1080`, `CAPTURE_FPS=60`, and `CAPTURE_SHOTS=waterfront-reveal,marina-glide,street-rise,facade-slide,aerial-orbit,night-dolly` for individual landscape masters. In PowerShell, assign these as `$env:VARIABLE = 'value'` before running the Node command. `CAPTURE_OUT` defaults to `capture-output/`; set `CHROMIUM_PATH` to the installed browser's executable. Render one shot first to measure runtime; CPU-only SwiftShader may be slow, but does not change the encoded timeline. The script verifies dimensions, exact decoded frame count, frame rate and frame variation, and writes IVF, MP4, contact sheets and a JSON manifest. Visual inspection is still required.
+
+The branch-only `MAISON 08 Capture Studio QA` GitHub Actions job runs the standard 720p/24 fps smoke test without deployment or repository secrets. Its artifact expires after one day. It can be run manually once the workflow is on the default branch; do not merge just to trigger this QA.
