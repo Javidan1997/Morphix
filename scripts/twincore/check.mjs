@@ -14,6 +14,14 @@ const time = 45000;
 const pin = id => `[data-pin="${id}"]`;
 const shot = (page,name) => evidence ? page.screenshot({path:join(evidence,`${name}.png`)}) : Promise.resolve();
 const viewPin = (page,id) => page.waitForSelector(pin(id),{visible:true,timeout:time});
+async function button(page,label) {
+  await page.waitForFunction(text=>[...document.querySelectorAll('.tc-replay button')].some(node=>node.textContent.trim()===text&&!node.disabled),{timeout:time},label);
+  await page.evaluate(text=>[...document.querySelectorAll('.tc-replay button')].find(node=>node.textContent.trim()===text).click(),label);
+}
+async function replayStage(page,name) {
+  await page.waitForFunction(value=>document.querySelector('.tc-replay h2')?.textContent.includes(value),{timeout:time},name);
+}
+
 
 function observe(page,errors) {
   page.on('pageerror', error=>errors.push(error.message));
@@ -114,6 +122,36 @@ try {
   assert.match(await page.$eval('.tc-service-summary',button=>button.textContent),/CV-204/);
   await page.click('.tc-service-detail button');
   await viewPin(page,'CV-204');
+
+  await page.click('.tc-nav-links a[href="#overview"]');
+  await button(page,'Start incident replay');
+  await button(page,'Pause');
+  await replayStage(page,'Baseline');
+  assert.match(await page.$eval('.tc-live',label=>label.textContent),/REPLAY.*SIMULATED/);
+  await viewPin(page,'CV-211');
+  await button(page,'Next stage');
+  await replayStage(page,'Outage');
+  await page.waitForSelector('[data-pin="CV-211"].tc-offline');
+  assert.match(await page.$eval('.tc-inspector',panel=>panel.textContent),/Throughput0 units\/h/);
+  await page.click('.tc-nav-links a[href="#events"]');
+  await page.waitForSelector('.tc-scenario label:nth-of-type(2) select:disabled');
+  const replayRows=()=>page.$$eval('tbody tr',rows=>rows.map(row=>row.textContent));
+  assert.ok((await replayRows()).some(row=>/CV-211.*offline/i.test(row)));
+  await button(page,'Next stage');
+  await replayStage(page,'Recovery');
+  assert.ok((await replayRows()).some(row=>/CV-211.*restored/i.test(row)));
+  await button(page,'Play again');
+  await button(page,'Pause');
+  await replayStage(page,'Baseline');
+  await button(page,'Exit replay');
+  await page.waitForSelector('.tc-page-overview .tc-replay-launch');
+  assert.doesNotMatch(await page.$eval('.tc-live',label=>label.textContent),/REPLAY/);
+  // The pre-existing offline override applied above has not been overwritten by replay.
+  await page.click('.tc-nav-links a[href="#events"]');
+  await page.waitForSelector('.tc-scenario label:first-of-type select');
+  await page.select('.tc-scenario label:first-of-type select','CV-211');
+  await page.waitForFunction(()=>document.querySelector('.tc-scenario label:nth-of-type(2) select').value==='offline',{timeout:time});
+
   assert.deepEqual(errors,[]);
 
   const mobile=await browser.newPage();
@@ -132,6 +170,15 @@ try {
   await mobile.waitForFunction(()=>document.querySelector('h1').textContent.includes('CV-204'));
   assert.match(await mobile.$eval('h1',heading=>heading.textContent),/CV-204/);
   assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await mobile.tap('.tc-nav-links a[href="#overview"]');
+  await button(mobile,'Start incident replay');
+  await button(mobile,'Pause');
+  await replayStage(mobile,'Baseline');
+  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await button(mobile,'Next stage');
+  await replayStage(mobile,'Outage');
+  await button(mobile,'Exit replay');
+  await mobile.waitForSelector('.tc-page-overview .tc-replay-launch');
   assert.deepEqual(mobileErrors,[]);
 } finally { await browser.close(); }
 

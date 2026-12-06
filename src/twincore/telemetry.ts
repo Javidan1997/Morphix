@@ -103,6 +103,22 @@ export function setScenario(previous: Snapshot, id: string, status: Status | 'au
   return update(previous, previous.tick, overrides);
 }
 
+export const INCIDENT_ASSET = 'CV-211';
+export const INCIDENT_STAGE_MS = 4000;
+export const incidentStages = [
+  { title: '01 · Baseline', description: 'CV-211 is running. Note the throughput before the outage.' },
+  { title: '02 · Outage', description: 'CV-211 stops. Its throughput drops to zero and the outage is logged.' },
+  { title: '03 · Recovery', description: 'CV-211 restarts. Throughput returns and the recovery is logged.' },
+] as const;
+
+/** An isolated simulation; never modifies the dashboard's pre-existing snapshot. */
+export function createIncidentReplay(epoch: number): readonly Snapshot[] {
+  const baseline = setScenario(createSimulation(epoch), INCIDENT_ASSET, 'normal');
+  const outage = setScenario(advance(advance(baseline)), INCIDENT_ASSET, 'offline');
+  const recovery = setScenario(advance(advance(outage)), INCIDENT_ASSET, 'normal');
+  return [baseline, outage, recovery];
+}
+
 export function summary(readings: Readings) {
   const values = Object.values(readings);
   return {
