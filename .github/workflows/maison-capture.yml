@@ -8,6 +8,21 @@ on:
       - 'scripts/templates/render-maison-capture.mjs'
       - '.github/workflows/maison-capture.yml'
   workflow_dispatch:
+    inputs:
+      size:
+        description: Output resolution
+        type: choice
+        options: [720x1280, 1280x720, 1080x1920, 1920x1080]
+        default: 720x1280
+      fps:
+        description: Frames per second
+        type: choice
+        options: ['24', '30', '60']
+        default: '24'
+      shots:
+        description: Comma-separated camera preset IDs
+        type: string
+        default: waterfront-reveal
 
 permissions:
   contents: read
@@ -22,9 +37,9 @@ jobs:
     timeout-minutes: 25
     env:
       BASE: http://127.0.0.1:5173
-      CAPTURE_SIZE: 720x1280
-      CAPTURE_FPS: '24'
-      CAPTURE_SHOTS: waterfront-reveal
+      CAPTURE_SIZE: ${{ inputs.size || '720x1280' }}
+      CAPTURE_FPS: ${{ inputs.fps || '24' }}
+      CAPTURE_SHOTS: ${{ inputs.shots || 'waterfront-reveal' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +53,10 @@ jobs:
       - run: npm run theme:maison-08
       - name: Check rendering tools
         run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
           command -v google-chrome
           command -v ffmpeg
           command -v ffprobe
