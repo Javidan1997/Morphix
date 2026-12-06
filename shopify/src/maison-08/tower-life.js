@@ -5,6 +5,7 @@ import {
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createParkAttractions } from './park-attractions.js';
 import { createMarinaDistrict } from './marina-district.js';
+import { createVegetation, createVehicleKit, createPedestrianKit } from './scene-detail.js';
 
 // A deliberately small, asset-free waterfront diorama. Every actor shares geometry and materials.
 export function createWaterfrontLife(scene, modest = false) {
@@ -30,21 +31,13 @@ export function createWaterfrontLife(scene, modest = false) {
   const grass = mat('#637b51');
   const pathStone = mat('#b7a98e');
   const flower = mat('#9b6651');
-  const palms = mat('#617452');
-  const foliage = mat('#52633d');
-  const bark = mat('#756347');
   const lamp = mat('#efcd96', { emissive: '#ffba68', emissiveIntensity: .5 });
-  const headlights = mat('#e7f3ed', { emissive: '#f1ead5', emissiveIntensity: .35 });
-  const taillights = mat('#8b3727', { emissive: '#ff462f', emissiveIntensity: .24 });
-  const tires = mat('#202323');
   const carGlass = mat('#3b5367', { roughness: .18, metalness: .6 });
-  const chrome = mat('#9b9c96', { metalness: .86, roughness: .29 });
   const white = mat('#d9d5c9', { roughness: .33 });
-  const skin = [mat('#b68b71'), mat('#84533d'), mat('#d5ad86')];
-  const clothes = ['#8b8778','#536466','#9d5743','#595251','#c9b49b','#5c6f84'].map(value => mat(value));
-  const trousers = [mat('#2c3537'), mat('#675f52'), mat('#918a77')];
-  const cars = ['#b6b8b2','#465a62','#ddd3c4','#784e42','#343e43'].map(color => mat(color, { metalness: .54, roughness: .33 }));
   const actors = [], walkers = [], boats = [];
+  const vegetation=createVegetation(modest?.63:1);
+  const vehicles=createVehicleKit();
+  const pedestrians=createPedestrianKit();
 
   function mesh(parent, material, xyz, size, geometry = box, turn = 0) {
     const object = new Mesh(geometry, material);
@@ -114,11 +107,10 @@ export function createWaterfrontLife(scene, modest = false) {
   place(pathStone,[-42,.18,-12.9],[34,.1,1.5],round);
   place(pathStone,[46,.18,-12.9],[42,.1,1.5],round);
   function parkTree(x,z,height=3.6) {
-    place(bark,[x,height*.45+.12,z],[.19,height*.86,.19],cylinder);
-    for(let i=0;i<4;i++){
-      const angle=i*2.399;
-      place(foliage,[x+Math.cos(angle)*height*.16,height*(.75+i*.10),z+Math.sin(angle)*height*.16],[height*.60,height*.48,height*.54],leaf);
-    }
+    const k=Math.abs(Math.round(x*7+z*13))%vegetation.variants.length;
+    const variant=vegetation.variants[k],turn=x*.73+z*.11;
+    place(vegetation.barkMaterial,[x,.12,z],[height,height,height],variant.trunk,turn);
+    place(vegetation.leafMaterial,[x,.12,z],[height,height,height],variant.leaf,turn);
   }
   for(const [x,z,h] of [[-55,-10.9,4.2],[-46,-10.3,3.7],[-37,-11.2,4.4],[-28,-10.5,3.4],[-56,8.2,3.7],[-46,9.6,3.1],[-28,9.4,4], [28,-11.1,3.2],[40,-11.6,3.7],[54,-11.2,4.1],[64,-9.8,3.7],[29,9.9,3.6],[43,10.9,3.1],[62,9.9,4.1]])parkTree(x,z,h);
   for(const x of [-55,-46,-28,28,42,57,65]){
@@ -137,16 +129,10 @@ export function createWaterfrontLife(scene, modest = false) {
   place(warmStone,[-46,.20,-2.7],[4.6,.25,4.6],cylinder);
   place(carGlass,[-46,.34,-2.7],[4.15,.07,4.15],cylinder);
   place(warmStone,[-46,.65,-2.7],[.45,.65,.45],cylinder);
-  // Palm silhouettes read clearly from the tower-scale camera, even on a small screen.
+  // Replace the solid palm placeholders with airy, irregular coastal tree canopies.
   for (const [x,z,h] of [[-63,13.2,4.1],[-31,13.5,4.6],[-12,15.0,4], [12,15.0,4.1],[35,13.5,4.7],[70,13.2,4.3],[-90,13.2,4.3],[90,13.2,4.4]]) {
     place(soil,[x,.20,z],[1.9,.28,1.9],round);
-    place(bark,[x,h*.5+.18,z],[.23,h,.23],cylinder);
-    for (let i = 0; i < 7; i++) {
-      const angle = i*Math.PI*2/7;
-      const frond = place(palms,[x+Math.sin(angle)*.65,h+.16,z+Math.cos(angle)*.65],[.48,.19,1.72],leaf,angle);
-      frond.rotation.x = -.38;
-    }
-    place(foliage,[x,h+.3,z],[.74,.43,.74],leaf);
+    parkTree(x,z,h);
   }
 
   // Static street furniture costs one draw per material/geometry, not one per prop.
@@ -174,51 +160,23 @@ export function createWaterfrontLife(scene, modest = false) {
     return new CatmullRomCurve3(corners.map(point=>new Vector3(...point)),true,'catmullrom',.04);
   }
   function createCar(index, lane, route=null) {
-    const group = new Group(); root.add(group); group.name = route?'Animated mainland connector traffic':'Animated coastal traffic';
-    const body = cars[index % cars.length];
-    mesh(group,body,[0,.56,0],[1.70,.66,3.48],round);
-    mesh(group,carGlass,[0,.96,-.14],[1.38,.51,1.78],round);
-    mesh(group,body,[0,1.19,-.18],[1.27,.13,1.12],round);
-    mesh(group,body,[0,.85,.87],[1.51,.19,1.38],round);
-    for (const sign of [-1,1]) {
-      for (const z of [-1.05,1.05]) {
-        const wheel = mesh(group,tires,[sign*.79,.31,z],[.65,.18,.65],cylinder);
-        wheel.rotation.z = Math.PI/2;
-        const hub = mesh(group,chrome,[sign*.88,.31,z],[.35,.05,.35],cylinder);
-        hub.rotation.z = Math.PI/2;
-      }
-      mesh(group,headlights,[sign*.60,.56,1.726],[.46,.13,.056],round);
-      mesh(group,taillights,[sign*.61,.57,-1.73],[.43,.13,.06],round);
-    }
-    mesh(group,metal,[0,.39,1.744],[.73,.16,.05],round);
+    const {group,wheels}=vehicles.make(index);root.add(group);
+    group.name = route?'Animated mainland connector traffic':'Animated coastal traffic';
     group.rotation.y = lane > 0 ? Math.PI/2 : -Math.PI/2;
-    actors.push({ group, lane, route, phase: 111+index*23.7 + (lane > 0 ? 5.5 : 0), speed: 2.8 + index%3*.33 });
+    actors.push({ group, wheels, lane, route, phase: 111+index*23.7 + (lane > 0 ? 5.5 : 0), speed: 2.8 + index%3*.33 });
   }
   const carCount=modest?6:10;
   for (let i=0;i<carCount;i++) createCar(i,i%2 ? -1 : 1);
   for(const [index,sign] of [-1,1].entries())createCar(carCount+index,sign,routeFor(sign));
 
   function createWalker(index) {
-    const group = new Group(); root.add(group); group.name = 'Animated promenade pedestrian';
-    const coat = clothes[index%clothes.length], pants = trousers[index%trousers.length];
-    const height = 1.48 + (index%4)*.07;
-    mesh(group,coat,[0,.64*height,0],[.38,.49,.24],round);
-    mesh(group,skin[index%skin.length],[0,.92*height,0],[.23,.25,.23],sphere);
-    mesh(group,pants,[0,height*.43,0],[.30,.19,.21],round);
-    const limbs=[];
-    for (const sign of [-1,1]) {
-      const leg=new Group(); leg.position.set(sign*.10,height*.44,0); group.add(leg);
-      mesh(leg,pants,[0,-.31,0],[.13,.59,.14],round);
-      mesh(leg,tires,[0,-.61,.06],[.14,.12,.29],round);
-      const arm=new Group(); arm.position.set(sign*.22,height*.75,0); group.add(arm);
-      mesh(arm,coat,[0,-.22,0],[.12,.42,.13],round);
-      mesh(arm,skin[index%skin.length],[0,-.45,0],[.10,.12,.10],sphere);
-      limbs.push({ leg, arm, sign });
-    }
+    const {group,limbs}=pedestrians.make(index);root.add(group);group.name='Animated promenade pedestrian';
     const direction = index%2 ? 1 : -1;
     group.rotation.y = direction*Math.PI/2;
-    const park=index%4===0;
-    walkers.push({group,limbs,direction,phase:95+index*14.9,speed:.62+(index%3)*.14,z:park?12.15:index%3===0 ? 15.5 : 24.5+(index%2)*.61,center:park?(index%8===0?-42:46):0,length:park?28:228});
+    const park=index%5===0,nearTower=index<8&&!park;
+    walkers.push({group,limbs,direction,phase:nearTower?5+index*3.7:95+index*14.9,speed:.62+(index%3)*.14,
+      z:park?12.15:index%3===0?15.5:24.5+(index%2)*.61,center:park?(index%10===0?-42:46):0,
+      length:park?28:nearTower?34:228});
   }
   for (let i=0;i<(modest?5:11);i++) createWalker(i);
 
@@ -244,18 +202,15 @@ export function createWaterfrontLife(scene, modest = false) {
   return {
     update(state,elapsed) {
       lamp.emissiveIntensity = Math.max(.10,state.practical*1.24);
-      headlights.emissiveIntensity = .13 + state.practical*1.3;
-      taillights.emissiveIntensity = .18 + state.practical*.85;
-      for (const {group,lane,phase,speed,route} of actors) {
+      vehicles.updateLights(state);
+      for (const {group,wheels,lane,phase,speed,route} of actors) {
         if(route){const t=MathUtils.euclideanModulo(phase/232+elapsed*speed/route.getLength(),1);group.position.copy(route.getPointAt(t));group.position.y=.10;const tangent=route.getTangentAt(t);group.rotation.y=Math.atan2(tangent.x,tangent.z);}
         else group.position.set(lane*(MathUtils.euclideanModulo(elapsed*speed+phase,coastWidth)-halfCoast),.10,coastZ-lane*1.62);
+        for(const wheel of wheels)wheel.rotation.x=elapsed*speed/.36;
       }
       for (const {group,limbs,direction,phase,speed,z,center,length} of walkers) {
         group.position.set(center+direction*(MathUtils.euclideanModulo(elapsed*speed+phase,length)-length/2),.19+Math.abs(Math.sin(elapsed*5.5+phase))*.026,z);
-        for (const {leg,arm,sign} of limbs) {
-          leg.rotation.x=Math.sin(elapsed*5.5+phase)*.30*sign;
-          arm.rotation.x=-leg.rotation.x*.75;
-        }
+        pedestrians.pose(limbs,elapsed*5.5+phase);
       }
       for (const {group,direction,phase,z} of boats) {
         group.position.set(direction*(MathUtils.euclideanModulo(elapsed*.88+phase,157)-78.5),-.52+Math.sin(elapsed*.95+phase)*.045,z);

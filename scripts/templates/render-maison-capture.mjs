@@ -13,7 +13,7 @@ const fps = Number(process.env.CAPTURE_FPS || '24');
 const requested = (process.env.CAPTURE_SHOTS || 'waterfront-reveal').split(',');
 assert(['720x1280', '1280x720', '1080x1920', '1920x1080'].includes(size), 'Invalid resolution');
 assert([24, 30, 60].includes(fps), 'Invalid frame rate');
-assert(requested.length > 0 && requested.length <= SHOTS.length, 'Select 1–6 shots');
+assert(requested.length > 0 && requested.length <= SHOTS.length, 'Select at least one defined shot');
 const shots = requested.map(id => {
   const shot = SHOTS.find(value => value.id === id);
   assert(shot, `Unknown shot: ${id}`);

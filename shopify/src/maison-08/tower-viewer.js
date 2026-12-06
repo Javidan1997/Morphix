@@ -1,5 +1,5 @@
 import {
-  ACESFilmicToneMapping, DirectionalLight, Fog, HemisphereLight, MathUtils, PCFShadowMap, PerspectiveCamera,
+  ACESFilmicToneMapping, Color, DirectionalLight, Fog, HemisphereLight, MathUtils, PCFShadowMap, PerspectiveCamera,
   PMREMGenerator, PointLight, Scene, Spherical, Vector3, WebGLRenderer,
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -7,6 +7,7 @@ import { blendConditions, conditions, createAtmosphere } from './tower-atmospher
 import { createTower, residencePoints } from './tower-architecture.js';
 import { createWaterfrontLife } from './tower-life.js';
 import { installCaptureStudio, isCaptureMode } from './capture-director.js';
+import { createResidenceModel } from './residence-models.js';
 
 const ease = value => value * value * (3 - 2 * value);
 const overviewTarget = new Vector3(0, 18.5, 0);
@@ -59,7 +60,7 @@ export function createTowerViewer(host, mode, options) {
 
   const sky = createAtmosphere(scene, !modest);
   const tower = createTower(scene);
-  const waterfront = createWaterfrontLife(scene, modest);
+  const waterfront = createWaterfrontLife(scene, modest && !isCaptureMode(location));
   const orbit = new Spherical();
   const goal = new Spherical();
   const target = overviewTarget.clone();
@@ -228,7 +229,37 @@ export function createTowerViewer(host, mode, options) {
   // Separate capture camera: the live orbit, target and storefront controls are preserved.
   if (isCaptureMode(location)) {
     const captureCamera = new PerspectiveCamera(45, 1, .12, 360);
-    let liveTime, liveRatio, liveWidth, liveHeight;
+    let liveTime, liveRatio, liveWidth, liveHeight, liveExposure, roomCapture;
+    function makeRoomCapture(id) {
+      const {root,family}=createResidenceModel(id);
+      const loft=family==='loft', room=new Scene();
+      room.background=new Color(loft?0x302823:0xc9c2b5);
+      room.environment=environment.texture;
+      room.environmentIntensity=loft?.35:.62;
+      const fill=new HemisphereLight(loft?0xb8c6db:0xf1e9de,loft?0x563b31:0xb39b7b,loft?1.10:1.45);
+      const light=new DirectionalLight(loft?0xffce9a:0xfff0d4,loft?2.05:3.45);
+      light.position.set(-5,9,9);light.castShadow=shadows;
+      light.shadow.mapSize.setScalar(1536);
+      Object.assign(light.shadow.camera,{left:-10,right:10,top:8,bottom:-8,near:.25,far:32});
+      light.shadow.camera.updateProjectionMatrix();light.shadow.normalBias=.023;
+      const edge=new DirectionalLight(loft?0x8da8c7:0xd6e9f5,loft?.65:.82);edge.position.set(7,5,-5);
+      room.add(root,fill,light,edge);
+      if(loft)for(const [x,y,z,power] of [[-4.92,2.2,-2.93,7],[-1.6,2.55,0,9],[3.4,2.45,.43,12]]) {
+        const point=new PointLight(0xffb16b,power,5,2);point.position.set(x,y,z);room.add(point);
+      }
+      renderer.shadowMap.needsUpdate=true;
+      return {room,root,light,id,exposure:loft?1.18:1.21};
+    }
+    function disposeRoomCapture() {
+      if(!roomCapture)return;
+      const geometries=new Set(),materials=new Set(),textures=new Set();
+      roomCapture.root.traverse(obj=>{if(obj.geometry)geometries.add(obj.geometry);if(obj.material)materials.add(obj.material);});
+      for(const material of materials){for(const value of Object.values(material))if(value?.isTexture)textures.add(value);material.dispose();}
+      for(const geo of geometries)geo.dispose();
+      for(const tex of textures)tex.dispose();
+      roomCapture.light.shadow.map?.dispose();
+      roomCapture=null;
+    }
     captureStudio = installCaptureStudio({
       begin({ width: w, height: h }) {
         if (disposed || !visible || flight || entering || capturing) throw new Error('Return to the tower and wait for its camera to settle.');
@@ -237,6 +268,7 @@ export function createTowerViewer(host, mode, options) {
         liveRatio = renderer.getPixelRatio();
         liveWidth = width;
         liveHeight = height;
+        liveExposure=renderer.toneMappingExposure;
         capturing = true;
         cancelAnimationFrame(frame);
         frame = 0;
@@ -251,12 +283,18 @@ export function createTowerViewer(host, mode, options) {
       },
       renderFrame(pose) {
         if (disposed || !visible || renderer.getContext().isContextLost()) throw new Error('Capture interrupted: tower hidden or WebGL context lost.');
-        time = blendConditions(conditions[pose.mode], conditions[pose.mode], 1);
-        applyTime(pose.time * 1000, true);
         captureCamera.position.set(...pose.eye);
         captureCamera.lookAt(...pose.look);
         captureCamera.fov = pose.fov;
         captureCamera.updateProjectionMatrix();
+        if(pose.scene!=='tower'){
+          if(!roomCapture||roomCapture.id!==pose.scene){disposeRoomCapture();roomCapture=makeRoomCapture(pose.scene);}
+          renderer.toneMappingExposure=roomCapture.exposure;
+          renderer.render(roomCapture.room,captureCamera);
+          return canvas;
+        }
+        time = blendConditions(conditions[pose.mode], conditions[pose.mode], 1);
+        applyTime(pose.time * 1000, true);
         sky.update(time, pose.time);
         waterfront.update(time, pose.time);
         renderer.render(scene, captureCamera);
@@ -267,7 +305,9 @@ export function createTowerViewer(host, mode, options) {
     function restoreCapture() {
       if (!capturing) return;
       capturing = false;
+      disposeRoomCapture();
       if (disposed) return;
+      renderer.toneMappingExposure=liveExposure;
       time = liveTime;
       applyTime(performance.now(), true);
       renderer.setPixelRatio(liveRatio);

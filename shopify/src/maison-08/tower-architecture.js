@@ -2,6 +2,7 @@ import {
   BoxGeometry, CanvasTexture, Color, CylinderGeometry, ExtrudeGeometry, Group, IcosahedronGeometry, InstancedMesh,
   MeshStandardMaterial, Object3D, RepeatWrapping, Shape, SRGBColorSpace, Vector3,
 } from 'three';
+import { createVegetation } from './scene-detail.js';
 
 const floors = 19;
 const spacing = 2.05;
@@ -91,7 +92,6 @@ export function createTower(scene) {
   const glazing = material('#425e74', { roughness: .23, metalness: .47, map: glassMap });
   const balustrade = material('#799ea9', { roughness: .29, metalness: .30, transparent: true, opacity: .31, depthWrite: false });
   const lawn = material('#54604b');
-  const bark = material('#594d3b');
   const foliage = material('#5b6b48');
   const distant = material('#506075');
   const seams = material('#a68d68', { roughness: .41, metalness: .32 });
@@ -115,6 +115,7 @@ export function createTower(scene) {
   const trunk = new CylinderGeometry(.7, 1, 1, 6);
   const balcony = balconyGeometry(14.1, 11.45);
   const batches = new Map();
+  const vegetation=createVegetation(.82);
 
   function place(surface, x,y,z, width,height,depth, geometry = box, tint = null, turn = 0) {
     const key = surface.id + ':' + geometry.id;
@@ -122,14 +123,10 @@ export function createTower(scene) {
     batches.get(key).items.push({ x,y,z,width,height,depth,tint,turn });
   }
   function tree(x, z, height) {
-    place(bark,x,.47*height,z,.13,height,.13,trunk);
-    for (let i = 0; i < 5; i++) {
-      const phi = i*2.4;
-      const tint = new Color().setScalar(.74+random()*.48);
-      const spread = .43+random()*.35;
-      place(foliage,x+Math.cos(phi)*spread,height*(.84+i*.09),z+Math.sin(phi)*spread,
-        height*.36,height*.30,height*.34,leaves,tint);
-    }
+    const variant=vegetation.variants[Math.floor(random()*vegetation.variants.length)];
+    const rotation=random()*Math.PI*2;
+    place(vegetation.barkMaterial,x,.15,z,height,height,height,variant.trunk,null,rotation);
+    place(vegetation.leafMaterial,x,.15,z,height,height,height,variant.leaf,null,rotation);
   }
 
   place(shadowline,0,-.40,0,35,.55,35);

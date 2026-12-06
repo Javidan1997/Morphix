@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SHOTS, isCaptureMode, poseAt, frameCount, makeIvf, exportShot } from '../../shopify/src/maison-08/capture-director.js';
+import { createVegetation, createVehicleKit, createPedestrianKit } from '../../shopify/src/maison-08/scene-detail.js';
+import { createResidenceModel } from '../../shopify/src/maison-08/residence-models.js';
+import { Box3 } from 'three';
 
 test('capture UI is opt-in to the public MAISON demo only', () => {
   assert.equal(isCaptureMode(new URL('https://configuro.studio/shopify-templates/maison-08?capture=1')), true);
@@ -38,6 +41,40 @@ test('IVF validates frame order and declares exact frame count and frame rate', 
   assert.equal(view.getUint32(16, true), 60);
   assert.equal(view.getUint32(24, true), 2);
   assert.throws(() => makeIvf([chunks[0], chunks[0]], { width: 1080, height: 1920, fps: 60 }), /missing or duplicated/);
+});
+
+test('enhanced vegetation is deterministic, dense and bounded in world units', () => {
+  const first=createVegetation(.5),second=createVegetation(.5);
+  assert.equal(first.variants.length,3);
+  for(let i=0;i<3;i++){
+    const a=first.variants[i],b=second.variants[i];
+    assert.ok(a.leaf.attributes.position.count>3000);
+    assert.equal(a.leaf.attributes.position.count,a.leaf.attributes.color.count);
+    assert.deepEqual(a.leaf.attributes.position.array,b.leaf.attributes.position.array);
+    a.leaf.computeBoundingBox();
+    assert.ok(a.leaf.boundingBox.min.y>.3&&a.leaf.boundingBox.max.y<1.25);
+    assert.ok([...a.leaf.attributes.position.array].every(Number.isFinite));
+  }
+});
+
+test('vehicles, walkers and actual apartment preset models remain plausible and valid', () => {
+  const kit=createVehicleKit(),people=createPedestrianKit();
+  for(let i=0;i<6;i++){
+    const {group,wheels}=kit.make(i);
+    const bounds=new Box3().setFromObject(group);
+    assert.ok(bounds.max.z-bounds.min.z>4&&bounds.max.z-bounds.min.z<4.7);
+    assert.equal(wheels.length,4);
+    const actor=people.make(i);
+    const human=new Box3().setFromObject(actor.group);
+    assert.ok(human.max.y>1.5&&human.max.y<2.1);
+    people.pose(actor.limbs,1.15);
+    assert.ok(actor.limbs.every(limb=>Number.isFinite(limb.hip.rotation.x)));
+  }
+  for(const shot of SHOTS.filter(s=>s.scene)){
+    const model=createResidenceModel(shot.scene);
+    assert.ok(model.root.children.length>40);
+    assert.equal(poseAt(shot,0,30).scene,shot.scene);
+  }
 });
 
 function fixture() {

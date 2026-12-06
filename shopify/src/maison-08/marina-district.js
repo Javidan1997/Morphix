@@ -3,6 +3,7 @@ import {
   InstancedMesh, Mesh, MeshStandardMaterial, Shape, SphereGeometry,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { createVegetation, createPedestrianKit } from './scene-detail.js';
 
 // Retail villages, landscaped squares and the yacht club are built on the same world scale as the tower.
 export function createMarinaDistrict(parent, modest=false) {
@@ -13,10 +14,45 @@ export function createMarinaDistrict(parent, modest=false) {
   const warm=material('#c5a17a',{emissive:'#ffad60',emissiveIntensity:.45}),lamp=material('#f3d6a4',{emissive:'#ffbc71',emissiveIntensity:.65}),deck=material('#9e876c'),grass=material('#667c52'),soil=material('#5e6550'),bark=material('#786244'),foliage=material('#52694a'),pale=material('#e8e2d1'),red=material('#965b46'),navy=material('#2b4558');
   function mesh(group,mat,x,y,z,w,h,d,geometry=box,turn=0){const o=new Mesh(geometry,mat);o.position.set(x,y,z);o.scale.set(w,h,d);o.rotation.y=turn;o.receiveShadow=true;group.add(o);return o;}
   const put=(...args)=>mesh(root,...args);
-  function tree(x,z,height=3.2){put(bark,x,height*.45+.1,z,.16,height*.85,.16,cylinder);for(let i=0;i<4;i++){let a=i*2.4;put(foliage,x+Math.sin(a)*height*.16,height*(.78+i*.085),z+Math.cos(a)*height*.16,height*.57,height*.49,height*.54,leaf);}}
+  const vegetation=createVegetation(modest?.63:1),people=createPedestrianKit();
+  const diners=[];
+  function tree(x,z,height=3.2){
+    const variant=vegetation.variants[Math.abs(Math.round(x+z*7))%vegetation.variants.length];
+    const turn=x*.11+z*.37;
+    put(vegetation.barkMaterial,x,.15,z,height,height,height,variant.trunk,turn);
+    put(vegetation.leafMaterial,x,.15,z,height,height,height,variant.leaf,turn);
+  }
   function streetLamp(x,z,base=.19){put(bronze,x,base+1.1,z,.085,2.2,.085,cylinder);put(lamp,x,base+2.27,z,.22,.20,.22,sphere);}
   function planter(x,z,w=2.2,d=1.2){put(stone,x,.27,z,w,.26,d,round);put(soil,x,.42,z,w-.15,.07,d-.15,round);for(let i=0;i<3;i++)put(foliage,x-w*.28+i*w*.28,.62,z,.45,.40,.42,leaf);}
-  function table(x,z,base=.2,color=pale){put(bronze,x,base+.35,z,.07,.7,.07,cylinder);put(color,x,base+.73,z,.96,.10,.96,cylinder);for(const side of [-1,1]){put(wood,x+side*.67,base+.32,z,.37,.11,.41,round);put(wood,x+side*.82,base+.49,z,.09,.39,.42,round);put(bronze,x+side*.67,base+.16,z,.22,.32,.22,cylinder);}put(bronze,x,base+1.18,z,.055,2.3,.055,cylinder);put(color,x,base+2.20,z,2.05,.47,2.05,umbrella);}
+  function table(x,z,base=.2,color=pale){
+    put(bronze,x,base+.35,z,.065,.7,.065,cylinder);
+    put(wood,x,base+.70,z,.56,.055,.56,cylinder);
+    put(color,x,base+.76,z,1.04,.085,1.04,cylinder);
+    for(const side of [-1,1]){
+      put(wood,x+side*.71,base+.39,z,.43,.09,.46,round);
+      put(wood,x+side*.91,base+.65,z,.065,.48,.43,round);
+      for(const leg of [-1,1])for(const depth of [-1,1])put(bronze,x+side*.71+leg*.15,base+.18,z+depth*.15,.035,.36,.035,cylinder);
+      // Plates, glassware and linen make the restaurant legs/tabletop read at human scale.
+      put(pale,x+side*.28,base+.814,z,.24,.026,.24,cylinder);
+      put(waterglass,x+side*.24,base+.89,z-.22,.075,.13,.075,cylinder);
+      put(sand,x+side*.22,base+.808,z+.23,.16,.023,.22,round);
+      if(Math.abs(x)<21&&z>30&&(!modest||side===1)){
+        const index=diners.length+12;
+        const {group,limbs}=people.make(index,true);
+        group.position.set(x+side*.71,base-.44,z);
+        group.rotation.y=-side*Math.PI/2;
+        group.name='Seated restaurant guest';root.add(group);
+        diners.push({group,limbs,phase:index*1.73});
+      }
+    }
+    put(bronze,x,base+1.18,z,.055,2.3,.055,cylinder);
+    put(color,x,base+2.20,z,2.05,.47,2.05,umbrella);
+    // Thin ribs underneath the canopy.
+    for(let j=0;j<8;j++){
+      const a=j*Math.PI/4;
+      put(bronze,x+Math.sin(a)*.43,base+2.08,z+Math.cos(a)*.43,.018,.025,.82,box,a);
+    }
+  }
   // Boutique hotel: stepped limestone facade with real balcony geometry and ground-floor shopfronts.
   function hotel(x,z,w,d,floors){const ground=.16,step=2.02,h=floors*step;put(stone,x,ground+h*.5,z,w,h,d);put(limestone,x,ground+.27,z,w+.55,.52,d+.50);for(let f=0;f<floors;f++){const y=ground+f*step;put(limestone,x,y+step-.10,z,w+.48,.18,d+.48);for(let j=0;j<Math.floor(w/1.5);j++){const xx=x-w*.5+.76+j*1.5;const pane=(f+j)%4===0?warm:glass;put(pane,xx,y+1.02,z+d*.501,1.12,1.40,.055);put(bronze,xx-.60,y+1.02,z+d*.506,.046,1.45,.09);if(f>0&&j%2===0){put(stone,xx,y+.24,z+d*.5+.48,2.01,.18,.93);put(waterglass,xx,y+.60,z+d*.5+.87,1.93,.57,.038);put(bronze,xx,y+.91,z+d*.5+.88,1.96,.05,.05);}}for(const side of [-1,1])for(let j=0;j<Math.floor(d/1.65);j++){put((f+j)%3===0?warm:glass,x+side*w*.502,y+1.05,z-d*.40+j*1.6,.05,1.38,1.22);}}
     put(roof,x,ground+h+.06,z,w+.38,.24,d+.38);put(wood,x,ground+h+.35,z,w*.63,.33,d*.43);put(stone,x,ground+h+.70,z,w*.53,.35,d*.35);for(const side of [-1,1])put(stone,x+side*(w*.5-.3),ground+h+.22,z,.14,.43,d+.2);
@@ -98,5 +134,6 @@ export function createMarinaDistrict(parent, modest=false) {
     const batches=new Map();for(const obj of group.children){if(!obj.isMesh||obj.isInstancedMesh)continue;const key=`${obj.geometry.id}:${obj.material.id}`;if(!batches.has(key))batches.set(key,[]);batches.get(key).push(obj);}
     for(const items of batches.values()){if(items.length<2)continue;const batch=new InstancedMesh(items[0].geometry,items[0].material,items.length);for(const [i,obj] of items.entries()){obj.updateMatrix();batch.setMatrixAt(i,obj.matrix);group.remove(obj);}batch.computeBoundingSphere();batch.receiveShadow=true;group.add(batch);}
   }
-  return {update(state,elapsed){warm.emissiveIntensity=.12+state.practical*.94;lamp.emissiveIntensity=.20+state.practical*1.30;for(const {boat,phase} of boats){boat.position.y=-.61+Math.sin(elapsed*.72+phase)*.035;boat.rotation.z=Math.sin(elapsed*.61+phase)*.014;}}};
+  return {update(state,elapsed){warm.emissiveIntensity=.12+state.practical*.94;lamp.emissiveIntensity=.20+state.practical*1.30;for(const {boat,phase} of boats){boat.position.y=-.61+Math.sin(elapsed*.72+phase)*.035;boat.rotation.z=Math.sin(elapsed*.61+phase)*.014;}
+    for(const {limbs,phase} of diners)for(const {arm,elbow,sign} of limbs){arm.rotation.x=-.28+Math.sin(elapsed*.87+phase)*.05*sign;elbow.rotation.x=-.58+Math.sin(elapsed*1.2+phase)*.09;}}};
 }

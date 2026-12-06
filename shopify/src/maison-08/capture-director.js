@@ -13,6 +13,18 @@ export const SHOTS = Object.freeze([
     from: { eye: [54, 55, 68], look: [0, 14, 12] }, to: { eye: [27, 44, 75], look: [0, 18, 10] } },
   { id: 'night-dolly', label: '06 · Nighttime approach', seconds: 4, mode: 'night', fov: 47,
     from: { eye: [12, 8, 76], look: [0, 19, 0] }, to: { eye: [5, 6, 60], look: [0, 20, 0] } },
+  { id: 'restaurant-terrace', label: '07 · Waterfront restaurant', seconds: 3, mode: 'dusk', fov: 49,
+    from: { eye: [-20.3, 2.6, 42.7], look: [-14.3, 1.42, 37.6] }, to: { eye: [-12.5, 2.65, 43], look: [-14.3, 1.65, 35.9] } },
+  { id: 'promenade-life', label: '08 · Pedestrian promenade', seconds: 3, mode: 'day', fov: 50,
+    from: { eye: [-9, 2.28, 29.4], look: [-5.4, 1.12, 24.6] }, to: { eye: [-3.5, 2.2, 28.4], look: [-1.2, 1.18, 24.4] } },
+  { id: 'vehicle-track', label: '09 · Street traffic tracking', seconds: 3, mode: 'dusk', fov: 48,
+    from: { eye: [12.3, 2.12, 25.9], look: [5.6, .85, 18.43] }, to: { eye: [19, 2.24, 25.2], look: [13.8, .91, 18.43] } },
+  { id: 'garden-arrival', label: '10 · Landscaped lobby arrival', seconds: 3, mode: 'day', fov: 51,
+    from: { eye: [-17, 2.35, 17.1], look: [-11.7, 2.05, 9.8] }, to: { eye: [-9.5, 2.45, 15.9], look: [-11.8, 2.15, 9.6] } },
+  { id: 'loft-interior', label: '11 · Loft 14 interior', seconds: 3, mode: 'dusk', fov: 51, scene: 'loft-living',
+    from: { eye: [-6, 2.85, 6.5], look: [-3.4, 1.08, -.65] }, to: { eye: [-.85, 2.55, 5.7], look: [-3.55, 1.12, -.75] } },
+  { id: 'penthouse-interior', label: '12 · Penthouse 19 salon', seconds: 3, mode: 'day', fov: 51, scene: 'penthouse-salon',
+    from: { eye: [-5.8, 2.9, 6.5], look: [-3.3, 1.12, -.7] }, to: { eye: [-.6, 2.6, 5.8], look: [-3.45, 1.08, -.8] } },
 ]);
 
 export function isCaptureMode(location) {
@@ -26,7 +38,7 @@ export function frameCount(shot, fps) {
 }
 
 const lerp = (a, b, t) => a + (b - a) * t;
-const vector = (a, b, t) => a.map((value, index) => lerp(value, b[index], t));
+const vector = (a, b, t) => t===0?[...a]:t===1?[...b]:a.map((value, index) => lerp(value, b[index], t));
 export function poseAt(shot, index, fps) {
   const total = frameCount(shot, fps);
   if (!Number.isInteger(index) || index < 0 || index >= total) throw new RangeError('Invalid capture frame');
@@ -34,7 +46,7 @@ export function poseAt(shot, index, fps) {
   // Quintic ease-in/out: both velocity and acceleration are zero at each endpoint.
   const t = x * x * x * (x * (x * 6 - 15) + 10);
   return { eye: vector(shot.from.eye, shot.to.eye, t), look: vector(shot.from.look, shot.to.look, t),
-    fov: shot.fov, mode: shot.mode, time: index / fps };
+    fov: shot.fov, mode: shot.mode, scene: shot.scene || 'tower', time: index / fps };
 }
 
 export function makeIvf(chunks, { width, height, fps }) {
