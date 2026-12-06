@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { equipment } from '../../src/twincore/catalog.ts';
-import { advance, createSimulation, series, setScenario, summary, TICK_MS } from '../../src/twincore/telemetry.ts';
+import { advance, createIncidentReplay, createSimulation, INCIDENT_ASSET, series, setScenario, summary, TICK_MS } from '../../src/twincore/telemetry.ts';
 
 const epoch=Date.UTC(2025,0,28,14,26);
 
@@ -44,4 +44,18 @@ test('warning readings degrade health and charts include simulated historical po
   assert.equal(points.at(-1)?.time,epoch);
   assert.equal(points.at(-1)?.value,alarm.readings['PR-301'].temperature);
   assert(points.every(point=>Number.isFinite(point.value)));
+});
+
+test('incident replay deterministically isolates baseline, outage and recovery', () => {
+  const live=setScenario(createSimulation(epoch), INCIDENT_ASSET, 'offline');
+  const unchanged=structuredClone(live);
+  const [baseline, outage, recovery]=createIncidentReplay(epoch);
+  const at=(snapshot:typeof live)=>snapshot.readings[INCIDENT_ASSET];
+  assert.deepEqual(createIncidentReplay(epoch), [baseline, outage, recovery]);
+  assert.deepEqual([baseline.tick,outage.tick,recovery.tick], [0,2,4]);
+  assert.deepEqual([at(baseline).status,at(outage).status,at(recovery).status], ['normal','offline','normal']);
+  assert.equal(at(outage).throughput,0);
+  assert.ok(at(baseline).throughput>0&&at(recovery).throughput>0);
+  assert.deepEqual(recovery.events.filter(event=>event.assetId===INCIDENT_ASSET).map(event=>event.kind), ['recovery','offline']);
+  assert.deepEqual(live, unchanged);
 });

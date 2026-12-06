@@ -116,7 +116,7 @@ export function Inspector({snapshot,asset,zone,onAsset,onHistory,onEvents}:{snap
   </aside>;
 }
 
-export function EventsPage({snapshot,onScenario,onAsset}:{snapshot:Snapshot;onScenario(id:string,status:Status|'automatic'):void;onAsset(id:string):void}) {
+export function EventsPage({snapshot,onScenario,onAsset,scenarioDisabled=false}:{snapshot:Snapshot;onScenario(id:string,status:Status|'automatic'):void;onAsset(id:string):void;scenarioDisabled?:boolean}) {
   const [filter,setFilter]=useState<'all'|EventKind>('all');
   const [query,setQuery]=useState('');
   const [id,setId]=useState('CV-204');
@@ -135,12 +135,12 @@ export function EventsPage({snapshot,onScenario,onAsset}:{snapshot:Snapshot;onSc
     </section>
     <aside className="tc-panel tc-data-panel tc-scenario">
       <header><div><h2>Simulation scenarios</h2><p>Set an equipment state to see the campus, alerts and metrics respond.</p></div><BellRinging size={21}/></header>
-      <label>Equipment<select value={id} onChange={event=>setId(event.target.value)}>{equipment.map(asset=><option key={asset.id} value={asset.id}>{asset.id} · {asset.name}</option>)}</select></label>
-      <label>Operating state<select value={snapshot.overrides[id]??'automatic'} onChange={event=>onScenario(id,event.target.value as Status|'automatic')}>
+      <label>Equipment<select disabled={scenarioDisabled} value={id} onChange={event=>setId(event.target.value)}>{equipment.map(asset=><option key={asset.id} value={asset.id}>{asset.id} · {asset.name}</option>)}</select></label>
+      <label>Operating state<select disabled={scenarioDisabled} value={snapshot.overrides[id]??'automatic'} onChange={event=>onScenario(id,event.target.value as Status|'automatic')}>
         <option value="automatic">Automatic cycle</option><option value="normal">Operational</option><option value="warning">Warning</option><option value="offline">Offline</option>
       </select></label>
       <div className="tc-scenario-current"><span>Current state</span><StatusTag status={snapshot.readings[id].status}/></div>
-      <p className="tc-simulation-note"><Check size={16}/> Changes apply to the simulation only.</p>
+      <p className="tc-simulation-note"><Check size={16}/> {scenarioDisabled?'Exit replay to change the simulation.':'Changes apply to the simulation only.'}</p>
     </aside>
   </div>;
 }

@@ -52,3 +52,7 @@ curl -L https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/M
 blender -b --python scripts/twincore/visitor-car.py -- /tmp/twincore-car-source.glb /tmp/twincore-car.glb
 gltfpack -i /tmp/twincore-car.glb -o public/twincore-assets/visitor-car.glb -cc -kn -km
 ```
+
+## Guided incident replay
+
+Choose **Start incident replay** on Facility overview to open the CV-211 sortation line. The simulated sequence presents baseline, outage, and recovery using a separate telemetry snapshot. It advances every four seconds unless paused. **Next stage** advances and pauses for step-by-step inspection; **Play again** repeats the same readings and transitions, and **Exit replay** restores the previous dashboard view and its ongoing simulation. Follow the event log or asset inspector during playback to see the same equipment state reflected in both.

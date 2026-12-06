@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { byId, campusPins, zones, type ZoneId } from './catalog';
 import { clock, date } from './charts';
 import { AnalyticsPage, EventTimeline, EventsPage, Inspector, Kpis, MaintenancePage, TelemetryPanel } from './panels';
-import { advance, createSimulation, setScenario, TICK_MS } from './telemetry';
+import { advance, createIncidentReplay, createSimulation, INCIDENT_ASSET, INCIDENT_STAGE_MS, incidentStages, setScenario, TICK_MS, type Snapshot } from './telemetry';
 import { Viewport } from './Viewport';
 
 const nav = [
@@ -14,6 +14,7 @@ const nav = [
   { id:'maintenance',title:'Maintenance',heading:'Maintenance history',icon:Wrench,description:'Explore scheduled maintenance and past equipment service.' },
 ] as const;
 type Page=typeof nav[number]['id'];
+type Replay = { snapshots: readonly Snapshot[]; stage: number; playing: boolean; returnHash: string };
 
 function route(){
   const [name,detail]=location.hash.replace(/^#/,'').split('/');
@@ -25,7 +26,12 @@ function route(){
 
 export function TwinCore(){
   const [state,setState]=useState(route);
-  const [snapshot,setSnapshot]=useState(createSimulation);
+  const [liveSnapshot,setLiveSnapshot]=useState(createSimulation);
+  const [replay,setReplay]=useState<Replay|null>(null);
+  const replayPrimary=useRef<HTMLButtonElement>(null);
+  const launchReplay=useRef<HTMLButtonElement>(null);
+  const moveFocus=useRef(false);
+  const snapshot=replay?.snapshots[replay.stage] ?? liveSnapshot;
   const dialog=useRef<HTMLDialogElement>(null);
   const {page,asset,zone}=state;
   const config=nav.find(item=>item.id===page)!;
@@ -33,7 +39,7 @@ export function TwinCore(){
   const alerts=Object.values(snapshot.readings).filter(reading=>reading.status!=='normal').length;
 
   useEffect(()=>{
-    const interval=window.setInterval(()=>setSnapshot(advance),TICK_MS);
+    const interval=window.setInterval(()=>setLiveSnapshot(advance),TICK_MS);
     const read=()=>setState(route());
     window.addEventListener('hashchange',read);
     return ()=>{window.clearInterval(interval);window.removeEventListener('hashchange',read);};
@@ -41,6 +47,35 @@ export function TwinCore(){
   useEffect(()=>{
     document.title=`TWINCORE — ${config.heading} | Configuro`;
   },[config.heading]);
+
+  useEffect(()=>{
+    if(!replay?.playing) return;
+    const timer=window.setTimeout(()=>{
+      setReplay(current=>current?.playing ? advanceReplay(current,true) : current);
+    }, INCIDENT_STAGE_MS);
+    return ()=>window.clearTimeout(timer);
+  },[replay]);
+  useEffect(()=>{
+    if(!moveFocus.current) return;
+    const control=replay ? replayPrimary.current : launchReplay.current;
+    if(control){control.focus({preventScroll:true});moveFocus.current=false;}
+  },[Boolean(replay),page]);
+
+  function advanceReplay(current:Replay,playing:boolean):Replay {
+    const stage=Math.min(current.stage+1,incidentStages.length-1);
+    return {...current,stage,playing:playing&&stage<incidentStages.length-1};
+  }
+  function startReplay(){
+    moveFocus.current=true;
+    setReplay({snapshots:createIncidentReplay(Date.now()),stage:0,playing:true,returnHash:location.hash});
+    go('assets',INCIDENT_ASSET);
+  }
+  function exitReplay(){
+    if(!replay) return;
+    moveFocus.current=replay.returnHash==='' || replay.returnHash==='#overview';
+    location.hash=replay.returnHash;
+    setReplay(null);
+  }
 
   function go(next:Page,detail?:string) {
     location.hash=detail?`${next}/${detail}`:next;
@@ -57,7 +92,7 @@ export function TwinCore(){
     <header className="tc-header">
       <a className="tc-brand" href="#overview" aria-label="TWINCORE overview"><span className="tc-brand-mark"><Stack size={29} weight="duotone"/></span>TWINCORE</a>
       <div className="tc-header-context"><span>Industrial Digital Twin</span><b>·</b><span>Smart Manufacturing & Logistics Campus</span></div>
-      <span className="tc-live"><i/> LIVE <b>·</b> SIMULATED DATA</span>
+      <span className={`tc-live${replay?' tc-live-replay':''}`}><i/> {replay?'REPLAY':'LIVE'} <b>·</b> SIMULATED DATA</span>
       <time className="tc-header-time" dateTime={new Date(now).toISOString()}>{date(now)} <strong>{clock(now)}</strong></time>
       <div className="tc-header-actions">
         <button className="tc-icon-button tc-notification" type="button" aria-label={`Live events, ${alerts} active alerts`} onClick={()=>go('events')}><Bell size={20}/>{alerts>0&&<i/>}</button>
@@ -76,6 +111,25 @@ export function TwinCore(){
           <p>{page==='assets'?zones[zone].detail:config.description}</p></div>
           {page==='overview'&&<span className="tc-site-id"><i/> Site NP–01</span>}
         </div>
+        {replay ? <section className="tc-panel tc-replay" aria-label="Simulated incident replay">
+          <div><span className="tc-replay-kicker">CV-211 · SIMULATED INCIDENT REPLAY</span>
+            <div aria-live="polite" aria-atomic="true">
+              <h2>{incidentStages[replay.stage].title}</h2><p>{incidentStages[replay.stage].description}</p>
+            </div>
+          </div>
+          <div className="tc-replay-controls">
+            <button className="tc-button" ref={replayPrimary} type="button" onClick={()=>setReplay(current=>current ? current.stage===incidentStages.length-1
+              ? {...current,stage:0,playing:true} : {...current,playing:!current.playing} : current)}>
+              {replay.stage===incidentStages.length-1?'Play again':replay.playing?'Pause':'Resume'}
+            </button>
+            <button className="tc-button" type="button" disabled={replay.stage===incidentStages.length-1} onClick={()=>setReplay(current=>current ? advanceReplay(current,false):current)}>Next stage</button>
+            <button className="tc-button" type="button" onClick={exitReplay}>Exit replay</button>
+          </div>
+        </section> : page==='overview'&&<section className="tc-panel tc-replay" aria-label="Incident replay preview">
+          <div><span className="tc-replay-kicker">GUIDED DEMO · SIMULATED</span><h2>What happens when a conveyor stops?</h2>
+            <p>Watch CV-211 go offline and recover. See the equipment, telemetry and event log update together.</p></div>
+          <button className="tc-button tc-replay-launch" ref={launchReplay} type="button" onClick={startReplay}>Start incident replay</button>
+        </section>}
         {(page==='overview'||page==='assets') ? <div className="tc-live-workspace">
           {page==='overview'&&<Kpis snapshot={snapshot} onEvents={()=>go('events')}/>}
           <div className="tc-workspace-grid">
@@ -85,7 +139,7 @@ export function TwinCore(){
               onHistory={()=>go('maintenance',asset?.id)} onEvents={()=>go('events')}/>}
           </div>
           <EventTimeline events={snapshot.events} onEvents={()=>go('events')}/>
-        </div> : page==='events'?<EventsPage snapshot={snapshot} onAsset={inspect} onScenario={(id,status)=>setSnapshot(previous=>setScenario(previous,id,status))}/>
+        </div> : page==='events'?<EventsPage snapshot={snapshot} onAsset={inspect} scenarioDisabled={Boolean(replay)} onScenario={(id,status)=>{if(!replay)setLiveSnapshot(previous=>setScenario(previous,id,status));}}/>
           : page==='analytics'?<AnalyticsPage snapshot={snapshot} onAsset={inspect}/>
           : <MaintenancePage snapshot={snapshot} initialId={asset?.id} onAsset={inspect} key={asset?.id??'all'}/>}
       </main>
