@@ -1,3 +1,4 @@
+import { awaitPublicReceipt } from "./publicInquiryReceipt.mjs";
 import { syncInquiryToErpNext } from './erpnextSync';
 import {
   insertSupabaseInquiry,
@@ -48,8 +49,8 @@ export function readInquiries() {
   }
 }
 
-function createSavedInquiry(payload) {
-  const nextInquiry = {
+function createInquiryRecord(payload) {
+  return {
     id: createInquiryId(),
     status: "new",
     receivedAt: new Date().toISOString(),
@@ -82,7 +83,10 @@ function createSavedInquiry(payload) {
         : null,
   };
 
-  return persistInquiries([nextInquiry, ...readInquiries()])[0];
+}
+
+function createSavedInquiry(payload) {
+  return persistInquiries([createInquiryRecord(payload), ...readInquiries()])[0];
 }
 
 export function createInquiry(payload) {
@@ -97,6 +101,16 @@ export function createInquiry(payload) {
   });
 
   return savedInquiry;
+}
+
+// The public page must not claim "Sent" on a local browser write.
+export async function submitPublicInquiry(payload) {
+  const inquiry = createInquiryRecord(payload);
+  return awaitPublicReceipt(inquiry, {
+    writeShared: (record) => insertSupabaseInquiry(record),
+    writeSecondary: syncInquiryToErpNext,
+    onDegraded: () => console.warn("Configuro inquiry accepted; the secondary integration did not confirm sync."),
+  });
 }
 
 export async function readInquiriesAsync(session) {

@@ -1,4 +1,8 @@
 const az = {
+  inquiryDelivery: {
+    pending: "Göndərilir…",
+    unconfirmed: "Sorğunun çatdığını təsdiqləyə bilmədik. Zəhmət olmasa, e-poçtla yazın:",
+  },
   meta: {
     title: "Configuro | Dizayn, Qurma və Avtomatlaşdırma — Tətbiqlər, Sistemlər və 3D",
     description:

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createInquiry } from "../admin/inquiries";
+import { submitPublicInquiry } from "../admin/inquiries";
 
 const defaultIntake = {
   fullName: "",
@@ -23,7 +23,8 @@ function Contact({ content }) {
   const [step, setStep] = useState(0);
   const [intake, setIntake] = useState(defaultIntake);
   const [submitted, setSubmitted] = useState(false);
-  const [submissionSaved, setSubmissionSaved] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
 
   const totalSteps = wizard.steps.length;
   const currentStep = wizard.steps[step];
@@ -31,14 +32,16 @@ function Contact({ content }) {
   const progress = ((step + 1) / totalSteps) * 100;
 
   const updateField = (field, value) => {
+    if (sending) return;
     setSubmitted(false);
-    setSubmissionSaved(false);
+    setSendError(false);
     setIntake((prev) => ({ ...prev, [field]: value }));
   };
 
   const toggleValue = (field, value) => {
+    if (sending) return;
     setSubmitted(false);
-    setSubmissionSaved(false);
+    setSendError(false);
     setIntake((prev) => {
       const current = prev[field];
       if (Array.isArray(current)) {
@@ -53,22 +56,27 @@ function Contact({ content }) {
     });
   };
 
-  const goNext = () => {
+  const goNext = async () => {
+    if (sending || submitted) return;
     if (step === totalSteps - 1) {
-      if (!submissionSaved) {
-        createInquiry({
-          ...intake,
-          source: "contact-wizard",
-        });
-        setSubmissionSaved(true);
+      setSending(true);
+      setSendError(false);
+      try {
+        await submitPublicInquiry({ ...intake, source: "contact-wizard" });
+        setSubmitted(true);
+      } catch {
+        setSendError(true);
+      } finally {
+        setSending(false);
       }
-      setSubmitted(true);
       return;
     }
     setStep((s) => Math.min(totalSteps - 1, s + 1));
   };
 
   const goBack = () => {
+    if (sending) return;
+    setSendError(false);
     setSubmitted(false);
     setStep((s) => Math.max(0, s - 1));
   };
@@ -104,7 +112,8 @@ function Contact({ content }) {
                     key={s.title}
                     className={`wizard-nav-step ${i === step ? "is-active" : ""} ${i < step ? "is-done" : ""}`}
                     type="button"
-                    onClick={() => { setSubmitted(false); setStep(i); }}
+                    disabled={sending}
+                    onClick={() => { setSubmitted(false); setSendError(false); setStep(i); }}
                   >
                     <span className="wizard-nav-number">{String(i + 1).padStart(2, "0")}</span>
                     <div>
@@ -120,6 +129,7 @@ function Contact({ content }) {
             <form
               className="glass-card contact-form wizard-form reveal"
               style={{ transitionDelay: "0.1s" }}
+              aria-busy={sending}
               onSubmit={(e) => { e.preventDefault(); goNext(); }}
             >
               {/* Progress bar */}
@@ -212,19 +222,20 @@ function Contact({ content }) {
                 </div>
               )}
 
+              {sendError && <p role="alert">{content.inquiryDelivery?.unconfirmed ?? "We couldn't confirm delivery. Please email"}{" "}<a href="mailto:hello@configuro.studio">hello@configuro.studio</a>.</p>}
               {/* Actions */}
               {!submitted ? (
                 <div className="wizard-actions">
                   <button
                     className="secondary-button"
                     type="button"
-                    disabled={step === 0}
+                    disabled={step === 0 || sending}
                     onClick={goBack}
                   >
                     {wizard.previous}
                   </button>
-                  <button className="primary-button submit-button" type="submit">
-                    {step === totalSteps - 1 ? wizard.submit : wizard.next}
+                  <button className="primary-button submit-button" type="submit" disabled={sending}>
+                    {sending ? (content.inquiryDelivery?.pending ?? 'Sending…') : (step === totalSteps - 1 ? wizard.submit : wizard.next)}
                   </button>
                 </div>
               ) : null}

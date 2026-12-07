@@ -1,4 +1,8 @@
 const en = {
+  inquiryDelivery: {
+    pending: "Sending…",
+    unconfirmed: "We couldn't confirm delivery. Please email",
+  },
   meta: {
     title: "Configuro | Design, Build & Automate — Apps, Systems & 3D",
     description:

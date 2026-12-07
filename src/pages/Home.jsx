@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { createInquiry } from "../admin/inquiries";
+import { submitPublicInquiry } from "../admin/inquiries";
 import { featuredProjects } from "../data/projects";
 
 function Home({ content }) {
@@ -21,9 +21,13 @@ function Home({ content }) {
   const marqueeText = `${marqueeBase}   ·   ${marqueeBase}   ·   `;
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
 
   const updateForm = (field, value) => {
+    if (sending) return;
     setSent(false);
+    setSendError(false);
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
@@ -150,15 +154,25 @@ function Home({ content }) {
             <form
               className="glass-card home-contact-form reveal"
               style={{ transitionDelay: "0.1s" }}
-              onSubmit={(e) => {
+              aria-busy={sending}
+              onSubmit={async (e) => {
                 e.preventDefault();
-                createInquiry({
-                  source: "home-form",
-                  fullName: form.name,
-                  email: form.email,
-                  brief: form.message,
-                });
-                setSent(true);
+                if (sending || sent) return;
+                setSending(true);
+                setSendError(false);
+                try {
+                  await submitPublicInquiry({
+                    source: "home-form",
+                    fullName: form.name,
+                    email: form.email,
+                    brief: form.message,
+                  });
+                  setSent(true);
+                } catch {
+                  setSendError(true);
+                } finally {
+                  setSending(false);
+                }
               }}
             >
               {sent ? (
@@ -195,8 +209,9 @@ function Home({ content }) {
                       onChange={(e) => updateForm("message", e.target.value)}
                     />
                   </label>
-                  <button className="primary-button submit-button" type="submit">
-                    {homeContact.submit}
+                  {sendError && <p role="alert">{content.inquiryDelivery?.unconfirmed ?? "We couldn't confirm delivery. Please email"}{" "}<a href="mailto:hello@configuro.studio">hello@configuro.studio</a>.</p>}
+                  <button className="primary-button submit-button" type="submit" disabled={sending}>
+                    {sending ? (content.inquiryDelivery?.pending ?? 'Sending…') : (homeContact.submit)}
                   </button>
                 </>
               )}
