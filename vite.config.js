@@ -71,7 +71,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     : {
         chunkSizeWarningLimit: 650,
         rollupOptions: {
-          input: { main: "index.html", pergola: "pergola.html", twincore: "twincore/index.html", motor: "templates/motor-01/index.html", newyear: "new-year/index.html", keys: "templates/keys-01/index.html" },
+          input: { main: "index.html", pergola: "pergola.html", twincore: "twincore/index.html", motor: "templates/motor-01/index.html", newyear: "new-year/index.html", keys: "templates/keys-01/index.html", motor02: "templates/motor-02/index.html" },
           output: {
             manualChunks(id) {
               if (/node_modules[\/](react|react-dom|scheduler)[\/]/.test(id)) return "react";

@@ -1,0 +1,15 @@
+(FREE) Porsche 911 Carrera 4S by Karol Miklas (Lionsharp Studios)
+https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf
+https://sketchfab.com/karolmiklas
+
+License: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+This work (c4s.glb) is based on "(FREE) Porsche 911 Carrera 4S" by Karol Miklas, licensed under CC BY-SA 4.0.
+Modifications by Configuro: brand crest mesh removed, crest and lettering painted out of the light texture,
+number plates replaced, baked ground plane and duplicate clear-coat shell removed, axles split into
+individual wheels, materials renamed, mesh and texture compression (meshopt, WebP).
+This modified model is likewise licensed under CC BY-SA 4.0.
+
+Configuro is not affiliated with or endorsed by Porsche AG. "Porsche", "911" and "Carrera" are
+trademarks of Dr. Ing. h.c. F. Porsche AG and are used only to describe the modelled vehicle.
