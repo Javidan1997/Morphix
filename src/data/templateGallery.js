@@ -143,6 +143,19 @@ export const templates = [
 
 export const interactiveTemplates = [
   {
+    slug: "keys-01",
+    name: "KEYS 01",
+    path: "/templates/keys-01/",
+    sector: "Custom keyboard configurator",
+    oneLiner: "Build a 65% mechanical keyboard in real-time 3D, hear every switch, light it up and pull it apart layer by layer.",
+    tags: ["Interactive 3D", "Product configuration", "Sound design"],
+    filters: ["configurator", "premium"],
+    hook: "Procedural keyboard, synthesized switch sounds, per-key RGB and an exploded build view",
+    accent: "#c8ff3d",
+    title: "KEYS 01 — Build your dream mechanical keyboard | Configuro",
+    description: "A custom keyboard studio: keycap colourways, aluminium case finishes, switches you can hear, per-key RGB and a shareable build.",
+  },
+  {
     slug: "motor-01",
     name: "MOTOR 01",
     path: "/templates/motor-01/",

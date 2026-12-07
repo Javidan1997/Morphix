@@ -13,12 +13,21 @@
       "source": "/pergola-configurators/",
       "destination": "/pergola-configurator",
       "permanent": true
+    },
+    {
+      "source": "/keys",
+      "destination": "/templates/keys-01/",
+      "permanent": false
     }
   ],
   "rewrites": [
     {
       "source": "/templates/motor-01",
       "destination": "/templates/motor-01/index.html"
+    },
+    {
+      "source": "/templates/keys-01",
+      "destination": "/templates/keys-01/index.html"
     },
     {
       "source": "/new-year",
