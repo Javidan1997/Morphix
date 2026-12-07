@@ -21,6 +21,10 @@
       "destination": "/templates/motor-01/index.html"
     },
     {
+      "source": "/new-year",
+      "destination": "/new-year/index.html"
+    },
+    {
       "source": "/twincore",
       "destination": "/twincore/index.html"
     },
