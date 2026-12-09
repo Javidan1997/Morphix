@@ -17,6 +17,8 @@ const params = new URLSearchParams(location.search);
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 const BEST_KEY = 'configuro.afterhours.best.v1';
 const EYE = 1.65;
+// ?film: capture mode for the reels. Nothing happens on its own; a script drives events through window.__AH.
+const FILM = params.has('film');
 
 // ------------------------------------------------------------------ DOM
 const root = document.getElementById('ah-root');
@@ -59,7 +61,7 @@ if (params.has('clean')) root.classList.add('is-clean');
 
 // ------------------------------------------------------------------ renderer
 const renderer = new THREE.WebGLRenderer({ canvas: ui.canvas, antialias: false, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, TOUCH ? 1.25 : 1.5));
+renderer.setPixelRatio(Number(params.get('dpr')) || Math.min(devicePixelRatio, TOUCH ? 1.25 : 1.5));
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 const scene = new THREE.Scene();
@@ -155,7 +157,8 @@ function applyLights(L) {
 }
 
 let toastTimer = 0;
-function toast(text, dur = 3.2) { ui.toast.textContent = text; ui.toast.classList.add('is-on'); toastTimer = dur; }
+function toast(text, dur = 3.2) {
+  if (FILM) return; ui.toast.textContent = text; ui.toast.classList.add('is-on'); toastTimer = dur; }
 
 function begin() {
   if (!W) return;
@@ -284,7 +287,7 @@ function updateTyping(dt) {
     G.typing = null; ui.typed.classList.remove('is-on');
     // ...and it's right behind you
     const bx = P.x + Math.sin(P.yaw) * 2.8, bz = P.z + Math.cos(P.yaw) * 2.8;
-    if (free(bx, bz, .4)) { M.x = bx; M.z = bz; placeMan(3); sound.creak(.6); M.timer = 1.8; }
+    if (!FILM && free(bx, bz, .4)) { M.x = bx; M.z = bz; placeMan(3); sound.creak(.6); M.timer = 1.8; }
   }
   T.kb.syncPress();
 }
@@ -352,7 +355,7 @@ function caught() {
   M.x = fx; M.z = fz; placeMan(4); P.torch = true;
   sound.scare(); ui.scare.classList.add('is-on');
   document.exitPointerLock?.();
-  setTimeout(() => finish(false), 1700);
+  if (!FILM) setTimeout(() => finish(false), 1700);
 }
 function finish(won) {
   G.state = 'end'; root.classList.remove('is-playing'); ui.hud.hidden = true; ui.touch.hidden = true; ui.pause.hidden = true;
@@ -388,7 +391,7 @@ function tick(dt, now) {
   else if (G.state === 'menu') { P.yaw = Math.sin(now * .12) * .35 + .1; P.pitch = -.06; }
 
   // camera
-  camera.position.set(P.x, EYE + Math.sin(P.bob) * .03 * Math.min(1, moving / 2), P.z);
+  camera.position.set(P.x, EYE + Math.sin(P.bob) * .03 * (FILM ? 1 : Math.min(1, moving / 2)), P.z);
   camera.rotation.set(P.pitch, P.yaw, Math.sin(P.bob * .5) * .004 * Math.min(1, moving / 2));
   updateFrustum();
 
@@ -416,6 +419,7 @@ function tick(dt, now) {
         }
         e.unseen = 0;
       } else if (!e.changed) {
+        if (FILM) continue;
         e.unseen += dt;
         const wait = 2.5 + (e.id.length % 3);
         if (e.unseen > wait && Math.hypot(e.pos.x - P.x, e.pos.z - P.z) > 2.5) { e.change(camera.position); e.changed = true; e.sinceChange = 0; }
@@ -427,12 +431,12 @@ function tick(dt, now) {
     const manVisible = seen(new THREE.Vector3(manPos.x, 1.2, manPos.z), .6);
     if (manVisible && G.manMoved && !G.hintMoved) { G.hintMoved = true; toast('It only moves when you look away.', 3.6); }
     if (manVisible) G.sawMan += dt;
-    updateMan(dt, manVisible);
+    if (!FILM) updateMan(dt, manVisible);
     sound.heart(near, now);
     film.uniforms.fear.value += ((manVisible ? near : near * .6) - film.uniforms.fear.value) * Math.min(1, dt * 3);
 
     // scripted: after two displays the keyboard writes to you
-    if (G.off >= 2 && !G.typed && seen(W.exhibits.keys.pos, 1) && Math.hypot(W.exhibits.keys.pos.x - P.x, W.exhibits.keys.pos.z - P.z) < 9) startTyping('BEHIND YOU');
+    if (!FILM && G.off >= 2 && !G.typed && seen(W.exhibits.keys.pos, 1) && Math.hypot(W.exhibits.keys.pos.x - P.x, W.exhibits.keys.pos.z - P.z) < 9) startTyping('BEHIND YOU');
     updateTyping(dt);
 
     // prompt
@@ -468,5 +472,13 @@ requestAnimationFrame(frame);
 // ------------------------------------------------------------------ debug / capture hooks
 window.__AH = {
   get state() { return G.state; }, G, P, M, get world() { return W; }, camera, begin, reset, interact, caught, finish, toast,
-  view(x, z, yaw, pitch = -.04) { Object.assign(P, { x, z, yaw, pitch }); },
+  view(x, z, yaw, pitch = -.04, bob = 0) { Object.assign(P, { x, z, yaw, pitch, bob }); },
+  // film helpers
+  change(id) { const e = W.exhibits[id]; e.change(camera.position); e.changed = true; e.sinceChange = 0; },
+  type(msg) { startTyping(msg); },
+  place(x, z, pose, faceX = P.x, faceZ = P.z) { M.active = true; M.x = x; M.z = z; const g = W.man; g.root.position.set(x, 0, z); g.root.rotation.y = Math.atan2(faceX - x, faceZ - z); g.setPose(pose); g.setJaw(0); },
+  off(id) { const e = W.exhibits[id]; if (!e.on) return; const s = P.x, t = P.z; P.x = e.switchPos.x; P.z = e.switchPos.z + .3; interact(); P.x = s; P.z = t; },
+  unscare() { G.state = 'play'; ui.scare.classList.remove('is-on'); film.uniforms.fear.value = 0; },
+  torch(on) { P.torch = on; },
+  clearTyped() { ui.typed.classList.remove('is-on'); },
 };
