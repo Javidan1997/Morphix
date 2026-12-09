@@ -51,10 +51,15 @@ function loadThree() {
     return modulesPromise
 }
 
+// Demo model and finishes, so the template previews with a real product before
+// a buyer uploads their own. ControlType.File cannot carry a default, and Framer
+// does not accept File or Array values through the MCP, so they live here.
+const DEFAULT_MODEL =
+    "https://raw.githubusercontent.com/Javidan1997/Morphix/main/public/pergola-configurators/models/10x10.glb"
 const DEFAULT_SWATCHES = [
-    { label: "Sand", color: "#c7bfb1", target: "" },
-    { label: "Olive", color: "#6f7358", target: "" },
-    { label: "Ink", color: "#2d3239", target: "" },
+    { label: "Anthracite", color: "#303438", target: "" },
+    { label: "Signal white", color: "#E5E4DE", target: "" },
+    { label: "Sand", color: "#B6A58A", target: "" },
 ]
 
 // Defaults live on the property controls (Framer's rule: never defaultProps).
@@ -62,7 +67,7 @@ const DEFAULT_SWATCHES = [
 // defaultValue, and so the component also renders correctly on the server.
 export default function Configurator3D(props) {
     const {
-        model = "",
+        model = DEFAULT_MODEL,
         background = "#eceef1",
         transparent = false,
         environmentPreset = "neutral",
@@ -473,8 +478,8 @@ addPropertyControls(Configurator3D, {
         control: {
             type: ControlType.Object,
             controls: {
-                label: { type: ControlType.String, title: "Label", defaultValue: "Colour" },
-                color: { type: ControlType.Color, title: "Colour", defaultValue: "#c7bfb1" },
+                label: { type: ControlType.String, title: "Label", defaultValue: "Anthracite" },
+                color: { type: ControlType.Color, title: "Colour", defaultValue: "#303438" },
                 target: {
                     type: ControlType.String,
                     title: "Applies to",

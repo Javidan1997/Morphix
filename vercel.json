@@ -18,6 +18,11 @@
       "source": "/keys",
       "destination": "/templates/keys-01/",
       "permanent": false
+    },
+    {
+      "source": "/night",
+      "destination": "/after-hours/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -28,6 +33,10 @@
     {
       "source": "/templates/keys-01",
       "destination": "/templates/keys-01/index.html"
+    },
+    {
+      "source": "/after-hours",
+      "destination": "/after-hours/index.html"
     },
     {
       "source": "/new-year",
