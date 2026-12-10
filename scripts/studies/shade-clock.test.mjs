@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readView,shareURL} from '../../public/studies/shade-clock/share.js';
+import {projectedBars,sampleInShade,changingLight} from '../../public/studies/shade-clock/study.js';
+test('without a link, use the default sample',()=>assert.deepEqual(readView(''),{s:0,slats:'along'}));
+test('a pasted link restores the selected angle and direction',()=>assert.deepEqual(readView('?s=100&slats=across'),{s:100,slats:'across'}));
+test('invalid or multiply specified parameters do not change the sample',()=>{assert.deepEqual(readView('?s=201&slats=bad'),{s:0,slats:'along'});assert.deepEqual(readView('?s=100&s=15&slats=across&slats=along'),{s:0,slats:'along'})});
+test('a copied link includes only the explicit study state',()=>{const u=shareURL('https://configuro.studio/studies/shade-clock/index.html?campaign=old#section',{s:85,slats:'across'});assert.equal(u,'https://configuro.studio/studies/shade-clock/index.html?s=85&slats=across');assert.deepEqual(readView(new URL(u).search),{s:85,slats:'across'});assert.throws(()=>shareURL('javascript:alert(1)',{s:0,slats:'along'}));assert.throws(()=>shareURL('https://x:y@example.com/',{}))});
+test('valid min and max samples stay deterministic',()=>{assert.equal(readView('?s=0').s,0);assert.equal(readView('?s=200').s,200);assert.equal(changingLight(0).altitude,27);assert.equal(changingLight(2).altitude,32)});
+test('turning the slats at an equivalent angle can change the fixed chair state',()=>{const v=changingLight(1);assert.equal(projectedBars(v.altitude,v.bearing,false).length,9);assert.notEqual(sampleInShade(.01,-.6,v.altitude,v.bearing,false),sampleInShade(.01,-.6,v.altitude,v.bearing,true))});
