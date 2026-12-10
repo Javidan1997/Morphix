@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shade Clock • Configuro Studio</title>
+<meta name="description" content="Compare how slat direction changes a chair’s shade at the same example light angle. An illustrative Configuro Studio study, not a site analysis.">
+<link rel="canonical" href="https://configuro.studio/studies/shade-clock/index.html">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body><main>
+<div class="kicker">Configuro Studio / Courtyard studies</div>
+<h1>Shade Clock</h1>
+<p>Same courtyard. Different light. Sweep the demo angles and watch where the slat shadows fall.</p>
+<div class="layout">
+ <section class="plan" aria-label="Plan view of the courtyard">
+ <svg id="court" viewBox="0 0 570 476" role="img" aria-labelledby="svg-title svg-desc" xmlns="http://www.w3.org/2000/svg">
+ <title id="svg-title">Illustrative overhead patio and canopy</title><desc id="svg-desc">A terracotta marker indicates the same chair location while green shadow stripes move across the paving.</desc>
+ <defs><pattern id="paving" width="48" height="45" patternUnits="userSpaceOnUse"><rect width="48" height="45" fill="#e8cda7"/><path d="M48 0 H0 V45" fill="none" stroke="#c8af8d" stroke-width=".85"/></pattern>
+ <clipPath id="court-clip"><rect x="12" y="42" width="546" height="397" rx="11"/></clipPath>
+ </defs>
+ <text x="16" y="27" font-family="system-ui" fill="#335752" font-size="15" font-weight="780" letter-spacing="2">COURTYARD / PLAN</text>
+ <text x="552" y="27" text-anchor="end" font-family="system-ui" fill="#52706b" font-size="13" font-weight="730">SAMPLE ONLY</text>
+ <rect x="12" y="42" width="546" height="397" rx="11" fill="url(#paving)" stroke="#a68c69"/>
+ <rect x="21" y="51" width="528" height="17" rx="3" fill="#aa8c6e" opacity=".58"/>
+ <g id="rooftop" fill="none" stroke="#735632" stroke-width="2" opacity=".82"></g>
+ <g id="shadows" fill="#1b5351" opacity=".54" clip-path="url(#court-clip)"></g>
+ <g id="beam-guide" clip-path="url(#court-clip)"></g>
+ <g id="chair-place" aria-hidden="true"><circle r="21" fill="#f8e7c6" stroke="#8d492b" stroke-width="2"/><rect x="-10" y="-10" width="20" height="22" rx="6" fill="#b85f3d"/><path d="M-12 -10Q0 -19 12 -10" fill="none" stroke="#843a25" stroke-width="4" stroke-linecap="round"/><circle r="3" fill="#fff5dd"/></g>
+ <text id="point-label" font-family="system-ui" font-size="13" fill="#522c23" font-weight="780">CHAIR</text>
+ <text x="17" y="463" font-family="system-ui" fill="#476461" font-size="12" letter-spacing="1.2">FLOOR PROJECTION / NOT A SITE STUDY</text>
+ </svg>
+ <div class="chips"><span><i class="legend-swatch"></i> Slat shadows</span><span><i class="legend-swatch chair"></i> Chair sample</span></div>
+ </section>
+ <section class="panel" aria-label="Canopy preview controls">
+ <h2>At the chair</h2>
+ <output id="result" class="status" aria-live="polite"></output><div id="angles" class="stats"></div>
+ <fieldset><legend>Sample light angle</legend>
+ <button type="button" data-light="0" aria-pressed="true">Low side</button>
+ <button type="button" data-light="100" aria-pressed="false">High</button>
+ <button type="button" data-light="200" aria-pressed="false">Low cross</button>
+ </fieldset>
+ <label for="sweep">Sweep the light angle</label><input id="sweep" type="range" min="0" max="200" value="0" aria-describedby="scope">
+ <fieldset><legend>Slat direction</legend><button type="button" data-orientation="along" aria-pressed="true">Along</button><button type="button" data-orientation="across" aria-pressed="false">Across</button></fieldset>
+ <p id="scope" class="hint">Illustrative parallel light on a flat patio. No date, location, energy, or engineering calculation.</p>
+ </section></div>
+ 
+<section class="handoff" aria-labelledby="share-heading">
+ <h2 id="share-heading">Compare the same spot.</h2>
+ <p class="lead">Share the current view with a teammate, or ask how a similar comparison could show your canopy options.</p>
+ <div class="actions">
+  <button type="button" data-copy hidden>Copy this view</button>
+  <a class="action" href="mailto:hello@configuro.studio?subject=Shade%20Clock%20canopy%20comparison">Email Configuro Studio</a>
+ </div>
+ <output id="copy-status" role="status" aria-live="polite"></output>
+ <input class="share-text" aria-label="Link to this view" type="text" readonly hidden>
+</section>
+<noscript><p class="no-js">The plan compares changing the slat direction at a fixed chair location. The controls and saved views require JavaScript. This is an illustrative design study, not site solar or engineering analysis.</p></noscript>
+<footer class="footer"><span class="sample-note">Independent digital study / No product recommendation.</span><a href="/work" class="support">More studio work</a></footer>
+
+</main>
+<script type="module" src="./app.js"></script></body></html>
