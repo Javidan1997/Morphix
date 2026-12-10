@@ -1,0 +1,81 @@
+name: MAISON 08 Capture Studio QA
+
+on:
+  push:
+    branches: [configuro/maison-08-capture-studio]
+    paths:
+      - 'shopify/src/maison-08/**'
+      - 'scripts/templates/render-maison-capture.mjs'
+      - '.github/workflows/maison-capture.yml'
+  workflow_dispatch:
+    inputs:
+      size:
+        description: Output resolution
+        type: choice
+        options: [720x1280, 1280x720, 1080x1920, 1920x1080]
+        default: 720x1280
+      fps:
+        description: Frames per second
+        type: choice
+        options: ['24', '30', '60']
+        default: '24'
+      shots:
+        description: Comma-separated camera preset IDs
+        type: string
+        default: waterfront-reveal
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maison-capture-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASE: http://127.0.0.1:5173
+      CAPTURE_SIZE: ${{ inputs.size || '720x1280' }}
+      CAPTURE_FPS: ${{ inputs.fps || '24' }}
+      CAPTURE_SHOTS: ${{ inputs.shots || 'waterfront-reveal' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:maison-capture
+      - run: npm run theme:maison-08
+      - name: Check rendering tools
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          command -v google-chrome
+          command -v ffmpeg
+          command -v ffprobe
+          echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Render and verify real frames
+        run: |
+          npm run dev -- --host 127.0.0.1 > /tmp/maison-vite.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS "$BASE/shopify-templates/maison-08?capture=1" >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS "$BASE/shopify-templates/maison-08?capture=1" >/dev/null
+          node scripts/templates/render-maison-capture.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maison-capture-smoke
+          path: capture-output/
+          if-no-files-found: warn
+          retention-days: 1

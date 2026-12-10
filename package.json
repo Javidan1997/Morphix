@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "npm run theme:maison-08",
     "build": "vite build && vite build --ssr src/pergola/entry-server.jsx && node scripts/prerender.mjs && node scripts/templates/build-demos.mjs",
     "check:pergola": "node scripts/check-pergola-model.mjs",
     "serve:pages": "node scripts/serve-pages.mjs",
@@ -14,6 +15,7 @@
     "templates:images": "node scripts/templates/images.mjs",
     "theme:maison-08": "vite build -c shopify/vite.maison-08.config.js",
     "templates:check-maison-08": "node scripts/templates/check-maison-08.mjs",
+    "test:maison-capture": "node --test scripts/templates/maison-capture.test.mjs",
     "theme:viewer": "vite build -c shopify/vite.viewer.config.js",
     "templates:check-motion": "node scripts/templates/check-motion.mjs",
     "templates:capture-motion": "node scripts/templates/capture-motion.mjs",
@@ -45,3 +47,4 @@
     "vite": "^6.4.1"
   }
 }
+
