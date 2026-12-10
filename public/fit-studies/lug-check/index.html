@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lug Check: Watch case sizing | Configuro Studio</title>
+<meta name="description" content="Compare two illustrative 40 mm watch cases. Switch lug lengths, see what changes, or print a true-size comparison.">
+<meta name="theme-color" content="#111310">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111310;color:#f4f2e8;font:16px system-ui,sans-serif}.layout{width:min(100% - 36px,650px);margin:32px auto 44px}.index{text-transform:uppercase;letter-spacing:.24em;font:600 11px system-ui;color:#bac4a9}.layout h1{font:normal clamp(32px,7vw,59px)/1.04 Georgia,serif;margin:18px 0 6px}.intro,.note{color:#bfbeaf;line-height:1.45}.board{margin:20px 0 14px;background:#1a1f18;border:1px solid #414a37;border-radius:8px;overflow:hidden}.board svg{display:block;width:min(100%,410px);margin:auto;height:auto}.switch{display:flex;gap:8px;margin:0 0 14px;border:0;padding:0}.switch legend{font-size:13px;margin-bottom:8px;color:#dbded0}.switch button{flex:1;background:#22291e;color:#f5f3ea;border:1px solid #586348;border-radius:4px;padding:12px 4px;min-height:44px;font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent}.switch button[aria-pressed=true]{background:#d3e3ab;color:#161d12;border-color:#d3e3ab}.switch button:focus-visible{outline:2px solid white;outline-offset:3px}.result{display:block;font-variant-numeric:tabular-nums}.note{font-size:13px}.panel-label{font:2.85px system-ui;fill:#e3e6d8}.fabrication-line{stroke:#d6e7a3;stroke-width:.27;fill:none}.datum{stroke:#a4b08e;stroke-opacity:.45;stroke-width:.17;stroke-dasharray:.9 1.4}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast a,.guide a{color:#e3efc0;text-underline-offset:4px}
+.board{margin:0 0 14px}
+.measurements{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:20px;border-top:1px solid #414a37;padding:12px 0;font-size:13px;color:#d0d6c2}
+.surface{padding:20px;border:1px solid #414a37;border-radius:8px;margin-top:24px;background:#181c16}
+.surface h2{font:normal clamp(22px,4.5vw,29px)/1.1 Georgia,serif;margin:0 0 8px}
+.surface p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#c7cbbd}
+.guide-row{display:flex;flex-wrap:wrap;gap:8px}
+.button{min-height:44px;display:inline-flex;align-items:center;padding:10px 12px;border:1px solid #677754;border-radius:4px;color:#e3efc0;text-decoration:none;font-size:14px}
+.button:focus-visible,.mast a:focus-visible{outline:2px solid white;outline-offset:3px}
+.button:hover{background:#303829}.switch button:disabled{opacity:.4;cursor:default}
+@media (max-width:400px){.surface{padding:15px}.layout{width:calc(100% - 28px);margin-top:24px}}
+</style></head><body><main class="layout"><div class="mast"><a class="index" href="https://configuro.studio/">Configuro Studio</a><span class="index">Fit study 01</span></div><h1>Both cases are 40 mm.</h1>
+<p class="intro">Switch between two case designs. Their width stays fixed, but the lug tips move.</p>
+<div class="measurements"><span>Diameter / 40 mm</span><span>Lug-to-lug / 45 or 51 mm</span></div>
+<figure class="board"><svg viewBox="-37 -37 74 74" role="img" aria-labelledby="figure-title figure-desc" width="410" height="410">
+<title id="figure-title">Watch case and its two measurements</title><desc id="figure-desc">Top view with width and lug-to-lug guides. Measurements are also shown below.</desc>
+<defs>
+<radialGradient id="dial" cx=".36" cy=".32" r=".72"><stop stop-color="#485248"/><stop offset=".65" stop-color="#252d27"/><stop offset="1" stop-color="#141913"/></radialGradient>
+<linearGradient id="steel" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#858b80"/><stop offset=".23" stop-color="#e6e6d7"/><stop offset=".52" stop-color="#6f796d"/><stop offset=".7" stop-color="#c2c7b8"/><stop offset="1" stop-color="#505a50"/></linearGradient>
+<pattern id="grid" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="#313a2e" stroke-width=".13"/></pattern>
+</defs>
+<path d="M-37-37h74v74h-74z" fill="url(#grid)"/><path d="M-34 0h68 M0 -34v68" class="datum"/>
+<g id="lugs" fill="url(#steel)" stroke="#dce0d4" stroke-width=".13"></g>
+<circle id="case-body" r="20" fill="url(#steel)" stroke="#daddd2" stroke-width=".16"/><circle r="18.4" fill="#262c24" stroke="#626f60" stroke-width=".16"/><circle r="17.8" fill="url(#dial)" stroke="#adb5a4" stroke-width=".11"/>
+<g id="ticks" stroke="#d9ddc6" stroke-linecap="round"></g>
+<path d="M0 0l-6-4 M0 0l8-6" stroke="#d7d8c8" stroke-width=".58" stroke-linecap="round"/><circle r=".64" fill="#dad9cb"/>
+<rect x="20" y="-1.6" width="2.2" height="3.2" rx=".32" fill="url(#steel)"/>
+<path class="fabrication-line" id="vertical-guide"/><path class="fabrication-line" d="M-20 22.9V31M20 22.9V31M-20 29h40M-20 29l1-0.66m-1 .66 1 .66M20 29l-1-.66m1 .66-1 .66"/>
+<text x="0" y="33.4" text-anchor="middle" class="panel-label">40 mm case</text><text id="span-label" class="panel-label" x="31.5" y="0" text-anchor="middle" transform="rotate(-90 31.5 0)">45 mm tip to tip</text>
+</svg></figure>
+<fieldset class="switch"><legend>Compare case designs</legend><button type="button" data-choice="short" disabled aria-pressed="true">Short lugs</button><button type="button" data-choice="long" disabled aria-pressed="false">Long lugs</button></fieldset>
+<output class="result" aria-live="polite">40 mm case · 45 mm lug-to-lug</output><p class="note">Illustrative designs at the same scale. Diameter excludes the crown. Lug-to-lug alone does not determine fit.</p>
+<noscript><p class="note">Turn on JavaScript to switch the diagram, or use either print guide to compare both cases.</p></noscript>
+<section class="surface guide" aria-labelledby="print-title">
+<h2 id="print-title">Compare at actual size</h2>
+<p>Print at 100%, then check the 50 mm calibration bar with a ruler before cutting out the two outlines.</p>
+<div class="guide-row">
+<a class="button" href="./Lug_Check_Print_Guide_A4.pdf" download>Get A4 PDF</a>
+<a class="button" href="./Lug_Check_Print_Guide_US_Letter.pdf" download>Get US Letter PDF</a>
+</div>
+</section>
+<section class="surface" aria-labelledby="studio-title">
+<h2 id="studio-title">Designing a better product page?</h2>
+<p>Show customers how two options differ without making them switch tabs.</p>
+<a class="button" href="mailto:hello@configuro.studio?subject=Lug%20Check%20product%20comparison">Talk to Configuro Studio</a>
+</section>
+</main><script type="module">
+import {measure} from './geometry.mjs';
+const qs=s=>document.querySelector(s);
+const buttons=[...document.querySelectorAll('button[data-choice]')];
+const svg=(tag,attrs)=>{const node=document.createElementNS('http://www.w3.org/2000/svg',tag); for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);return node;};
+for(let i=0;i<60;i++){const a=i*Math.PI/30, outer=16.7,inner=i%5?16.15:15.0;qs('#ticks').append(svg('line',{x1:Math.sin(a)*inner,y1:-Math.cos(a)*inner,x2:Math.sin(a)*outer,y2:-Math.cos(a)*outer,'stroke-width':i%5?.11:.34}));}
+function display(key){
+ const m=measure(key),y=m.yMax;
+ const lugs=[];
+ for(const x of [-1,1])for(const z of [-1,1]){lugs.push(svg('path',{d:`M ${7*x} ${15*z} Q ${7.75*x} ${(y-2)*z} ${8.1*x} ${(y-.5)*z} Q ${8.25*x} ${y*z} ${8.75*x} ${y*z} L ${11.7*x} ${y*z} Q ${12.3*x} ${y*z} ${12.4*x} ${(y-.65)*z} L ${13.1*x} ${15*z} Z`,'data-tip-mm':z*y}));}
+ qs('#lugs').replaceChildren(...lugs);
+ qs('#vertical-guide').setAttribute('d',`M13 ${-y}H29 M13 ${y}H29 M27 ${-y}V${y} M26.4 ${-y+1} 27 ${-y} 27.6 ${-y+1} M26.4 ${y-1} 27 ${y} 27.6 ${y-1}`);
+ qs('#span-label').textContent=`${m.span} mm tip to tip`;
+ qs('output').textContent=`40 mm case · ${m.span} mm lug-to-lug`;
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.choice===key));
+}
+buttons.forEach(b=>b.addEventListener('click',()=>display(b.dataset.choice)));
+display('short');
+buttons.forEach(button => { button.disabled = false; });
+</script></body></html>
