@@ -89,8 +89,9 @@ $('share-view').addEventListener('click', async () => {
   $('copy-fallback').hidden = false;
   const input = $('share-url');
   input.value = url;
-  input.focus();
+  input.focus({preventScroll:true});
   input.select();
+  input.scrollIntoView({block:'nearest', inline:'nearest', behavior:'instant'});
   $('share-result').textContent = 'Copy the selected link to share this view.';
  }
 });
