@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A fictional Configuro Studio serviceability concept for a display-light assembly.">
+<title>Service Ring / Configuro Studio</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--base:#121715;--ink:#f1efdf;--muted:#c5c8bb;--accent:#d7ed97;--line:#445248}body{margin:0;background:#0d110f;color:var(--ink);font:14px/1.48 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 22px 18px}.bar{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.micro{font-weight:650;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.mark{color:var(--accent)}
+h1{font:400 clamp(43px,11vw,76px)/.96 Georgia,serif;letter-spacing:-.055em;margin:9px 0 10px}.intro{padding:23px 0 17px}.intro p:last-child{color:var(--muted);margin:0}.intro p:first-child{margin:0}
+figure{margin:0;position:relative;background:#151d19;border:1px solid var(--line);overflow:hidden}svg{display:block;width:100%;height:auto}.label{position:absolute;left:12px;top:12px}
+figcaption{padding:9px 13px;background:#1b221e;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.controls{display:grid;grid-template-columns:1fr 1fr .8fr;gap:6px;margin-top:12px}
+button{min-height:44px;border:1px solid var(--line);background:#222c25;color:var(--ink);font:600 12px system-ui,sans-serif;padding:3px 4px;border-radius:2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.53;cursor:not-allowed}
+button[aria-pressed=true]{color:var(--accent);border-color:#97a879}
+.parts{display:flex;gap:5px;margin:9px 0}
+.parts button{flex:1;background:#151c17}
+#panel{margin:0;border-left:3px solid var(--accent);background:#202722;padding:9px 11px;min-height:64px}#panel span{display:block;color:var(--muted);font-size:12px}
+footer{color:var(--muted);font-size:11px;margin-top:12px}
+[hidden]{display:none!important}.linkbox{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.linkbox button{padding:4px 12px}.linkbox p{margin:8px 0;color:var(--muted);font-size:12px}.linkbox input{width:100%;padding:8px;color:var(--ink);background:#131b17;border:1px solid var(--line);margin-top:5px}.linkbox label{display:block;color:var(--muted);margin:8px 0;font-size:12px}.linkbox p:empty{display:none}footer a{color:var(--accent);text-underline-offset:.2em}.control-kicker{display:none}
+@media (min-width:920px){main{max-width:1080px;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);column-gap: clamp(30px,5vw,68px);padding:48px 34px 24px}.bar,.intro,footer{grid-column:1/-1}.intro{padding:35px 0 24px}.intro h1{font-size:76px}.showcase-controls{align-self:start;min-width:0}.control-kicker{display:block;margin:0 0 12px}.controls{margin-top:0}footer{border-top:1px solid var(--line);margin-top:22px;padding-top:6px}}
+</style>
+</head>
+<body><main>
+<div class="bar micro"><span class="mark">Configuro Studio</span><span>Product study / 02</span></div>
+<section class="intro"><p class="micro">Serviceable product concept</p><h1>Service Ring.</h1><p>Explore a three-part fixture without moving the housing.</p></section>
+<figure><span id="label" class="label micro" aria-live="polite">01 / Assembled</span>
+<svg viewBox="0 0 720 640" role="img" aria-labelledby="scene-title scene-desc">
+<title id="scene-title">Service Ring fixture assembly</title>
+<desc id="scene-desc">An illustrated, fictional display fixture with a body, a lens cassette and a retaining collar.</desc>
+<defs>
+ <linearGradient id="field" x2="0" y2="1"><stop stop-color="#253329"/><stop offset="1" stop-color="#141c17"/></linearGradient>
+ <linearGradient id="shell" x2="0" y2="1"><stop stop-color="#292c2a"/><stop offset=".08" stop-color="#626761"/><stop offset=".26" stop-color="#444945"/><stop offset=".47" stop-color="#252a27"/><stop offset=".78" stop-color="#101814"/><stop offset=".96" stop-color="#282f29"/><stop offset="1" stop-color="#161d18"/></linearGradient>
+ <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#b3a182"/><stop offset=".28" stop-color="#70634b"/><stop offset=".56" stop-color="#897b5e"/><stop offset="1" stop-color="#312c21"/></linearGradient>
+ <radialGradient id="face"><stop stop-color="#435148"/><stop offset=".81" stop-color="#283730"/><stop offset=".99" stop-color="#708679"/></radialGradient>
+ <radialGradient id="glass" cx=".38" cy=".22" r=".85"><stop stop-color="#cee3d4" stop-opacity=".9"/><stop offset=".33" stop-color="#75977f" stop-opacity=".8"/><stop offset=".72" stop-color="#283b31"/><stop offset="1" stop-color="#b6c5a3"/></radialGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="720" height="640" fill="url(#field)"/>
+<path d="M 0 523 C 165 513 505 534 720 514 L720 640 L0 640Z" fill="#171e19"/>
+<ellipse cx="370" cy="521" rx="253" ry="53" fill="#0e1610" opacity=".7" filter="url(#shadow)"/>
+<path d="M 60 556 L 658 556 M 60 568 L 658 568" stroke="#526456" opacity=".35"/>
+<g transform="rotate(-11 350 300)">
+ <path d="M 122 301 L 684 301" stroke="#d4eb9f" stroke-opacity=".40" stroke-dasharray="5 9" id="axis" opacity="0"/>
+ <g id="body">
+  <path d="M155 187 H336 C365 198 363 410 334 418 H156 C118 405 116 202 155 187Z" fill="url(#shell)" stroke="#65746a" stroke-width="2"/>
+  <ellipse cx="153" cy="303" rx="34" ry="114" fill="#212a24" stroke="#59685d" stroke-width="2"/>
+  <path d="M154 191 H332 M154 409 H331 M155 202 H331" stroke="#a3ada3" opacity=".30"/>
+  <ellipse cx="334" cy="302" rx="47" ry="117" fill="#171e18" stroke="#85938a" stroke-width="3"/>
+  <ellipse cx="335" cy="302" rx="38" ry="99" fill="#242e27" stroke="#535f57"/>
+  <path d="M186 223 L290 223 M181 391 H281" stroke="#88978e" stroke-opacity=".4"/>
+ </g>
+ <g id="cartridge">
+  <path d="M322 224 H364 C393 229 393 376 364 381 H322 C307 375 307 231 322 224Z" fill="url(#shell)" stroke="#a1b4a7" stroke-width="1.7"/>
+  <ellipse cx="367" cy="302" rx="26" ry="78" fill="url(#glass)" stroke="#b9c4ae" stroke-width="3"/>
+  <ellipse cx="371" cy="302" rx="18" ry="63" fill="#6e947e" fill-opacity=".24" stroke="#dfe8cc" stroke-opacity=".45"/>
+  <path d="M360 247 Q350 296 359 351" fill="none" stroke="#e5e8d4" stroke-opacity=".68" stroke-width="1.3"/>
+ </g>
+ <g id="collar">
+  <path d="M352 188 H372 C416 198 414 411 372 417 H352 C381 398 380 204 352 188Z" fill="url(#rim)" stroke="#aa9875" stroke-width="1.8"/>
+  <path d="M372 188 a 42 115 0 1 0 0 230 a 42 115 0 1 0 0 -230 M370 208 a 33 95 0 1 0 0 190 a 33 95 0 1 0 0 -190" fill="url(#rim)" fill-rule="evenodd" stroke="#c1ac87" stroke-width="1.8"/>
+  <path d="M386 222 Q405 301 386 380" stroke="#e6d4b0" opacity=".35" fill="none" stroke-width="2"/>
+ </g>
+ <ellipse id="focus-outline" cx="361" cy="302" rx="35" ry="89" stroke="#d9ef9b" stroke-width="2.2" stroke-dasharray="4 5" fill="none" opacity="0"/>
+</g>
+</svg>
+<figcaption><span class="micro">Dry assembly study</span><span class="micro">Model / Not a real fixture</span></figcaption></figure>
+<section data-interactive hidden class="showcase-controls" aria-label="Assembly controls"><p class="control-kicker micro">Inspect the assembly</p><div class="controls"><button data-action="release" aria-pressed="false">Release collar</button><button data-action="explode" aria-pressed="false" disabled>Show layers</button><button data-action="reset">Reset</button></div>
+<div class="parts" role="group" aria-label="Inspect a part"><button data-action="body" aria-pressed="false">Body</button><button data-action="cartridge" aria-pressed="true">Cartridge</button><button data-action="collar" aria-pressed="false">Collar</button></div>
+<p id="panel" aria-live="polite"><strong id="part-title">Optics cartridge</strong><span id="part-copy">The optics cartridge is shown as a separate, replaceable module.</span></p>
+<div class="linkbox"><button id="share-view" type="button">Copy this view</button><p id="share-result" role="status"></p><label id="copy-fallback" hidden>Shareable view link<input id="share-url" readonly autocomplete="off" spellcheck="false"></label></div>
+</section>
+<noscript><p>The assembled illustration is shown above. Enable JavaScript to inspect parts and share a view.</p></noscript>
+<footer><p>Fictional concept. No wiring, photometry, or service instructions.</p><p><a href="https://configuro.studio/">Configuro Studio</a> <span aria-hidden="true">/</span> <a href="mailto:hello@configuro.studio">Ask about interactive product demos</a></p></footer>
+</main><script type="module" src="./interaction.js"></script></body></html>
