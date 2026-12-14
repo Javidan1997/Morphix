@@ -1,5 +1,11 @@
 node_modules/
-.claude/
+# Claude Code: share the project setup, keep personal settings and locally
+# installed skills (see skills-lock.json) out of git.
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
+!.claude/agents/
+!.claude/commands/
 dist/
 dist-ssr/
 .env
