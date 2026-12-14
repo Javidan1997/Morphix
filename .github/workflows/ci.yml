@@ -1,9 +1,10 @@
 name: CI
 
-# Quality gate for every push and pull request. Production deploys stay in
+# Quality gate for pull requests and pushes to main. Production deploys stay in
 # deploy-pages.yml; this workflow never deploys or pushes images.
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -42,11 +43,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-      - uses: actions/cache/restore@v4
+      - id: modules
+        uses: actions/cache/restore@v4
         with:
           path: node_modules
           key: node-modules-${{ runner.os }}-node${{ env.NODE_VERSION }}-${{ hashFiles('package-lock.json') }}
-          fail-on-cache-miss: true
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
       - run: npm run lint
 
   typecheck:
@@ -57,11 +60,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-      - uses: actions/cache/restore@v4
+      - id: modules
+        uses: actions/cache/restore@v4
         with:
           path: node_modules
           key: node-modules-${{ runner.os }}-node${{ env.NODE_VERSION }}-${{ hashFiles('package-lock.json') }}
-          fail-on-cache-miss: true
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
       - run: npm run typecheck
 
   test:
@@ -72,11 +77,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-      - uses: actions/cache/restore@v4
+      - id: modules
+        uses: actions/cache/restore@v4
         with:
           path: node_modules
           key: node-modules-${{ runner.os }}-node${{ env.NODE_VERSION }}-${{ hashFiles('package-lock.json') }}
-          fail-on-cache-miss: true
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
       - name: Unit tests
         run: npm test
       - name: Migrations + RLS tests (disposable Postgres via docker compose)
@@ -107,7 +114,7 @@ jobs:
             [ "$status" = healthy ] && break
             sleep 2
           done
-          docker inspect -f '{{.State.Health.Status}}' site | grep -qx healthy
+          docker inspect -f '{{.State.Health.Status}}' site | grep -qx healthy || { docker logs site; exit 1; }
           test "$(docker exec site id -u)" != 0
           curl -fsS -o /dev/null http://localhost:8080/
           curl -fsS -o /dev/null http://localhost:8080/pergola-configurator

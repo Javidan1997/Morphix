@@ -81,7 +81,7 @@ test:db:
   before_script: []
   script:
     - for i in $(seq 1 30); do pg_isready -q && break; sleep 1; done
-    - psql -v ON_ERROR_STOP=1 -q -f docker/db/initdb/00-supabase-shim.sql
+    - for f in docker/db/initdb/*.sql; do echo "init $f"; psql -v ON_ERROR_STOP=1 -q -f "$f"; done
     - for f in supabase/migrations/*.sql; do echo "applying $f"; psql -v ON_ERROR_STOP=1 -q -f "$f"; done
     - for f in supabase/tests/*.sql; do echo "running $f"; psql -v ON_ERROR_STOP=1 -q -f "$f"; done
 
@@ -102,6 +102,6 @@ docker:
         [ "$(docker inspect -f '{{.State.Health.Status}}' site)" = healthy ] && break
         sleep 2
       done
-    - docker inspect -f '{{.State.Health.Status}}' site | grep -qx healthy
+    - docker inspect -f '{{.State.Health.Status}}' site | grep -qx healthy || { docker logs site; exit 1; }
     - test "$(docker exec site id -u)" != 0
     - docker rm -f site
