@@ -1,0 +1,40 @@
+# Build context for the site image. The build only needs package*.json, the
+# Vite entries (index.html, pergola.html, twincore/, templates/, new-year/,
+# after-hours/), src/, scripts/, shopify/, public/, "3d models/" and branding/.
+
+# Dependencies and build output are produced inside the image
+node_modules
+dist
+dist-ssr
+
+# Large local-only folders (several GB; never part of the build)
+Projects
+Projects.rar
+redesign
+output
+tmp
+phuket-3d
+
+# Tracked but not used by `npm run build`
+products
+docs
+atelier-marketplace-images
+bg-render
+
+# Secrets. .env.production is intentionally NOT ignored: it is committed and
+# holds only the public Supabase URL + anon key that the Pages build already
+# ships to browsers. Override with --build-arg VITE_SUPABASE_URL=... if needed.
+.env
+.env.local
+.env.*.local
+.mcp.json
+
+# Tooling / VCS / editor
+.git
+.github
+.gitlab-ci.yml
+.claude
+supabase/.branches
+supabase/.temp
+**/.DS_Store
+*.log
