@@ -22,7 +22,11 @@
     "check:twincore": "node scripts/twincore/check.mjs",
     "typecheck:motor-01": "tsc -p tsconfig.motor-01.json",
     "test:motor-01": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/motor-01/configuration.test.mts",
-    "check:motor-01": "node scripts/motor-01/check.mjs"
+    "check:motor-01": "node scripts/motor-01/check.mjs",
+    "lint": "node scripts/lint.mjs",
+    "typecheck": "npm run -s typecheck:twincore && npm run -s typecheck:motor-01",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test scripts/twincore/telemetry.test.mts scripts/motor-01/configuration.test.mts",
+    "test:db": "node scripts/db/test-rls.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
