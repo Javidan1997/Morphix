@@ -53,7 +53,6 @@ function Header({ language, setLanguage }) {
     { to: "/work", label: content.nav.work },
     { to: "/shopify-templates", label: content.nav.shopifyTemplates },
     { to: "/services", label: content.nav.services },
-    { to: "/playground", label: content.nav.playground },
     { to: "/pricing", label: content.nav.pricing },
     { to: "/insights", label: content.nav.insights },
     { to: "/about", label: content.nav.about },

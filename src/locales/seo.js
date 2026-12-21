@@ -54,18 +54,6 @@ export const pageSeo = {
         "Tell us what you're building — an app, a 3D configurator, a CRM automation, or a launch. Tailored proposal, response within 48 hours.",
       keywords: "hire app developers, CRM automation consultation, 3D configurator quote",
     },
-    "/playground": {
-      title: "Live 3D Product Configurator Demo | Configuro",
-      description:
-        "Try a real WebGL product configurator — switch models, finishes, and scenes, and orbit freely. The same technology we ship to clients.",
-      keywords: "3D configurator demo, WebGL product viewer, interactive 3D product",
-    },
-    "/templates": {
-      title: "Templates — Launch-Ready 3D & Web Starting Points | Configuro",
-      description:
-        "Ready-to-customize starting points for product sites, 3D configurators, and launch experiences.",
-      keywords: "3D website template, configurator template, product launch template",
-    },
     "/shopify-templates": {
       title: `Interactive Demos & ${templates.length} Shopify Concept Stores | Configuro`,
       description:
@@ -173,17 +161,6 @@ export const pageSeo = {
         "Nə qurduğunuzu bizə deyin — tətbiq, 3D konfiqurator, CRM avtomatlaşdırma və ya buraxılış. Fərdi təklif, 48 saat ərzində cavab.",
       keywords: "tətbiq developerləri, CRM avtomatlaşdırma məsləhəti, 3D konfiqurator qiyməti",
     },
-    "/playground": {
-      title: "Canlı 3D Məhsul Konfiquratoru Demosu | Configuro",
-      description:
-        "Real WebGL məhsul konfiquratorunu sınayın — modelləri, örtükləri və səhnələri dəyişin. Müştərilərə təhvil verdiyimiz eyni texnologiya.",
-      keywords: "3D konfiqurator demo, WebGL məhsul görüntüləyici",
-    },
-    "/templates": {
-      title: "Şablonlar — Buraxılışa Hazır 3D və Veb Başlanğıc Nöqtələri | Configuro",
-      description: "Məhsul saytları, 3D konfiquratorlar və buraxılış təcrübələri üçün hazır şablonlar.",
-      keywords: "3D sayt şablonu, konfiqurator şablonu",
-    },
     "/shopify-templates": {
       title: "İnteraktiv Demolar və Shopify Konsept Mağazaları | Configuro",
       description:
@@ -215,8 +192,6 @@ export const breadcrumbLabels = {
   "/pricing": "Pricing",
   "/about": "About",
   "/contact": "Contact",
-  "/playground": "Live demo",
-  "/templates": "Templates",
   "/shopify-templates": "Shopify Templates",
   "/insights": "Insights",
   "/portal": "Client portal",

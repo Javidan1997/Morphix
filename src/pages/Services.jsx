@@ -30,48 +30,6 @@ const FALLBACK_SERVICES_STORY = {
     "We are especially useful when the product has multiple options, technical detail, or a premium price that needs stronger explanation.",
 };
 
-const FALLBACK_PLAYGROUND_REDIRECT = {
-  eyebrow: "Playground",
-  title: "The configurator now has its own proper home.",
-  copy:
-    "Rather than squeezing a demo into the middle of the Services page, we now send visitors into Playground where the interactive experience has room to breathe.",
-  features: [
-    {
-      title: "A better place for interaction",
-      copy: "Playground is built for testing materials, uploads, colors, and camera movement instead of acting as a tiny embedded preview.",
-    },
-    {
-      title: "Clearer on mobile",
-      copy: "The mobile-friendly editor flow now lives in one focused environment instead of competing with long-form marketing content.",
-    },
-    {
-      title: "Easier to extend",
-      copy: "New asset support, material tools, and future configurator features can grow there without overloading this page.",
-    },
-  ],
-  primaryCta: "Open Playground",
-  secondaryCta: "Start a project",
-  previewLabel: "Playground preview",
-  previewTitle: "A cleaner handoff from service story to product exploration",
-  previewCopy:
-    "Use this space to tease the experience, then send people into the full environment when they are ready to interact.",
-  previewChips: ["Material switching", "Asset upload", "Mobile-friendly UI"],
-  previewCards: [
-    {
-      title: "Upload models",
-      copy: "Support for .glb, .gltf, .fbx, .dae, and .3ds files inside the editor.",
-    },
-    {
-      title: "Tune finishes",
-      copy: "RAL presets, custom color picking, and main/sub color combinations for multi-part products.",
-    },
-    {
-      title: "Explore faster",
-      copy: "A more focused workspace for orbiting, testing, and reviewing the product without long-form page distractions.",
-    },
-  ],
-};
-
 const FALLBACK_BOTTOM_CTA = {
   title: "Have a product that needs a clearer story?",
   copy: "Let's turn it into something people can understand, trust, and remember.",
@@ -81,7 +39,6 @@ function Services({ content }) {
   const { servicesPage, nav } = content;
   const servicesIntro = servicesPage.servicesIntro ?? FALLBACK_SERVICES_INTRO;
   const servicesStory = servicesPage.story ?? FALLBACK_SERVICES_STORY;
-  const playgroundRedirect = servicesPage.playgroundRedirect ?? FALLBACK_PLAYGROUND_REDIRECT;
   const bottomCta = servicesPage.bottomCta ?? FALLBACK_BOTTOM_CTA;
 
   return (
@@ -138,72 +95,6 @@ function Services({ content }) {
                 </div>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-block services-playground-section">
-        <div className="container">
-          <div className="services-playground-grid">
-            <div>
-              <div className="section-head reveal">
-                <div className="eyebrow">{playgroundRedirect.eyebrow}</div>
-                <h2>{playgroundRedirect.title}</h2>
-                <p>{playgroundRedirect.copy}</p>
-              </div>
-
-              <div className="services-playground-features">
-                {playgroundRedirect.features.map((item, index) => (
-                  <article className="glass-card services-playground-feature reveal" key={item.title} style={{ transitionDelay: `${index * 0.07}s` }}>
-                    <h3>{item.title}</h3>
-                    <p>{item.copy}</p>
-                  </article>
-                ))}
-              </div>
-
-              <div className="services-playground-actions reveal">
-                <Link className="primary-button" to="/playground">
-                  {playgroundRedirect.primaryCta}
-                </Link>
-                <Link className="secondary-button" to="/contact">
-                  {playgroundRedirect.secondaryCta ?? nav.cta}
-                </Link>
-              </div>
-            </div>
-
-            <article className="glass-card playground-preview-card reveal">
-              <div className="playground-preview-bar">
-                <div className="playground-preview-dots" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <span className="playground-preview-path">configuro.studio/playground</span>
-              </div>
-
-              <div className="playground-preview-body">
-                <span className="metric-label">{playgroundRedirect.previewLabel}</span>
-                <h3>{playgroundRedirect.previewTitle}</h3>
-                <p>{playgroundRedirect.previewCopy}</p>
-
-                <div className="playground-preview-chip-row">
-                  {playgroundRedirect.previewChips.map((chip) => (
-                    <span className="tag" key={chip}>
-                      {chip}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="playground-preview-grid">
-                  {playgroundRedirect.previewCards.map((card) => (
-                    <div className="playground-preview-block" key={card.title}>
-                      <strong>{card.title}</strong>
-                      <p>{card.copy}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </article>
           </div>
         </div>
       </section>

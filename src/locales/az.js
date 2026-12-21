@@ -16,7 +16,6 @@ const az = {
   nav: {
     home: "Ana səhifə",
     services: "Xidmətlər",
-    playground: "Playground",
     templates: "Şablonlar",
     shopifyTemplates: "Shopify Şablonları",
     work: "İşlər",
@@ -264,45 +263,6 @@ const az = {
         },
       ],
       note: "Bölmə doldurulmağı gözləyən ümumi blok kimi yox, sənədləşdirilmiş bacarıq kimi hiss etdirilmək üçün qurulub.",
-    },
-    playgroundRedirect: {
-      eyebrow: "Playground",
-      title: "İnteraktiv hissə indi Playground-da yaşayır.",
-      copy: "Materialları sınamaq, fayl yükləmək və məhsul seçimlərini araşdırmaq üçün daha doğru yer oradır. Xidmətlər səhifəsi təklifi aydın izah etməli, istifadəçi qarşılıqlı əlaqəyə hazır olanda isə onu ayrıca mühitə yönləndirməlidir.",
-      features: [
-        {
-          title: "Daha təmiz keçid",
-          copy: "İstifadəçi burada xidməti anlayır, sınamaq istəyəndə isə diqqəti dağıtmayan ayrıca interfeysə keçir.",
-        },
-        {
-          title: "Araşdırmaq üçün daha çox yer",
-          copy: "Playground yükləmələri, material dəyişikliklərini, iki rəng testlərini və gələcək editor xüsusiyyətlərini bu səhifəni sıxmadan daşıya bilir.",
-        },
-        {
-          title: "Mobildə daha yaxşı təcrübə",
-          copy: "Mobil üçün uyğunlaşdırılmış Playground axını, uzun marketinq səhifəsindəki kiçik demo blokundan daha məqsədyönlü mühit yaradır.",
-        },
-      ],
-      primaryCta: "Playground-u aç",
-      secondaryCta: "Layihəyə başla",
-      previewLabel: "Playground önizləməsi",
-      previewTitle: "Hekayədən qarşılıqlı təcrübəyə daha güclü keçid",
-      previewCopy: "Səhifənin içinə kiçik konfiqurator yerləşdirmək əvəzinə, təcrübəni öncədən göstərir və istifadəçini hazır olanda tam Playground-a yönləndiririk.",
-      previewChips: ["Resurs yükləmə", "Material idarələri", "Mobil uyğunluq"],
-      previewCards: [
-        {
-          title: "Real modellər gətirin",
-          copy: "Dəstəklənən 3D faylları sadəcə baxmaq üçün deyil, test etmək üçün qurulmuş məkanda yoxlayın.",
-        },
-        {
-          title: "Səthləri məqsədli tənzimləyin",
-          copy: "Daha real təqdimatlar üçün RAL rənglərini dəyişin, fərdi rəng seçin və əsas/köməkçi rəng kombinasiyalarını sınayın.",
-        },
-        {
-          title: "İnterfeysə nəfəs almaq üçün yer verin",
-          copy: "Playground sıx demo blokundan daha rahat istifadə olunan və gələcəkdə genişləndirilməsi daha asan olan mühitdir.",
-        },
-      ],
     },
     configurator: {
       eyebrow: "Əsas imkan",

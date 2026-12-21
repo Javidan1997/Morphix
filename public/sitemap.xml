@@ -6,8 +6,6 @@
   <url><loc>https://configuro.studio/pricing</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://configuro.studio/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://configuro.studio/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://configuro.studio/playground</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://configuro.studio/templates</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://configuro.studio/insights</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://configuro.studio/insights/3d-configurators-increase-conversion</loc><lastmod>2026-06-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://configuro.studio/insights/crm-automation-zoho-gohighlevel-hubspot</loc><lastmod>2026-06-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

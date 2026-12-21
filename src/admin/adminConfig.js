@@ -85,7 +85,7 @@ export const SITE_PAGE_RECORDS = [
     id: "services",
     name: "Services",
     route: "/services",
-    focus: "Long-form offer narrative, proof blocks, and Playground handoff.",
+    focus: "Long-form offer narrative and proof blocks.",
     owner: "Sales",
     slotCount: 5,
   },

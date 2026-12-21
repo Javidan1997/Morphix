@@ -1,4 +1,4 @@
-// Single source for the /templates gallery AND the demo build
+// Single source for the /shopify-templates gallery AND the demo build
 // (scripts/templates/build-demos.mjs reads titles/descriptions from here).
 // Plain ESM with no JSX so Node can import it at build time.
 

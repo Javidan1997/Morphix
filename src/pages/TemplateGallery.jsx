@@ -18,9 +18,6 @@ const COPY = {
     hook: "Engineering",
     empty: "No templates in this category yet.",
     note: "All demos use fictional brands or facilities. TWINCORE simulates its readings in the browser. The Shopify demos use sample content and a demo cart.",
-    studioTitle: "Want to sketch your own layout first?",
-    studioCopy: "Template Studio lets you stack sections, swap palettes and send the result to us.",
-    studioCta: "Open Template Studio",
     ctaTitle: "Need one of these on your store?",
     ctaCopy: "We build custom Shopify sections, configurators and B2B flows on your existing theme.",
   },
@@ -39,9 +36,6 @@ const COPY = {
     hook: "Mühəndislik",
     empty: "Bu kateqoriyada hələ şablon yoxdur.",
     note: "Demolar uydurma brendlər və obyektlər əsasında hazırlanıb. TWINCORE ölçmələri brauzerdə simulyasiya edir. Shopify demoları nümunə məzmun və demo səbətdən istifadə edir.",
-    studioTitle: "Əvvəlcə öz layout-unuzu qurmaq istəyirsiniz?",
-    studioCopy: "Şablon Studiyasında bölmələri yığın, palitranı dəyişin və nəticəni bizə göndərin.",
-    studioCta: "Şablon Studiyasını aç",
     ctaTitle: "Bunlardan biri mağazanızda lazımdır?",
     ctaCopy: "Mövcud temanızda xüsusi Shopify bölmələri, konfiquratorlar və B2B axınları qururuq.",
   },
@@ -134,16 +128,6 @@ function TemplateGallery({ content, language }) {
           )}
 
           <p className="tpl-note">{t.note}</p>
-
-          <div className="tpl-studio reveal">
-            <div>
-              <h2>{t.studioTitle}</h2>
-              <p>{t.studioCopy}</p>
-            </div>
-            <Link className="secondary-button" to="/templates">
-              {t.studioCta}
-            </Link>
-          </div>
         </div>
       </section>
 

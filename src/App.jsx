@@ -18,7 +18,6 @@ import Work from "./pages/Work";
 import Pricing from "./pages/Pricing";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import Templates from "./pages/Templates";
 import TemplateGallery from "./pages/TemplateGallery";
 import Insights from "./pages/Insights";
 import InsightArticle from "./pages/InsightArticle";
@@ -31,7 +30,6 @@ import { useContentAdmin } from "./admin/ContentAdminContext";
 
 // Production serves /pergola-configurator as its own prerendered HTML entry
 // (pergola.html). This lazy route only covers client-side fallbacks.
-const Playground = lazy(() => import("./pages/Playground"));
 const PergolaPage = lazy(() => import("./pergola/entry-app.jsx"));
 const LEGACY_PERGOLA_PATHS = new Set(["/pergola-configurators", "/pergola-configurators/", "/pergola-configurator/"]);
 
@@ -189,8 +187,9 @@ function App() {
           <Route path="/services" element={<Services content={content} />} />
           <Route path="/work" element={<Work content={content} />} />
           <Route path="/pricing" element={<Pricing content={content} />} />
-          <Route path="/playground" element={<Suspense fallback={null}><Playground content={content} /></Suspense>} />
-          <Route path="/templates" element={<Templates content={content} language={language} />} />
+          {/* Retired pages: keep old links working. */}
+          <Route path="/playground" element={<Navigate replace to="/shopify-templates" />} />
+          <Route path="/templates" element={<Navigate replace to="/shopify-templates" />} />
           <Route path="/shopify-templates" element={<TemplateGallery content={content} language={language} />} />
           <Route path="/about" element={<About content={content} />} />
           <Route path="/contact" element={<Contact content={content} />} />

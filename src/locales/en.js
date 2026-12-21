@@ -16,7 +16,6 @@ const en = {
   nav: {
     home: "Home",
     services: "Services",
-    playground: "Live demo",
     templates: "Templates",
     shopifyTemplates: "Shopify Templates",
     work: "Work",
@@ -282,47 +281,6 @@ const en = {
       ],
       note:
         "This section should feel like real evidence of the work, not a promise of what might be added later.",
-    },
-    playgroundRedirect: {
-      eyebrow: "Playground",
-      title: "The interactive part now lives in Playground.",
-      copy:
-        "That is the better place to actually test materials, upload files, and explore product options. The Services page should explain the offer clearly, then hand people off to a dedicated environment when they want to interact.",
-      features: [
-        {
-          title: "Cleaner journey",
-          copy: "Visitors can read about the service here, then move into a focused interface when they are ready to try it.",
-        },
-        {
-          title: "More room to explore",
-          copy: "Playground can carry uploads, material changes, dual-color testing, and future editor features without making this page feel crowded.",
-        },
-        {
-          title: "Better UX on mobile",
-          copy: "The mobile-friendly Playground flow is a better home for interaction than an embedded demo inside a long marketing page.",
-        },
-      ],
-      primaryCta: "Open Playground",
-      secondaryCta: "Start a project",
-      previewLabel: "Playground preview",
-      previewTitle: "A stronger handoff from story to interaction",
-      previewCopy:
-        "Instead of dropping a mini configurator into the page, we now preview the experience and send people to the full Playground when they want to explore properly.",
-      previewChips: ["Asset upload", "Material controls", "Mobile-friendly"],
-      previewCards: [
-        {
-          title: "Bring in real models",
-          copy: "Use supported 3D files to review products in a space designed for testing instead of just browsing.",
-        },
-        {
-          title: "Adjust finishes with intent",
-          copy: "Swap RAL colors, use custom picking, and test main plus sub color combinations for more realistic presentations.",
-        },
-        {
-          title: "Give the UI room to breathe",
-          copy: "Playground is easier to extend, easier to use, and a much better place for interaction than a compressed demo block.",
-        },
-      ],
     },
     process: {
       eyebrow: "How we work",

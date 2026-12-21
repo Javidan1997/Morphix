@@ -25,7 +25,6 @@ const footerRoutes = [
   "/insights",
   "/about",
   "/contact",
-  "/playground",
 ];
 
 function Arrow() {
