@@ -1,0 +1,141 @@
+export const studioCopy = {
+  en: {
+    nav: ["Work", "Services", "Studio"],
+    start: "Start a project",
+    work: "View work",
+    all: "All projects",
+    selected: "Selected work",
+    demo: "Open demo",
+    previous: "Previous project",
+    next: "Next project",
+    title: ["Let buyers", "build their", "own."],
+    description:
+      "We build 3D configurators, Shopify stores and AI tools that turn product choices into quotes.",
+    hotspot: "Adjustable louvers",
+    menu: "Menu",
+    lang: "Language",
+    projects: [
+      "Automotive configurator",
+      "The shoppable house",
+      "Industrial digital twin",
+    ],
+    services: [
+      [
+        "ChatGPT & AI workflows",
+        "Turn a customer email into a structured brief, flag missing specs and draft a quote for your team to review.",
+      ],
+      [
+        "3D configurators & digital twins",
+        "Let buyers change sizes, finishes and fittings in real time. Give operators a 3D view of equipment and live data.",
+      ],
+      [
+        "Shopify & ecommerce",
+        "Connect product options to available variants, pricing and checkout. Give your team reusable campaign sections.",
+      ],
+      [
+        "CRM & data engineering",
+        "Route each quote to the right person in HubSpot, Zoho or GoHighLevel. Track which campaigns lead to sales.",
+      ],
+      [
+        "Web & mobile apps",
+        "Replace shared spreadsheets with a customer portal, ordering app or internal dashboard built around your workflow.",
+      ],
+      [
+        "3D visualization & film",
+        "Show the finish, scale and moving parts of a product with renders, AR previews and short launch films.",
+      ],
+    ],
+    role: "Founder & Lead Software Engineer",
+    hire: "Work with me on Upwork",
+    ask: ["What are you", "building?"],
+    fields: ["Name", "Work email", "Service", "Project brief"],
+    other: "Help me decide",
+    send: "Send brief",
+    busy: "Sending…",
+    sent: "Brief received. We’ll reply by email.",
+    retry: "We couldn’t confirm receipt. Try again or email us directly.",
+    invalid:
+      "Enter your name, a valid email and at least 10 characters about your project.",
+    again: "Send another brief",
+    concept: "Concept render",
+    more: [
+      "Pricing",
+      "Templates",
+      "Insights",
+      "About",
+      "Contact",
+      "Playground",
+    ],
+    back: "Back to top",
+  },
+  az: {
+    nav: ["İşlər", "Xidmətlər", "Studiya"],
+    start: "Layihəyə başla",
+    work: "İşlərə bax",
+    all: "Bütün layihələr",
+    selected: "Seçilmiş işlər",
+    demo: "Demoya bax",
+    previous: "Əvvəlki layihə",
+    next: "Növbəti layihə",
+    title: ["Müştəri", "özü", "seçsin."],
+    description:
+      "Məhsul seçimlərini qiymət təklifinə çevirən 3D konfiquratorlar, Shopify mağazaları və süni intellekt alətləri hazırlayırıq.",
+    hotspot: "Tənzimlənən lamellər",
+    menu: "Menyu",
+    lang: "Dil",
+    projects: [
+      "Avtomobil konfiquratoru",
+      "İnteraktiv ev mağazası",
+      "Sənaye üçün rəqəmsal əkiz",
+    ],
+    services: [
+      [
+        "ChatGPT və avtomatlaşdırma",
+        "Müştərinin məktubunu layihə təsvirinə çevirin, çatışmayan məlumatları müəyyənləşdirin və komandanızın yoxlaması üçün qiymət təklifi hazırlayın.",
+      ],
+      [
+        "3D konfiquratorlar və rəqəmsal əkizlər",
+        "Müştəri ölçü və materialı real vaxtda seçsin. Operatorlar avadanlığı və göstəriciləri 3D mühitdə izləsin.",
+      ],
+      [
+        "Shopify və elektron ticarət",
+        "Məhsul seçimlərini stok, qiymət və ödənişlə əlaqələndirin. Kampaniyalar üçün təkrar istifadə edilən bölmələr yaradın.",
+      ],
+      [
+        "CRM və data mühəndisliyi",
+        "Sorğuları HubSpot, Zoho və ya GoHighLevel-də uyğun əməkdaşa yönləndirin. Satış gətirən kampaniyaları izləyin.",
+      ],
+      [
+        "Veb və mobil tətbiqlər",
+        "Ortaq cədvəlləri müştəri portalı, sifariş tətbiqi və ya komandanız üçün idarəetmə paneli ilə əvəz edin.",
+      ],
+      [
+        "3D vizuallaşdırma və film",
+        "Məhsulun materialını, ölçüsünü və hərəkətli hissələrini renderlər, AR və qısa təqdimat filmləri ilə göstərin.",
+      ],
+    ],
+    role: "Təsisçi və aparıcı proqram mühəndisi",
+    hire: "Upwork-də mənimlə işləyin",
+    ask: ["Nə yaratmaq", "istəyirsiniz?"],
+    fields: ["Ad", "İş e-poçtu", "Xidmət", "Layihənin təsviri"],
+    other: "Seçimdə kömək lazımdır",
+    send: "Sorğunu göndər",
+    busy: "Göndərilir…",
+    sent: "Sorğunuz qəbul edildi. E-poçtla cavab verəcəyik.",
+    retry:
+      "Sorğunuzu təsdiqləyə bilmədik. Yenidən cəhd edin və ya bizə e-poçt yazın.",
+    invalid:
+      "Adınızı, düzgün e-poçt ünvanınızı və ən azı 10 simvoldan ibarət layihə təsvirini daxil edin.",
+    again: "Başqa sorğu göndər",
+    concept: "Konsept renderi",
+    more: [
+      "Qiymətlər",
+      "Şablonlar",
+      "Məqalələr",
+      "Haqqımızda",
+      "Əlaqə",
+      "Sınaq sahəsi",
+    ],
+    back: "Yuxarı",
+  },
+};
