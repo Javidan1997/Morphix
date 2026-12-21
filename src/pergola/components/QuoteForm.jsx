@@ -9,7 +9,7 @@ const URLISH = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i;
 const EMPTY = { name: "", email: "", company: "", website: "", role: "manufacturer", message: "", attach: true, consent: false, trap: "" };
 const LIMITS = { name: 200, email: 320, company: 200, website: 300, message: 4000 };
 
-export default function QuoteForm({ t, lang, design, interest, onClearInterest }) {
+export default function QuoteForm({ t, design, interest, onClearInterest }) {
   const f = t.form;
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
@@ -63,7 +63,7 @@ export default function QuoteForm({ t, lang, design, interest, onClearInterest }
         design: values.attach ? design() : null,
         interest,
         attribution: getAttribution(),
-        language: lang,
+        language: "en",
       });
       trackLead(leadId.current);
       setLead(leadId.current);

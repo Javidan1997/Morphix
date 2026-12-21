@@ -1,47 +1,54 @@
-import { Link } from "react-router-dom";
+import { Arrow, Closing, PageHead } from "../components/PageParts";
+import { studioCopy, upworkProfile } from "./studioCopy";
+
+const t = studioCopy.en;
 
 function About({ content }) {
-  const { aboutPage, nav } = content;
-
+  const { aboutPage } = content;
   return (
-    <main className="page-about">
-      <section className="page-header section-block">
-        <div className="container">
-          <div className="eyebrow reveal">{aboutPage.eyebrow}</div>
-          <h1 className="page-title reveal">{aboutPage.headline}</h1>
-          <p className="page-subtitle reveal">{aboutPage.copy}</p>
+    <main>
+      <PageHead title={aboutPage.headline} lead={aboutPage.copy} />
+      <section className="cs-founder">
+        <h2>Founder</h2>
+        <p>{t.intro}</p>
+        <a
+          href={upworkProfile}
+          className="cs-line"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.hire}
+          <Arrow />
+        </a>
+      </section>
+      <section className="cs-process">
+        <img
+          src="/studio/drawing.webp"
+          alt=""
+          width="1152"
+          height="768"
+          loading="lazy"
+        />
+        <div>
+          <h2>{aboutPage.story.title}</h2>
+          <p>{aboutPage.story.copy}</p>
         </div>
       </section>
-
-      <section className="section-block">
-        <div className="container">
-          <div className="principles-grid">
-            {aboutPage.principles.map((principle, i) => (
-              <article className="glass-card principle-card reveal" key={principle.title} style={{ transitionDelay: `${i * 0.08}s` }}>
-                <h3>{principle.title}</h3>
-                <p>{principle.copy}</p>
-              </article>
-            ))}
-          </div>
+      <section className="pg-band">
+        <h2>What we hold ourselves to</h2>
+        <div className="pg-cols">
+          {aboutPage.principles.map((p) => (
+            <div key={p.title}>
+              <h3>{p.title}</h3>
+              <p>{p.copy}</p>
+            </div>
+          ))}
         </div>
       </section>
-
-      <section className="section-block story-section">
-        <div className="container container-narrow">
-          <div className="story-block reveal">
-            <h2>{aboutPage.story.title}</h2>
-            <p>{aboutPage.story.copy}</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-block cta-section">
-        <div className="container cta-container reveal">
-          <h2>Let's work together.</h2>
-          <p>We're always looking for interesting products to help launch.</p>
-          <Link className="primary-button" to="/contact">{nav.cta}</Link>
-        </div>
-      </section>
+      <Closing
+        title="Let’s work together."
+        copy="We’re always looking for interesting products to help launch."
+      />
     </main>
   );
 }

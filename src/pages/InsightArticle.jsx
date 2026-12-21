@@ -1,11 +1,9 @@
 import { useEffect } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
-import { getInsight } from "../data/insights";
+import { ArticleCard, Closing, formatDate } from "../components/PageParts";
+import { getInsight, insights } from "../data/insights";
 
 const ORIGIN = "https://configuro.studio";
-
-const formatDate = (iso) =>
-  new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
 function Block({ block }) {
   if (block.type === "h2") return <h2>{block.text}</h2>;
@@ -21,8 +19,7 @@ function Block({ block }) {
   return <p>{block.text}</p>;
 }
 
-function InsightArticle({ content }) {
-  const { nav } = content;
+function InsightArticle() {
   const { slug } = useParams();
   const article = getInsight(slug);
   const url = article ? `${ORIGIN}/insights/${article.slug}` : "";
@@ -75,40 +72,41 @@ function InsightArticle({ content }) {
 
   if (!article) return <Navigate replace to="/insights" />;
 
+  const related = [
+    ...insights.filter((a) => a.category === article.category),
+    ...insights,
+  ].filter((a, i, all) => a.slug !== article.slug && all.indexOf(a) === i);
+
   return (
-    <main className="page-insight-article">
-      <article className="section-block">
-        <div className="container container-narrow">
-          <div className="insight-article-head reveal">
-            <Link className="insight-back-link" to="/insights">← All insights</Link>
-            <div className="insight-article-meta">
-              <span>{formatDate(article.date)}</span>
-              <span>·</span>
-              <span>{article.readingMinutes} min read</span>
-            </div>
-            <h1 className="page-title">{article.title}</h1>
-            <p className="page-subtitle">{article.description}</p>
-          </div>
-
-          <figure className="insight-article-cover reveal">
-            <img src={article.cover} alt={article.coverAlt} />
-          </figure>
-
-          <div className="insight-article-body reveal">
-            {article.body.map((block, i) => (
-              <Block block={block} key={i} />
-            ))}
-          </div>
+    <main>
+      <article className="pg-read">
+        <Link className="cs-line" to="/insights">
+          ← All insights
+        </Link>
+        <h1>{article.title}</h1>
+        <p className="pg-lead">{article.description}</p>
+        <small>
+          {formatDate(article.date)} · {article.readingMinutes} min read
+        </small>
+        <img src={article.cover} alt={article.coverAlt} />
+        <div>
+          {article.body.map((block, i) => (
+            <Block block={block} key={i} />
+          ))}
         </div>
       </article>
-
-      <section className="section-block cta-section">
-        <div className="container cta-container reveal">
-          <h2>Want this for your product?</h2>
-          <p>We build the software, set up the automation, and make it look good. Tell us what you're working on.</p>
-          <Link className="primary-button" to="/contact">{nav.cta}</Link>
+      <section className="pg-block pg-more">
+        <h2>Keep reading</h2>
+        <div className="pg-articles">
+          {related.slice(0, 3).map((a) => (
+            <ArticleCard key={a.slug} article={a} />
+          ))}
         </div>
       </section>
+      <Closing
+        title="Want this for your product?"
+        copy="We build the software, set up the automation, and make it look good. Tell us what you’re working on."
+      />
     </main>
   );
 }

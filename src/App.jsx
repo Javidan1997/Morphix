@@ -1,16 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import {
-  getInitialLanguage,
-  LANGUAGE_STORAGE_KEY,
-  fallbackLanguage,
-} from "./locales";
-import { locales } from "./locales";
+import { fallbackLanguage as language } from "./locales";
 import { pageSeo, buildJsonLd } from "./locales/seo";
-import AmbientBackground from "./components/AmbientBackground";
-import { initCinematicEffects, initGlobalEffects, initPlatformEffects } from "./cinematicEffects";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
+import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import AdminRoute from "./components/AdminRoute";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
@@ -24,12 +16,13 @@ import InsightArticle from "./pages/InsightArticle";
 import Portal from "./pages/Portal";
 import PlatformLanding from "./pages/PlatformLanding";
 import FreelanceHub from "./pages/FreelanceHub";
-import AdminLogin from "./pages/AdminLogin";
-import AdminDashboard from "./pages/AdminDashboard";
+import NotFound from "./pages/NotFound";
 import { useContentAdmin } from "./admin/ContentAdminContext";
 
 // Production serves /pergola-configurator as its own prerendered HTML entry
 // (pergola.html). This lazy route only covers client-side fallbacks.
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const PergolaPage = lazy(() => import("./pergola/entry-app.jsx"));
 const LEGACY_PERGOLA_PATHS = new Set(["/pergola-configurators", "/pergola-configurators/", "/pergola-configurator/"]);
 
@@ -43,17 +36,14 @@ function ScrollToTop() {
 
 function App() {
   const location = useLocation();
-  const [language, setLanguage] = useState(() => getInitialLanguage(locales));
   const { mergedLocales } = useContentAdmin();
-  const content = mergedLocales[language] ?? mergedLocales[fallbackLanguage];
+  const content = mergedLocales[language];
   const isStudioHome = location.pathname === "/";
   const isAdminRoute = location.pathname.startsWith("/admin");
   const isPergolaRoute = location.pathname === "/pergola-configurator" || LEGACY_PERGOLA_PATHS.has(location.pathname);
-  const isPlatformRoute = ["/freelance", "/upwork", "/freelancer", "/fiverr", "/toptal", "/shopify"].includes(location.pathname);
 
   useEffect(() => {
     if (isPergolaRoute) return;
-    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
     document.documentElement.lang = language;
 
     // Individual insight articles own their own SEO tags + Article JSON-LD.
@@ -62,7 +52,7 @@ function App() {
     const origin = "https://configuro.studio";
     const path = location.pathname;
     const url = `${origin}${path === "/" ? "/" : path}`;
-    const seo = (pageSeo[language] || pageSeo.en)[path] ?? pageSeo.en[path];
+    const seo = pageSeo.en[path];
 
     const title = isAdminRoute
       ? "Configuro Admin"
@@ -111,60 +101,13 @@ function App() {
     } else if (ld) {
       ld.remove();
     }
-  }, [content.meta.description, content.meta.title, isAdminRoute, isPergolaRoute, language, location.pathname]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12 },
-    );
-
-    const observe = () => {
-      document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => observer.observe(el));
-    };
-
-    observe();
-    const interval = setInterval(observe, 400);
-    return () => {
-      clearInterval(interval);
-      observer.disconnect();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isStudioHome || isAdminRoute || isPlatformRoute || isPergolaRoute) return undefined;
-    let cleanup = () => {};
-    const id = window.setTimeout(() => {
-      cleanup = initCinematicEffects(document);
-    }, 80);
-    return () => {
-      window.clearTimeout(id);
-      cleanup();
-    };
-  }, [isStudioHome, isAdminRoute, isPlatformRoute, isPergolaRoute, location.pathname]);
-
-  useEffect(() => {
-    if (isStudioHome || isAdminRoute || isPlatformRoute || isPergolaRoute) return undefined;
-    return initGlobalEffects();
-  }, [isStudioHome, isAdminRoute, isPlatformRoute, isPergolaRoute]);
-
-  useEffect(() => {
-    if (!isPlatformRoute) return undefined;
-    const cleanup = initPlatformEffects(document);
-    return cleanup;
-  }, [isPlatformRoute, location.pathname]);
+  }, [content.meta.description, content.meta.title, isAdminRoute, isPergolaRoute, location.pathname]);
 
   if (isStudioHome) {
     return (
       <>
         <ScrollToTop />
-        <Home language={language} setLanguage={setLanguage} />
+        <Home content={content} />
       </>
     );
   }
@@ -178,11 +121,14 @@ function App() {
 
   return (
     <>
-      {!isAdminRoute && !isPlatformRoute ? <AmbientBackground /> : null}
-      <div className={isAdminRoute ? "admin-shell" : `page-shell${isPlatformRoute ? " platform-page-shell" : ""}`}>
-        <ScrollToTop />
-        {!isAdminRoute ? <Header language={language} setLanguage={setLanguage} /> : null}
-        <div className="route-fade" key={location.pathname}>
+      <ScrollToTop />
+      <div className={isAdminRoute ? "admin-shell" : "cs"} id="top">
+        {!isAdminRoute && (
+          <div className="pg-bar">
+            <SiteHeader />
+          </div>
+        )}
+        <Suspense fallback={null}>
         <Routes>
           <Route path="/services" element={<Services content={content} />} />
           <Route path="/work" element={<Work content={content} />} />
@@ -190,11 +136,11 @@ function App() {
           {/* Retired pages: keep old links working. */}
           <Route path="/playground" element={<Navigate replace to="/shopify-templates" />} />
           <Route path="/templates" element={<Navigate replace to="/shopify-templates" />} />
-          <Route path="/shopify-templates" element={<TemplateGallery content={content} language={language} />} />
+          <Route path="/shopify-templates" element={<TemplateGallery />} />
           <Route path="/about" element={<About content={content} />} />
           <Route path="/contact" element={<Contact content={content} />} />
-          <Route path="/insights" element={<Insights content={content} />} />
-          <Route path="/insights/:slug" element={<InsightArticle content={content} />} />
+          <Route path="/insights" element={<Insights />} />
+          <Route path="/insights/:slug" element={<InsightArticle />} />
           <Route path="/portal" element={<Portal />} />
           <Route path="/freelance" element={<FreelanceHub />} />
           <Route path="/upwork" element={<PlatformLanding platform="upwork" />} />
@@ -283,9 +229,10 @@ function App() {
               </AdminRoute>
             )}
           />
+          <Route path="*" element={<NotFound />} />
         </Routes>
-        </div>
-        {!isAdminRoute ? <Footer language={language} /> : null}
+        </Suspense>
+        {!isAdminRoute && <SiteFooter />}
       </div>
     </>
   );

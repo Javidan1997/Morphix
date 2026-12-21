@@ -49,27 +49,27 @@ try {
   await page.waitForSelector(".cs");
   for (const w of [320, 390, 768, 1024, 1280, 1536]) {
     await page.setViewport({ width: w, height: 900 });
-    for (const language of ["az", "en"]) {
-      await page.select(".cs-actions select", language);
-      await page.waitForSelector('.cs[lang="' + language + '"]');
-      const bad = await page.evaluate(() =>
-        [...document.querySelectorAll(".cs *")]
-          .filter((n) => {
-            const r = n.getBoundingClientRect();
-            return r.right > innerWidth + 2 || r.left < -2;
-          })
-          .map((n) => n.tagName + "." + n.className),
-      );
-      assert.deepEqual(bad, [], w + " " + language + " overflow: " + bad);
-    }
+    const bad = await page.evaluate(() =>
+      [...document.querySelectorAll(".cs *")]
+        .filter((n) => {
+          const r = n.getBoundingClientRect();
+          return r.right > innerWidth + 2 || r.left < -2;
+        })
+        .map((n) => n.tagName + "." + n.className),
+    );
+    assert.deepEqual(bad, [], w + " overflow: " + bad);
   }
   await page.setViewport({ width: 390, height: 844 });
   await page.click(".cs-menu");
   await page.waitForSelector("nav[data-open=true]");
-  await page.click('nav a[href="#services"]');
+  assert.equal(await page.$$eval("nav a", (all) => all.length), 7);
+  await page.keyboard.press("Escape");
   await page.waitForSelector("nav[data-open=false]");
   await page.click(".cs-row:nth-child(3) button");
-  await page.waitForSelector("#cs-s2", { visible: true });
+  await page.waitForSelector(".cs-row:nth-child(3) p", { visible: true });
+  await page.waitForSelector(".cs-row:nth-child(1) p", { hidden: true });
+  await page.click('[aria-label="Finish"] button:nth-child(2)');
+  await page.waitForSelector('.cs-try > img[src*="atmosphere-white"]');
   await page.click(".cs-spot-1 button");
   await page.waitForSelector("#spot-1", { visible: true });
   await page.waitForSelector("#spot-0", { hidden: true });
@@ -122,7 +122,7 @@ try {
   );
   assert.deepEqual(errors, []);
   console.log(
-    "12 viewport/language checks, menu, hotspots, quote example, carousel, services, invalid input, failure, retry, attribution, storage and CRM passed.",
+    "6 viewport checks, menu, hotspots, option preview, quote example, carousel, services, invalid input, failure, retry, attribution, storage and CRM passed.",
   );
 } finally {
   await browser.close();

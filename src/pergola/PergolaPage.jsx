@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Camera, FileArrowDown, LinkSimple, List, ShareNetwork, ArrowCounterClockwise, X } from "@phosphor-icons/react/dist/ssr";
-import { COPY, LANGUAGES, format } from "./copy.js";
+import { COPY, format } from "./copy.js";
 import { DEFAULT_CONFIG, MAX_BAY_DEPTH, MAX_BAY_WIDTH, configFromSearch, encodeConfig, formatLength, illustrativeEstimate, normalizeConfig } from "./configModel.js";
 import { designText, downloadBlob, estimateRows, shareUrl, specSheetHtml, summaryRows } from "./design.js";
 import { initAnalytics, preservedParams, track, trackingConfigured } from "./analytics.js";
@@ -25,7 +25,7 @@ const EXAMPLES = {
 };
 
 function Wordmark() {
-  return <span className="pc-wordmark" translate="no">configuro<span>.</span></span>;
+  return <span className="pc-wordmark" translate="no">Configuro Studio</span>;
 }
 
 /**
@@ -33,7 +33,6 @@ function Wordmark() {
  * (English, default design). URL state is applied after hydration.
  */
 export default function PergolaPage() {
-  const [lang, setLang] = useState("en");
   const [units, setUnits] = useState("imperial");
   const [config, setConfig] = useState(() => normalizeConfig(DEFAULT_CONFIG));
   const [notice, setNotice] = useState("");
@@ -56,41 +55,33 @@ export default function PergolaPage() {
   const stageRef = useRef(null);
   const headerSentinel = useRef(null);
   const [condensed, setCondensed] = useState(false);
-  const t = COPY[lang];
+  const t = COPY.en;
 
   // ---- URL state ------------------------------------------------------------
   useEffect(() => {
     initAnalytics();
-    const params = new URLSearchParams(window.location.search);
-    const requested = params.get("lang");
-    if (LANGUAGES.includes(requested) && requested !== "en") {
-      setLang(requested);
-      setUnits("metric");
-    }
     const { config: fromUrl, source } = configFromSearch(window.location.search);
     if (source !== "default") setConfig(fromUrl);
-    const copy = COPY[LANGUAGES.includes(requested) ? requested : "en"];
-    if (source === "invalid") setNotice(copy.linkInvalid);
-    if (source === "legacy") setNotice(copy.linkLegacy);
+    if (source === "invalid") setNotice(COPY.en.linkInvalid);
+    if (source === "legacy") setNotice(COPY.en.linkLegacy);
     if (source === "code" || source === "legacy") track("configuration_open", { method: source });
     setCanShare(typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches);
     setHydrated(true);
   }, []);
 
-  // Keeps the address bar shareable: design code + language + campaign tags.
+  // Keeps the address bar shareable: design code + campaign tags.
   useEffect(() => {
     if (!hydrated) return undefined;
     const timer = setTimeout(() => {
       const params = preservedParams();
       const isDefault = encodeConfig(config) === encodeConfig(DEFAULT_CONFIG);
       if (!isDefault) params.set("c", encodeConfig(config));
-      if (lang !== "en") params.set("lang", lang); else params.delete("lang");
       const query = params.toString();
       const next = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
       if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(window.history.state, "", next);
     }, 250);
     return () => clearTimeout(timer);
-  }, [config, lang, hydrated]);
+  }, [config, hydrated]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -134,11 +125,11 @@ export default function PergolaPage() {
 
   const design = useCallback(() => ({
     code: encodeConfig(config),
-    url: shareUrl(config, lang),
+    url: shareUrl(config),
     config,
     estimate: illustrativeEstimate(config),
-    summary: designText(config, t, units, lang),
-  }), [config, lang, t, units]);
+    summary: designText(config, t, units),
+  }), [config, t, units]);
 
   function goTo(id, { focus } = {}) {
     const node = document.getElementById(id);
@@ -200,7 +191,7 @@ export default function PergolaPage() {
   }
 
   async function copyLink() {
-    const url = shareUrl(config, lang);
+    const url = shareUrl(config);
     setShareFallback("");
     if (canShare) {
       try {
@@ -232,7 +223,7 @@ export default function PergolaPage() {
     let imageUrl = "";
     const blob = await stageRef.current?.snapshot(`Configuro  ${encodeConfig(config)}`);
     if (blob) imageUrl = await new Promise((resolve) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.readAsDataURL(blob); });
-    const html = specSheetHtml({ config, t, units, lang, imageUrl });
+    const html = specSheetHtml({ config, t, units, imageUrl });
     downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), `configuro-pergola-spec-${encodeConfig(config)}.html`);
     setNotice(t.specDone);
     track("spec_export", { design_code: encodeConfig(config) });
@@ -244,7 +235,7 @@ export default function PergolaPage() {
   }
 
   const rows = summaryRows(config, t, units);
-  const estimate = estimateRows(config, t, lang);
+  const estimate = estimateRows(config, t);
   const code = encodeConfig(config);
   const len = (m) => formatLength(m, units);
 
@@ -260,14 +251,6 @@ export default function PergolaPage() {
             <a href="#pricing">{t.nav.pricing}</a>
             <a href="#faq">{t.nav.faq}</a>
           </nav>
-          <label className="pc-lang">
-            <span className="pc-sr">{t.language}</span>
-            <select value={lang} onChange={(event) => { const next = event.target.value; setLang(next); setUnits(next === "en" ? "imperial" : "metric"); track("language_change", { language: next }); }}>
-              <option value="en">EN</option>
-              <option value="tr">TR</option>
-              <option value="az">AZ</option>
-            </select>
-          </label>
           <button type="button" className="pc-btn pc-btn-primary pc-header-cta" onClick={() => requestQuote("header")}>{t.ctaQuote}</button>
           <button type="button" ref={menuButton} className="pc-icon-btn pc-menu-btn" aria-expanded={menuOpen} aria-controls="pc-menu" aria-label={t.nav.menu}
             onClick={() => setMenuOpen((open) => !open)}>
@@ -440,7 +423,7 @@ export default function PergolaPage() {
                 </dl>
               </div>
             </div>
-            <QuoteForm t={t} lang={lang} design={design} interest={interest} onClearInterest={() => setInterest("")} />
+            <QuoteForm t={t} design={design} interest={interest} onClearInterest={() => setInterest("")} />
           </div>
         </section>
 

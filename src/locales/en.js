@@ -220,7 +220,7 @@ const en = {
       {
         title: "Product Renders, Images & Film",
         copy:
-          "Studio-grade product renders, lifestyle imagery, turntables, and cinematic launch films, the same quality you see moving behind this site. Everything arrives ready for your website, ads, marketplace listings, and pitch decks.",
+          "Studio-grade product renders, lifestyle imagery, turntables, and cinematic launch films. Everything arrives ready for your website, ads, marketplace listings, and pitch decks.",
         tags: ["Visualize", "Photoreal Renders", "Web & Ad Ready"],
       },
       {

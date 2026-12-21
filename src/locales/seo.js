@@ -123,65 +123,6 @@ export const pageSeo = {
       serviceName: "Shopify development and migration services",
     },
   },
-  az: {
-    "/": {
-      title: "Configuro Studio | 3D konfiquratorlar, Shopify və ChatGPT",
-      description:
-        "Müştəriləriniz məhsulu 3D mühitdə seçib qiymət təklifi alsın. Shopify mağazaları, ChatGPT, CRM inteqrasiyaları və rəqəmsal əkizlər hazırlayırıq.",
-      keywords:
-        "veb tətbiq hazırlanması, mobil tətbiq, 3D konfiqurator, CRM avtomatlaşdırma, Zoho, GoHighLevel, HubSpot, 3D render",
-    },
-    "/services": {
-      title: "Xidmətlər — Tətbiq Hazırlanması, 3D Konfiquratorlar və CRM Avtomatlaşdırma | Configuro",
-      description:
-        "Veb və mobil tətbiqlər, interaktiv 3D konfiquratorlar, məhsul saytları, Zoho, GoHighLevel və HubSpot üzərində tam CRM avtomatlaşdırması və premium 3D renderlər. Bir komanda, baştan-sona.",
-      keywords: "proqram təminatı agentliyi, 3D konfiqurator, CRM avtomatlaşdırma, Zoho, HubSpot",
-    },
-    "/work": {
-      title: "İşlər — Tətbiqlər, Konfiquratorlar və 3D Vizuallaşdırma Layihələri | Configuro",
-      description:
-        "Proqram təminatı, avtomatlaşdırma və vizuallaşdırma üzrə seçilmiş işlər — 3D konfiquratorlar, məhsul buraxılışları, CRM sistemləri və fotoreal renderlər.",
-      keywords: "3D konfiqurator nümunələri, məhsul saytı portfoliosu, arxitektura vizuallaşdırması",
-    },
-    "/pricing": {
-      title: "Qiymətlər — Layihə, Abunə və Xüsusi Əməkdaşlıqlar | Configuro",
-      description:
-        "Məqsədlərinizə uyğun sadə əməkdaşlıqlar. Sabit həcmli layihələr, aylıq abunələr və ya tətbiqlər, CRM avtomatlaşdırma və 3D üçün tam xüsusi qurmalar.",
-      keywords: "tətbiq hazırlanması qiyməti, CRM avtomatlaşdırma qiyməti, 3D konfiqurator",
-    },
-    "/about": {
-      title: "Haqqımızda — Dizayn, Mühəndislik və Avtomatlaşdırma Studiyası | Configuro",
-      description:
-        "Configuro dizaynı, proqram mühəndisliyini, CRM avtomatlaşdırmasını və 3D sənətkarlığını bir fokuslanmış komandada birləşdirir.",
-      keywords: "dizayn və inkişaf studiyası, məhsul mühəndisliyi komandası, 3D studiya",
-    },
-    "/contact": {
-      title: "Layihəyə Başla — Fərdi Təklif Alın | Configuro",
-      description:
-        "Nə qurduğunuzu bizə deyin — tətbiq, 3D konfiqurator, CRM avtomatlaşdırma və ya buraxılış. Fərdi təklif, 48 saat ərzində cavab.",
-      keywords: "tətbiq developerləri, CRM avtomatlaşdırma məsləhəti, 3D konfiqurator qiyməti",
-    },
-    "/shopify-templates": {
-      title: "İnteraktiv Demolar və Shopify Konsept Mağazaları | Configuro",
-      description:
-        "MOTOR 01 avtomobil konfiquratoru, TWINCORE sənaye kampusunun simulyasiyası və quraşdırıla bilən Online Store 2.0 mövzuları ilə səkkiz Shopify mağazası.",
-      keywords: "Shopify şablonları, Shopify tema hazırlanması, Shopify konfiqurator",
-      itemList: true,
-      ogImage: "https://configuro.studio/shopify-templates/og/shopify-templates.jpg",
-    },
-    "/insights": {
-      title: "Məqalələr — Tətbiq, CRM Avtomatlaşdırma və 3D Bələdçiləri | Configuro",
-      description:
-        "3D konfiquratorlar, Zoho, GoHighLevel və HubSpot ilə CRM avtomatlaşdırması, tətbiq hazırlanması və məhsul vizuallaşdırması üzrə praktik bələdçilər.",
-      keywords: "3D konfiqurator bələdçisi, CRM avtomatlaşdırma bələdçisi",
-    },
-    "/portal": {
-      title: "Müştəri Portalı | Configuro",
-      description: "Layihənizi, resurslarınızı və hesab-fakturalarınızı izləmək üçün Configuro müştəri portalına daxil olun.",
-      keywords: "müştəri portalı",
-      noindex: true,
-    },
-  },
 };
 
 // Human-readable breadcrumb labels per path (English base; localized labels

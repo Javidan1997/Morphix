@@ -124,7 +124,7 @@ export function getAttribution() {
 export function preservedParams(search = window.location.search) {
   const params = new URLSearchParams(search);
   const kept = new URLSearchParams();
-  for (const key of [...CAMPAIGN_PARAMS, ...CLICK_IDS, "lang"]) if (params.has(key)) kept.set(key, params.get(key));
+  for (const key of [...CAMPAIGN_PARAMS, ...CLICK_IDS]) if (params.has(key)) kept.set(key, params.get(key));
   return kept;
 }
 

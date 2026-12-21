@@ -1,47 +1,27 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import "@fontsource-variable/geist";
-import { studioCopy } from "./studioCopy";
+import {
+  Accordion,
+  Arrow,
+  ArticleCard,
+  Tiers,
+} from "../components/PageParts";
+import { SiteFooter, SiteHeader } from "../components/SiteChrome";
+import { insights } from "../data/insights";
+import { studioCopy, upworkProfile } from "./studioCopy";
 import { inbox, sendLead } from "./studioLead";
-import "./studio.css";
 
-const upwork = "https://www.upwork.com/freelancers/javidan";
+const cover = (slug) => `/shopify-templates/covers/${slug}-800.webp`;
 const projects = [
-  [
-    "MOTOR 01",
-    "/templates/motor-01/",
-    "/shopify-templates/covers/motor-01-800.webp",
-  ],
-  [
-    "MAISON 08",
-    "/shopify-templates/maison-08",
-    "/shopify-templates/covers/maison-08-800.webp",
-  ],
-  ["TWINCORE", "/twincore/", "/shopify-templates/covers/twincore-800.webp"],
-];
-const footerRoutes = [
-  "/pricing",
-  "/shopify-templates",
-  "/insights",
-  "/about",
-  "/contact",
+  ["MOTOR 01", "/templates/motor-01/", cover("motor-01"), "Automotive configurator"],
+  ["MAISON 08", "/shopify-templates/maison-08", cover("maison-08"), "The shoppable house"],
+  ["TWINCORE", "/twincore/", cover("twincore"), "Industrial digital twin"],
+  ["KEYS 01", "/templates/keys-01/", cover("keys-01"), "Custom keyboard configurator"],
+  ["Northgate", "/shopify-templates/northgate", cover("northgate"), "B2B wholesale store"],
+  ["Forma", "/shopify-templates/forma", cover("forma"), "Furniture store"],
 ];
 
-function Arrow() {
-  return (
-    <svg
-      className="cs-arrow"
-      viewBox="0 0 20 20"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-    >
-      <path d="M3 17 16 4M4 4H16V16" />
-    </svg>
-  );
-}
-function Brief({ t, language, service, onService }) {
+function Brief({ t, service, onService }) {
   const [state, setState] = useState("idle");
   const pending = useRef(null);
   const busy = state === "busy";
@@ -57,7 +37,7 @@ function Brief({ t, language, service, onService }) {
       brief: value("brief"),
       projectType:
         studioCopy.en.services[serviceIndex]?.[0] || studioCopy.en.other,
-      language,
+      language: "en",
     };
     if (
       value("companyFax") ||
@@ -186,65 +166,6 @@ function Brief({ t, language, service, onService }) {
   );
 }
 
-function Navigation({ t, language, setLanguage }) {
-  const [open, setOpen] = useState(false);
-  const menuButton = useRef(null);
-  return (
-    <header
-      onKeyDown={(e) => {
-        if (e.key === "Escape") {
-          setOpen(false);
-          menuButton.current.focus();
-        }
-      }}
-    >
-      <a href="#top" className="cs-brand">
-        Configuro Studio
-      </a>
-      <nav id="cs-nav" data-open={open} onClick={() => setOpen(false)}>
-        {["work", "services", "studio"].map((id, i) => (
-          <a key={id} href={"#" + id}>
-            {t.nav[i]}
-          </a>
-        ))}
-      </nav>
-      <div className="cs-actions">
-        <select
-          value={language}
-          aria-label={t.lang}
-          onChange={(e) => setLanguage(e.target.value)}
-        >
-          <option value="en">EN</option>
-          <option value="az">AZ</option>
-        </select>
-        <a href="#brief" className="cs-outline">
-          {t.start}
-          <Arrow />
-        </a>
-        <button
-          ref={menuButton}
-          className="cs-menu"
-          aria-label={t.menu}
-          aria-controls="cs-nav"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          <svg
-            width="25"
-            height="25"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          >
-            <path d={open ? "M4 4L20 20M4 20L20 4" : "M1 7H23M1 16H23"} />
-          </svg>
-        </button>
-      </div>
-    </header>
-  );
-}
-
 function ScenePins({ t }) {
   const [active, setActive] = useState(0);
   return t.spots.map(([item, material], i) => (
@@ -280,7 +201,7 @@ function ScenePins({ t }) {
   ));
 }
 
-function Hero({ t, language, setLanguage }) {
+function Hero({ t }) {
   const [slide, setSlide] = useState(0);
   const scenes = [
     [
@@ -289,7 +210,7 @@ function Hero({ t, language, setLanguage }) {
       "/studio/salon.webp",
     ],
     [
-      "/pergola-configurator" + (language === "az" ? "?lang=az" : ""),
+      "/pergola-configurator",
       "/studio/terrace-sm.webp 800w, /studio/terrace.webp 1536w",
       "/studio/terrace.webp",
     ],
@@ -303,7 +224,7 @@ function Hero({ t, language, setLanguage }) {
   const [href, srcSet, photo] = scenes[slide];
   return (
     <section className="cs-hero" data-slide={slide}>
-      <Navigation t={t} language={language} setLanguage={setLanguage} />
+      <SiteHeader />
       <div className="cs-intro">
         <h1>
           {t.title[0]}
@@ -464,19 +385,71 @@ function Workflow({ copy, onDiscuss }) {
   );
 }
 
-export default function Home({ language = "en", setLanguage }) {
-  const t = studioCopy[language] || studioCopy.en;
-  const [active, setActive] = useState(0);
+const render = (name, w) =>
+  `/pergola-configurators/v2/img/story-${name}-${w}.avif`;
+
+/** Real renders from the pergola configurator, one per option. */
+function TryIt({ copy }) {
+  const [shown, setShown] = useState(copy.groups[0][1][0][1]);
+  return (
+    <section className="cs-try" data-night={/warm|color/.test(shown) || undefined}>
+      <img
+        src={render(shown, 960)}
+        srcSet={`${render(shown, 960)} 960w, ${render(shown, 1440)} 1440w`}
+        sizes="(min-width: 760px) 58vw, 100vw"
+        width="1440"
+        height="1080"
+        alt={copy.alt}
+        loading="lazy"
+      />
+      <div>
+        <h2>{copy.title}</h2>
+        <p>{copy.intro}</p>
+        {copy.groups.map(([group, options]) => (
+          <div className="cs-options" role="group" aria-label={group} key={group}>
+            <span>{group}</span>
+            <div className="pg-filters">
+              {options.map(([label, name]) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={shown === name}
+                  onClick={() => setShown(name)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <a className="cs-line" href="/pergola-configurator">
+          {copy.action}
+          <Arrow />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+const newest = [...insights]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  // Several articles share a cover. Show three different ones.
+  .filter((a, i, all) => all.findIndex((b) => b.cover === a.cover) === i)
+  .slice(0, 3);
+
+export default function Home({ content }) {
+  const t = studioCopy.en;
+  const { pricingPage } = content;
   const [service, setService] = useState("-1");
   return (
-    <div className="cs" id="top" lang={language}>
+    <div className="cs" id="top">
       <main>
-        <Hero t={t} language={language} setLanguage={setLanguage} />
+        <Hero t={t} />
         <section className="cs-founder" id="studio">
           <h2>{t.studio}</h2>
           <p>{t.intro}</p>
           <a
-            href={upwork}
+            href={upworkProfile}
             className="cs-line"
             target="_blank"
             rel="noopener noreferrer"
@@ -494,7 +467,7 @@ export default function Home({ language = "en", setLanguage }) {
             </Link>
           </div>
           <div className="cs-grid">
-            {projects.map(([title, url, cover], i) => (
+            {projects.map(([title, url, cover, note]) => (
               <a key={url} href={url}>
                 <div>
                   <img
@@ -509,12 +482,13 @@ export default function Home({ language = "en", setLanguage }) {
                   {title}
                   <Arrow />
                 </strong>
-                <small>{t.projects[i]}</small>
+                <small>{note}</small>
               </a>
             ))}
           </div>
         </section>
 
+        <TryIt copy={t.tryIt} />
         <section className="cs-process">
           <img
             src="/studio/drawing.webp"
@@ -543,48 +517,55 @@ export default function Home({ language = "en", setLanguage }) {
         <Workflow copy={t.workflow} onDiscuss={() => setService("0")} />
         <section id="services" className="cs-services">
           <div>
-            <h2>{t.nav[1]}</h2>
-            <a className="cs-line" href="#brief">
-              {t.start}
+            <h2>{t.servicesTitle}</h2>
+            <Link className="cs-line" to="/services">
+              {t.allServices}
               <Arrow />
-            </a>
+            </Link>
           </div>
           <div>
-            {t.services.map(([label, body], i) => (
-              <div className="cs-row" key={i}>
-                <h3>
-                  <button
-                    aria-expanded={active === i}
-                    aria-controls={"cs-s" + i}
-                    onClick={() => setActive(active === i ? -1 : i)}
-                  >
-                    {label}
-                    <span aria-hidden="true">{active === i ? "−" : "+"}</span>
-                  </button>
-                </h3>
-                <p hidden={active !== i} id={"cs-s" + i}>
-                  {body}
-                </p>
-              </div>
+            <Accordion items={t.services} />
+          </div>
+        </section>
+
+        <section className="pg-block pg-ruled" id="pricing">
+          <div className="cs-heading">
+            <h2>{t.pricingTitle}</h2>
+            <Link className="cs-line" to="/pricing">
+              {t.pricingLink}
+              <Arrow />
+            </Link>
+          </div>
+          <Tiers pricing={pricingPage} />
+        </section>
+        <section className="cs-services">
+          <h2>{t.faqTitle}</h2>
+          <div>
+            <Accordion items={pricingPage.faq.map((f) => [f.q, f.a])} />
+          </div>
+        </section>
+        <section className="pg-block pg-more">
+          <div className="cs-heading">
+            <h2>{t.insightsTitle}</h2>
+            <Link className="cs-line" to="/insights">
+              {t.insightsLink}
+              <Arrow />
+            </Link>
+          </div>
+          <div className="pg-articles">
+            {newest.map((a) => (
+              <ArticleCard key={a.slug} article={a} />
             ))}
           </div>
         </section>
 
         <Brief
           t={t}
-          language={language}
           service={service}
           onService={setService}
         />
       </main>
-      <footer>
-        {footerRoutes.map((route, i) => (
-          <Link key={route} to={route}>
-            {t.more[i]}
-          </Link>
-        ))}
-        <a href="#top">{t.back} ↑</a>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

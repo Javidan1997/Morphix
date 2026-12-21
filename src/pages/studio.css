@@ -141,15 +141,11 @@
 .cs-actions {
   gap: 2.2vw;
 }
-.cs-actions select {
-  padding: 8px 0;
-  font-size: 0.88em;
-}
 .cs option {
   color: var(--paper);
   background: var(--ink);
 }
-.cs .cs-menu {
+.cs :is(.cs-menu, .cs-nav-start) {
   display: none;
 }
 .cs .cs-hero :is(.cs-line, .cs-outline, nav a):hover,
@@ -190,7 +186,7 @@
   font-size: 1.25em;
   line-height: 1;
 }
-.cs-buttons .cs-line {
+.cs-intro .cs-buttons .cs-line {
   display: none;
 }
 .cs-scene,
@@ -615,13 +611,7 @@
 }
 .cs footer {
   border-top: 1px solid #ffffff70;
-  gap: 1.6em;
-  flex-wrap: wrap;
-  padding-block: 2em;
   font-size: 0.91em;
-}
-.cs footer a:last-child {
-  margin-left: auto;
 }
 .cs [id] {
   scroll-margin-top: 16px;
@@ -680,6 +670,37 @@
     font-size: 4.75vw;
   }
 }
+@media (max-width: 1000px) {
+  .cs .cs-menu {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 44px;
+  }
+  .cs header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--pad));
+    right: calc(-1 * var(--pad));
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1em var(--pad);
+    box-shadow: 0 14px 40px #1a100750;
+  }
+  .cs header nav[data-open="true"] {
+    display: grid;
+    gap: 0;
+  }
+  .cs header nav a {
+    font-size: 22px;
+    padding: 0.5em 0;
+  }
+  .cs header nav a:hover,
+  .cs .pg-bar nav a:hover {
+    color: #ffda53;
+  }
+}
 @media (max-width: 940px) {
   .cs .cs-founder {
     grid-template-columns: 1fr 2fr;
@@ -705,9 +726,6 @@
   }
   .cs header {
     font-size: 14px;
-  }
-  .cs nav {
-    gap: 18px;
   }
   .cs-brief,
   .cs-services {
@@ -737,6 +755,9 @@
   }
 }
 @media (max-width: 760px) {
+  .cs header .cs-nav-start {
+    display: block;
+  }
   .cs .cs-hero {
     min-height: auto;
     background: #291608;
@@ -747,35 +768,8 @@
   .cs .cs-brand {
     font-size: clamp(23px, 6.7vw, 31px);
   }
-  .cs .cs-menu {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 44px;
-  }
   .cs-actions {
     gap: 14px;
-  }
-  .cs-actions select {
-    font-size: 14px;
-  }
-  .cs header nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: calc(-1 * var(--pad));
-    right: calc(-1 * var(--pad));
-    background: var(--ink);
-    padding: 1em var(--pad);
-    box-shadow: 0 14px 40px #1a100750;
-  }
-  .cs header nav[data-open="true"] {
-    display: grid;
-    gap: 0;
-  }
-  .cs header nav a {
-    font-size: 22px;
-    padding: 0.5em 0;
   }
   .cs-intro {
     padding: 40px 0 0;
@@ -950,12 +944,6 @@
   }
   .cs form {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .cs footer {
-    gap: 1.1em 1.45em;
-  }
-  .cs footer a:last-child {
-    margin: 0;
   }
 }
 @media (max-width: 380px) {

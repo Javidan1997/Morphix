@@ -24,7 +24,7 @@ export async function sendLead(values) {
     throw new Error("Missing lead storage configuration");
   const lead = {
     ...values,
-    source: "home-form",
+    source: values.source || "home-form",
     status: "new",
     receivedAt: new Date().toISOString(),
     attribution: campaign(window.location.search),
@@ -45,6 +45,6 @@ export async function sendLead(values) {
     return;
   }
   syncInquiryToErpNext(lead).catch(() =>
-    console.warn("Home lead stored. CRM sync failed.", lead.id),
+    console.warn("Lead stored. CRM sync failed.", lead.id),
   );
 }

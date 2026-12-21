@@ -26,6 +26,7 @@ export function toSupabaseInquiry(inquiry) {
       productStage: inquiry.productStage || "",
       goals: inquiry.goals || [],
       deliverables: inquiry.deliverables || [],
+      platforms: inquiry.platforms || [],
       designPreviewPng: inquiry.designPreviewPng || "",
       templateDesign: inquiry.templateDesign || null,
       language: inquiry.language || "",

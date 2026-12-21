@@ -1,0 +1,720 @@
+/* Inner pages. Builds on the tokens and controls in studio.css. */
+html:has(.cs) {
+  background: #27170f;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cs :is(h1, h2) em {
+  font-weight: 400;
+}
+.cs :is(p, li) {
+  text-wrap: pretty;
+}
+.cs :where(ul, ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pg-bar {
+  padding-inline: var(--pad);
+}
+.cs .pg-bar header {
+  border-bottom: var(--rule);
+}
+.cs .pg-bar :is(.cs-brand, .cs-outline, nav a):hover {
+  color: var(--rust);
+}
+.cs nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+.pg-head {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  align-items: end;
+  gap: 6%;
+  padding: clamp(52px, 7vw, 140px) var(--pad) clamp(40px, 4.6vw, 96px);
+}
+.cs .pg-head h1 {
+  font-size: clamp(46px, 6.3vw, 150px);
+  line-height: 0.96;
+  text-wrap: balance;
+}
+.pg-head p {
+  max-width: 34em;
+}
+.pg-head .cs-buttons {
+  margin-top: 1.6em;
+  flex-wrap: wrap;
+  gap: 1.1em 1.8em;
+}
+.pg-head .cs-buttons .cs-line {
+  display: inline-flex;
+}
+.cs .pg-head .cs-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.cs .pg-head .cs-primary:hover {
+  background: var(--rust);
+}
+.cs .pg-head .cs-primary:focus-visible {
+  outline-color: var(--ink);
+}
+.pg-head button.cs-line {
+  margin-top: 1em;
+}
+.pg-facts {
+  margin-top: 1.1em;
+  font-weight: 500;
+}
+.pg-facts li {
+  padding: 0.42em 0;
+  border-top: var(--rule);
+}
+.pg-block,
+.pg-split,
+.pg-proof {
+  margin-inline: var(--pad);
+}
+.pg-block,
+.pg-split {
+  padding-block: var(--gap);
+}
+.pg-head + .pg-block {
+  padding-top: 0;
+}
+.pg-split,
+.pg-ruled,
+.pg-more,
+.pg-head + .cs-founder,
+main > .pg-block + .cs-services {
+  border-top: var(--rule);
+}
+.pg-split {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 5%;
+}
+.pg-split > div > p {
+  margin-top: 0.8em;
+  max-width: 22em;
+}
+.pg-split .cs-line {
+  margin-top: 1.2em;
+  color: var(--rust);
+}
+.pg-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.4em 8%;
+}
+.pg-list h3,
+.pg-cols h3,
+.pg-steps :is(h2, h3) {
+  font-size: clamp(24px, 2.1vw, 48px);
+  line-height: 1.06;
+}
+.pg-list p,
+.pg-cols p,
+.pg-steps p {
+  margin-top: 0.55em;
+}
+.pg-list small {
+  display: block;
+  margin-top: 0.7em;
+  color: var(--rust);
+  font-size: 0.88em;
+}
+.pg-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0.35em 0.5em;
+  font: 400 clamp(26px, 2.65vw, 60px)/1.15 var(--serif);
+  letter-spacing: -0.04em;
+}
+.pg-flow li:not(:last-child):after {
+  content: " →";
+  color: var(--rust);
+}
+.pg-band {
+  background: #ffda48;
+  color: #201807;
+  padding: var(--gap) var(--pad);
+}
+.cs .pg-band h2 {
+  font:
+    600 clamp(34px, 4.2vw, 96px)/1.03 "Geist Variable",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.06em;
+  max-width: 17em;
+  text-wrap: balance;
+}
+.pg-cols,
+.pg-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2em 4%;
+  margin-top: clamp(32px, 4vw, 80px);
+}
+.pg-cols > div,
+.pg-steps > div {
+  border-top: 1px solid currentColor;
+  padding-top: 1em;
+}
+.pg-steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pg-steps:first-child {
+  margin-top: 0;
+}
+.pg-steps > div {
+  border-color: #4023195c;
+}
+.pg-steps span {
+  color: var(--rust);
+  font-style: italic;
+  font-family: var(--serif);
+  font-size: 1.3em;
+}
+.pg-steps .cs-line {
+  margin-top: 1em;
+}
+.pg-intro {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 4vw;
+  align-items: end;
+}
+.cs .pg-proof {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: var(--rule);
+  font-weight: 500;
+}
+.pg-proof li {
+  padding: 1.1em 0;
+}
+/* Filters double as option buttons in the forms and the homepage preview. */
+.pg-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cs .pg-filters button {
+  border: 1px solid currentColor;
+  padding: 0.55em 0.95em;
+  min-height: 42px;
+  font-size: 0.92em;
+  line-height: 1.2;
+}
+.cs .pg-filters button:hover {
+  color: var(--rust);
+}
+.cs .pg-filters button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.pg-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 4.6vw, 90px) 4%;
+  margin-top: 2.4em;
+}
+.pg-project > small {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 1.1em;
+  font-size: 0.88em;
+}
+.pg-project h2 {
+  font-size: clamp(28px, 2.9vw, 66px);
+  margin: 0.3em 0 0.4em;
+}
+.pg-project p {
+  margin-bottom: 0.6em;
+  max-width: 38em;
+}
+.pg-project p strong {
+  font-weight: 550;
+  margin-right: 0.3em;
+}
+.pg-project .cs-line {
+  margin-top: 0.5em;
+}
+a.pg-project:hover :is(h2, .cs-line) {
+  color: var(--rust);
+}
+.cs .pg-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #e9dfd0;
+}
+.pg-cover img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.53;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+.pg-project .pg-cover:hover img,
+a.pg-project:hover .pg-cover img,
+.pg-article:hover img {
+  transform: scale(1.03);
+}
+.pg-cover span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.5em 0.9em;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.85em;
+}
+.pg-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 1em;
+}
+.pg-thumbs button {
+  flex: 0 1 92px;
+}
+.pg-thumbs img {
+  width: 100%;
+  aspect-ratio: 1.4;
+  object-fit: cover;
+}
+.pg-type {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1.53;
+  padding: 6%;
+  background: var(--ink);
+  color: var(--paper);
+  container-type: inline-size;
+}
+.pg-type[data-kind="automation"] {
+  background: #ffda48;
+  color: #201807;
+}
+.pg-type :is(span, small) {
+  font: 400 clamp(12px, 2.7cqw, 20px)/1.4 "Courier New", monospace;
+}
+.pg-type strong {
+  margin-block: auto;
+  font: 400 clamp(20px, 8cqw, 80px)/1.08 var(--serif);
+  letter-spacing: -0.05em;
+  white-space: pre-line;
+}
+.cs-grid .pg-type strong {
+  display: block;
+}
+.pg-note {
+  margin-top: 3em;
+  max-width: 48em;
+  font-size: 0.92em;
+}
+.pg-articles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 3.4vw, 70px) 1.6vw;
+  margin-top: 2.4em;
+}
+.cs-heading + .pg-articles,
+.pg-more h2 + .pg-articles,
+.cs-heading + .pg-tiers {
+  margin-top: 0;
+}
+.pg-more > h2 {
+  margin-bottom: 0.7em;
+}
+.pg-article > div:first-child {
+  overflow: hidden;
+  background: #e9dfd0;
+}
+.pg-article img {
+  width: 100%;
+  aspect-ratio: 1.53;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+.pg-article small {
+  display: block;
+  margin-top: 1.1em;
+  font-size: 0.86em;
+}
+.pg-article h3 {
+  font-size: clamp(24px, 2vw, 46px);
+  line-height: 1.05;
+  margin: 0.4em 0;
+}
+.pg-article p {
+  font-size: 0.95em;
+}
+.pg-article:hover h3 {
+  color: var(--rust);
+}
+.pg-article-lead {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 4%;
+  align-items: center;
+}
+.pg-article-lead h3 {
+  font-size: clamp(32px, 3.7vw, 84px);
+}
+.pg-read {
+  max-width: 47em;
+  margin-inline: auto;
+  padding: clamp(40px, 5vw, 96px) 22px var(--gap);
+}
+.cs .pg-read h1 {
+  font-size: clamp(42px, 5vw, 110px);
+  line-height: 0.98;
+  margin: 0.7em 0 0.4em;
+  text-wrap: balance;
+}
+.pg-read .pg-lead {
+  font-size: 1.22em;
+  line-height: 1.38;
+  margin-bottom: 0.8em;
+}
+.pg-read img {
+  width: 100%;
+  margin: 2em 0;
+}
+.pg-read h2 {
+  font-size: clamp(30px, 2.6vw, 56px);
+  margin: 1.3em 0 0.5em;
+}
+.pg-read > div > p {
+  margin-bottom: 1.1em;
+  line-height: 1.6;
+}
+.pg-read ul {
+  list-style: disc;
+  padding-left: 1.2em;
+  margin-bottom: 1.2em;
+}
+.pg-read li {
+  margin-bottom: 0.5em;
+}
+.pg-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: var(--rule);
+}
+.pg-tiers article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(22px, 2.3vw, 54px);
+}
+.pg-tiers article + article {
+  border-left: var(--rule);
+}
+.pg-tiers [data-featured] {
+  background: #ffda48;
+}
+.cs .pg-tiers h3 {
+  font: inherit;
+  font-weight: 550;
+}
+.pg-tiers article > small {
+  position: absolute;
+  top: clamp(24px, 2.4vw, 56px);
+  right: clamp(22px, 2.3vw, 54px);
+}
+.pg-tiers strong {
+  font: 400 clamp(34px, 3.7vw, 86px)/1.1 var(--serif);
+  letter-spacing: -0.05em;
+  margin: 0.25em 0;
+}
+.pg-tiers ul {
+  width: 100%;
+  margin: 1.4em 0;
+}
+.pg-tiers li {
+  padding: 0.55em 0;
+  border-top: var(--rule);
+}
+.pg-tiers .cs-line {
+  margin-top: auto;
+}
+.pg-links a {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr auto;
+  align-items: center;
+  gap: 4%;
+  padding: 1.5em 0;
+  border-top: var(--rule);
+}
+.pg-links a:last-child {
+  border-bottom: var(--rule);
+}
+.pg-links a:hover {
+  color: var(--rust);
+}
+.pg-related .cs-line {
+  margin-left: 1em;
+}
+.pg-related small {
+  display: block;
+  margin-top: 1.4em;
+}
+.pg-closing {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  align-items: end;
+  gap: 6%;
+  padding: var(--gap) var(--pad);
+  background: var(--ink);
+  color: var(--paper);
+}
+.pg-closing h2 {
+  text-wrap: balance;
+}
+.pg-closing .cs-primary {
+  margin-top: 1.4em;
+}
+/* Forms */
+.cs-brief > div > p {
+  margin-top: 1em;
+  max-width: 26em;
+}
+.cs-brief p .cs-line {
+  display: inline;
+  padding: 0;
+}
+.cs-brief p .cs-line:hover {
+  color: #ffda53;
+}
+.cs form .pg-wide {
+  grid-column: 1/-1;
+}
+.cs form label.pg-half:nth-of-type(n) {
+  grid-column: auto;
+}
+.cs form ::placeholder {
+  color: #f9f5ed99;
+}
+.cs form h2 {
+  font-size: clamp(32px, 3vw, 66px);
+  margin: 0.3em 0;
+}
+.cs fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0.8em 0 0;
+  min-width: 0;
+}
+.cs legend {
+  font-weight: 550;
+  padding: 0;
+}
+.cs fieldset p {
+  font-size: 0.92em;
+  margin: 0.2em 0 0.9em;
+}
+.cs form .cs-buttons {
+  margin-top: 0.8em;
+}
+.cs form .cs-buttons .cs-line {
+  display: inline-flex;
+}
+.cs form .pg-filters button {
+  border-color: #f9f5ed80;
+}
+.cs form .pg-filters button:hover {
+  color: #ffda53;
+}
+.cs form .pg-filters button[aria-pressed="true"] {
+  background: #ffda48;
+  border-color: #ffda48;
+  color: var(--ink);
+}
+.pg-wizard li {
+  border-top: 1px solid #ffffff50;
+}
+.pg-wizard li button {
+  width: 100%;
+  padding: 0.7em 0;
+  text-align: left;
+  opacity: 0.72;
+}
+.pg-wizard li button:is(:hover, [aria-current]) {
+  opacity: 1;
+  color: #ffda53;
+}
+.pg-wizard li span {
+  font-family: var(--serif);
+  font-style: italic;
+  margin-right: 0.9em;
+}
+/* Homepage option preview. The panel shares the render's own backdrop. */
+.cs-try {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  background: #f7f5ec;
+  border-bottom: var(--rule);
+  margin-inline: var(--pad);
+}
+.cs-try > img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1.2;
+  object-fit: cover;
+}
+.cs-try > div {
+  padding: var(--gap) 0 var(--gap) 12%;
+}
+.cs-try h2 {
+  margin-bottom: 0.45em;
+  text-wrap: balance;
+}
+.cs-options {
+  display: grid;
+  grid-template-columns: 6.4em 1fr;
+  align-items: center;
+  gap: 0.6em;
+  border-top: var(--rule);
+  padding: 0.75em 0;
+}
+.cs-options:first-of-type {
+  margin-top: 1.6em;
+}
+.cs-try > div > .cs-line {
+  color: var(--rust);
+  margin-top: 1.1em;
+}
+/* Footer */
+.cs footer {
+  display: grid;
+  grid-template-columns: 1.9fr repeat(3, 1fr);
+  align-items: start;
+  gap: 2.4em 4%;
+  padding-block: clamp(40px, 4vw, 86px) 1.8em;
+}
+.cs footer h2 {
+  font: 550 1em/1.4 "Geist Variable", Arial, sans-serif;
+  letter-spacing: inherit;
+  margin-bottom: 0.6em;
+}
+.cs footer li a {
+  display: inline-block;
+  padding: 0.3em 0;
+}
+.cs-foot-brand p {
+  max-width: 23em;
+  margin-top: 0.9em;
+}
+.cs-foot-brand .cs-mail {
+  margin-top: 1em;
+}
+.cs-foot-base {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #ffffff50;
+  padding-top: 1.4em;
+}
+
+@media (max-width: 1000px) {
+  .pg-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pg-list {
+    grid-template-columns: 1fr;
+    gap: 1.8em;
+  }
+  .cs-options {
+    grid-template-columns: 1fr;
+    gap: 0.4em;
+  }
+}
+@media (max-width: 760px) {
+  .pg-head,
+  .pg-split,
+  .pg-intro,
+  .pg-closing,
+  .pg-projects,
+  .pg-articles,
+  .pg-article-lead,
+  .pg-tiers,
+  .pg-cols,
+  .cs-try {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .pg-head {
+    padding-block: 40px 34px;
+  }
+  .pg-projects,
+  .pg-articles {
+    gap: 40px;
+  }
+  .pg-article-lead {
+    gap: 0;
+  }
+  .pg-tiers {
+    gap: 0;
+  }
+  .pg-tiers article + article {
+    border-left: 0;
+    border-top: var(--rule);
+  }
+  .pg-proof {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cs .pg-proof {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pg-links a {
+    grid-template-columns: 1fr auto;
+    gap: 0.4em;
+  }
+  .pg-links p {
+    grid-area: 2/1;
+  }
+  .cs-try {
+    margin-inline: 0;
+    gap: 0;
+  }
+  .cs-try > div {
+    padding: 8px var(--pad) 42px;
+  }
+  .cs-try > img {
+    aspect-ratio: 1.33;
+  }
+  .cs form label.pg-half:nth-of-type(n) {
+    grid-column: 1/-1;
+  }
+  .cs footer {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 24px;
+  }
+  .cs-foot-brand {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 520px) {
+  .pg-steps {
+    grid-template-columns: 1fr;
+  }
+}

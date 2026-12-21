@@ -1,6 +1,6 @@
 # Configuro Studio homepage
 
-The homepage has English and Azerbaijani copy, three selectable demos, six service descriptions and a brief form. The original project covers link to the existing interactive demos. The room, pergola and drawing are concept illustrations. The two example requests are local samples. Switching examples never calls ChatGPT, stores a lead or sends email. The new layout is scoped to the home route. Existing admin and detailed intake pages keep their own layouts.
+The site is English only for now. The homepage has three selectable demos, six service descriptions and a brief form. The original project covers link to the existing interactive demos. The room, pergola and drawing are concept illustrations. The two example requests are local samples. Switching examples never calls ChatGPT, stores a lead or sends email. Every public page shares this design: `src/components/SiteChrome.jsx` holds the header and footer, `src/components/PageParts.jsx` the shared sections, and `src/pages/studio.css` and `src/pages/pages.css` the styles. The admin keeps its own layout.
 
 ## How to run
 
@@ -11,7 +11,7 @@ Use Node 22.12+ and the repository lockfile. The local review used Node 24.24, V
 3. On Linux and macOS run `cp scripts/studio/.env.example .env.studio-test.local`. On Windows PowerShell run `Copy-Item scripts/studio/.env.example .env.studio-test.local`. Use a fresh checkout to avoid overwriting any existing test settings.
 4. Run `npm run dev -- --mode studio-test --host 127.0.0.1 --port 4185 --strictPort`. The example deliberately uses an invalid destination. The browser test intercepts requests and simulates errors and success.
 5. In another terminal set CHROME_PATH to Chrome or Chromium. Use `export CHROME_PATH=/usr/bin/chromium` on Linux, `export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` on macOS or `$env:CHROME_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe"` in Windows PowerShell.
-6. Run `node scripts/studio/test-home.mjs` and `node scripts/studio/test-mail.mjs`. The database test runs the trigger and worker in a disposable Postgres instance. It replaces Vault, pg_net and cron, and sends no mail.
+6. Run `node scripts/studio/test-home.mjs`, `node scripts/studio/test-pages.mjs` and `node scripts/studio/test-mail.mjs`. The database test runs the trigger and worker in a disposable Postgres instance. It replaces Vault, pg_net and cron, and sends no mail.
 7. Check formatting with `npx prettier --check src/pages/Home.jsx "src/pages/studio*" "scripts/studio/*.mjs"`. Run `npm run build` in a complete checkout with all models and theme assets before releasing.
 
 ## Enable lead notifications before releasing the homepage
@@ -21,7 +21,7 @@ GitHub Pages serves the frontend. The existing public Supabase project URL and a
 1. In the existing production Supabase project, confirm both previous configuro_inquiries migrations and the insert-only anonymous grants are present. Enable Vault, pg_net and pg_cron. Keep studio_mail, net and vault out of the exposed API schemas and restrict direct access to the network queue and Vault to trusted administrators.
 2. Verify configuro.studio in Resend, authorize leads@configuro.studio and create a sending-only API key limited to this domain. Store its value in Supabase Vault under `configuro_resend_key`. Do not put it in a SQL history, VITE variable or client bundle. Account and DNS access are required. Resend will process the contact information and brief. Review the site's privacy disclosure and provider terms before activation.
 3. Execute only [the new migration](../../supabase/migrations/20261222000000_homepage_mail.sql) once as project owner in a transaction. The trigger only handles new home-form rows. Existing rows are untouched. The job checks for work every minute. Verify the job before deploying the frontend. The GitHub Pages workflow runs on main/master and does not apply migrations.
-4. Check the preview in both languages. Merge the reviewed branch to main when ready. Verify the Pages deployment and submit one authorized smoke brief with a unique reference via /?utm_source=launch-check. Ensure it appears in Admin, then check hello@configuro.studio for the same reference. Verify Reply-To, language and campaign. This test may also create an ERPNext record.
+4. Check the preview. Merge the reviewed branch to main when ready. Verify the Pages deployment and submit one authorized smoke brief with a unique reference via /?utm_source=launch-check. Ensure it appears in Admin, then check hello@configuro.studio for the same reference. Verify Reply-To, language and campaign. This test may also create an ERPNext record.
 5. A Gmail filter for `subject:"[Configuro lead]"` can group these requests. The subject uses a short reference and the body includes the full UUID. Check inbox delivery separately from API acceptance.
 
 ## Operations and safeguards

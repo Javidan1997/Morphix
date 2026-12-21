@@ -1,6 +1,15 @@
+export const upworkProfile = "https://www.upwork.com/freelancers/javidan";
+
 export const studioCopy = {
   en: {
-    nav: ["Work", "Services", "Studio"],
+    nav: [
+      ["Work", "/work"],
+      ["Services", "/services"],
+      ["Templates", "/shopify-templates"],
+      ["Pricing", "/pricing"],
+      ["Insights", "/insights"],
+      ["Studio", "/about"],
+    ],
     start: "Start a project",
     work: "Explore our work",
     all: "All projects",
@@ -61,12 +70,6 @@ export const studioCopy = {
       ],
     },
     menu: "Menu",
-    lang: "Language",
-    projects: [
-      "Automotive configurator",
-      "The shoppable house",
-      "Industrial digital twin",
-    ],
     services: [
       [
         "ChatGPT & AI workflows",
@@ -104,120 +107,82 @@ export const studioCopy = {
     invalid:
       "Enter your name, a valid email and at least 10 characters about your project.",
     again: "Send another brief",
-    more: [
-      "Pricing",
-      "Templates",
-      "Insights",
-      "About",
-      "Contact",
-    ],
-    back: "Back to top",
-  },
-  az: {
-    nav: ["İşlər", "Xidmətlər", "Studiya"],
-    start: "Layihəyə başla",
-    work: "İşlərə bax",
-    all: "Bütün layihələr",
-    selected: "Seçilmiş işlər",
-    demo: "Demoya bax",
-    previous: "Əvvəlki layihə",
-    next: "Növbəti layihə",
-    title: ["Satışınıza", "uyğun veb", "saytlar."],
-    description:
-      "Shopify mağazaları, 3D konfiquratorlar, qiymət təkliflərini və sifarişləri avtomatlaşdıran proqramlar hazırlayırıq.",
-    spots: [
-      ["Modul divan", "Kərpic rəngli məxmər"],
-      ["Jurnal masası", "Travertin"],
-    ],
-    showcase: ["İnteraktiv interyer", "Fərdi perqolalar", "Avtomobil seçimi"],
-    intro:
-      "Mən Cavidan Abdullayev, Configuro Studio-nun təsisçisi və aparıcı mühəndisiyəm. İlk görüşdən sayt istifadəyə verilənədək birbaşa mənimlə işləyəcəksiniz.",
-    studio: "Studiya",
-    process: "Necə işləyirik",
-    steps: [
-      [
-        "Plan",
-        "İşin həcmini, büdcəni və təhvil tarixini birlikdə müəyyən edirik.",
-      ],
-      [
-        "Prototip",
-        "Əsas funksiyanı öz məhsulunuzla sınaqdan keçirirsiniz. Sonra digər hissələri hazırlayırıq.",
-      ],
-      [
-        "Təhvil",
-        "Saytı real cihazlarda yoxlayır, istifadəyə verir və idarəetməni komandanıza öyrədirik.",
-      ],
-    ],
-    workflow: {
-      title: ["Sorğudan təklifə,", "təkrar yazmadan."],
+    servicesTitle: "Services",
+    allServices: "See every service",
+    pricingTitle: "Ways to work together",
+    pricingLink: "Pricing details",
+    faqTitle: "Common questions",
+    insightsTitle: "From the notebook",
+    insightsLink: "All articles",
+    tryIt: {
+      title: "Let buyers see it before they order.",
       intro:
-        "E-poçt, Shopify və CRM sistemlərinizi birləşdiririk. ChatGPT məlumatları sorğudan götürür və komandanızın yoxlaması üçün qiymət təklifi hazırlayır.",
-      sample: "Sorğu nümunəsi",
-      change: "Digər nümunəyə bax",
-      action: "Avtomatlaşdırmanı müzakirə edək",
-      email: "Müştərinin məktubu",
-      extraction: "ChatGPT təhlili",
-      draft: "İlkin təklif",
-      review: "Yoxlamaya hazırdır",
-      labels: ["En", "Dərinlik", "Rəng"],
-      product: "Perqola",
-      examples: [
-        ["4 × 3 m ölçüdə qara perqola sifariş edə bilərəm?", "Qara", [4, 3]],
-        ["Eni 5 m, dərinliyi 4 m olan ağ perqola neçəyədir?", "Ağ", [5, 4]],
+        "They pick an option and the product changes. Try a few here, using renders from our pergola configurator.",
+      alt: "Louvered pergola rendered with the selected option",
+      action: "Open the full configurator",
+      groups: [
+        [
+          "Roof",
+          [
+            ["Half open", "roof-half"],
+            ["Open", "roof-open"],
+            ["Closed", "roof-closed"],
+          ],
+        ],
+        [
+          "Sides",
+          [
+            ["Sliding glass", "enclosure-glass"],
+            ["Glass and screen", "enclosure-screen"],
+          ],
+        ],
+        [
+          "Finish",
+          [
+            ["Anthracite", "atmosphere-anthracite"],
+            ["White", "atmosphere-white"],
+          ],
+        ],
+        [
+          "Evening light",
+          [
+            ["Warm", "atmosphere-warm"],
+            ["Colour", "atmosphere-color"],
+          ],
+        ],
       ],
     },
-    menu: "Menyu",
-    lang: "Dil",
-    projects: [
-      "Avtomobil konfiquratoru",
-      "İnteraktiv ev mağazası",
-      "Sənaye üçün rəqəmsal əkiz",
-    ],
-    services: [
-      [
-        "ChatGPT və avtomatlaşdırma",
-        "Müştərinin məktubunu layihə təsvirinə çevirin, çatışmayan məlumatları müəyyənləşdirin və komandanızın yoxlaması üçün qiymət təklifi hazırlayın.",
+    footer: {
+      copy: "Shopify stores, 3D configurators and custom software that automates quotes and orders.",
+      groups: [
+        [
+          "Explore",
+          [
+            ["Work", "/work"],
+            ["Services", "/services"],
+            ["Templates", "/shopify-templates"],
+            ["Pergola configurator", "/pergola-configurator"],
+          ],
+        ],
+        [
+          "Studio",
+          [
+            ["About", "/about"],
+            ["Pricing", "/pricing"],
+            ["Insights", "/insights"],
+            ["Contact", "/contact"],
+            ["Client portal", "/portal"],
+          ],
+        ],
+        [
+          "Hire us",
+          [
+            ["Shopify development", "/shopify"],
+            ["Freelance platforms", "/freelance"],
+          ],
+        ],
       ],
-      [
-        "3D konfiquratorlar və rəqəmsal əkizlər",
-        "Müştəri ölçü və materialı real vaxtda seçsin. Operatorlar avadanlığı və göstəriciləri 3D mühitdə izləsin.",
-      ],
-      [
-        "Shopify və elektron ticarət",
-        "Məhsul seçimlərini stok, qiymət və ödənişlə əlaqələndirin. Kampaniyalar üçün təkrar istifadə edilən bölmələr yaradın.",
-      ],
-      [
-        "CRM və data mühəndisliyi",
-        "Sorğuları HubSpot, Zoho və ya GoHighLevel-də uyğun əməkdaşa yönləndirin. Satış gətirən kampaniyaları izləyin.",
-      ],
-      [
-        "Veb və mobil tətbiqlər",
-        "Ortaq cədvəlləri müştəri portalı, sifariş tətbiqi və ya komandanız üçün idarəetmə paneli ilə əvəz edin.",
-      ],
-      [
-        "3D vizuallaşdırma və film",
-        "Məhsulun materialını, ölçüsünü və hərəkətli hissələrini renderlər, AR və qısa təqdimat filmləri ilə göstərin.",
-      ],
-    ],
-    hire: "Upwork profilim",
-    ask: ["Nə yaratmaq", "istəyirsiniz?"],
-    fields: ["Ad", "İş e-poçtu", "Xidmət", "Layihənin təsviri"],
-    other: "Seçimdə kömək lazımdır",
-    send: "Sorğunu göndər",
-    busy: "Göndərilir…",
-    sent: "Sorğunuz qəbul edildi. E-poçtla cavab verəcəyik.",
-    retry:
-      "Sorğunuzu təsdiqləyə bilmədik. Yenidən cəhd edin və ya bizə e-poçt yazın.",
-    invalid:
-      "Adınızı, düzgün e-poçt ünvanınızı və ən azı 10 simvoldan ibarət layihə təsvirini daxil edin.",
-    again: "Başqa sorğu göndər",
-    more: [
-      "Qiymətlər",
-      "Şablonlar",
-      "Məqalələr",
-      "Haqqımızda",
-      "Əlaqə",
-    ],
-    back: "Yuxarı",
+    },
+    back: "Back to top",
   },
 };

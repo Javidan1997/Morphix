@@ -46,7 +46,10 @@ async function http(path, { redirect = "manual" } = {}) {
   check(robots.status === 200 && !/Disallow: \/pergola/.test(robots.text), "robots allows the page");
 }
 
-const browser = await puppeteer.launch({ executablePath: chrome, headless: "new", args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist", "--hide-scrollbars"] });
+const browser = await puppeteer.launch({ executablePath: chrome, headless: "new", args: [
+    ...(process.env.CI_NO_SANDBOX === "1" ? ["--no-sandbox"] : []),
+    `--use-angle=${process.platform === "win32" ? "d3d11" : "swiftshader"}`, "--enable-gpu", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--hide-scrollbars",
+  ] });
 
 async function open(url, { viewport = { width: 1440, height: 900 }, mobile = false, reducedMotion = false, noWebGL = false, context } = {}) {
   const ctx = context || (await browser.createBrowserContext());
@@ -282,11 +285,13 @@ const dataLayer = (page) => page.evaluate(() => (window.dataLayer || []).filter(
   await wait(900);
   check((await page.$eval(".pc-gallery-detail h3", (h) => h.textContent)) === "Wall-mounted integration", "gallery thumbnail selects scene");
   await page.click(".pc-gallery-actions .pc-btn-primary");
+  // Read now: the toast closes itself, and software 3D can take longer to load.
+  const sceneToast = await page.waitForSelector(".pc-toast").then((el) => el.evaluate((n) => n.textContent));
   await page.waitForSelector('.pc-stage[data-status="ready"]', { timeout: 30000 });
   await wait(1200);
   let after = await summaryText();
   check(after.includes("Poolside") && after.includes("Traffic white") && after.includes("Front: Fixed glass") && after.includes("18′"), "explore opens live scene and keeps dimensions, finish and options", after);
-  check((await page.$eval(".pc-toast", (el) => el.textContent)).includes("concept render"), "scene toast labels the concept honestly");
+  check(sceneToast.includes("concept render"), "scene toast labels the concept honestly");
   check(await page.$eval('.pc-panel:not([hidden]) input[name="pc-environment"][value="pool"]', (el) => el.checked), "explore opens the Scene tab on the matching scene");
   await page.evaluate(() => document.getElementById("settings").scrollIntoView());
   await wait(400);
@@ -459,7 +464,7 @@ const dataLayer = (page) => page.evaluate(() => (window.dataLayer || []).filter(
   const { page, ctx } = await open(`${PAGE}?lang=tr`);
   await wait(500);
   const lang = await page.evaluate(() => ({ html: document.documentElement.lang, h1: document.querySelector("h1").textContent }));
-  check(lang.html === "tr" && lang.h1.includes("pergola konfigüratörü"), "Turkish language switch", lang.h1);
+  check(lang.html === "en" && lang.h1.includes("pergola configurator"), "old ?lang= links show English", lang.h1);
   await ctx.close();
 }
 
