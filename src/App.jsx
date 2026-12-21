@@ -18,7 +18,6 @@ import Work from "./pages/Work";
 import Pricing from "./pages/Pricing";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import Playground from "./pages/Playground";
 import Templates from "./pages/Templates";
 import TemplateGallery from "./pages/TemplateGallery";
 import Insights from "./pages/Insights";
@@ -32,6 +31,7 @@ import { useContentAdmin } from "./admin/ContentAdminContext";
 
 // Production serves /pergola-configurator as its own prerendered HTML entry
 // (pergola.html). This lazy route only covers client-side fallbacks.
+const Playground = lazy(() => import("./pages/Playground"));
 const PergolaPage = lazy(() => import("./pergola/entry-app.jsx"));
 const LEGACY_PERGOLA_PATHS = new Set(["/pergola-configurators", "/pergola-configurators/", "/pergola-configurator/"]);
 
@@ -48,6 +48,7 @@ function App() {
   const [language, setLanguage] = useState(() => getInitialLanguage(locales));
   const { mergedLocales } = useContentAdmin();
   const content = mergedLocales[language] ?? mergedLocales[fallbackLanguage];
+  const isStudioHome = location.pathname === "/";
   const isAdminRoute = location.pathname.startsWith("/admin");
   const isPergolaRoute = location.pathname === "/pergola-configurator" || LEGACY_PERGOLA_PATHS.has(location.pathname);
   const isPlatformRoute = ["/freelance", "/upwork", "/freelancer", "/fiverr", "/toptal", "/shopify"].includes(location.pathname);
@@ -139,7 +140,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (isAdminRoute || isPlatformRoute || isPergolaRoute) return undefined;
+    if (isStudioHome || isAdminRoute || isPlatformRoute || isPergolaRoute) return undefined;
     let cleanup = () => {};
     const id = window.setTimeout(() => {
       cleanup = initCinematicEffects(document);
@@ -148,18 +149,27 @@ function App() {
       window.clearTimeout(id);
       cleanup();
     };
-  }, [isAdminRoute, isPlatformRoute, isPergolaRoute, location.pathname]);
+  }, [isStudioHome, isAdminRoute, isPlatformRoute, isPergolaRoute, location.pathname]);
 
   useEffect(() => {
-    if (isAdminRoute || isPlatformRoute || isPergolaRoute) return undefined;
+    if (isStudioHome || isAdminRoute || isPlatformRoute || isPergolaRoute) return undefined;
     return initGlobalEffects();
-  }, [isAdminRoute, isPlatformRoute, isPergolaRoute]);
+  }, [isStudioHome, isAdminRoute, isPlatformRoute, isPergolaRoute]);
 
   useEffect(() => {
     if (!isPlatformRoute) return undefined;
     const cleanup = initPlatformEffects(document);
     return cleanup;
   }, [isPlatformRoute, location.pathname]);
+
+  if (isStudioHome) {
+    return (
+      <>
+        <ScrollToTop />
+        <Home language={language} setLanguage={setLanguage} />
+      </>
+    );
+  }
 
   if (LEGACY_PERGOLA_PATHS.has(location.pathname)) {
     // The old plural page moved permanently; keep its query (design, campaign tags).
@@ -176,11 +186,10 @@ function App() {
         {!isAdminRoute ? <Header language={language} setLanguage={setLanguage} /> : null}
         <div className="route-fade" key={location.pathname}>
         <Routes>
-          <Route path="/" element={<Home content={content} />} />
           <Route path="/services" element={<Services content={content} />} />
           <Route path="/work" element={<Work content={content} />} />
           <Route path="/pricing" element={<Pricing content={content} />} />
-          <Route path="/playground" element={<Playground content={content} />} />
+          <Route path="/playground" element={<Suspense fallback={null}><Playground content={content} /></Suspense>} />
           <Route path="/templates" element={<Templates content={content} language={language} />} />
           <Route path="/shopify-templates" element={<TemplateGallery content={content} language={language} />} />
           <Route path="/about" element={<About content={content} />} />

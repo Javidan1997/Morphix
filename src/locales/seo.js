@@ -16,9 +16,9 @@ export const pageSeo = {
       standalone: true,
     },
     "/": {
-      title: "Configuro | Design, Build & Automate — Apps, 3D Configurators & CRM",
+      title: "Configuro Studio | 3D Configurators, Shopify & ChatGPT Workflows",
       description:
-        "Configuro is a design and engineering partner. We build web & mobile apps, interactive 3D configurators, and product sites, automate your CRM (Zoho, GoHighLevel, HubSpot), and produce premium 3D renders and film — end to end.",
+        "Let buyers configure products in 3D and request a quote. Work with Javidan Abdullayev on Shopify stores, ChatGPT workflows, CRM integrations and digital twins.",
       keywords:
         "web app development, mobile app development, 3D configurator, CRM automation, Zoho, GoHighLevel, HubSpot, 3D product rendering, product launch website",
     },
@@ -137,9 +137,9 @@ export const pageSeo = {
   },
   az: {
     "/": {
-      title: "Configuro | Dizayn, Qurma və Avtomatlaşdırma — Tətbiqlər, 3D Konfiquratorlar və CRM",
+      title: "Configuro Studio | 3D konfiquratorlar, Shopify və ChatGPT",
       description:
-        "Configuro dizayn və mühəndislik tərəfdaşıdır. Veb və mobil tətbiqlər, interaktiv 3D konfiquratorlar və məhsul saytları qururuq, CRM-inizi avtomatlaşdırırıq (Zoho, GoHighLevel, HubSpot) və premium 3D renderlər və film istehsal edirik.",
+        "Müştəriləriniz məhsulu 3D mühitdə seçib qiymət təklifi alsın. Shopify mağazaları, ChatGPT, CRM inteqrasiyaları və rəqəmsal əkizlər hazırlayırıq.",
       keywords:
         "veb tətbiq hazırlanması, mobil tətbiq, 3D konfiqurator, CRM avtomatlaşdırma, Zoho, GoHighLevel, HubSpot, 3D render",
     },

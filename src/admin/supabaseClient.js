@@ -48,7 +48,7 @@ async function supabaseFetch(path, options = {}) {
     const message = typeof data === "string"
       ? data
       : data?.error_description || data?.msg || data?.message || "Supabase request failed.";
-    throw new Error(message);
+    throw Object.assign(new Error(message), { code: data?.code });
   }
 
   return data;
@@ -90,10 +90,11 @@ export async function getSupabaseRows(path, session) {
   });
 }
 
-export async function postSupabaseRow(path, body, session, { returnRepresentation = true } = {}) {
+export async function postSupabaseRow(path, body, session, { returnRepresentation = true, signal } = {}) {
   const data = await supabaseFetch(path, {
     method: "POST",
     accessToken: session?.accessToken,
+    signal,
     prefer: returnRepresentation ? "return=representation" : "return=minimal",
     body: JSON.stringify(body),
   });
