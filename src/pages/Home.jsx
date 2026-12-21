@@ -42,28 +42,7 @@ function Arrow() {
     </svg>
   );
 }
-function Brand() {
-  return (
-    <a href="#top" className="cs-brand">
-      <svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true">
-        <defs>
-          <linearGradient id="cs-ice" x1="0" x2="1" y1="1" y2="0">
-            <stop stopColor="#75eeff" />
-            <stop offset=".5" stopColor="#0b1821" />
-            <stop offset="1" stopColor="#325161" />
-          </linearGradient>
-        </defs>
-        <g fill="url(#cs-ice)" stroke="#85ebff" strokeLinejoin="round">
-          <path d="M20 1 39 11.5V32.5L20 43 1 32.5V11.5Z" />
-          <path fill="none" d="M1 11.5 20 22 39 11.5M20 22V43" />
-        </g>
-      </svg>
-      Configuro Studio
-    </a>
-  );
-}
-
-function Brief({ t, language }) {
+function Brief({ t, language, service, onService }) {
   const [state, setState] = useState("idle");
   const pending = useRef(null);
   const busy = state === "busy";
@@ -153,7 +132,12 @@ function Brief({ t, language }) {
           </label>
           <label>
             {t.fields[2]}
-            <select disabled={busy} name="service" defaultValue="-1">
+            <select
+              disabled={busy}
+              name="service"
+              value={service}
+              onChange={(e) => onService(e.target.value)}
+            >
               <option value="-1">{t.other}</option>
               {t.services.map(([name], i) => (
                 <option key={i} value={i}>
@@ -203,215 +187,405 @@ function Brief({ t, language }) {
   );
 }
 
-export default function Home({ language = "en", setLanguage }) {
-  const t = studioCopy[language] || studioCopy.en;
-  const [slide, setSlide] = useState(0);
+function Navigation({ t, language, setLanguage }) {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
-  const [name, href, photo] = slide
-    ? projects[slide - 1]
-    : [
-        "PERGOLA",
-        "/pergola-configurator" + (language === "az" ? "?lang=az" : ""),
-        "/studio/terrace.webp",
-      ];
   const menuButton = useRef(null);
   return (
-    <div className="cs" id="top" lang={language}>
-      <div className="cs-inner">
-        <header
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              setOpen(false);
-              menuButton.current.focus();
-            }
-          }}
+    <header
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+          menuButton.current.focus();
+        }
+      }}
+    >
+      <a href="#top" className="cs-brand">
+        Configuro Studio
+      </a>
+      <nav id="cs-nav" data-open={open} onClick={() => setOpen(false)}>
+        {["work", "services", "studio"].map((id, i) => (
+          <a key={id} href={"#" + id}>
+            {t.nav[i]}
+          </a>
+        ))}
+      </nav>
+      <div className="cs-actions">
+        <select
+          value={language}
+          aria-label={t.lang}
+          onChange={(e) => setLanguage(e.target.value)}
         >
-          <Brand />
-          <nav id="cs-nav" data-open={open} onClick={() => setOpen(false)}>
-            {["work", "services", "studio"].map((id, i) => (
-              <a key={id} href={"#" + id}>
-                {t.nav[i]}
+          <option value="en">EN</option>
+          <option value="az">AZ</option>
+        </select>
+        <a href="#brief" className="cs-outline">
+          {t.start}
+          <Arrow />
+        </a>
+        <button
+          ref={menuButton}
+          className="cs-menu"
+          aria-label={t.menu}
+          aria-controls="cs-nav"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          <svg
+            width="25"
+            height="25"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            stroke="currentColor"
+            strokeWidth="1.6"
+          >
+            <path d={open ? "M4 4L20 20M4 20L20 4" : "M1 7H23M1 16H23"} />
+          </svg>
+        </button>
+      </div>
+    </header>
+  );
+}
+
+function ScenePins({ t }) {
+  const [active, setActive] = useState(0);
+  return t.spots.map(([item, material], i) => (
+    <div key={i} className={"cs-spot cs-spot-" + i}>
+      <button
+        aria-label={item}
+        aria-expanded={active === i}
+        aria-controls={"spot-" + i}
+        onClick={() => setActive(active === i ? null : i)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setActive(null);
+        }}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
+          fill="none"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M9 3v12M3 9h12" />
+        </svg>
+      </button>
+      <div className="cs-tag" id={"spot-" + i} hidden={active !== i}>
+        <div className="cs-swatch" aria-hidden="true" />
+        <div>
+          <strong>{item}</strong>
+          <small>{material}</small>
+        </div>
+      </div>
+    </div>
+  ));
+}
+
+function Hero({ t, language, setLanguage }) {
+  const [slide, setSlide] = useState(0);
+  const scenes = [
+    [
+      projects[1][1],
+      "/studio/salon-sm.webp 960w, /studio/salon.webp 1774w",
+      "/studio/salon.webp",
+    ],
+    [
+      "/pergola-configurator" + (language === "az" ? "?lang=az" : ""),
+      "/studio/terrace-sm.webp 800w, /studio/terrace.webp 1536w",
+      "/studio/terrace.webp",
+    ],
+    [
+      projects[0][1],
+      projects[0][2] +
+        " 800w, /shopify-templates/covers/motor-01-1200.webp 1200w",
+      projects[0][2],
+    ],
+  ];
+  const [href, srcSet, photo] = scenes[slide];
+  return (
+    <section className="cs-hero" data-slide={slide}>
+      <Navigation t={t} language={language} setLanguage={setLanguage} />
+      <div className="cs-intro">
+        <h1>
+          {t.title[0]}
+          <br />
+          {t.title[1]}
+          <br />
+          <em>{t.title[2]}</em>
+        </h1>
+        <p>{t.description}</p>
+        <div className="cs-buttons">
+          <a className="cs-primary" href="#work">
+            {t.work} <span aria-hidden="true">↓</span>
+          </a>
+          <a href="#brief" className="cs-line">
+            {t.start}
+            <Arrow />
+          </a>
+        </div>
+      </div>
+      <div className="cs-scene">
+        <img
+          key={photo}
+          src={photo}
+          srcSet={srcSet}
+          sizes="100vw"
+          alt=""
+          fetchPriority="high"
+        />
+        {slide === 0 && <ScenePins t={t} />}
+        <div className="cs-control">
+          <span>0{slide + 1} &nbsp;/&nbsp; 03</span>
+          <a
+            href={href}
+            aria-label={t.showcase[slide] + " · " + t.demo}
+            aria-live="polite"
+          >
+            {t.showcase[slide]}
+            <Arrow />
+          </a>
+          {[-1, 1].map((delta) => (
+            <button
+              key={delta}
+              aria-label={delta === 1 ? t.next : t.previous}
+              onClick={() =>
+                setSlide((slide + delta + scenes.length) % scenes.length)
+              }
+            >
+              <svg
+                width="28"
+                height="20"
+                viewBox="0 0 28 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                aria-hidden="true"
+              >
+                <path
+                  transform={delta < 0 ? "rotate(180 14 10)" : undefined}
+                  d="M2 10h23m-8-8 8 8-8 8"
+                />
+              </svg>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PergolaSketch() {
+  return (
+    <svg
+      className="cs-sketch"
+      viewBox="0 0 220 108"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+    >
+      <path d="M7 80l77-27 129 21-79 32z" strokeWidth=".6" />
+      <path d="M20 29v51l5-1V29m109 18v53l5-2V46m60-24v52l-4-1V22M82 9v49l4-1V9" />
+      <path
+        d="M17 26L83 5l119 14-66 25zM17 26v6l119 19 66-25v-7M136 44v7"
+        fill="#fffdf6"
+      />
+      {Array.from({ length: 16 }, (_, i) => (
+        <path
+          key={i}
+          d={`M${25 + i * 7} ${27 + i * 1.055} l65 -${21 + i * 0.25}`}
+        />
+      ))}
+      <path
+        d="M31 80l43-16m-34 18 51-19M51 84l55-19M60 86l57-19M72 88l58-20M83 90l59-21M94 92l60-21M105 94l61-21M116 96l62-21"
+        strokeWidth=".6"
+      />
+    </svg>
+  );
+}
+
+function Workflow({ copy, onDiscuss }) {
+  const [example, setExample] = useState(0);
+  const [message, finish, dimensions] = copy.examples[example];
+  const values = [...dimensions.map((x) => x + " m"), finish];
+  return (
+    <section className="cs-flow">
+      <div className="cs-flow-head">
+        <h2>
+          {copy.title[0]}
+          <br />
+          {copy.title[1]}
+        </h2>
+        <div>
+          <p>{copy.intro}</p>
+          <a href="#brief" className="cs-line" onClick={onDiscuss}>
+            {copy.action}
+            <Arrow />
+          </a>
+        </div>
+      </div>
+      <div
+        className="cs-sample"
+        aria-label={copy.sample}
+        role="group"
+        aria-live="polite"
+      >
+        <div className="cs-letter">
+          <strong>{copy.email}</strong>
+          <p>{message}</p>
+          <PergolaSketch />
+        </div>
+        <div className="cs-data">
+          <strong>{copy.extraction}</strong>
+          {copy.labels.map((k, i) => (
+            <div key={k}>
+              <span>{k}</span>
+              {values[i]}
+            </div>
+          ))}
+        </div>
+        <div className="cs-ticket">
+          <strong>{copy.draft}</strong>
+          <PergolaSketch />
+          <div>
+            {copy.product} · {dimensions.join(" × ")} m · {finish}
+          </div>
+          <b>{copy.review}</b>
+        </div>
+      </div>
+      <button
+        type="button"
+        className="cs-line"
+        onClick={() => setExample((example + 1) % copy.examples.length)}
+      >
+        {copy.change} <span aria-hidden="true">↻</span>
+      </button>
+    </section>
+  );
+}
+
+export default function Home({ language = "en", setLanguage }) {
+  const t = studioCopy[language] || studioCopy.en;
+  const [active, setActive] = useState(0);
+  const [service, setService] = useState("-1");
+  return (
+    <div className="cs" id="top" lang={language}>
+      <main>
+        <Hero t={t} language={language} setLanguage={setLanguage} />
+        <section className="cs-founder" id="studio">
+          <h2>{t.studio}</h2>
+          <p>{t.intro}</p>
+          <a
+            href={upwork}
+            className="cs-line"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.hire}
+            <Arrow />
+          </a>
+        </section>
+        <section id="work">
+          <div className="cs-heading">
+            <h2>{t.selected}</h2>
+            <Link className="cs-line" to="/work">
+              {t.all}
+              <Arrow />
+            </Link>
+          </div>
+          <div className="cs-grid">
+            {projects.map(([title, url, cover], i) => (
+              <a key={url} href={url}>
+                <div>
+                  <img
+                    src={cover}
+                    alt=""
+                    loading="lazy"
+                    width="800"
+                    height="500"
+                  />
+                </div>
+                <strong>
+                  {title}
+                  <Arrow />
+                </strong>
+                <small>{t.projects[i]}</small>
               </a>
             ))}
-            <a href={upwork} target="_blank" rel="noopener noreferrer">
-              Upwork
-              <Arrow />
-            </a>
-          </nav>
-          <div className="cs-actions">
-            <select
-              value={language}
-              aria-label={t.lang}
-              onChange={(e) => setLanguage(e.target.value)}
-            >
-              <option value="en">EN</option>
-              <option value="az">AZ</option>
-            </select>
-            <a href="#brief" className="cs-outline">
+          </div>
+        </section>
+
+        <section className="cs-process">
+          <img
+            src="/studio/drawing.webp"
+            alt=""
+            width="1152"
+            height="768"
+            loading="lazy"
+          />
+          <div>
+            <h2>{t.process}</h2>
+            {t.steps.map(([title, body], i) => (
+              <div key={i}>
+                <h3>
+                  <span>0{i + 1}</span>
+                  {title}
+                </h3>
+                <p>{body}</p>
+              </div>
+            ))}
+            <a href="#brief" className="cs-line">
               {t.start}
               <Arrow />
             </a>
-            <button
-              ref={menuButton}
-              className="cs-menu"
-              aria-label={t.menu}
-              aria-controls="cs-nav"
-              aria-expanded={open}
-              onClick={() => setOpen(!open)}
-            >
-              <svg
-                width="25"
-                height="25"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                stroke="currentColor"
-                strokeWidth="1.6"
-              >
-                <path d={open ? "M4 4L20 20M4 20L20 4" : "M1 7H23M1 16H23"} />
-              </svg>
-            </button>
           </div>
-        </header>
-        <main>
-          <section className="cs-hero">
-            <div className="cs-intro">
-              <h1>
-                {t.title[0]}
-                <br />
-                {t.title[1]}
-                <br />
-                <span>{t.title[2]}</span>
-              </h1>
-              <p>{t.description}</p>
-              <div className="cs-buttons">
-                <a className="cs-primary" href="#brief">
-                  {t.start}
-                  <Arrow />
-                </a>
-                <a href="#work">{t.work} ↓</a>
-              </div>
-            </div>
-            <div className="cs-scene">
-              <img
-                key={photo}
-                src={slide ? photo.replace("-800.webp", "-1200.webp") : photo}
-                alt={slide ? t.projects[slide - 1] : "Pergola · " + t.concept}
-                srcSet={
-                  !slide
-                    ? "/studio/terrace-sm.webp 800w, /studio/terrace.webp 1536w"
-                    : photo +
-                      " 800w, " +
-                      photo.replace("-800.webp", "-1200.webp") +
-                      " 1200w"
-                }
-                sizes="(max-width:760px) 100vw, 74vw"
-                fetchPriority="high"
-                width="1536"
-                height="1024"
-              />
-              {!slide && (
-                <a className="cs-pin" href={href}>
-                  ＋ <span>{t.hotspot}</span>
-                </a>
-              )}
-              <div className="cs-control">
-                <div aria-live="polite">
-                  0{slide + 1} / 03　 {name}
-                </div>
-                <a href={href}>
-                  {t.demo}
-                  <Arrow />
-                </a>
-                <button
-                  aria-label={t.previous}
-                  onClick={() => setSlide((i) => (i + 2) % 3)}
-                >
-                  ‹
-                </button>
-                <button
-                  aria-label={t.next}
-                  onClick={() => setSlide((i) => (i + 1) % 3)}
-                >
-                  ›
-                </button>
-              </div>
-            </div>
-          </section>
-          <section id="work">
-            <div className="cs-heading">
-              <h2>{t.selected}</h2>
-              <Link to="/work">
-                {t.all}
-                <Arrow />
-              </Link>
-            </div>
-            <div className="cs-grid">
-              {projects.map(([title, url, cover], i) => (
-                <a key={url} href={url}>
-                  <div>
-                    <img src={cover} alt="" width="800" height="500" />
-                  </div>
-                  <strong>
-                    {title}
-                    <Arrow />
-                  </strong>
-                  <small>{t.projects[i]}</small>
-                </a>
-              ))}
-            </div>
-          </section>
-          <section id="services" className="cs-services">
-            <div>
-              <h2>{t.nav[1]}</h2>
-              <img
-                src="/studio/pergola.webp"
-                alt=""
-                loading="lazy"
-                width="820"
-                height="547"
-              />
-              <small>{t.concept} / PERGOLA</small>
-            </div>
-            <div>
-              {t.services.map(([label, body], i) => (
-                <div className="cs-row" key={i}>
-                  <h3>
-                    <button
-                      aria-expanded={active === i}
-                      aria-controls={"cs-s" + i}
-                      onClick={() => setActive(active === i ? -1 : i)}
-                    >
-                      {label}
-                      <span aria-hidden="true">{active === i ? "−" : "+"}</span>
-                    </button>
-                  </h3>
-                  <p hidden={active !== i} id={"cs-s" + i}>
-                    {body}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-          <section className="cs-founder" id="studio">
-            <h2>Javidan Abdullayev</h2>
-            <span>{t.role}</span>
-            <a href={upwork} target="_blank" rel="noopener noreferrer">
-              {t.hire}
+        </section>
+        <Workflow copy={t.workflow} onDiscuss={() => setService("0")} />
+        <section id="services" className="cs-services">
+          <div>
+            <h2>{t.nav[1]}</h2>
+            <a className="cs-line" href="#brief">
+              {t.start}
               <Arrow />
             </a>
-          </section>
-          <Brief t={t} language={language} />
-        </main>
-        <footer>
-          {footerRoutes.map((route, i) => (
-            <Link key={route} to={route}>
-              {t.more[i]}
-            </Link>
-          ))}
-          <a href="#top">{t.back} ↑</a>
-        </footer>
-      </div>
+          </div>
+          <div>
+            {t.services.map(([label, body], i) => (
+              <div className="cs-row" key={i}>
+                <h3>
+                  <button
+                    aria-expanded={active === i}
+                    aria-controls={"cs-s" + i}
+                    onClick={() => setActive(active === i ? -1 : i)}
+                  >
+                    {label}
+                    <span aria-hidden="true">{active === i ? "−" : "+"}</span>
+                  </button>
+                </h3>
+                <p hidden={active !== i} id={"cs-s" + i}>
+                  {body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <Brief
+          t={t}
+          language={language}
+          service={service}
+          onService={setService}
+        />
+      </main>
+      <footer>
+        {footerRoutes.map((route, i) => (
+          <Link key={route} to={route}>
+            {t.more[i]}
+          </Link>
+        ))}
+        <a href="#top">{t.back} ↑</a>
+      </footer>
     </div>
   );
 }

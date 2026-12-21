@@ -1,6 +1,6 @@
 # Configuro Studio homepage
 
-The homepage has English and Azerbaijani copy, three selectable demos, six service descriptions and a brief form. The original project covers link to the existing interactive demos. The pergola photos are concept renders. The new layout is scoped to the home route. Existing admin and detailed intake pages keep their own layouts.
+The homepage has English and Azerbaijani copy, three selectable demos, six service descriptions and a brief form. The original project covers link to the existing interactive demos. The room, pergola and drawing are concept illustrations. The two example requests are local samples. Switching examples never calls ChatGPT, stores a lead or sends email. The new layout is scoped to the home route. Existing admin and detailed intake pages keep their own layouts.
 
 ## How to run
 

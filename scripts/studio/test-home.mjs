@@ -70,15 +70,25 @@ try {
   await page.waitForSelector("nav[data-open=false]");
   await page.click(".cs-row:nth-child(3) button");
   await page.waitForSelector("#cs-s2", { visible: true });
+  await page.click(".cs-spot-1 button");
+  await page.waitForSelector("#spot-1", { visible: true });
+  await page.waitForSelector("#spot-0", { hidden: true });
+  await page.click(".cs-flow button");
+  await page.click(".cs-flow a");
+  assert.equal(await page.$eval("[name=service]", (el) => el.value), "0");
+  assert.match(
+    await page.$eval(".cs-ticket", (x) => x.textContent),
+    /5 × 4 m · White/,
+  );
   await page.click(".cs-control button:last-child");
   assert.equal(
     await page.$eval(".cs-control a", (a) => a.pathname),
-    "/templates/motor-01/",
+    "/pergola-configurator",
   );
   await page.click(".cs-control button:first-of-type");
   assert.equal(
     await page.$eval(".cs-control a", (a) => a.pathname),
-    "/pergola-configurator",
+    "/shopify-templates/maison-08",
   );
   await page.click('.cs-buttons a[href="#brief"]');
   await page.click(".cs form button");
@@ -112,7 +122,7 @@ try {
   );
   assert.deepEqual(errors, []);
   console.log(
-    "12 viewport/language checks, menu, carousel, services, invalid input, failure, retry, attribution, storage and CRM passed.",
+    "12 viewport/language checks, menu, hotspots, quote example, carousel, services, invalid input, failure, retry, attribution, storage and CRM passed.",
   );
 } finally {
   await browser.close();
