@@ -9,7 +9,8 @@ const rows = async (sql) => (await db.query(sql)).rows;
 try {
   await run(`create role anon; create role authenticated;
 create schema net; create schema vault; create schema cron;
-create table public.configuro_inquiries(id uuid primary key,source text,email text not null,full_name text not null,brief text not null,metadata jsonb);
+create table public.configuro_inquiries(id uuid primary key,source text,email text not null,full_name text not null,brief text not null,metadata jsonb,
+  company text not null default '',website text not null default '',product_name text not null default '',budget text not null default '',timeline text not null default '');
 grant insert on public.configuro_inquiries to anon;
 create table vault.decrypted_secrets(name text,decrypted_secret text);
 create table net._http_response(id bigint,status_code int);
@@ -17,17 +18,27 @@ create table net.requests(id bigserial,url text,body jsonb,headers jsonb);
 create function net.http_post(url text,headers jsonb,body jsonb,timeout_milliseconds int) returns bigint language sql as
 $$insert into net.requests(url,headers,body) values($1,$2,$3) returning id$$;
 create function cron.schedule(text,text,text) returns int language sql as $$select 1$$;`);
-  const migration = await readFile(
-    new URL(
-      "../../supabase/migrations/20261222000000_homepage_mail.sql",
-      import.meta.url,
-    ),
-    "utf8",
+  const migration = (name) =>
+    readFile(
+      new URL(`../../supabase/migrations/${name}.sql`, import.meta.url),
+      "utf8",
+    );
+  const second = await migration(
+    "20261222120000_contact_and_marketplace_mail",
   );
-  await run(migration.replace(/^create extension .*$/gm, ""));
+  await assert.rejects(run(second), /homepage_mail.sql first/);
+  await run("rollback");
+  await run(
+    (await migration("20261222000000_homepage_mail")).replace(
+      /^create extension .*$/gm,
+      "",
+    ),
+  );
+  await run(second);
+  await run(second); // Running it twice must be harmless.
   const add = (source, email) =>
     db.query(
-      "insert into public.configuro_inquiries values(gen_random_uuid(),$1,$2,$3,$4,$5)",
+      "insert into public.configuro_inquiries(id,source,email,full_name,brief,metadata) values(gen_random_uuid(),$1,$2,$3,$4,$5)",
       [
         source,
         email,
@@ -82,6 +93,37 @@ create function cron.schedule(text,text,text) returns int language sql as $$sele
   await home();
   await home();
   await assert.rejects(home(), /wait before/);
+
+  // Contact and marketplace leads: never rejected, even without a message.
+  await run("delete from studio_mail.outbox; delete from net.requests");
+  const lead = (source, email, brief = "") =>
+    db.query(
+      "insert into public.configuro_inquiries(id,source,email,full_name,brief,company,budget,metadata) values(gen_random_uuid(),$1,$2,'Buyer',$3,'Acme','$5k',$4)",
+      [source, email, brief, JSON.stringify({ platforms: ["zoho"], goals: [] })],
+    );
+  const queued = async () => (await rows("select * from studio_mail.outbox")).length;
+  await run("set role anon");
+  await lead("contact-wizard", "a@example.com");
+  await lead("upwork-landing-page", "b@example.com\r\nBcc: x@example.com", "Portal");
+  await lead("pergola-configurator", "c@example.com", "Not included");
+  await run("reset role");
+  assert.equal(await queued(), 2);
+  await dispatch();
+  const sent = (await rows("select body from net.requests order by id")).map((x) => x.body);
+  const contact = sent.find((b) => b.subject.includes("Contact form"));
+  const upwork = sent.find((b) => b.subject.includes("Upwork page"));
+  assert.equal(contact.reply_to, "a@example.com");
+  assert.match(contact.text, /Company: Acme\nBudget: \$5k\nPlatforms: \["zoho"\]/);
+  assert.match(contact.text, /\(No message\)$/);
+  assert.equal(upwork.reply_to, undefined);
+  assert.deepEqual(upwork.to, ["hello@configuro.studio"]);
+  for (let i = 0; i < 6; i += 1) await lead("contact-wizard", "a@example.com");
+  assert.equal(await queued(), 5); // Email stops at four per address...
+  const saved = await rows(
+    "select 1 from public.configuro_inquiries where email='a@example.com'",
+  );
+  assert.equal(saved.length, 7); // ...and every lead is kept.
+
   console.log(
     "Mail queue, permissions, recipient, retry, rate limit and provider acknowledgement passed.",
   );

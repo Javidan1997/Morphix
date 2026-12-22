@@ -24,6 +24,10 @@ GitHub Pages serves the frontend. The existing public Supabase project URL and a
 4. Check the preview. Merge the reviewed branch to main when ready. Verify the Pages deployment and submit one authorized smoke brief with a unique reference via /?utm_source=launch-check. Ensure it appears in Admin, then check hello@configuro.studio for the same reference. Verify Reply-To, language and campaign. This test may also create an ERPNext record.
 5. A Gmail filter for `subject:"[Configuro lead]"` can group these requests. The subject uses a short reference and the body includes the full UUID. Check inbox delivery separately from API acceptance.
 
+## Contact and marketplace alerts
+
+Run [the second migration](../../supabase/migrations/20261222120000_contact_and_marketplace_mail.sql) once, after the homepage one. It adds alerts for the contact form and the Upwork, Freelancer.com, Fiverr, Toptal and Shopify pages, using the same key, address and worker. These leads are never rejected: past the email limit they are saved without an alert. Pergola quote requests are not included.
+
 ## Operations and safeguards
 
 Only the fixed studio address receives plain text. Form values cannot override the destination or the provider URL. There is no visitor login cookie or dynamic SQL. Database validation limits sizes, rejects newlines in the reply address and caps submissions per address. A hidden field filters basic bot autofill. Before a high-traffic launch use server-side bot verification and IP limits if spam appears. Anonymous inserts remain possible outside the UI. Monitor provider quotas and the backlog.
