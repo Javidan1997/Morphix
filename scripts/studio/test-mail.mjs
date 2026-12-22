@@ -24,7 +24,7 @@ create function cron.schedule(text,text,text) returns int language sql as $$sele
       "utf8",
     );
   const second = await migration(
-    "20261222120000_contact_and_marketplace_mail",
+    "20261222044204_contact_and_marketplace_mail",
   );
   await assert.rejects(run(second), /homepage_mail.sql first/);
   await run("rollback");

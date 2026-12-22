@@ -26,7 +26,7 @@ GitHub Pages serves the frontend. The existing public Supabase project URL and a
 
 ## Contact and marketplace alerts
 
-Run [the second migration](../../supabase/migrations/20261222120000_contact_and_marketplace_mail.sql) once, after the homepage one. It adds alerts for the contact form and the Upwork, Freelancer.com, Fiverr, Toptal and Shopify pages, using the same key, address and worker. These leads are never rejected: past the email limit they are saved without an alert. Pergola quote requests are not included.
+Run [the second migration](../../supabase/migrations/20261222044204_contact_and_marketplace_mail.sql) once, after the homepage one. It adds alerts for the contact form and the Upwork, Freelancer.com, Fiverr, Toptal and Shopify pages, using the same key, address and worker. These leads are never rejected: past the email limit they are saved without an alert. Pergola quote requests are not included.
 
 ## Operations and safeguards
 
