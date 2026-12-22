@@ -1,6 +1,6 @@
 // Local static server that mimics how GitHub Pages serves `dist/`, so routes,
 // redirects and 404s can be verified before deploying:
-//   /foo        -> dist/foo.html (200) when that file exists
+//   /foo        -> dist/foo.html (200) when that file exists, even next to dist/foo/
 //   /dir        -> 301 to /dir/ when dist/dir/ exists
 //   /dir/       -> dist/dir/index.html
 //   anything else -> dist/404.html with status 404
@@ -70,11 +70,11 @@ createServer((req, res) => {
     if (isFile(index)) return send(req, res, index);
   } else if (isFile(target)) {
     return send(req, res, target);
+  } else if (isFile(`${target}.html`)) {
+    return send(req, res, `${target}.html`);
   } else if (isDir(target)) {
     res.writeHead(301, { Location: `${pathname}/${url.search}` });
     return res.end();
-  } else if (isFile(`${target}.html`)) {
-    return send(req, res, `${target}.html`);
   }
   return send(req, res, join(dist, "404.html"), 404);
 }).listen(port, () => console.log(`Serving dist/ like GitHub Pages at http://localhost:${port}`));

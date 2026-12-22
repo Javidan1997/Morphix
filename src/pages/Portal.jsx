@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../components/SiteLink";
 import { Arrow, PageHead } from "../components/PageParts";
 
 // Client portal shell. Auth here is a lightweight front-end session so the flow

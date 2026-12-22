@@ -50,6 +50,7 @@ jobs:
             if [ -z "${!name}" ]; then unset "$name"; fi
           done
           npm run build
+          npm run check:seo
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -69,3 +70,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Tells Bing, Yandex and other IndexNow engines which pages exist. Google
+      # does not take part and uses the sitemap. The key is public by design.
+      - name: Notify IndexNow
+        continue-on-error: true
+        run: |
+          key=c7b1f0a94e5d4d6f8a2e9b3c61d07f52
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 10 "https://configuro.studio/$key.txt" > /dev/null
+          curl -fsS https://configuro.studio/sitemap.xml | grep -oP '(?<=<loc>)[^<]+' \
+            | jq -Rn --arg key "$key" '{host: "configuro.studio", key: $key, urlList: [inputs]}' \
+            | curl -fsS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data-binary @-

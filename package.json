@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/pergola/entry-server.jsx && node scripts/prerender.mjs && node scripts/templates/build-demos.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.jsx && node scripts/prerender.mjs && node scripts/templates/build-demos.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
     "check:pergola": "node scripts/check-pergola-model.mjs",
     "serve:pages": "node scripts/serve-pages.mjs",
     "preview": "vite preview",

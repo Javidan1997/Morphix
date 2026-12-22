@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { fallbackLanguage as language } from "./locales";
-import { pageSeo, buildJsonLd } from "./locales/seo";
+import { ROBOTS, seoFor } from "./locales/seo";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import AdminRoute from "./components/AdminRoute";
 import Home from "./pages/Home";
@@ -12,7 +12,6 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import TemplateGallery from "./pages/TemplateGallery";
 import Insights from "./pages/Insights";
-import InsightArticle from "./pages/InsightArticle";
 import Portal from "./pages/Portal";
 import PlatformLanding from "./pages/PlatformLanding";
 import FreelanceHub from "./pages/FreelanceHub";
@@ -21,6 +20,7 @@ import { useContentAdmin } from "./admin/ContentAdminContext";
 
 // Production serves /pergola-configurator as its own prerendered HTML entry
 // (pergola.html). This lazy route only covers client-side fallbacks.
+const LazyArticle = lazy(() => import("./pages/InsightArticle"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const PergolaPage = lazy(() => import("./pergola/entry-app.jsx"));
@@ -34,7 +34,46 @@ function ScrollToTop() {
   return null;
 }
 
-function App() {
+/** Keeps the head right when visitors move between pages without a reload. */
+function applySeo(seo) {
+  document.title = seo.title;
+  const set = (selector, attr, value) =>
+    document.querySelector(selector)?.setAttribute(attr, value);
+  set('meta[name="description"]', "content", seo.description);
+  set('meta[name="robots"]', "content", seo.noindex ? "noindex" : ROBOTS);
+  for (const [key, value] of [
+    ["title", seo.title],
+    ["description", seo.description],
+    ["url", seo.url],
+    ["image", seo.image],
+  ]) {
+    if (!value) continue;
+    set(`meta[property="og:${key}"]`, "content", value);
+    set(`meta[name="twitter:${key}"]`, "content", value);
+  }
+  set('meta[property="og:type"]', "content", seo.article ? "article" : "website");
+
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (seo.url && !canonical) {
+    canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    document.head.appendChild(canonical);
+  }
+  if (seo.url) canonical.href = seo.url;
+  else canonical?.remove();
+
+  let ld = document.getElementById("page-jsonld");
+  if (seo.jsonLd && !ld) {
+    ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.id = "page-jsonld";
+    document.head.appendChild(ld);
+  }
+  if (seo.jsonLd) ld.textContent = JSON.stringify(seo.jsonLd);
+  else ld?.remove();
+}
+
+function App({ article: Article = LazyArticle }) {
   const location = useLocation();
   const { mergedLocales } = useContentAdmin();
   const content = mergedLocales[language];
@@ -45,63 +84,12 @@ function App() {
   useEffect(() => {
     if (isPergolaRoute) return;
     document.documentElement.lang = language;
-
-    // Individual insight articles own their own SEO tags + Article JSON-LD.
-    if (/^\/insights\/.+/.test(location.pathname)) return;
-
-    const origin = "https://configuro.studio";
-    const path = location.pathname;
-    const url = `${origin}${path === "/" ? "/" : path}`;
-    const seo = pageSeo.en[path];
-
-    const title = isAdminRoute
-      ? "Configuro Admin"
-      : (seo?.title ?? content.meta.title);
-    const description = isAdminRoute
-      ? "Configuro admin panel for site operations, inquiries, and content readiness."
-      : (seo?.description ?? content.meta.description);
-    const noindex = isAdminRoute || seo?.noindex;
-
-    document.title = title;
-
-    const setMeta = (selector, attr, value) => {
-      const el = document.querySelector(selector);
-      if (el) el.setAttribute(attr, value);
-    };
-    const setMetaByName = (name, value) => {
-      let el = document.head.querySelector(`meta[name="${name}"]`);
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute("name", name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", value);
-    };
-
-    setMeta('meta[name="description"]', "content", description);
-    if (seo?.keywords) setMetaByName("keywords", seo.keywords);
-    setMeta('meta[property="og:title"]', "content", title);
-    setMeta('meta[name="twitter:title"]', "content", title);
-    setMeta('meta[property="og:description"]', "content", description);
-    setMeta('meta[name="twitter:description"]', "content", description);
-    setMeta('meta[property="og:url"]', "content", url);
-    setMeta('link[rel="canonical"]', "href", url);
-    setMeta('meta[name="robots"]', "content", noindex ? "noindex, nofollow" : "index, follow");
-
-    // Per-page structured data (JSON-LD).
-    let ld = document.getElementById("page-jsonld");
-    if (!isAdminRoute && seo) {
-      if (!ld) {
-        ld = document.createElement("script");
-        ld.type = "application/ld+json";
-        ld.id = "page-jsonld";
-        document.head.appendChild(ld);
-      }
-      ld.textContent = JSON.stringify(buildJsonLd(path, seo));
-    } else if (ld) {
-      ld.remove();
-    }
-  }, [content.meta.description, content.meta.title, isAdminRoute, isPergolaRoute, location.pathname]);
+    applySeo(
+      isAdminRoute
+        ? { title: "Configuro Admin", description: "", noindex: true }
+        : seoFor(location.pathname),
+    );
+  }, [isAdminRoute, isPergolaRoute, location.pathname]);
 
   if (isStudioHome) {
     return (
@@ -134,13 +122,13 @@ function App() {
           <Route path="/work" element={<Work content={content} />} />
           <Route path="/pricing" element={<Pricing content={content} />} />
           {/* Retired pages: keep old links working. */}
-          <Route path="/playground" element={<Navigate replace to="/shopify-templates" />} />
-          <Route path="/templates" element={<Navigate replace to="/shopify-templates" />} />
+          <Route path="/playground" element={<Navigate replace to="/shopify-templates/" />} />
+          <Route path="/templates" element={<Navigate replace to="/shopify-templates/" />} />
           <Route path="/shopify-templates" element={<TemplateGallery />} />
           <Route path="/about" element={<About content={content} />} />
           <Route path="/contact" element={<Contact content={content} />} />
           <Route path="/insights" element={<Insights />} />
-          <Route path="/insights/:slug" element={<InsightArticle />} />
+          <Route path="/insights/:slug" element={<Article />} />
           <Route path="/portal" element={<Portal />} />
           <Route path="/freelance" element={<FreelanceHub />} />
           <Route path="/upwork" element={<PlatformLanding platform="upwork" />} />

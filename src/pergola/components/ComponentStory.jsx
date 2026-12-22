@@ -51,7 +51,7 @@ export default function ComponentStory({ t, spans, onQuote, onTry }) {
                 </button>
                 <button type="button" className="pc-btn pc-btn-secondary" onClick={onTry}>{t.ctaTry}</button>
               </div>
-              <p className="pc-links"><a href="/insights/pergola-configurator-sketch-to-sold">{t.footerLinks.guide}</a> · <a href="/services">{t.footerLinks.services}</a></p>
+              <p className="pc-links"><a href="/insights/pergola-configurator-software-guide/">{t.footerLinks.guide}</a> · <a href="/services/">{t.footerLinks.services}</a></p>
             </div>
           </div>
         </div>

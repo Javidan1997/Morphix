@@ -175,6 +175,15 @@ export const studioCopy = {
           ],
         ],
         [
+          "Guides",
+          [
+            ["Configurator cost", "/insights/3d-product-configurator-cost"],
+            ["Pergola configurators", "/insights/pergola-configurator-software-guide"],
+            ["Configurators on Shopify", "/insights/shopify-3d-product-configurator"],
+            ["Quote automation", "/insights/chatgpt-quote-automation-from-email"],
+          ],
+        ],
+        [
           "Hire us",
           [
             ["Shopify development", "/shopify"],

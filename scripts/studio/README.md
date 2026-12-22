@@ -41,3 +41,7 @@ The worker dispatches at most two messages per minute. A missing key leaves the 
 To pause delivery without deleting inquiries run `select cron.unschedule('configuro-homepage-mail');`. Restore scheduling with the last line of the migration. Reverting the frontend alone leaves the queue running.
 
 [Supabase pg_net](https://supabase.com/docs/guides/database/extensions/pg_net) · [Vault](https://supabase.com/docs/guides/database/vault) · [Resend email API](https://resend.com/docs/api-reference/emails/send-email) · [Idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys)
+
+## Search
+
+Page titles and structured data live in `src/locales/seo.js`. Guides are listed in `src/data/insights.js`, with their text in `src/data/insightBodies.js`. The build writes each page as complete HTML, plus the sitemap, the RSS feed and the share images. `npm run check:seo` checks the result and runs before every deploy. Internal links use `pageHref`, so they never point at a redirect.

@@ -9,7 +9,8 @@ import "./styles.css";
 import "./pages/studio.css";
 import "./pages/pages.css";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+const app = (
   <React.StrictMode>
     <BrowserRouter>
       <ContentAdminProvider>
@@ -18,5 +19,8 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         </AdminAuthProvider>
       </ContentAdminProvider>
     </BrowserRouter>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+// Public pages arrive prerendered. The admin, 404 page and dev server do not.
+if (root.hasChildNodes()) ReactDOM.hydrateRoot(root, app);
+else ReactDOM.createRoot(root).render(app);

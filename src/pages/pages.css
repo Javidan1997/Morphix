@@ -413,6 +413,60 @@ a.pg-project:hover .pg-cover img,
 .pg-read li {
   margin-bottom: 0.5em;
 }
+.pg-read ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+  margin-bottom: 1.2em;
+}
+.pg-read > div h2 {
+  scroll-margin-top: 1em;
+}
+.pg-read > div h3 {
+  margin: 1.3em 0 0.3em;
+}
+.pg-read img {
+  aspect-ratio: 8 / 5;
+  height: auto;
+  object-fit: cover;
+}
+.pg-read > div a {
+  color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.cs .pg-read > nav {
+  display: block;
+  border-block: var(--rule);
+  padding: 1.2em 0;
+  margin-bottom: 2em;
+}
+.cs .pg-read > nav h2 {
+  font: 600 1em/1.4 "Geist Variable", sans-serif;
+  letter-spacing: 0;
+  margin: 0 0 0.6em;
+}
+.pg-read > nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.pg-table {
+  overflow-x: auto;
+  margin: 0.6em 0 1.6em;
+}
+.pg-table table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.4;
+}
+.pg-table :is(th, td) {
+  border-bottom: var(--rule);
+  padding: 0.7em 0.9em 0.7em 0;
+  overflow-wrap: anywhere;
+  min-width: 5.2em;
+  text-align: left;
+  vertical-align: top;
+}
 .pg-tiers {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -606,7 +660,7 @@ a.pg-project:hover .pg-cover img,
 /* Footer */
 .cs footer {
   display: grid;
-  grid-template-columns: 1.9fr repeat(3, 1fr);
+  grid-template-columns: 1.8fr repeat(4, 1fr);
   align-items: start;
   gap: 2.4em 4%;
   padding-block: clamp(40px, 4vw, 86px) 1.8em;

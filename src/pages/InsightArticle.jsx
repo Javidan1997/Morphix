@@ -1,81 +1,95 @@
-import { useEffect } from "react";
-import { Link, useParams, Navigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { ArticleCard, Closing, formatDate } from "../components/PageParts";
+import { Link } from "../components/SiteLink";
+import { insightBodies } from "../data/insightBodies";
 import { getInsight, insights } from "../data/insights";
+import NotFound from "./NotFound";
 
-const ORIGIN = "https://configuro.studio";
+const STANDALONE = /^\/(pergola-configurator|templates\/|twincore|shopify-templates\/.)/;
 
-function Block({ block }) {
-  if (block.type === "h2") return <h2>{block.text}</h2>;
-  if (block.type === "ul") {
+/** **bold** and [links](/path) inside a line of text. */
+function inline(text) {
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!link) return part;
+    const [, label, to] = link;
+    // Demos and other sites are separate pages, so they need a full load.
+    return /^https?:/.test(to) || STANDALONE.test(to) ? (
+      <a href={to} key={i}>
+        {label}
+      </a>
+    ) : (
+      <Link to={to} key={i}>
+        {label}
+      </Link>
+    );
+  });
+}
+
+const anchor = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const cells = (line) => line.split("|").slice(1, -1).map((c) => c.trim());
+
+function Block({ text }) {
+  if (text.startsWith("### ")) return <h3>{text.slice(4)}</h3>;
+  if (text.startsWith("## ")) {
+    const title = text.slice(3);
+    return <h2 id={anchor(title)}>{title}</h2>;
+  }
+  const lines = text.split("\n");
+  if (text.startsWith("|")) {
+    const [head, ...rows] = lines.map(cells);
     return (
-      <ul>
-        {block.items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+      <div className="pg-table" tabIndex="0" role="region" aria-label="Table">
+        <table>
+          <thead>
+            <tr>
+              {head.map((c) => (
+                <th scope="col" key={c}>
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row[0]}>
+                {row.map((c, i) => (
+                  <td key={i}>{inline(c)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     );
   }
-  return <p>{block.text}</p>;
+  if (/^(- |1\. )/.test(text)) {
+    const List = text.startsWith("- ") ? "ul" : "ol";
+    return (
+      <List>
+        {lines.map((line) => (
+          <li key={line}>{inline(line.replace(/^(- |\d+\. )/, ""))}</li>
+        ))}
+      </List>
+    );
+  }
+  return <p>{inline(text)}</p>;
 }
 
 function InsightArticle() {
   const { slug } = useParams();
   const article = getInsight(slug);
-  const url = article ? `${ORIGIN}/insights/${article.slug}` : "";
+  if (!article) return <NotFound />;
 
-  // This route is dynamic, so it owns its own SEO tags + Article structured data.
-  useEffect(() => {
-    if (!article) return undefined;
-    const prevTitle = document.title;
-    document.title = `${article.title} | Configuro`;
-
-    const setMeta = (selector, attr, value) => {
-      const el = document.querySelector(selector);
-      if (el) el.setAttribute(attr, value);
-    };
-    setMeta('meta[name="description"]', "content", article.description);
-    setMeta('meta[property="og:title"]', "content", `${article.title} | Configuro`);
-    setMeta('meta[property="og:description"]', "content", article.description);
-    setMeta('meta[property="og:url"]', "content", url);
-    setMeta('meta[property="og:image"]', "content", `${ORIGIN}${article.cover}`);
-    setMeta('link[rel="canonical"]', "href", url);
-
-    const ld = document.createElement("script");
-    ld.type = "application/ld+json";
-    ld.id = "article-jsonld";
-    ld.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      headline: article.title,
-      description: article.description,
-      datePublished: article.date,
-      dateModified: article.date,
-      image: `${ORIGIN}${article.cover}`,
-      author: { "@type": "Organization", name: "Configuro", url: `${ORIGIN}/` },
-      publisher: {
-        "@type": "Organization",
-        name: "Configuro",
-        logo: { "@type": "ImageObject", url: `${ORIGIN}/morphix-logo.svg` },
-      },
-      mainEntityOfPage: { "@type": "WebPage", "@id": url },
-      url,
-    });
-    document.head.appendChild(ld);
-
-    return () => {
-      document.title = prevTitle;
-      const existing = document.getElementById("article-jsonld");
-      if (existing) existing.remove();
-    };
-  }, [article, url]);
-
-  if (!article) return <Navigate replace to="/insights" />;
-
+  const blocks = insightBodies[slug].trim().split(/\n{2,}/);
+  const sections = blocks
+    .filter((b) => b.startsWith("## "))
+    .map((b) => b.slice(3));
   const related = [
     ...insights.filter((a) => a.category === article.category),
     ...insights,
-  ].filter((a, i, all) => a.slug !== article.slug && all.indexOf(a) === i);
+  ].filter((a, i, all) => a.slug !== slug && all.indexOf(a) === i);
 
   return (
     <main>
@@ -86,12 +100,32 @@ function InsightArticle() {
         <h1>{article.title}</h1>
         <p className="pg-lead">{article.description}</p>
         <small>
-          {formatDate(article.date)} · {article.readingMinutes} min read
+          {article.updated ? "Updated " : ""}
+          <time dateTime={article.updated || article.date}>
+            {formatDate(article.updated || article.date)}
+          </time>{" "}
+          · {article.readingMinutes} min read · Configuro Studio
         </small>
-        <img src={article.cover} alt={article.coverAlt} />
+        <img
+          src={article.cover}
+          alt={article.coverAlt}
+          width="1200"
+          height="750"
+          fetchPriority="high"
+        />
+        <nav aria-label="In this article">
+          <h2>In this article</h2>
+          <ul>
+            {sections.map((title) => (
+              <li key={title}>
+                <a href={"#" + anchor(title)}>{title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div>
-          {article.body.map((block, i) => (
-            <Block block={block} key={i} />
+          {blocks.map((text, i) => (
+            <Block text={text} key={i} />
           ))}
         </div>
       </article>
@@ -105,7 +139,7 @@ function InsightArticle() {
       </section>
       <Closing
         title="Want this for your product?"
-        copy="We build the software, set up the automation, and make it look good. Tell us what you’re working on."
+        copy="Tell us what you sell and how you quote today. We’ll suggest the smallest version worth building."
       />
     </main>
   );

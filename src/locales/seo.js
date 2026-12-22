@@ -1,4 +1,7 @@
+import { getInsight } from "../data/insights.js";
 import { galleryTemplates, templates } from "../data/templateGallery.js";
+import { pageHref } from "../pageHref.js";
+import { upworkProfile } from "../pages/studioCopy.js";
 
 // Per-page SEO metadata. Every route gets a unique, keyword-rich title and
 // description (search engines penalise duplicate titles across pages).
@@ -11,131 +14,103 @@ export const pageSeo = {
     "/pergola-configurator": {
       title: "3D Pergola Configurator Software for Manufacturers | Configuro",
       description: "Try a live 3D pergola configurator: size, louvers, sliding glass, ZIP screens and lighting with real product rules. Built for your website from $2,000.",
-      keywords: "pergola configurator, 3D pergola configurator, louvered pergola configurator software, pergola 3D visualizer for manufacturers",
       serviceName: "3D Pergola Configurator Development",
       standalone: true,
     },
     "/": {
-      title: "Configuro Studio | 3D Configurators, Shopify & ChatGPT Workflows",
+      title: "3D Product Configurators & Shopify Development | Configuro",
       description:
-        "Let buyers configure products in 3D and request a quote. Work with Javidan Abdullayev on Shopify stores, ChatGPT workflows, CRM integrations and digital twins.",
-      keywords:
-        "web app development, mobile app development, 3D configurator, CRM automation, Zoho, GoHighLevel, HubSpot, 3D product rendering, product launch website",
+        "We build 3D product configurators, Shopify stores and automated quote workflows. Try the live demos, then work directly with the founder.",
     },
     "/services": {
-      title: "Services — App Development, 3D Configurators & CRM Automation | Configuro",
+      title: "3D Configurator, Shopify & CRM Automation Services | Configuro",
       description:
-        "Web and mobile apps, interactive 3D configurators, product sites, full CRM automation on Zoho, GoHighLevel and HubSpot, plus premium 3D renders and film. One team, end to end.",
-      keywords:
-        "software development agency, 3D configurator development, CRM automation agency, Zoho partner, GoHighLevel, HubSpot automation, product website design",
+        "3D product configurators, web and mobile apps, Shopify stores, CRM automation on Zoho, GoHighLevel and HubSpot, and product renders, from one team.",
     },
     "/work": {
-      title: "Work — Apps, Configurators & 3D Visualization Projects | Configuro",
+      title: "Our Work: 3D Configurators, Web Apps & Renders | Configuro",
       description:
-        "Selected work across web apps, mobile and POS workflows, CRM automation, AI systems, 3D configurators, product launches, and photoreal architectural and product renders.",
-      keywords:
-        "web app portfolio, mobile app portfolio, POS app development, CRM automation case study, AI automation, 3D configurator examples, product website portfolio, architectural visualization",
+        "See 3D configurators, web apps, CRM automation and photoreal product and architectural renders built by Configuro.",
     },
     "/pricing": {
-      title: "Pricing — Project, Retainer & Custom Engagements | Configuro",
+      title: "Pricing: Fixed Scope, Monthly or Custom | Configuro",
       description:
-        "Simple engagements scoped to your goals. Fixed-scope projects, monthly retainers, or fully custom builds for apps, CRM automation, configurators, and 3D.",
-      keywords: "app development pricing, CRM automation pricing, 3D configurator cost, retainer",
+        "Three ways to work with us: a fixed-scope project, a monthly retainer or a custom build for apps, configurators, automation and 3D.",
     },
     "/about": {
-      title: "About — Design, Engineering & Automation Studio | Configuro",
+      title: "About Configuro Studio: Design, 3D & Engineering",
       description:
-        "Configuro combines design, software engineering, CRM automation, and 3D craft in one focused team built for premium products and brands.",
-      keywords: "design and development studio, product engineering team, 3D studio",
+        "A small team that designs, builds and automates. Meet the founder and see how we work on configurators, stores and custom software.",
     },
     "/contact": {
-      title: "Start a Project — Get a Tailored Proposal | Configuro",
+      title: "Start a Project | Configuro Studio",
       description:
-        "Tell us what you're building — an app, a 3D configurator, a CRM automation, or a launch. Tailored proposal, response within 48 hours.",
-      keywords: "hire app developers, CRM automation consultation, 3D configurator quote",
+        "Tell us what you want to build: a 3D configurator, a Shopify store, an app or an automated workflow. We reply with a tailored proposal within 48 hours.",
     },
     "/shopify-templates": {
       title: `Interactive Demos & ${templates.length} Shopify Concept Stores | Configuro`,
       description:
         "Explore the MOTOR 01 automotive configurator, the TWINCORE industrial digital twin, and eight Shopify storefronts with installable Online Store 2.0 themes.",
-      keywords: "Shopify templates, Shopify theme development, Shopify configurator, Shopify B2B, Shopify subscriptions, Online Store 2.0 sections",
       itemList: true,
       ogImage: "https://configuro.studio/shopify-templates/og/shopify-templates.jpg",
     },
     "/insights": {
-      title: "Insights — App, CRM Automation & 3D Guides | Configuro",
+      title: "Guides to 3D Configurators, Shopify & Automation | Configuro",
       description:
-        "Practical guides on 3D configurators, live demos, CRM automation with Zoho, GoHighLevel and HubSpot, POS apps, app development, AI automation, and product visualization.",
-      keywords: "3D configurator guide, CRM automation guide, app development blog, POS app development, AI automation, live product demo SEO",
+        "Practical guides to configurator costs, 3D models, Shopify limits, quote automation and choosing a CRM, written by the team that builds them.",
     },
     "/portal": {
       title: "Client Portal | Configuro",
       description: "Sign in to your Configuro client portal to track your project, assets, and invoices.",
-      keywords: "client portal",
       noindex: true,
     },
     "/freelance": {
-      title: "Hire Configuro Through Freelance Platforms | Upwork, Fiverr & More",
+      title: "Hire Configuro on Upwork, Fiverr & Freelancer.com",
       description:
-        "Start a Configuro project through Upwork, Freelancer.com, Fiverr, or a direct senior-studio engagement. Compare platform-specific scope, milestones, reviews, and delivery.",
-      keywords:
-        "hire software development studio, Upwork agency alternative, Freelancer developer, Fiverr custom software, senior freelance development team",
+        "Start a project through Upwork, Freelancer.com or Fiverr, or work with us directly. Compare scope, milestones, reviews and delivery on each.",
       serviceName: "Freelance platform design and development services",
     },
     "/upwork": {
       title: "Upwork Web App, 3D & Automation Studio | Configuro",
       description:
-        "Hiring on Upwork? Get a clear scope, 3–5 reviewable milestones, weekly demos, and documented handoff for web apps, mobile workflows, 3D configurators, CRM automation, and Shopify.",
-      keywords:
-        "Upwork web developer, Upwork agency, hire Upwork React developer, Upwork 3D configurator, Upwork CRM automation expert",
+        "Hiring on Upwork? Get a clear scope, 3–5 reviewable milestones, weekly demos and a documented handoff for apps, 3D configurators, CRM and Shopify.",
       serviceName: "Upwork project design and development",
     },
     "/freelancer": {
-      title: "Freelancer.com Web Development & Automation Studio | Configuro",
+      title: "Freelancer.com Web & Automation Studio | Configuro",
       description:
-        "Turn your Freelancer.com project post into a dependable build with an itemized scope, proposed milestones, visible risks, staged reviews, and organized source-file handoff.",
-      keywords:
-        "Freelancer.com web developer, hire Freelancer developer, Freelancer milestone project, custom web app Freelancer",
+        "Turn your Freelancer.com post into a dependable build, with an itemized scope, proposed milestones, visible risks and an organized handoff.",
       serviceName: "Freelancer.com project design and development",
     },
     "/fiverr": {
       title: "Fiverr Custom Web, 3D & Automation Offers | Configuro",
       description:
-        "Need more than a standard Fiverr Gig? Configuro scopes custom offers for UX, React development, 3D product work, and CRM automation with clear deliverables and revisions.",
-      keywords:
-        "Fiverr web developer, Fiverr custom offer, Fiverr React developer, Fiverr 3D product rendering, Fiverr automation expert",
+        "Need more than a standard Gig? We scope custom Fiverr offers for UX, React, 3D product work and CRM automation with clear deliverables.",
       serviceName: "Fiverr custom digital production services",
     },
     "/toptal": {
-      title: "Senior Product Design & Engineering Studio | Toptal Alternative | Configuro",
+      title: "Toptal Alternative: Senior Product Studio | Configuro",
       description:
-        "A compact senior product studio for teams comparing elite talent options. Add cross-functional product engineering, UX, automation, and interactive 3D without a long ramp-up.",
-      keywords:
-        "Toptal alternative, senior product engineering team, hire senior React developers, fractional product team",
+        "A compact senior team for companies comparing elite talent options: product engineering, UX, automation and interactive 3D together.",
       serviceName: "Senior product design and engineering team",
     },
     "/shopify": {
       title: "Shopify Development, Themes, Apps & Migration | Configuro",
       description:
-        "Shopify store builds, redesigns, custom Liquid theme sections, apps, integrations, migration, CRO, and performance engineering—with a practical merchant handoff.",
-      keywords:
-        "Shopify developer, Shopify development agency, custom Shopify theme, Shopify app development, Shopify migration service, Shopify speed optimization",
+        "Shopify store builds, custom theme sections, apps, integrations, migration and speed work, with a practical handoff for your team.",
       serviceName: "Shopify development and migration services",
     },
   },
 };
 
-// Human-readable breadcrumb labels per path (English base; localized labels
-// come from nav where available).
-export const breadcrumbLabels = {
+const breadcrumbLabels = {
   "/services": "Services",
   "/work": "Work",
   "/pricing": "Pricing",
   "/about": "About",
   "/contact": "Contact",
-  "/shopify-templates": "Shopify Templates",
+  "/shopify-templates": "Shopify templates",
   "/insights": "Insights",
-  "/portal": "Client portal",
   "/freelance": "Freelance platforms",
   "/upwork": "Upwork services",
   "/freelancer": "Freelancer.com services",
@@ -144,13 +119,57 @@ export const breadcrumbLabels = {
   "/shopify": "Shopify development",
 };
 
-const ORIGIN = "https://configuro.studio";
+export const ORIGIN = "https://configuro.studio";
+export const ROBOTS = "index, follow, max-image-preview:large";
+const ORG = { "@id": `${ORIGIN}/#organization` };
 
-// Build a JSON-LD graph for a given route: WebPage + BreadcrumbList, and on the
-// homepage the ProfessionalService entity describing the business.
-export function buildJsonLd(pathname, seo) {
-  const url = `${ORIGIN}${pathname === "/" ? "/" : pathname}`;
+/** The studio and the site. Every page names them, so its links to them resolve. */
+export const siteEntities = [
+  {
+    "@type": ["Organization", "ProfessionalService"],
+    ...ORG,
+    name: "Configuro Studio",
+    alternateName: "Configuro",
+    url: `${ORIGIN}/`,
+    email: "hello@configuro.studio",
+    description:
+      "Studio building 3D product configurators, Shopify stores, CRM automation and custom web apps.",
+    logo: `${ORIGIN}/morphix-logo.svg`,
+    image: `${ORIGIN}/og-image.jpg`,
+    founder: { "@type": "Person", name: "Javidan Abdullayev", sameAs: [upworkProfile] },
+    knowsAbout: [
+      "3D product configurators",
+      "Shopify development",
+      "CRM automation",
+      "Quote automation",
+      "Web application development",
+      "Digital twins",
+      "Product rendering",
+    ],
+    areaServed: "Worldwide",
+  },
+  {
+    "@type": "WebSite",
+    "@id": `${ORIGIN}/#website`,
+    url: `${ORIGIN}/`,
+    name: "Configuro Studio",
+    publisher: ORG,
+  },
+];
+
+const crumbs = (trail) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [["Home", "/"], ...trail].map(([name, path], i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name,
+    item: ORIGIN + pageHref(path),
+  })),
+});
+
+function pageGraph(path, url, seo) {
   const graph = [
+    ...siteEntities,
     {
       "@type": "WebPage",
       "@id": `${url}#webpage`,
@@ -161,78 +180,85 @@ export function buildJsonLd(pathname, seo) {
       inLanguage: "en",
     },
   ];
-
-  if (pathname !== "/") {
+  if (path !== "/" && breadcrumbLabels[path])
+    graph.push(crumbs([[breadcrumbLabels[path], path]]));
+  if (seo.itemList)
     graph.push({
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${ORIGIN}/` },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: breadcrumbLabels[pathname] || seo.title,
-          item: url,
-        },
-      ],
+      "@type": "ItemList",
+      "@id": `${url}#templates`,
+      name: "Configuro concept demos",
+      itemListElement: galleryTemplates.map((t, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: `${t.name}: ${t.sector}`,
+        url: `${ORIGIN}${t.path || `/shopify-templates/${t.slug}`}`,
+      })),
     });
-    if (seo.itemList) {
-      graph.push({
-        "@type": "ItemList",
-        "@id": `${url}#templates`,
-        name: "Configuro concept demos",
-        itemListElement: galleryTemplates.map((t, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          name: `${t.name} — ${t.sector}`,
-          url: `${ORIGIN}${t.path || `/shopify-templates/${t.slug}`}`,
-        })),
-      });
-    }
-    if (seo.serviceName) {
-      graph.push({
-        "@type": "Service",
-        "@id": `${url}#service`,
-        name: seo.serviceName,
-        description: seo.description,
-        url,
-        provider: { "@id": `${ORIGIN}/#organization` },
-        areaServed: "Worldwide",
-        serviceType: seo.serviceName,
-      });
-    }
-  } else {
+  if (seo.serviceName)
     graph.push({
-      "@type": ["Organization", "ProfessionalService"],
-      "@id": `${ORIGIN}/#organization`,
-      name: "Configuro",
-      url: `${ORIGIN}/`,
-      email: "hello@configuro.studio",
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: seo.serviceName,
+      serviceType: seo.serviceName,
       description: seo.description,
-      logo: `${ORIGIN}/morphix-logo.svg`,
-      image: `${ORIGIN}/og-image.jpg`,
-      knowsAbout: [
-        "Web Application Development",
-        "Mobile App Development",
-        "3D Product Configurators",
-        "CRM Automation",
-        "Zoho",
-        "GoHighLevel",
-        "HubSpot",
-        "Architectural Visualization",
-        "Product Rendering",
-        "Real-time WebGL",
-      ],
+      url,
+      provider: ORG,
       areaServed: "Worldwide",
-      sameAs: [],
     });
-    graph.push({
-      "@type": "WebSite",
-      "@id": `${ORIGIN}/#website`,
-      url: `${ORIGIN}/`,
-      name: "Configuro",
-      publisher: { "@id": `${ORIGIN}/#organization` },
-    });
-  }
+  return graph;
+}
 
-  return { "@context": "https://schema.org", "@graph": graph };
+function articleGraph(article, url, image) {
+  return [
+    ...siteEntities,
+    {
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      headline: article.title,
+      description: article.description,
+      datePublished: article.date,
+      dateModified: article.updated || article.date,
+      image,
+      author: ORG,
+      publisher: ORG,
+      mainEntityOfPage: url,
+      inLanguage: "en",
+      url,
+    },
+    crumbs([
+      ["Insights", "/insights"],
+      [article.title, `/insights/${article.slug}`],
+    ]),
+  ];
+}
+
+/** Everything a page's <head> needs. The build and the browser both use this. */
+export function seoFor(pathname) {
+  const path = pathname.replace(/(.)\/+$/, "$1");
+  const url = ORIGIN + pageHref(path);
+  const article = getInsight(path.match(/^\/insights\/([^/]+)$/)?.[1]);
+  if (article) {
+    const image = `${ORIGIN}/og/${article.slug}.jpg`;
+    return {
+      title: article.seoTitle || article.title,
+      description: article.description,
+      url,
+      image,
+      article,
+      jsonLd: { "@context": "https://schema.org", "@graph": articleGraph(article, url, image) },
+    };
+  }
+  const seo = pageSeo.en[path];
+  if (!seo)
+    return {
+      title: "Page not found | Configuro",
+      description: "This page has moved or never existed.",
+      noindex: true,
+    };
+  return {
+    ...seo,
+    url,
+    image: seo.ogImage || `${ORIGIN}/og-image.jpg`,
+    jsonLd: { "@context": "https://schema.org", "@graph": pageGraph(path, url, seo) },
+  };
 }

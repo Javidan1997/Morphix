@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /portal
 
 Sitemap: https://configuro.studio/sitemap.xml

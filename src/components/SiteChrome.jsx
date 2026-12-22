@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { studioCopy } from "../pages/studioCopy";
 import { inbox } from "../pages/studioLead";
 import { Arrow } from "./PageParts";
+import { Link } from "./SiteLink";
 
 const t = studioCopy.en;
 
@@ -48,7 +49,7 @@ export function SiteHeader() {
             {label}
           </Link>
         ))}
-        <a className="cs-nav-start" href={home ? "#brief" : "/contact"}>
+        <a className="cs-nav-start" href={home ? "#brief" : "/contact/"}>
           {t.start}
         </a>
       </nav>

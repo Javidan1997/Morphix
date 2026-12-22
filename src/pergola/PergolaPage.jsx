@@ -438,10 +438,10 @@ export default function PergolaPage() {
           <a className="pc-logo" href="/" aria-label={t.home}><Wordmark /></a>
           <p>{t.footerNote}</p>
           <nav aria-label="Configuro">
-            <a href="/services">{t.footerLinks.services}</a>
-            <a href="/work">{t.footerLinks.work}</a>
-            <a href="/insights/pergola-configurator-sketch-to-sold">{t.footerLinks.guide}</a>
-            <a href="/contact">{t.footerLinks.contact}</a>
+            <a href="/services/">{t.footerLinks.services}</a>
+            <a href="/work/">{t.footerLinks.work}</a>
+            <a href="/insights/pergola-configurator-software-guide/">{t.footerLinks.guide}</a>
+            <a href="/contact/">{t.footerLinks.contact}</a>
             {trackingConfigured && <button type="button" className="pc-linklike" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}>{t.consentSettings}</button>}
           </nav>
           <p className="pc-copyright">© {new Date().getFullYear()} Configuro · <a href="mailto:hello@configuro.studio">hello@configuro.studio</a></p>

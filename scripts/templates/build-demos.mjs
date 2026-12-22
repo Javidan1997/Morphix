@@ -117,11 +117,11 @@ export async function buildDemos(outRoot, only = []) {
 
   const sitemap = join(outRoot, "sitemap.xml");
   if (existsSync(sitemap)) {
-    const today = new Date().toISOString().slice(0, 10);
     let xml = readFileSync(sitemap, "utf8");
     const urls = pages
-      .filter((slug) => !xml.includes(`<loc>${templateUrl(slug)}</loc>`))
-      .map((slug) => `  <url><loc>${templateUrl(slug)}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
+      // Subpages belong to invented shops. They stay online but are not promoted.
+      .filter((slug) => !slug.includes("/") && !xml.includes(`<loc>${templateUrl(slug)}</loc>`))
+      .map((slug) => `  <url><loc>${templateUrl(slug)}</loc></url>`);
     xml = xml.replace("</urlset>", `${urls.join("\n")}\n</urlset>`);
     writeFileSync(sitemap, xml, "utf8");
   }

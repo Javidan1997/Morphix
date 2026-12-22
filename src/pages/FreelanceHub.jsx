@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "../components/SiteLink";
 import { Arrow, Closing, PageHead } from "../components/PageParts";
 import { platformOrder, platformPages } from "../data/platformPages";
 

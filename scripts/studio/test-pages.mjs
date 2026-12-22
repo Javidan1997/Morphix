@@ -4,6 +4,7 @@
 import puppeteer from "puppeteer-core";
 import assert from "node:assert/strict";
 import { insights } from "../../src/data/insights.js";
+import { pageSeo } from "../../src/locales/seo.js";
 
 const origin = "http://127.0.0.1:4185";
 const routes = [
@@ -13,7 +14,7 @@ const routes = [
   "/about",
   "/contact",
   "/insights",
-  "/insights/" + insights[0].slug,
+  ...insights.map((a) => `/insights/${a.slug}`),
   "/shopify-templates",
   "/portal",
   "/freelance",
@@ -70,7 +71,7 @@ async function checkRoute(path) {
         .filter((n) => {
           const r = n.getBoundingClientRect();
           return (
-            !n.closest(".visually-hidden") &&
+            !n.closest(".visually-hidden, .pg-table") && // tables scroll sideways
             (r.right > innerWidth + 2 || r.left < -2)
           );
         })
@@ -86,6 +87,8 @@ async function checkRoute(path) {
   });
   assert.deepEqual(broken, [], path + " broken images");
   assert.equal(await page.$$eval("h1", (all) => all.length), 1, path + " h1");
+  // The app must keep the page's own title, with and without the final slash.
+  if (pageSeo.en[path]) assert.equal(await page.title(), pageSeo.en[path].title);
   await page.close();
 }
 
@@ -107,7 +110,7 @@ try {
 
   for (const old of ["/playground", "/templates"]) {
     const page = await open(old);
-    assert.equal(new URL(page.url()).pathname, "/shopify-templates");
+    assert.equal(new URL(page.url()).pathname, "/shopify-templates/");
     await page.close();
   }
 
