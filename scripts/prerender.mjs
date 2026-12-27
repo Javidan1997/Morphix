@@ -14,8 +14,11 @@ const dist = join(root, "dist");
 
 const { pageSeo, seoFor, siteEntities, ORIGIN, ROBOTS } = await import("../src/locales/seo.js");
 const { insights } = await import("../src/data/insights.js");
+const { servicePages } = await import("../src/data/servicePages.js");
+const { clientCases, exampleCases } = await import("../src/data/caseStudies.js");
+const { upworkFacts, upworkOffers, upworkProfile } = await import("../src/data/upwork.js");
 const { interactiveTemplates } = await import("../src/data/templateGallery.js");
-const { renderPage, renderPergola, pergolaCopy: copy } = await import(
+const { photoFile, renderPage, renderPergola, pergolaCopy: copy } = await import(
   pathToFileURL(join(root, "dist-ssr", "entry-server.js")).href
 );
 
@@ -67,9 +70,13 @@ for (const path of [...Object.keys(en).filter((p) => !en[p].standalone), ...arti
 
 // Share images: covers have mixed sizes and formats, and not every app reads WebP.
 mkdirSync(join(dist, "og"), { recursive: true });
+const covers = [
+  ...insights.map((a) => [a.slug, a.cover]),
+  ...[...servicePages, ...clientCases, ...exampleCases].map((p) => [p.slug, photoFile(p.photo)]),
+];
 await Promise.all(
-  insights.map((a) =>
-    sharp(join(root, "public", a.cover)).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 82 }).toFile(join(dist, "og", `${a.slug}.jpg`)),
+  covers.map(([slug, file]) =>
+    sharp(join(root, "public", file)).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 82 }).toFile(join(dist, "og", `${slug}.jpg`)),
   ),
 );
 
@@ -191,7 +198,7 @@ writeFileSync(join(dist, "404.html"), headFor(seoFor("/404")), "utf8");
 // Sitemap: final addresses only. A lastmod appears where a real date is known.
 const newest = insights.map((a) => a.updated || a.date).sort().at(-1);
 const entries = [
-  ...Object.keys(en).filter((p) => !en[p].noindex).map((p) => [seoFor(p).url, p === "/insights" ? newest : null]),
+  ...Object.keys(en).filter((p) => !en[p].noindex).map((p) => [seoFor(p).url, p === "/insights" ? newest : en[p].updated]),
   ...insights.map((a) => [seoFor(`/insights/${a.slug}`).url, a.updated || a.date]),
   ...interactiveTemplates.map((demo) => [ORIGIN + demo.path]),
 ];
@@ -210,6 +217,58 @@ const items = [...insights].sort((a, b) => b.date.localeCompare(a.date)).map((a)
 writeFileSync(
   join(dist, "rss.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Configuro Studio guides</title><link>${ORIGIN}/insights/</link><description>${esc(en["/insights"].description)}</description><language>en</language>\n${items.join("\n")}\n</channel></rss>\n`,
+  "utf8",
+);
+
+// A plain summary for AI assistants and other tools that read llms.txt. Search
+// engines do not need it. Everything in it is also shown on the site.
+const link = (path, note) => {
+  const seo = seoFor(path);
+  return `- [${note || seo.title}](${seo.url}): ${seo.description}`;
+};
+const packages = upworkOffers.map(({ label, packages: list }) => {
+  const prices = list.map(([, price]) => price);
+  const [low, high] = [Math.min(...prices), Math.max(...prices)].map((n) => `$${n.toLocaleString("en-US")}`);
+  return `- ${label}: ${low === high ? low : `${low} to ${high}`}`;
+});
+writeFileSync(
+  join(dist, "llms.txt"),
+  `# Configuro Studio
+
+> ${siteEntities[0].description} Founded by Javidan Abdullayev, who works directly with every client. Projects are remote and worldwide.
+
+## Facts
+- Email: hello@configuro.studio
+- Start a project: ${ORIGIN}/contact/
+- Hire on Upwork: ${upworkProfile}
+- Upwork record on December 27, 2026: ${upworkFacts.map(([value, label]) => `${value} ${label}`).join(", ")}
+- Pergola configurator, design and development: from $2,000
+- Other projects: fixed quote after the scope is agreed
+
+## Fixed-price packages on Upwork
+${packages.join("\n")}
+
+## Services
+${servicePages.map((s) => link(`/services/${s.slug}`, s.name)).join("\n")}
+${link("/shopify", "Shopify development")}
+
+## Client projects
+${clientCases.map((c) => link(`/work/${c.slug}`, c.title || c.name)).join("\n")}
+
+## Example projects (scenarios, not client work)
+${exampleCases.map((c) => link(`/work/${c.slug}`, c.name)).join("\n")}
+
+## Live demos
+${link("/pergola-configurator", "3D pergola configurator")}
+${link("/shopify-templates", "Interactive demos and Shopify concept stores")}
+
+## Guides
+${insights.map((a) => link(`/insights/${a.slug}`, a.title)).join("\n")}
+
+## About
+${link("/about", "Studio and founder")}
+${link("/pricing", "Ways to work together")}
+`,
   "utf8",
 );
 

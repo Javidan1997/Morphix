@@ -4,11 +4,12 @@ The site is English only for now. The homepage sections with moving parts live i
 
 - `hinge.js` animates the hero photo with a small WebGL shader. The photo itself is a normal image underneath, so it stays when WebGL is missing or the visitor prefers reduced motion.
 - `Configurator.jsx` and `stage.js` are the live pergola. They use the same geometry as `/pergola-configurator` and load when the panel is near the screen. The photo shows until the scene is ready.
-- `Showroom.jsx`, `FeedDemo.jsx`, `PosDemo.jsx` and `Workflow.jsx` are simulations with sample data, and say so on the page. They never call ChatGPT, store a lead or send email.
+- `FilmDemo.jsx` plays a short product film with the same `stage.js`. Its shots, camera and timing are the `SHOTS` list at the top.
+- `AskDemo.jsx`, `Showroom.jsx`, `FeedDemo.jsx`, `PosDemo.jsx` and `Workflow.jsx` are simulations with sample data, and say so on the page. They never call ChatGPT, store a lead or send email.
 
 Demos that play by themselves stop at the first touch and do not start with reduced motion.
 
-The case studies under `/work/` come from `src/data/caseStudies.js`. Photos in `public/studio/astra/` are concept images from the design, not pictures of clients or their products.
+The case studies under `/work/` come from `src/data/caseStudies.js`. Entries with `example: true` are scenarios, not client work, and the site says so wherever they appear. The pages under `/services/` come from `src/data/servicePages.js`, and Javidan's background on `/about/` from `src/data/founder.js`. Photos in `public/studio/astra/` are concept images from the design, not pictures of clients or their products.
 
 All briefs go through `/contact/`. A link can preselect a service and fill in text: `/contact/?topic=shopify&notes=...`. The form keeps the `home-form` source because the email trigger only handles that one.
 
@@ -58,4 +59,4 @@ To pause delivery without deleting inquiries run `select cron.unschedule('config
 
 ## Search
 
-Page titles and structured data live in `src/locales/seo.js`. Guides are listed in `src/data/insights.js`, with their text in `src/data/insightBodies.js`. The build writes each page as complete HTML, plus the sitemap, the RSS feed and the share images. `npm run check:seo` checks the result and runs before every deploy. Internal links use `pageHref`, so they never point at a redirect.
+Page titles and structured data live in `src/locales/seo.js`. Guides are listed in `src/data/insights.js`, with their text in `src/data/insightBodies.js`. The build writes each page as complete HTML, plus the sitemap, the RSS feed, the share images and `llms.txt`, a plain summary for AI tools. When the text of a service page or case study changes, set its `updated` date, which goes into the sitemap. `npm run check:seo` checks the result and runs before every deploy. Internal links use `pageHref`, so they never point at a redirect.

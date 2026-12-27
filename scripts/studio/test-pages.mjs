@@ -5,12 +5,15 @@ import puppeteer from "puppeteer-core";
 import assert from "node:assert/strict";
 import { caseStudies } from "../../src/data/caseStudies.js";
 import { insights } from "../../src/data/insights.js";
+import { servicePages } from "../../src/data/servicePages.js";
 import { upworkReviews } from "../../src/data/upwork.js";
 import { pageSeo } from "../../src/locales/seo.js";
+import { checkAssistant, checkExamples, checkFilm } from "./check-demos.mjs";
 
 const origin = "http://127.0.0.1:4185";
 const routes = [
   "/services",
+  ...servicePages.map((s) => `/services/${s.slug}`),
   "/work",
   ...caseStudies.map((c) => `/work/${c.slug}`),
   "/pricing",
@@ -210,6 +213,9 @@ try {
   await checkRedirects();
   await checkServices();
   await checkOrdering();
+  await checkAssistant(open, text);
+  await checkFilm(open, text);
+  await checkExamples(open, text);
   await checkContact();
   await checkLanding();
   assert.deepEqual(errors, []);

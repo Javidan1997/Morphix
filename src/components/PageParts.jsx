@@ -32,7 +32,7 @@ export function PageHead({ title, lead, children }) {
   );
 }
 
-export function Closing({ title = t.closing, copy }) {
+export function Closing({ title = t.closing, copy, topic, action = t.brief }) {
   return (
     <section className="pg-closing">
       <div>
@@ -40,12 +40,51 @@ export function Closing({ title = t.closing, copy }) {
         {copy && <p>{copy}</p>}
       </div>
       <div className="cs-buttons">
-        <Link className="cs-primary" to="/contact">
-          {t.brief}
+        <Link
+          className="cs-primary"
+          to={"/contact" + (topic ? `?topic=${topic}` : "")}
+        >
+          {action}
         </Link>
         <Upwork />
       </div>
     </section>
+  );
+}
+
+/** Marks up questions that are shown on the page, for search engines. */
+export function FaqData({ items }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(([name, text]) => ({
+      "@type": "Question",
+      name,
+      acceptedAnswer: { "@type": "Answer", text },
+    })),
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+}
+
+/** Pictures that link to case studies and example projects. */
+export function WorkLinks({ items }) {
+  return (
+    <div>
+      {items.map((c) => (
+        <Link to={`/work/${c.slug}`} key={c.slug}>
+          <Photo name={c.photo} sizes="(min-width: 860px) 45vw, 100vw" />
+          <strong>{c.name}</strong>
+          <span>{c.example ? `Example project · ${c.kind}` : c.kind}</span>
+        </Link>
+      ))}
+    </div>
   );
 }
 
@@ -188,10 +227,16 @@ export function Process() {
   );
 }
 
+/** The largest file of a picture, for share images. */
+export function photoFile(name) {
+  const [widths, , file = "/studio/astra/" + name] = PHOTOS[name];
+  return `${file}-${widths.at(-1)}.avif`;
+}
+
 /** Pictures exported from the design at the listed widths. */
 export function Photo({ name, sizes = "100vw", ...props }) {
-  const [widths, ratio] = PHOTOS[name];
-  const url = (w) => `/studio/astra/${name}-${w}.avif`;
+  const [widths, ratio, file = "/studio/astra/" + name] = PHOTOS[name];
+  const url = (w) => `${file}-${w}.avif`;
   const largest = widths.at(-1);
   return (
     <img
@@ -210,6 +255,7 @@ export function Photo({ name, sizes = "100vw", ...props }) {
     />
   );
 }
+const RENDERS = "/pergola-configurators/v2/img/concept-";
 const PHOTOS = {
   stockroom: [[800, 1672], 1.777],
   pos: [[800, 1672], 1.777],
@@ -217,7 +263,11 @@ const PHOTOS = {
   desk: [[814], 1.18],
   terrace: [[712], 1.724],
   store: [[729], 1.25],
+  cutaway: [[1000, 1508], 2.26],
   sketch: [[637], 1.6],
+  villa: [[640, 960, 1536], 1.5, `${RENDERS}poolside-villa`],
+  exploded: [[640, 960, 1536], 1.5, `${RENDERS}exploded-components`],
+  "strip-hinge": [[598], 5.07],
   "strip-louvre": [[598], 5.07],
   "strip-quote": [[598], 5.25],
   "strip-shelf": [[598], 5.03],

@@ -4,6 +4,7 @@ import { Closing, Photo, Process } from "../components/PageParts";
 import { Link } from "../components/SiteLink";
 import { Quote, Upwork } from "../components/Upwork";
 import FeedDemo from "../home/FeedDemo";
+import FilmDemo from "../home/FilmDemo";
 import PosDemo from "../home/PosDemo";
 import Workflow from "../home/Workflow";
 import { studioCopy } from "./studioCopy";
@@ -26,7 +27,7 @@ const TABS = [
     action: "Discuss your configurator",
     photo: "terrace",
     more: ["3D Product Configurators"],
-    link: ["Try the live pergola demo", "/#configurator"],
+    link: ["About our configurators", "/services/3d-product-configurators"],
   },
   {
     id: "shopify",
@@ -46,10 +47,11 @@ const TABS = [
     action: "Discuss your store move",
     photo: "store",
     more: ["Commerce-Ready Pages", "Product & Launch Websites"],
+    link: ["About Shopify development", "/shopify"],
   },
   {
     id: "quotes",
-    label: "AI & quote automation",
+    label: "AI integration & quotes",
     title: "Stop retyping every quote.",
     copy: "We connect your inbox, store and CRM. ChatGPT pulls the details from each request and drafts a quote. Your team reviews it before anything is sent.",
     checksTitle: "What we automate",
@@ -62,6 +64,7 @@ const TABS = [
     photo: "desk",
     more: ["Sales & Marketing Automation"],
     demo: <Workflow copy={t.workflow} />,
+    link: ["About AI integration", "/services/ai-integration"],
   },
   {
     id: "data",
@@ -82,7 +85,7 @@ const TABS = [
     photo: "stockroom",
     more: ["CRM Setup & Migration", "Integrations & Data"],
     demo: <FeedDemo />,
-    link: ["Read the case study", "/work/product-feed"],
+    link: ["About integrations", "/services/shopify-crm-integrations"],
   },
   {
     id: "apps",
@@ -103,7 +106,7 @@ const TABS = [
   },
   {
     id: "visuals",
-    label: "3D visualization & film",
+    label: "3D animation & visuals",
     title: "Show the product before it exists.",
     copy: "Renders, AR previews and short launch films that show the finish, the scale and the moving parts.",
     checksTitle: "What you receive",
@@ -119,7 +122,8 @@ const TABS = [
       "Product Renders, Images & Film",
       "Technical Explainers & Demos",
     ],
-    link: ["See renders in our work", "/work"],
+    demo: <FilmDemo />,
+    link: ["About product animation", "/services/3d-product-animation"],
   },
 ];
 

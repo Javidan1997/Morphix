@@ -1,16 +1,32 @@
 import { useParams } from "react-router-dom";
-import { ArticleCard, Closing, formatDate } from "../components/PageParts";
+import {
+  ArticleCard,
+  Closing,
+  FaqData,
+  formatDate,
+} from "../components/PageParts";
 import { Link } from "../components/SiteLink";
 import { insightBodies } from "../data/insightBodies";
 import { getInsight, insights } from "../data/insights";
+import { getService, servicePages } from "../data/servicePages";
 import NotFound from "./NotFound";
 
-const STANDALONE = /^\/(pergola-configurator|templates\/|twincore|shopify-templates\/.)/;
+// The service a guide leads to, when no service page lists the guide itself.
+const SERVICE_FOR = {
+  ai: "ai-integration",
+  automation: "shopify-crm-integrations",
+  configurators: "3d-product-configurators",
+  design: "3d-product-animation",
+  shopify: "shopify-crm-integrations",
+};
+const STANDALONE =
+  /^\/(pergola-configurator|templates\/|twincore|shopify-templates\/.)/;
 
 /** **bold** and [links](/path) inside a line of text. */
 function inline(text) {
   return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
-    if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith("**"))
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (!link) return part;
     const [, label, to] = link;
@@ -27,8 +43,36 @@ function inline(text) {
   });
 }
 
-const anchor = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const cells = (line) => line.split("|").slice(1, -1).map((c) => c.trim());
+const anchor = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+const cells = (line) =>
+  line
+    .split("|")
+    .slice(1, -1)
+    .map((c) => c.trim());
+
+/** Text without **bold** and link marks. */
+const plain = (text) =>
+  text.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+
+/** The questions under "Common questions", as [question, answer]. */
+function questionsIn(blocks) {
+  const list = [];
+  const start = blocks.indexOf("## Common questions");
+  if (start < 0) return list;
+  for (const block of blocks.slice(start + 1)) {
+    if (block.startsWith("## ")) break;
+    if (block.startsWith("### ")) list.push([block.slice(4), ""]);
+    else if (list.length) {
+      const last = list.at(-1);
+      last[1] = (last[1] + " " + plain(block)).trim();
+    }
+  }
+  return list;
+}
 
 function Block({ text }) {
   if (text.startsWith("### ")) return <h3>{text.slice(4)}</h3>;
@@ -86,6 +130,10 @@ function InsightArticle() {
   const sections = blocks
     .filter((b) => b.startsWith("## "))
     .map((b) => b.slice(3));
+  const questions = questionsIn(blocks);
+  const service =
+    servicePages.find((s) => s.guides.includes(slug)) ||
+    getService(SERVICE_FOR[article.category]);
   const related = [
     ...insights.filter((a) => a.category === article.category),
     ...insights,
@@ -128,6 +176,16 @@ function InsightArticle() {
             <Block text={text} key={i} />
           ))}
         </div>
+        {service && (
+          <aside className="as-service-note">
+            <h2>{service.name}</h2>
+            <p>{service.lead}</p>
+            <Link className="cs-line" to={`/services/${service.slug}`}>
+              See how it works
+            </Link>
+          </aside>
+        )}
+        {questions.length > 0 && <FaqData items={questions} />}
       </article>
       <section className="pg-block pg-more">
         <h2>Keep reading</h2>
@@ -139,7 +197,8 @@ function InsightArticle() {
       </section>
       <Closing
         title="Want this for your product?"
-        copy="Tell us what you sell and how you quote today. We’ll suggest the smallest version worth building."
+        copy="Tell us what you sell and how you work today. We’ll suggest the smallest version worth building."
+        topic={service?.topic}
       />
     </main>
   );

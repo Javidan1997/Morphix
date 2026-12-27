@@ -4,11 +4,10 @@ import {
   Closing,
   Filters,
   PageHead,
-  Photo,
   TypeCover,
+  WorkLinks,
 } from "../components/PageParts";
-import { Link } from "../components/SiteLink";
-import { caseStudies } from "../data/caseStudies";
+import { clientCases, exampleCases } from "../data/caseStudies";
 import { projects, projectCategories } from "../data/projects";
 
 // Alternates product and software work so neither fills the top of the page.
@@ -33,7 +32,11 @@ function Project({ project, onOpen }) {
           onClick={() => onOpen(project.images, 0)}
           aria-label={`Open ${project.name} gallery`}
         >
-          <img src={project.images[0].src} alt={project.images[0].alt} loading="lazy" />
+          <img
+            src={project.images[0].src}
+            alt={project.images[0].alt}
+            loading="lazy"
+          />
           <span aria-hidden="true">{project.images.length} images</span>
         </button>
       )}
@@ -83,15 +86,15 @@ function Work({ content }) {
       <PageHead title={workPage.headline} lead={workPage.copy} />
       <section className="as-next as-studies">
         <h2>Case studies</h2>
-        <div>
-          {caseStudies.map((c) => (
-            <Link to={`/work/${c.slug}`} key={c.slug}>
-              <Photo name={c.photo} sizes="(min-width: 860px) 32vw, 100vw" />
-              <strong>{c.name}</strong>
-              <span>{c.kind}</span>
-            </Link>
-          ))}
-        </div>
+        <WorkLinks items={clientCases} />
+      </section>
+      <section className="as-next as-examples">
+        <h2>Example projects</h2>
+        <p>
+          Scenarios we wrote to show how a project like yours could run. They
+          are not client work.
+        </p>
+        <WorkLinks items={exampleCases} />
       </section>
       <section className="pg-block">
         <div className="cs-heading">

@@ -1159,6 +1159,7 @@ a.pg-project:hover .pg-cover img,
 }
 .as-next a {
   display: grid;
+  align-content: start;
 }
 .as-next img {
   display: block;
@@ -1178,7 +1179,7 @@ a.pg-project:hover .pg-cover img,
 .as-studies {
   padding-top: 0;
 }
-.as-studies + .pg-block {
+.as-examples + .pg-block {
   border-top: var(--rule);
 }
 
@@ -1203,11 +1204,11 @@ a.pg-project:hover .pg-cover img,
     max-width: none;
   }
   .as-band {
-    padding-bottom: 46vw;
+    padding-bottom: 54vw;
   }
   .as-case-head {
     align-items: start;
-    padding: 28px var(--pad) 62vw;
+    padding: 28px var(--pad) 70vw;
   }
   .as-band > img,
   .as-case-head > img {
@@ -1286,5 +1287,292 @@ a.pg-project:hover .pg-cover img,
   }
   .as-built ul {
     columns: 1;
+  }
+}
+
+/* Demo sections on the homepage and service pages */
+.as-room-intro {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: end;
+  gap: 1.2em 6%;
+  margin-bottom: clamp(28px, 3.2vw, 66px);
+}
+.as-room-intro .cs-buttons {
+  margin-top: 1.3em;
+}
+.as-ai,
+.as-films {
+  padding: var(--gap) var(--pad);
+}
+.as-ask > div:nth-child(3) {
+  display: flex;
+  flex-direction: column;
+}
+.cs .as-ask .as-feed-rows button {
+  padding-block: 1em;
+  font: 460 clamp(18px, 1.3vw, 27px)/1.25 var(--serif);
+}
+.as-ask li {
+  padding: 0.8em 0.9em;
+  border-left: 3px solid transparent;
+}
+.as-ask li[data-match] {
+  border-color: var(--amber);
+  background: #f3a63626;
+}
+.as-ask .as-ask-answer {
+  margin-block: auto;
+  padding-block: 0.6em 1em;
+  font: 440 clamp(20px, 1.55vw, 33px)/1.35 var(--serif);
+}
+.cs .as-ask[data-run="wait"] :is(.as-ask-answer span, .as-ok, .as-held) {
+  opacity: 0;
+}
+.cs .as-ask[data-run="play"] li {
+  animation: as-read 0.55s both;
+}
+.cs .as-ask[data-run="play"] li:nth-child(2) {
+  animation-delay: 0.35s;
+}
+.cs .as-ask[data-run="play"] li:nth-child(3) {
+  animation-delay: 0.7s;
+}
+.cs .as-ask[data-run="play"] li[data-match] {
+  animation:
+    as-read 0.55s both,
+    as-found 0.5s 1.25s both;
+}
+.cs .as-ask[data-run="play"] .as-ask-answer span {
+  animation: as-word 0.3s calc(1.7s + var(--i) * 0.055s) both;
+}
+.cs .as-ask[data-run="play"] :is(.as-ok, .as-held) {
+  animation: as-word 0.4s 3s both;
+}
+@keyframes as-read {
+  from {
+    background: #f3a63600;
+  }
+  45% {
+    background: #f3a63640;
+  }
+  to {
+    background: #f3a63600;
+  }
+}
+@keyframes as-found {
+  from {
+    border-color: transparent;
+    background: #f3a63600;
+  }
+  to {
+    border-color: var(--amber);
+    background: #f3a63626;
+  }
+}
+@keyframes as-word {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Product film */
+.as-film-set {
+  display: grid;
+  place-items: center;
+  height: min(52vw, 74svh, 860px);
+  background: #0e0c09;
+}
+.as-film .cs-stage {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: var(--format);
+}
+.as-film-title {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 1;
+  padding: 0.45em 0.8em;
+  border-radius: 2px;
+  background: #17140f;
+  color: #f6eee5;
+  pointer-events: none;
+  animation: as-arrive 0.6s 0.25s both var(--out);
+}
+.cs .as-film-shots {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.as-film-shots li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.cs .as-film-shots button {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0.9em 0.4em 0.7em 0;
+  text-align: left;
+  line-height: 1.3;
+}
+.as-film-shots button:before,
+.as-film-shots button:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--line);
+}
+.as-film-shots button:after {
+  background: var(--amber);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+.cs .as-film-shots button:hover:not(:disabled) {
+  color: var(--accent);
+}
+.as-film-shots button[aria-current] {
+  font-weight: 600;
+}
+.as-film-shots button:disabled {
+  cursor: default;
+}
+.as-film-shots span {
+  display: block;
+  font-size: 0.86em;
+  font-weight: 400;
+  color: var(--soft);
+}
+.as-film-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8em 2em;
+  margin-top: 0.6em;
+  font-variant-numeric: tabular-nums;
+}
+/* Without 3D only the photo is left. */
+.as-film-set[data-stage="failed"] ~ * {
+  display: none;
+}
+
+/* Service pages */
+.as-case-head .cs-buttons {
+  margin-top: 1.8em;
+}
+.cs .as-example {
+  display: inline-block;
+  margin-top: 1.4em;
+  padding: 0.5em 0.9em;
+  border: 1px solid var(--amber);
+  font-size: 1em;
+}
+.as-service-demo .cs-heading {
+  margin-bottom: clamp(20px, 2vw, 44px);
+}
+.as-service-part {
+  padding-block: clamp(40px, 4.2vw, 92px);
+}
+.as-service-demo + .as-service-part {
+  border-top: 0;
+}
+.as-service-part ul {
+  margin-top: 1.2em;
+}
+.as-service-part .as-lead {
+  max-width: 30em;
+}
+.as-cost-note {
+  margin-top: 2.4em;
+}
+.as-cost-note .cs-line {
+  color: var(--amber);
+  margin-left: 0.4em;
+}
+.as-examples {
+  padding-top: 0;
+}
+.as-examples > p {
+  max-width: 38em;
+  margin-top: 0.8em;
+}
+.as-service-link {
+  padding: 0 var(--pad) clamp(36px, 3.6vw, 80px);
+}
+.as-service-link .cs-line {
+  padding: 0;
+}
+.as-other-services h2 {
+  margin-bottom: 0.8em;
+  font-size: clamp(24px, 1.95vw, 42px);
+}
+.as-other-services p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em 1.8em;
+}
+.cs .as-other-services .cs-line {
+  margin: 0;
+}
+.as-service-note {
+  margin-top: 3em;
+  padding: 1.6em;
+  background: var(--mist);
+}
+.cs .as-service-note h2 {
+  margin: 0 0 0.4em;
+}
+.as-service-note .cs-line {
+  margin-top: 1em;
+}
+
+@media (max-width: 860px) {
+  .as-room-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .as-ask li {
+    padding-inline: 0.7em;
+  }
+  .as-film {
+    margin-inline: calc(-1 * var(--pad));
+  }
+  .as-film-set {
+    height: min(100vw, 70svh);
+  }
+  .as-film .cs-stage {
+    height: auto;
+    width: 100%;
+    max-height: 100%;
+  }
+  .as-film .cs-stage[style*="1 / 1"],
+  .as-film .cs-stage[style*="9 / 16"] {
+    width: auto;
+    height: 100%;
+  }
+  .as-film-shots button {
+    font-size: 13px;
+  }
+  .as-film-shots span {
+    display: none;
+  }
+  .as-film > :is(.as-film-shots, .as-film-foot, .as-room-note) {
+    margin-inline: var(--pad);
+  }
+}
+@media (min-width: 1000px) {
+  /* Five case studies: two large, three small. */
+  .as-studies > div {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .as-studies a {
+    grid-column: span 2;
+  }
+  .as-studies a:nth-child(-n + 2) {
+    grid-column: span 3;
   }
 }

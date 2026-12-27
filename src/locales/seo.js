@@ -1,5 +1,6 @@
 import { caseStudies } from "../data/caseStudies.js";
 import { getInsight } from "../data/insights.js";
+import { servicePages } from "../data/servicePages.js";
 import { galleryTemplates, templates } from "../data/templateGallery.js";
 import { pageHref } from "../pageHref.js";
 import { upworkProfile } from "../pages/studioCopy.js";
@@ -19,19 +20,19 @@ export const pageSeo = {
       standalone: true,
     },
     "/": {
-      title: "3D Product Configurators & Shopify Development | Configuro",
+      title: "3D Configurators, AI Integration & Shopify | Configuro Studio",
       description:
-        "Product configurators, Shopify stores and connected sales workflows. Try the live demos, read client reviews and hire the founder directly on Upwork.",
+        "3D product configurators, AI integration, product animation and Shopify stores. Try the live demos, read client reviews or hire the founder on Upwork.",
     },
     "/services": {
-      title: "3D Configurator, Shopify & CRM Automation Services | Configuro",
+      title: "Services: 3D, AI Integration, Shopify & CRM | Configuro",
       description:
-        "3D product configurators, web and mobile apps, Shopify stores, CRM automation on Zoho, GoHighLevel and HubSpot, and product renders, from one team.",
+        "3D configurators and animation, AI integration, Shopify stores, CRM and data integrations, and custom web apps. Compare the services and try a demo of each.",
     },
     "/work": {
-      title: "Our Work: 3D Configurators, Web Apps & Renders | Configuro",
+      title: "Our Work: Case Studies in 3D, Shopify & Apps | Configuro",
       description:
-        "See 3D configurators, web apps, CRM automation and photoreal product and architectural renders built by Configuro.",
+        "Case studies in 3D configurators, Shopify migrations, product feeds, CRM and restaurant software, plus example projects for AI and product animation.",
     },
     "/pricing": {
       title: "Pricing: Fixed Scope, Monthly or Custom | Configuro",
@@ -41,7 +42,7 @@ export const pageSeo = {
     "/about": {
       title: "About Configuro Studio: Design, 3D & Engineering",
       description:
-        "A small team that designs, builds and automates. Meet the founder and see how we work on configurators, stores and custom software.",
+        "Meet Javidan Abdullayev, founder of Configuro Studio. See his background in data engineering and AI, how projects run and what clients say.",
     },
     "/contact": {
       title: "Start a Project | Configuro Studio",
@@ -56,9 +57,9 @@ export const pageSeo = {
       ogImage: "https://configuro.studio/shopify-templates/og/shopify-templates.jpg",
     },
     "/insights": {
-      title: "Guides to 3D Configurators, Shopify & Automation | Configuro",
+      title: "Guides to AI Integration, 3D, Shopify & CRM | Configuro",
       description:
-        "Practical guides to configurator costs, 3D models, Shopify limits, quote automation and choosing a CRM, written by the team that builds them.",
+        "Practical guides to AI integration, 3D configurator and animation costs, Shopify pricing problems, product feeds and choosing a CRM.",
     },
     "/portal": {
       title: "Client Portal | Configuro",
@@ -104,8 +105,25 @@ export const pageSeo = {
   },
 };
 
-for (const { slug, name, seo } of caseStudies)
-  pageSeo.en[`/work/${slug}`] = { ...seo, trail: [["Work", "/work"], [name, `/work/${slug}`]] };
+for (const { slug, name, seo, photo, updated, example } of caseStudies)
+  pageSeo.en[`/work/${slug}`] = {
+    ...seo,
+    updated,
+    photo,
+    ogImage: `https://configuro.studio/og/${slug}.jpg`,
+    trail: [["Work", "/work"], [name, `/work/${slug}`]],
+    // Only real projects are described as created work.
+    project: example ? undefined : name,
+  };
+for (const { slug, name, seo, photo, updated } of servicePages)
+  pageSeo.en[`/services/${slug}`] = {
+    ...seo,
+    updated,
+    photo,
+    serviceName: name,
+    ogImage: `https://configuro.studio/og/${slug}.jpg`,
+    trail: [["Services", "/services"], [name, `/services/${slug}`]],
+  };
 
 const breadcrumbLabels = {
   "/services": "Services",
@@ -127,7 +145,9 @@ export const ORIGIN = "https://configuro.studio";
 export const ROBOTS = "index, follow, max-image-preview:large";
 const ORG = { "@id": `${ORIGIN}/#organization` };
 
-/** The studio and the site. Every page names them, so its links to them resolve. */
+const FOUNDER = { "@id": `${ORIGIN}/about/#javidan` };
+
+/** The studio, its founder and the site. Every page names them, so its links to them resolve. */
 export const siteEntities = [
   {
     "@type": ["Organization", "ProfessionalService"],
@@ -137,12 +157,16 @@ export const siteEntities = [
     url: `${ORIGIN}/`,
     email: "hello@configuro.studio",
     description:
-      "Studio building 3D product configurators, Shopify stores, CRM automation and custom web apps.",
+      "Studio building 3D product configurators, AI integrations, 3D product animation, Shopify stores, CRM automation and custom web apps.",
     logo: `${ORIGIN}/morphix-logo.svg`,
     image: `${ORIGIN}/og-image.jpg`,
-    founder: { "@type": "Person", name: "Javidan Abdullayev", sameAs: [upworkProfile] },
+    founder: FOUNDER,
+    sameAs: [upworkProfile],
     knowsAbout: [
       "3D product configurators",
+      "AI integration",
+      "3D product animation",
+      "Product feed integration",
       "Shopify development",
       "CRM automation",
       "Quote automation",
@@ -151,6 +175,16 @@ export const siteEntities = [
       "Product rendering",
     ],
     areaServed: "Worldwide",
+  },
+  {
+    "@type": "Person",
+    ...FOUNDER,
+    name: "Javidan Abdullayev",
+    jobTitle: "Founder and lead engineer",
+    url: `${ORIGIN}/about/`,
+    worksFor: ORG,
+    knowsLanguage: ["az", "en", "tr", "ru"],
+    sameAs: [upworkProfile],
   },
   {
     "@type": "WebSite",
@@ -175,9 +209,11 @@ function pageGraph(path, url, seo) {
   const graph = [
     ...siteEntities,
     {
-      "@type": "WebPage",
+      "@type": path === "/about" ? "ProfilePage" : "WebPage",
       "@id": `${url}#webpage`,
       url,
+      ...(path === "/about" && { mainEntity: FOUNDER }),
+      ...(seo.updated && { dateModified: seo.updated }),
       name: seo.title,
       description: seo.description,
       isPartOf: { "@id": `${ORIGIN}/#website` },
@@ -204,11 +240,21 @@ function pageGraph(path, url, seo) {
       "@type": "Service",
       "@id": `${url}#service`,
       name: seo.serviceName,
-      serviceType: seo.serviceName,
+      serviceType: seo.serviceType || seo.serviceName,
       description: seo.description,
       url,
       provider: ORG,
       areaServed: "Worldwide",
+    });
+  if (seo.project)
+    graph.push({
+      "@type": "CreativeWork",
+      "@id": `${url}#project`,
+      name: seo.project,
+      description: seo.description,
+      url,
+      image: seo.ogImage,
+      creator: ORG,
     });
   return graph;
 }

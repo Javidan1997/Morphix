@@ -21,6 +21,7 @@ function served(path) {
 const pick = (html, re) => html.match(re)?.[1];
 
 const paths = [...readFileSync(join(dist, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)/g)].map((m) => m[1].slice(ORIGIN.length));
+const linked = new Set();
 const seen = { title: new Map(), description: new Map() };
 for (const path of paths) {
   const say = (text) => problems.push(`${path}: ${text}`);
@@ -41,7 +42,17 @@ for (const path of paths) {
   }
   if (pick(html, /<link rel="canonical" href="([^"]*)/) !== ORIGIN + path) say("canonical does not match its address");
   if (/<meta\s+name="robots"\s+content="[^"]*noindex/.test(html)) say("noindex page in the sitemap");
-  for (const [, data] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(data);
+  for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)) if (href !== path) linked.add(href);
+  const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+  for (const [, data] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    const { "@type": type, mainEntity } = JSON.parse(data);
+    // Marked-up questions must be the ones visitors can read.
+    if (type === "FAQPage")
+      for (const q of mainEntity) {
+        if (!text.includes(q.name)) say(`question not on the page: ${q.name}`);
+        if (!text.includes(q.acceptedAnswer.text.slice(0, 40))) say(`answer not on the page: ${q.name}`);
+      }
+  }
   const image = pick(html, /<meta\s+property="og:image"\s+content="([^"]*)/);
   if (image?.startsWith(ORIGIN) && !served(image.slice(ORIGIN.length))) say("share image is missing");
 
@@ -54,6 +65,11 @@ for (const path of paths) {
   if (words < 120) say(`only ${words} words of text`);
   for (const [, href] of body.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)) if (!served(href)) say(`link to ${href} redirects or is broken`);
 }
+// Pages nobody links to are rarely indexed.
+for (const path of paths) if (!linked.has(path)) problems.push(`${path}: no other page links to it`);
+// Every address given to AI tools has to work.
+for (const [, path] of readFileSync(join(dist, "llms.txt"), "utf8").matchAll(/https:\/\/configuro\.studio(\/[^)\s]*)/g))
+  if (!served(path)) problems.push(`llms.txt: ${path} redirects or is broken`);
 if (problems.length) {
   console.error([...new Set(problems)].join("\n"));
   process.exit(1);

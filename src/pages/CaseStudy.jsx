@@ -1,20 +1,13 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Closing, Photo } from "../components/PageParts";
+import { Closing, Photo, WorkLinks } from "../components/PageParts";
 import { Link } from "../components/SiteLink";
 import { Quote, Upwork } from "../components/Upwork";
 import { caseStudies, getCase } from "../data/caseStudies";
-import Configurator from "../home/Configurator";
-import FeedDemo from "../home/FeedDemo";
-import PosDemo from "../home/PosDemo";
+import { servicePages } from "../data/servicePages";
+import { demos } from "../home/demos";
 import NotFound from "./NotFound";
-import { studioCopy } from "./studioCopy";
 
-const demos = {
-  feed: <FeedDemo />,
-  pos: <PosDemo />,
-  configurator: <Configurator t={studioCopy.en} head={false} />,
-};
 const idOf = (title) => title.toLowerCase().replace(/\W+/g, "-");
 
 /** Marks the section being read in the contents list. */
@@ -39,14 +32,20 @@ function useReading(ids) {
 }
 
 function Study({ item }) {
+  const builtTitle = item.example ? "What it would include" : "What we built";
   const contents = [
     ...item.sections.map(([title]) => title),
-    item.demoTitle,
-    "What we built",
+    ...(item.demo ? [item.demoTitle] : []),
+    builtTitle,
     ...(item.quote ? ["Feedback"] : []),
   ];
+  const service = servicePages.find((s) => s.work.includes(item.slug));
   const reading = useReading(contents.map(idOf));
-  const others = caseStudies.filter((c) => c !== item);
+  // Its own kind first: client work beside client work, examples beside examples.
+  const others = caseStudies
+    .filter((c) => c !== item)
+    .sort((a, b) => (b.example === item.example) - (a.example === item.example))
+    .slice(0, 3);
   return (
     <main>
       <section className="as-case-head">
@@ -60,17 +59,30 @@ function Study({ item }) {
           <nav aria-label="Breadcrumb">
             <Link to="/work">Work</Link>
             <span aria-hidden="true">/</span>
-            <span>{item.kind}</span>
+            <span>
+              {item.example ? `Example project · ${item.kind}` : item.kind}
+            </span>
           </nav>
           <h1>{item.title || item.name}</h1>
           <p>{item.lead}</p>
+          {item.example && (
+            <p className="as-example">
+              This is a scenario, not a client project.
+            </p>
+          )}
         </div>
       </section>
 
       <ul className="as-case-sum">
         {item.sections.slice(0, 3).map(([title, short], i) => (
           <li key={title}>
-            <h2>{["Challenge", "Build", "Handoff"][i]}</h2>
+            <h2>
+              {item.example
+                ? ["Situation", "Approach", "People"][i]
+                : title
+                    .replace("The ", "")
+                    .replace(/^./, (c) => c.toUpperCase())}
+            </h2>
             <p>{short}</p>
           </li>
         ))}
@@ -105,23 +117,25 @@ function Study({ item }) {
         </div>
       </div>
 
-      <section className="as-case-demo" id={idOf(item.demoTitle)}>
-        <div className="cs-heading">
-          <div>
-            <h2>{item.demoTitle}</h2>
-            <p>{item.demoCopy}</p>
+      {item.demo && (
+        <section className="as-case-demo" id={idOf(item.demoTitle)}>
+          <div className="cs-heading">
+            <div>
+              <h2>{item.demoTitle}</h2>
+              <p>{item.demoCopy}</p>
+            </div>
+            <ol className="as-path">
+              {item.flow.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
           </div>
-          <ol className="as-path">
-            {item.flow.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        </div>
-        {demos[item.demo]}
-      </section>
+          {demos[item.demo]}
+        </section>
+      )}
 
-      <section className="as-built" id="what-we-built">
-        <h2>What we built</h2>
+      <section className="as-built" id={idOf(builtTitle)}>
+        <h2>{builtTitle}</h2>
         <ul className="as-ticks">
           {item.built.map((x) => (
             <li key={x}>{x}</li>
@@ -134,8 +148,8 @@ function Study({ item }) {
           <Quote source={item.source}>{item.quote}</Quote>
           <div>
             <p>
-              Planning a similar integration, or want to simplify your commerce
-              data? Let’s talk.
+              Planning something similar? Tell me what you have today and what
+              should change.
             </p>
             <div className="cs-buttons">
               <Link className="cs-primary" to={`/contact?topic=${item.topic}`}>
@@ -149,17 +163,17 @@ function Study({ item }) {
 
       <section className="as-next">
         <h2>More work</h2>
-        <div>
-          {others.map((c) => (
-            <Link to={`/work/${c.slug}`} key={c.slug}>
-              <Photo name={c.photo} sizes="(min-width: 860px) 45vw, 100vw" />
-              <strong>{c.name}</strong>
-              <span>{c.kind}</span>
-            </Link>
-          ))}
-        </div>
+        <WorkLinks items={others} />
       </section>
-      <Closing />
+      {service && (
+        <p className="as-service-link">
+          Read more about{" "}
+          <Link className="cs-line" to={`/services/${service.slug}`}>
+            {service.name}
+          </Link>
+        </p>
+      )}
+      <Closing topic={item.topic} />
     </main>
   );
 }

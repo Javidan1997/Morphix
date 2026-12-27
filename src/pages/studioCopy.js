@@ -32,7 +32,13 @@ export const studioCopy = {
           "Your team retypes every quote",
           "AI workflows & CRM",
           "strip-quote",
-          "#showroom",
+          "#ai",
+        ],
+        [
+          "Photos can’t explain your product",
+          "3D product animation",
+          "strip-hinge",
+          "#film",
         ],
         [
           "Your store needs to move or connect",
@@ -52,7 +58,7 @@ export const studioCopy = {
       alt: "Interactive 3D pergola. Drag sideways to turn it, or use the controls below.",
       controls: "Pergola options",
       width: "Width",
-      roof: "Louvres",
+      roof: "Louvers",
       finish: "Finish",
       glass: "Close glass",
       night: "Evening",
@@ -105,6 +111,22 @@ export const studioCopy = {
         "work was all perfected and accurate, speed and completion was always ahead of schedule.",
       source: "Shopify store duplication · Upwork client · 5/5",
       action: "Discuss your store move",
+    },
+    ai: {
+      title: "Put AI to work in the tools you have.",
+      copy: "We connect models such as ChatGPT and Claude to your documents, inbox and CRM. They read and draft. Your team decides.",
+      action: "Discuss an AI project",
+      more: "How AI integration works",
+    },
+    film: {
+      title: "Show how it moves.",
+      copy: "3D films that open the product up and explain it without a voice-over. Jump to any shot, or switch the format.",
+      action: "Discuss an animation",
+      more: "How a film is made",
+    },
+    guides: {
+      title: "Guides from the studio",
+      all: "All guides",
     },
     process: "From first call to handoff.",
     steps: [
@@ -170,7 +192,7 @@ export const studioCopy = {
     menu: "Menu",
     services: [
       [
-        "ChatGPT & AI workflows",
+        "AI integration & quote automation",
         "Turn a customer email into a structured brief, flag missing specs and draft a quote for your team to review.",
       ],
       [
@@ -190,7 +212,7 @@ export const studioCopy = {
         "Replace shared spreadsheets with a customer portal, ordering app or internal dashboard built around your workflow.",
       ],
       [
-        "3D visualization & film",
+        "3D animation & visualization",
         "Show the finish, scale and moving parts of a product with renders, AR previews and short launch films.",
       ],
     ],
@@ -228,10 +250,20 @@ export const studioCopy = {
       copy: "Shopify stores, 3D configurators and custom software that automates quotes and orders.",
       groups: [
         [
+          "Services",
+          [
+            ["AI integration", "/services/ai-integration"],
+            ["3D product animation", "/services/3d-product-animation"],
+            ["3D configurators", "/services/3d-product-configurators"],
+            ["Integrations", "/services/shopify-crm-integrations"],
+            ["Shopify development", "/shopify"],
+          ],
+        ],
+        [
           "Explore",
           [
             ["Work", "/work"],
-            ["Services", "/services"],
+            ["All services", "/services"],
             ["Live demos", "/shopify-templates"],
             ["Pergola configurator", "/pergola-configurator"],
           ],
@@ -243,33 +275,25 @@ export const studioCopy = {
             ["Pricing", "/pricing"],
             ["Insights", "/insights"],
             ["Contact", "/contact"],
+            ["Hire on Upwork", "/upwork"],
+            ["Freelance platforms", "/freelance"],
             ["Client portal", "/portal"],
           ],
         ],
         [
           "Guides",
           [
+            ["AI integration cost", "/insights/ai-integration-cost"],
+            ["Animation cost", "/insights/3d-product-animation-cost"],
             ["Configurator cost", "/insights/3d-product-configurator-cost"],
             [
               "Pergola configurators",
               "/insights/pergola-configurator-software-guide",
             ],
             [
-              "Configurators on Shopify",
-              "/insights/shopify-3d-product-configurator",
+              "Duplicate a Shopify store",
+              "/insights/duplicate-shopify-store-checklist",
             ],
-            [
-              "Quote automation",
-              "/insights/chatgpt-quote-automation-from-email",
-            ],
-          ],
-        ],
-        [
-          "Hire us",
-          [
-            ["Shopify development", "/shopify"],
-            ["Upwork", "/upwork"],
-            ["Freelance platforms", "/freelance"],
           ],
         ],
       ],

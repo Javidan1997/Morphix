@@ -19,6 +19,17 @@ export function Upwork({ children = "Hire on Upwork" }) {
   );
 }
 
+/** Links to one fixed-price listing by its id. */
+export function UpworkOffer({ id, children = "See it on Upwork" }) {
+  const { url } = upworkOffers.find((offer) => offer.id === id);
+  return (
+    <a className="cs-line" href={url} {...outside}>
+      {children}
+      <Arrow />
+    </a>
+  );
+}
+
 /** An excerpt from a review. The full text is in data/upwork.js. */
 export function Quote({ children, source }) {
   return (

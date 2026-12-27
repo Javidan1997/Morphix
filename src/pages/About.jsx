@@ -1,6 +1,7 @@
 import { Closing, Photo } from "../components/PageParts";
 import { Link } from "../components/SiteLink";
 import { Quote, Upwork, UpworkReviews } from "../components/Upwork";
+import { founderFacts } from "../data/founder";
 import { studioCopy } from "./studioCopy";
 
 const t = studioCopy.en;
@@ -60,6 +61,21 @@ function About({ content }) {
             template sites, manual admin and stock renders.
           </p>
           <p>{aboutPage.story.copy}</p>
+        </div>
+      </section>
+      <section className="pg-split" id="background">
+        <h2>Javidan’s background</h2>
+        <div className="pg-list">
+          {founderFacts.map(([title, lines]) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              <ul>
+                {lines.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </section>
       <section className="pg-band">

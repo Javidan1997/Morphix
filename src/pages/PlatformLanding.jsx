@@ -3,6 +3,7 @@ import { Link } from "../components/SiteLink";
 import {
   Accordion,
   Arrow,
+  FaqData,
   PageHead,
   TypeCover,
 } from "../components/PageParts";
@@ -177,6 +178,7 @@ function PlatformLanding({ platform }) {
         </div>
         <div>
           <Accordion items={config.faqs} />
+          <FaqData items={config.faqs} />
         </div>
       </section>
 

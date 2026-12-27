@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { useRun } from "./useRun";
 
 const tint = { Black: "#1b1c1e", White: "#ffffff" };
 
@@ -48,23 +49,7 @@ function Plan({ size: [w, d], finish }) {
 
 export default function Workflow({ copy }) {
   const [example, setExample] = useState(0);
-  // Complete without JavaScript; then waits for the section to scroll into view.
-  const [run, setRun] = useState("done");
-  const box = useRef(null);
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const watcher = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting)
-          return setRun((r) => (r === "done" ? "wait" : r));
-        setRun("play");
-        watcher.disconnect();
-      },
-      { threshold: 0.35 },
-    );
-    watcher.observe(box.current);
-    return () => watcher.disconnect();
-  }, []);
+  const [box, run, setRun] = useRun();
   const { message, finish, size } = copy.examples[example];
   const values = [...size.map((x) => x + " m"), finish];
   return (

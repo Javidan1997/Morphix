@@ -1,10 +1,19 @@
 import { useState } from "react";
 import { SiteFooter } from "../components/SiteChrome";
 import { Link } from "../components/SiteLink";
-import { Arrow, Closing, Photo, Process } from "../components/PageParts";
+import {
+  Arrow,
+  ArticleCard,
+  Closing,
+  Photo,
+  Process,
+} from "../components/PageParts";
 import { Quote, Upwork, UpworkHire, UpworkReviews } from "../components/Upwork";
 import { caseStudies } from "../data/caseStudies";
+import { insights } from "../data/insights";
+import AskDemo from "../home/AskDemo";
 import Configurator from "../home/Configurator";
+import FilmDemo from "../home/FilmDemo";
 import HingeHero from "../home/HingeHero";
 import Showroom from "../home/Showroom";
 import { studioCopy } from "./studioCopy";
@@ -66,6 +75,11 @@ export function FlowLine({ steps }) {
   );
 }
 
+const guides = [
+  "ai-integration-cost",
+  "3d-product-animation-cost",
+  "shopify-custom-option-price-wrong-in-cart",
+].map((slug) => insights.find((a) => a.slug === slug));
 const order = ["pergolast", "product-feed", "meze-pos"];
 
 export default function Home() {
@@ -177,6 +191,42 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="as-ai" id="ai">
+          <div className="as-room-intro">
+            <h2>{t.ai.title}</h2>
+            <div>
+              <p>{t.ai.copy}</p>
+              <div className="cs-buttons">
+                <Link className="cs-line" to="/contact?topic=quotes">
+                  {t.ai.action}
+                </Link>
+                <Link className="cs-line" to="/services/ai-integration">
+                  {t.ai.more}
+                </Link>
+              </div>
+            </div>
+          </div>
+          <AskDemo />
+        </section>
+
+        <section className="as-films" id="film">
+          <div className="as-room-intro">
+            <h2>{t.film.title}</h2>
+            <div>
+              <p>{t.film.copy}</p>
+              <div className="cs-buttons">
+                <Link className="cs-line" to="/contact?topic=visuals">
+                  {t.film.action}
+                </Link>
+                <Link className="cs-line" to="/services/3d-product-animation">
+                  {t.film.more}
+                </Link>
+              </div>
+            </div>
+          </div>
+          <FilmDemo />
+        </section>
+
         <Process />
 
         <section className="as-founder">
@@ -199,6 +249,19 @@ export default function Home() {
 
         <UpworkReviews />
         <UpworkHire />
+        <section className="pg-block pg-more" id="guides">
+          <div className="cs-heading">
+            <h2>{t.guides.title}</h2>
+            <Link className="cs-line" to="/insights">
+              {t.guides.all} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <div className="pg-articles">
+            {guides.map((a) => (
+              <ArticleCard key={a.slug} article={a} />
+            ))}
+          </div>
+        </section>
         <Closing />
       </main>
       <SiteFooter />

@@ -8,6 +8,8 @@ import InsightArticle from "./pages/InsightArticle";
 
 export { render as renderPergola, copy as pergolaCopy } from "./pergola/entry-server.jsx";
 
+export { photoFile } from "./components/PageParts";
+
 export function renderPage(location) {
   return renderToString(
     <StaticRouter location={location}>

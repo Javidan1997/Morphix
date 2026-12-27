@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { ArticleCard, Closing, Filters, PageHead } from "../components/PageParts";
+import {
+  ArticleCard,
+  Closing,
+  Filters,
+  PageHead,
+} from "../components/PageParts";
 import { insights, insightCategories } from "../data/insights";
 
 function Insights() {
@@ -12,7 +17,7 @@ function Insights() {
     <main>
       <PageHead
         title="Field notes from the studio."
-        lead="Practical writing on 3D configurators, CRM automation, and building web and mobile products people actually buy."
+        lead="Practical guides to AI integration, 3D configurators, product animation, Shopify and CRM automation."
       />
       <section className="pg-block">
         <h2 className="visually-hidden">Articles</h2>

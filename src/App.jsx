@@ -6,6 +6,7 @@ import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import AdminRoute from "./components/AdminRoute";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
+import ServicePage from "./pages/ServicePage";
 import Work from "./pages/Work";
 import CaseStudy from "./pages/CaseStudy";
 import Pricing from "./pages/Pricing";
@@ -123,6 +124,7 @@ function App({ article: Article = LazyArticle }) {
         <Suspense fallback={null}>
         <Routes>
           <Route path="/services" element={<Services content={content} />} />
+          <Route path="/services/:slug" element={<ServicePage />} />
           <Route path="/work" element={<Work content={content} />} />
           <Route path="/work/:slug" element={<CaseStudy />} />
           <Route path="/pricing" element={<Pricing content={content} />} />

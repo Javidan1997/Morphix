@@ -38,8 +38,9 @@ export class PergolaStage {
    * @param host    element that receives the canvas
    * @param labels  { width, depth } elements placed on the dimension lines
    * @param onValue called with (key, value) while a value animates
+   * @param view    fixed camera for a film, see shoot(). Hides the dimensions.
    */
-  constructor(host, { state, labels, still = false, onValue = () => {}, onReady = () => {}, onError = () => {} }) {
+  constructor(host, { state, labels, view, still = false, onValue = () => {}, onReady = () => {}, onError = () => {} }) {
     Object.assign(this, { host, labels, still, onValue, onError });
     this.target = { ...state };
     this.now = { width: state.width, glass: state.glass ? 1 : 0, night: state.night ? 1 : 0 };
@@ -47,7 +48,7 @@ export class PergolaStage {
     this.yaw = this.yawTarget = 0;
     this.frame = 0;
     this.visible = true;
-    this.sway = !still;
+    this.sway = !still && !view;
     this.swayTime = 0;
 
     const coarse = matchMedia("(pointer: coarse)").matches;
@@ -114,6 +115,7 @@ export class PergolaStage {
     this.lines.frustumCulled = false;
     this.scene.add(this.lines);
 
+    if (view) this.shoot(view);
     this.introAt = still ? -1 : performance.now() + 120;
     this.setRoof(state.roof, { instant: true });
     this.rebuild();
@@ -162,6 +164,21 @@ export class PergolaStage {
 
   setSway(on) {
     this.sway = on && !this.still;
+    this.wake();
+  }
+
+  /**
+   * Cuts to a film shot: { angle, lift, zoom, y, drift }. Drift is how fast the
+   * camera circles the product, in radians per second, while the film rolls.
+   */
+  shoot(view) {
+    this.view = { ...view };
+    this.yaw = this.yawTarget = 0;
+    this.wake();
+  }
+
+  roll(on) {
+    this.rolling = on;
     this.wake();
   }
 
@@ -251,7 +268,8 @@ export class PergolaStage {
     const dt = Math.min(0.05, Math.max(0, elapsed / 1000));
     this.last = time;
     this.adapt(elapsed);
-    let moving = this.sway;
+    let moving = this.sway || Boolean(this.rolling);
+    if (this.rolling) this.view.angle += this.view.drift * dt;
     const approach = (key, to, rate, precision) => {
       const gap = to - this.now[key];
       if (!gap) return false;
@@ -346,16 +364,18 @@ export class PergolaStage {
       if (bay) lamp.position.set(bay.x, HEIGHT * 0.72, bay.z);
     });
     this.lines.material.color.copy(DAY.line).lerp(NIGHT.line, n);
+    this.lines.visible = !this.view;
     this.lines.material.opacity = clamp01((intro - 0.75) * 5) * 0.55;
   }
 
   aim(intro) {
-    const angle = 0.62 + this.yaw + Math.sin(this.swayTime * 0.22) * 0.2 - (1 - easeOut(intro)) * 0.55;
-    const target = new THREE.Vector3(0, HEIGHT * 0.4, 0);
+    const view = this.view || { angle: 0.62, lift: 0.3, zoom: 1, y: HEIGHT * 0.4 };
+    const angle = view.angle + this.yaw + Math.sin(this.swayTime * 0.22) * 0.2 - (1 - easeOut(intro)) * 0.55;
+    const target = new THREE.Vector3(0, view.y, 0);
     // Steps back as the structure grows, but less than it grows, so it still
     // looks bigger.
-    this.distance = Math.max(this.fit.tall, this.fit.wide * (2.05 + this.now.width * 0.41));
-    const lift = 0.3;
+    this.distance = Math.max(this.fit.tall, this.fit.wide * (2.05 + this.now.width * 0.41)) * view.zoom;
+    const { lift } = view;
     this.camera.position.set(Math.sin(angle) * Math.cos(lift), Math.sin(lift), Math.cos(angle) * Math.cos(lift)).multiplyScalar(this.distance).add(target);
     this.camera.lookAt(target);
     this.camera.updateMatrixWorld();
