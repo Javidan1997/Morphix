@@ -13,7 +13,9 @@ import { projects, projectCategories } from "../data/projects";
 // Alternates product and software work so neither fills the top of the page.
 function interleave(items) {
   const design = items.filter((p) => p.kind !== "digital");
-  const digital = items.filter((p) => p.kind === "digital");
+  const digital = items
+    .filter((p) => p.kind === "digital")
+    .sort((a, b) => Boolean(a.concept) - Boolean(b.concept));
   return Array.from({ length: Math.max(design.length, digital.length) })
     .flatMap((_, i) => [design[i], digital[i]])
     .filter(Boolean);
@@ -41,14 +43,17 @@ function Project({ project, onOpen }) {
         </button>
       )}
       <small>
-        <span>{project.type}</span>
+        <span>
+          {project.concept ? `Concept · ${project.type}` : project.type}
+        </span>
         <span>{project.year}</span>
       </small>
       <h3>{project.name}</h3>
       <p>{project.summary}</p>
       {digital && (
         <p>
-          <strong>Result</strong> {project.outcome}
+          <strong>{project.concept ? "Goal" : "Result"}</strong>{" "}
+          {project.outcome}
         </p>
       )}
       {!digital && <small>{project.scope.join(" · ")}</small>}
@@ -98,7 +103,13 @@ function Work({ content }) {
       </section>
       <section className="pg-block">
         <div className="cs-heading">
-          <h2>All projects</h2>
+          <div>
+            <h2>All projects</h2>
+            <p>
+              Entries marked Concept are our own ideas for a product, not client
+              work.
+            </p>
+          </div>
         </div>
         <Filters
           label="Filter work by category"

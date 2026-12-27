@@ -318,8 +318,8 @@ const en = {
   // ── WORK PAGE ──
   workPage: {
     eyebrow: "Work",
-    headline: "Real projects we've designed, built, and shipped.",
-    copy: "A selection of work across software, automation, and visualization: web apps, mobile/POS workflows, CRM systems, AI automations, 3D configurators, product launches, and render packages.",
+    headline: "Our work in 3D, commerce and software.",
+    copy: "Client case studies first, then examples, renders and our own concepts. Examples and concepts are labeled.",
     projects: [
       {
         name: "Pergola Configurator System",

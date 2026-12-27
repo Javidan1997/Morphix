@@ -2,6 +2,7 @@
 // Run by test-pages.mjs, which passes in its page helpers.
 import assert from "node:assert/strict";
 import { exampleCases } from "../../src/data/caseStudies.js";
+import { projects } from "../../src/data/projects.js";
 
 /** The assistant shows its source, or hands over when it has none. */
 export async function checkAssistant(open, text) {
@@ -39,8 +40,24 @@ export async function checkFilm(open, text) {
   await page.close();
 }
 
-/** Example projects always say that they are not client work. */
+/** Example projects and concepts always say that they are not client work. */
 export async function checkExamples(open, text) {
+  const work = await open("/work");
+  const labelled = await work.$$eval(".pg-project", (all) =>
+    all
+      .filter((n) =>
+        n.querySelector("small span")?.textContent.startsWith("Concept"),
+      )
+      .map((n) => n.querySelector("h3").textContent),
+  );
+  assert.deepEqual(
+    labelled.sort(),
+    projects
+      .filter((p) => p.concept)
+      .map((p) => p.name)
+      .sort(),
+  );
+  await work.close();
   for (const { slug } of exampleCases) {
     const page = await open("/work/" + slug);
     assert.match(await text(page, ".as-example"), /not a client project/);

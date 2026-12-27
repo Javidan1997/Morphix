@@ -13,7 +13,7 @@ import { projects } from "../data/projects";
 import { studioCopy } from "./studioCopy";
 import { sendLead } from "./studioLead";
 
-const projectSlugs = ["pergolade", "glass-group-operations", "signal-lead-orchestrator"];
+const projectSlugs = ["pergolade", "glass-group-operations", "meze-pos-app"];
 
 function PlatformLanding({ platform }) {
   const config = platformPages[platform];

@@ -1,4 +1,5 @@
-// Real architectural & product visualization projects produced by the studio.
+// Work shown under "All projects" on /work/. Entries with `concept: true` are the
+// studio's own ideas, not client work, and are labelled that way on the page.
 // Images live in /public/portfolio/<slug>/NN.webp and are served statically.
 
 const img = (slug, n, alt) => ({
@@ -74,6 +75,7 @@ export const projects = [
   },
   {
     slug: "railbuild-custom-platform",
+    concept: true,
     name: "RailBuild Custom Platform",
     category: "software",
     kind: "digital",
@@ -104,6 +106,7 @@ export const projects = [
   },
   {
     slug: "ai-client-automation-suite",
+    concept: true,
     name: "AI Client Automation Suite",
     category: "automation",
     kind: "digital",
@@ -119,6 +122,7 @@ export const projects = [
   },
   {
     slug: "education-demo-platform",
+    concept: true,
     name: "Live Demo Learning Platform",
     category: "software",
     kind: "digital",
@@ -134,6 +138,7 @@ export const projects = [
   },
   {
     slug: "atlas-quote-studio",
+    concept: true,
     name: "Atlas Quote Studio",
     category: "software",
     kind: "digital",
@@ -149,6 +154,7 @@ export const projects = [
   },
   {
     slug: "nova-catalog-cms",
+    concept: true,
     name: "Nova Catalog CMS",
     category: "software",
     kind: "digital",
@@ -164,6 +170,7 @@ export const projects = [
   },
   {
     slug: "fieldflow-mobile-suite",
+    concept: true,
     name: "FieldFlow Mobile Suite",
     category: "software",
     kind: "digital",
@@ -179,6 +186,7 @@ export const projects = [
   },
   {
     slug: "signal-lead-orchestrator",
+    concept: true,
     name: "Signal Lead Orchestrator",
     category: "automation",
     kind: "digital",
@@ -194,6 +202,7 @@ export const projects = [
   },
   {
     slug: "summit-client-portal",
+    concept: true,
     name: "Summit Client Portal",
     category: "software",
     kind: "digital",
