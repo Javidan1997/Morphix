@@ -1,6 +1,20 @@
 # Configuro Studio homepage
 
-The site is English only for now. The homepage has three selectable demos, six service descriptions and a brief form. The original project covers link to the existing interactive demos. The room, pergola and drawing are concept illustrations. The two example requests are local samples. Switching examples never calls ChatGPT, stores a lead or sends email. Every public page shares this design: `src/components/SiteChrome.jsx` holds the header and footer, `src/components/PageParts.jsx` the shared sections, and `src/pages/studio.css` and `src/pages/pages.css` the styles. The admin keeps its own layout.
+The site is English only for now. The homepage sections with moving parts live in `src/home/`:
+
+- `hinge.js` animates the hero photo with a small WebGL shader. The photo itself is a normal image underneath, so it stays when WebGL is missing or the visitor prefers reduced motion.
+- `Configurator.jsx` and `stage.js` are the live pergola. They use the same geometry as `/pergola-configurator` and load when the panel is near the screen. The photo shows until the scene is ready.
+- `Showroom.jsx`, `FeedDemo.jsx`, `PosDemo.jsx` and `Workflow.jsx` are simulations with sample data, and say so on the page. They never call ChatGPT, store a lead or send email.
+
+Demos that play by themselves stop at the first touch and do not start with reduced motion.
+
+The case studies under `/work/` come from `src/data/caseStudies.js`. Photos in `public/studio/astra/` are concept images from the design, not pictures of clients or their products.
+
+All briefs go through `/contact/`. A link can preselect a service and fill in text: `/contact/?topic=shopify&notes=...`. The form keeps the `home-form` source because the email trigger only handles that one.
+
+Reviews, facts, packages and prices from Upwork live in `src/data/upwork.js`. They are a copy, not a live feed, because Upwork has no public review API for websites. Update that file when a review arrives or a listing changes. Keep reviews word for word.
+
+Every public page shares this design: `src/components/SiteChrome.jsx` holds the header and footer, `src/components/PageParts.jsx` the shared sections, and `src/pages/studio.css` and `src/pages/pages.css` the styles. The admin keeps its own layout.
 
 ## How to run
 
@@ -12,7 +26,7 @@ Use Node 22.12+ and the repository lockfile. The local review used Node 24.24, V
 4. Run `npm run dev -- --mode studio-test --host 127.0.0.1 --port 4185 --strictPort`. The example deliberately uses an invalid destination. The browser test intercepts requests and simulates errors and success.
 5. In another terminal set CHROME_PATH to Chrome or Chromium. Use `export CHROME_PATH=/usr/bin/chromium` on Linux, `export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` on macOS or `$env:CHROME_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe"` in Windows PowerShell.
 6. Run `node scripts/studio/test-home.mjs`, `node scripts/studio/test-pages.mjs` and `node scripts/studio/test-mail.mjs`. The database test runs the trigger and worker in a disposable Postgres instance. It replaces Vault, pg_net and cron, and sends no mail.
-7. Check formatting with `npx prettier --check src/pages/Home.jsx "src/pages/studio*" "scripts/studio/*.mjs"`. Run `npm run build` in a complete checkout with all models and theme assets before releasing.
+7. Check formatting with `npx prettier --check src/pages/Home.jsx "src/home/*.jsx" "src/pages/studio*" "scripts/studio/*.mjs"`. Run `npm run build` in a complete checkout with all models and theme assets before releasing.
 
 ## Enable lead notifications before releasing the homepage
 

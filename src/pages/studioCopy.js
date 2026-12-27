@@ -1,72 +1,170 @@
-export const upworkProfile = "https://www.upwork.com/freelancers/javidan";
+export { upworkProfile } from "../data/upwork.js";
 
 export const studioCopy = {
   en: {
     nav: [
       ["Work", "/work"],
       ["Services", "/services"],
-      ["Templates", "/shopify-templates"],
-      ["Pricing", "/pricing"],
-      ["Insights", "/insights"],
       ["Studio", "/about"],
     ],
+    // Shown in the phone menu, and in the footer everywhere.
+    more: [
+      ["Live demos", "/shopify-templates"],
+      ["Pricing", "/pricing"],
+      ["Insights", "/insights"],
+    ],
     start: "Start a project",
-    work: "Explore our work",
-    all: "All projects",
-    selected: "Selected work",
-    demo: "Open demo",
-    previous: "Previous project",
-    next: "Next project",
-    title: ["Websites built", "for the way", "you sell."],
+    hire: "Hire on Upwork",
+    title: "Help buyers choose with confidence.",
     description:
-      "We build Shopify stores, 3D configurators and custom software that automates quotes and orders.",
-    spots: [
-      ["Modular sofa", "Rust velvet"],
-      ["Coffee table", "Travertine"],
-    ],
-    showcase: [
-      "Shoppable interiors",
-      "Custom pergolas",
-      "Vehicle configurator",
-    ],
-    intro:
-      "I’m Javidan Abdullayev, founder and lead engineer at Configuro Studio. You’ll work directly with me from the first call to launch.",
-    studio: "The studio",
-    process: "How we’ll work",
+      "Product configurators, Shopify stores and connected sales workflows.",
+    explore: "Explore the work",
+    fix: {
+      title: "What would you like to fix?",
+      rows: [
+        [
+          "Buyers need to see their options",
+          "3D configurators & digital twins",
+          "strip-louvre",
+          "#configurator",
+        ],
+        [
+          "Your team retypes every quote",
+          "AI workflows & CRM",
+          "strip-quote",
+          "#showroom",
+        ],
+        [
+          "Your store needs to move or connect",
+          "Shopify migrations & integrations",
+          "strip-shelf",
+          "#move",
+        ],
+      ],
+      more: "Explore apps, data engineering and 3D visualization",
+    },
+    config: {
+      title: "Let buyers build their own quote.",
+      copy: "We build configurators that show buyers their options and send your team a usable brief. This one is live, so go ahead and change it.",
+      action: "Discuss your configurator",
+    },
+    stage: {
+      alt: "Interactive 3D pergola. Drag sideways to turn it, or use the controls below.",
+      controls: "Pergola options",
+      width: "Width",
+      roof: "Louvres",
+      finish: "Finish",
+      glass: "Close glass",
+      night: "Evening",
+      play: "Play the demo",
+      pause: "Pause the demo",
+      open: "Full configurator",
+    },
+    selected: "Selected work",
+    all: "See all work",
+    demos: "Or open a live demo",
+    showroom: {
+      title: "Follow one order through the shop.",
+      intro:
+        "Choose a panel and a quantity. The same numbers reach the quote and the stockroom without anyone typing them again.",
+      stops: "Stops in the shop",
+      steps: [
+        [
+          "At the sample wall",
+          "The buyer picks a material and sees the price change.",
+          "3D configurators",
+          "/services#configurators",
+        ],
+        [
+          "At the counter",
+          "The request turns into a draft quote for your team to check.",
+          "Quote automation",
+          "/services#quotes",
+        ],
+        [
+          "In the stockroom",
+          "Stock is corrected everywhere the product is sold.",
+          "Data engineering",
+          "/services#data",
+        ],
+      ],
+      sample: "Simulation with sample products and prices.",
+      play: "Play",
+      pause: "Pause",
+    },
+    move: {
+      title: "Move stores with a clear plan.",
+      copy: "We map your products, collections and theme, then walk through the new store with you before launch.",
+      checksTitle: "What we check",
+      checks: [
+        "Products and variants",
+        "Collections and navigation",
+        "Theme and store content",
+      ],
+      quote:
+        "work was all perfected and accurate, speed and completion was always ahead of schedule.",
+      source: "Shopify store duplication · Upwork client · 5/5",
+      action: "Discuss your store move",
+    },
+    process: "From first call to handoff.",
     steps: [
-      [
-        "Scope",
-        "We agree on what to build, what it will cost and when it will ship.",
-      ],
-      [
-        "Prototype",
-        "You try the key interaction with your own product before we build the rest.",
-      ],
-      [
-        "Launch",
-        "We test on real devices, go live and show your team how to manage it.",
-      ],
+      ["Scope", "A written plan."],
+      ["Prototype", "A working version to try."],
+      ["Build & test", "Your workflow checked."],
+      ["Launch", "Code and documentation."],
     ],
+    founder: {
+      title: "Work directly with Javidan Abdullayev.",
+      copy: "I’m the founder of Configuro Studio. I scope the project with you, build the first working version and stay through handoff.",
+      quote:
+        "Exceptional professional with flawless communication and deliverables that exceeded all expectations.",
+      source: "Shopify & Makro integration · Upwork client · 5/5",
+      packages: "See fixed-price packages",
+      more: "About the studio",
+    },
+    closing: "What are you building?",
+    brief: "Send a project brief",
     workflow: {
-      title: ["From inquiry to quote,", "without the retyping."],
+      title: "From inquiry to quote, without the retyping.",
       intro:
         "We connect your inbox, Shopify and CRM. ChatGPT pulls the details from each request and drafts a quote for your team to review.",
       sample: "Sample request",
       change: "Try another example",
       action: "Discuss automation",
       email: "Customer email",
-      extraction: "ChatGPT extraction",
+      extraction: "Details found",
       draft: "Draft quote",
       review: "Ready for review",
       labels: ["Width", "Depth", "Finish"],
       product: "Pergola",
+      // Marked words carry the number of the detail they fill in.
       examples: [
-        ["Can I get a 4 × 3 m pergola in black?", "Black", [4, 3]],
-        [
-          "Could you quote a white pergola, 5 m wide and 4 m deep?",
-          "White",
-          [5, 4],
-        ],
+        {
+          message: [
+            "Hi, can I get a ",
+            ["4", 0],
+            " × ",
+            ["3 m", 1],
+            " pergola in ",
+            ["black", 2],
+            "?",
+          ],
+          finish: "Black",
+          size: [4, 3],
+        },
+        {
+          message: [
+            "Could you quote a ",
+            ["white", 2],
+            " pergola, ",
+            ["5 m wide", 0],
+            " and ",
+            ["4 m deep", 1],
+            "?",
+          ],
+          finish: "White",
+          size: [5, 4],
+        },
       ],
     },
     menu: "Menu",
@@ -96,62 +194,36 @@ export const studioCopy = {
         "Show the finish, scale and moving parts of a product with renders, AR previews and short launch films.",
       ],
     ],
-    hire: "View my Upwork profile",
-    ask: ["What are you", "building?"],
-    fields: ["Name", "Work email", "Service", "Project brief"],
+    contact: {
+      eyebrow: "Start a project",
+      title: "Tell me what you’re building.",
+      copy: "I’m Javidan Abdullayev, founder of Configuro Studio. You’ll work directly with me from scoping through handoff.",
+      nextTitle: "What happens next",
+      next: [
+        "Share the brief",
+        "Agree on scope and deliverables",
+        "Try the first working version",
+        "Review, launch and hand off",
+      ],
+      name: "Your name",
+      email: "Work email",
+      service: "What do you need?",
+      pick: "Select a focus area",
+      brief: "What should work better?",
+      placeholder: "Tell me what happens today and what you want to change.",
+      send: "Send project brief",
+      prefer: "Prefer to work through Upwork?",
+      profile: "View Javidan’s profile",
+      // ?topic= in a link to this page preselects a service.
+      topics: ["quotes", "configurators", "shopify", "data", "apps", "visuals"],
+    },
     other: "Help me decide",
-    send: "Send brief",
     busy: "Sending…",
     sent: "Brief received. We’ll reply by email.",
     retry: "We couldn’t confirm receipt. Try again or email us directly.",
     invalid:
       "Enter your name, a valid email and at least 10 characters about your project.",
     again: "Send another brief",
-    servicesTitle: "Services",
-    allServices: "See every service",
-    pricingTitle: "Ways to work together",
-    pricingLink: "Pricing details",
-    faqTitle: "Common questions",
-    insightsTitle: "From the notebook",
-    insightsLink: "All articles",
-    tryIt: {
-      title: "Let buyers see it before they order.",
-      intro:
-        "They pick an option and the product changes. Try a few here, using renders from our pergola configurator.",
-      alt: "Louvered pergola rendered with the selected option",
-      action: "Open the full configurator",
-      groups: [
-        [
-          "Roof",
-          [
-            ["Half open", "roof-half"],
-            ["Open", "roof-open"],
-            ["Closed", "roof-closed"],
-          ],
-        ],
-        [
-          "Sides",
-          [
-            ["Sliding glass", "enclosure-glass"],
-            ["Glass and screen", "enclosure-screen"],
-          ],
-        ],
-        [
-          "Finish",
-          [
-            ["Anthracite", "atmosphere-anthracite"],
-            ["White", "atmosphere-white"],
-          ],
-        ],
-        [
-          "Evening light",
-          [
-            ["Warm", "atmosphere-warm"],
-            ["Colour", "atmosphere-color"],
-          ],
-        ],
-      ],
-    },
     footer: {
       copy: "Shopify stores, 3D configurators and custom software that automates quotes and orders.",
       groups: [
@@ -160,7 +232,7 @@ export const studioCopy = {
           [
             ["Work", "/work"],
             ["Services", "/services"],
-            ["Templates", "/shopify-templates"],
+            ["Live demos", "/shopify-templates"],
             ["Pergola configurator", "/pergola-configurator"],
           ],
         ],
@@ -178,15 +250,25 @@ export const studioCopy = {
           "Guides",
           [
             ["Configurator cost", "/insights/3d-product-configurator-cost"],
-            ["Pergola configurators", "/insights/pergola-configurator-software-guide"],
-            ["Configurators on Shopify", "/insights/shopify-3d-product-configurator"],
-            ["Quote automation", "/insights/chatgpt-quote-automation-from-email"],
+            [
+              "Pergola configurators",
+              "/insights/pergola-configurator-software-guide",
+            ],
+            [
+              "Configurators on Shopify",
+              "/insights/shopify-3d-product-configurator",
+            ],
+            [
+              "Quote automation",
+              "/insights/chatgpt-quote-automation-from-email",
+            ],
           ],
         ],
         [
           "Hire us",
           [
             ["Shopify development", "/shopify"],
+            ["Upwork", "/upwork"],
             ["Freelance platforms", "/freelance"],
           ],
         ],

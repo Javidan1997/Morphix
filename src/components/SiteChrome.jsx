@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { studioCopy } from "../pages/studioCopy";
+import { studioCopy, upworkProfile } from "../pages/studioCopy";
 import { inbox } from "../pages/studioLead";
-import { Arrow } from "./PageParts";
 import { Link } from "./SiteLink";
+import { Upwork } from "./Upwork";
 
 const t = studioCopy.en;
 
@@ -49,22 +49,29 @@ export function SiteHeader() {
             {label}
           </Link>
         ))}
-        <a className="cs-nav-start" href={home ? "#brief" : "/contact/"}>
-          {t.start}
+        {t.more.map(([label, to]) => (
+          <Link key={to} className="cs-nav-more" to={to}>
+            {label}
+          </Link>
+        ))}
+        <a
+          className="cs-nav-more"
+          href={upworkProfile}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.hire}
         </a>
       </nav>
       <div className="cs-actions">
-        {home ? (
-          <a href="#brief" className="cs-outline">
-            {t.start}
-            <Arrow />
-          </a>
-        ) : (
-          <Link to="/contact" className="cs-outline">
-            {t.start}
-            <Arrow />
-          </Link>
-        )}
+        <Upwork />
+        <Link
+          to="/contact"
+          className="cs-primary"
+          aria-current={pathname.startsWith("/contact") ? "page" : undefined}
+        >
+          {t.start}
+        </Link>
         <button
           ref={menuButton}
           className="cs-menu"

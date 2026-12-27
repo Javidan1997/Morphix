@@ -1,5 +1,9 @@
 import { useId, useState } from "react";
+import { studioCopy } from "../pages/studioCopy";
 import { Link } from "./SiteLink";
+import { Upwork } from "./Upwork";
+
+const t = studioCopy.en;
 
 export function Arrow() {
   return (
@@ -16,27 +20,10 @@ export function Arrow() {
   );
 }
 
-/** Sets the closing phrase of a headline in italics, as on the homepage. */
-export function Accent({ children }) {
-  const text = String(children);
-  const cut = Math.max(
-    text.slice(0, -1).lastIndexOf(". ") + 1,
-    text.lastIndexOf(", ") + 1,
-  );
-  if (cut < 1) return text;
-  return (
-    <>
-      {text.slice(0, cut)} <em>{text.slice(cut + 1)}</em>
-    </>
-  );
-}
-
 export function PageHead({ title, lead, children }) {
   return (
     <section className="pg-head">
-      <h1>
-        <Accent>{title}</Accent>
-      </h1>
+      <h1>{title}</h1>
       <div>
         <p>{lead}</p>
         {children}
@@ -45,23 +32,18 @@ export function PageHead({ title, lead, children }) {
   );
 }
 
-export function Closing({
-  title,
-  copy,
-  to = "/contact",
-  label = "Start a project",
-}) {
+export function Closing({ title = t.closing, copy }) {
   return (
     <section className="pg-closing">
-      <h2>
-        <Accent>{title}</Accent>
-      </h2>
       <div>
-        <p>{copy}</p>
-        <Link className="cs-primary" to={to}>
-          {label}
-          <Arrow />
+        <h2>{title}</h2>
+        {copy && <p>{copy}</p>}
+      </div>
+      <div className="cs-buttons">
+        <Link className="cs-primary" to="/contact">
+          {t.brief}
         </Link>
+        <Upwork />
       </div>
     </section>
   );
@@ -135,7 +117,9 @@ export function Tiers({ pricing }) {
 export function TypeCover({ project }) {
   return (
     <div className="pg-type" data-kind={project.category} aria-hidden="true">
-      <span>{project.category === "automation" ? "Automation" : "Software"}</span>
+      <span>
+        {project.category === "automation" ? "Automation" : "Software"}
+      </span>
       <strong>{project.scope.slice(0, 3).join("\n")}</strong>
       <small>{project.stack?.slice(0, 4).join(" / ")}</small>
     </div>
@@ -169,3 +153,72 @@ export function ArticleCard({ article, large }) {
     </Link>
   );
 }
+
+const ICONS = {
+  Scope: "M14 6h16l8 8v28H14zM30 6v8h8M20 22h12M20 28h12M20 34h8",
+  Prototype:
+    "M24 5l17 9.500v19L24 43 7 33.500v-19zM7 14.500L24 24l17-9.500M24 24v19",
+  "Build & test": "M6 9h36v27H6zM6 17h36M11 13h.1M15 13h.1M17 26l5 5 9-9",
+  Launch: "M24 30V6M15 15l9-9 9 9M8 28v13h32V28",
+};
+
+/** Four steps joined by a line that draws itself as the section scrolls in. */
+export function Process() {
+  return (
+    <section className="as-process">
+      <h2>{t.process}</h2>
+      <ol>
+        {t.steps.map(([title, body]) => (
+          <li key={title}>
+            <svg
+              viewBox="0 0 48 48"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <path pathLength="1" d={ICONS[title]} />
+            </svg>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/** Pictures exported from the design at the listed widths. */
+export function Photo({ name, sizes = "100vw", ...props }) {
+  const [widths, ratio] = PHOTOS[name];
+  const url = (w) => `/studio/astra/${name}-${w}.avif`;
+  const largest = widths.at(-1);
+  return (
+    <img
+      src={url(largest)}
+      srcSet={
+        widths.length > 1
+          ? widths.map((w) => `${url(w)} ${w}w`).join()
+          : undefined
+      }
+      sizes={widths.length > 1 ? sizes : undefined}
+      width={largest}
+      height={Math.round(largest / ratio)}
+      alt=""
+      loading="lazy"
+      {...props}
+    />
+  );
+}
+const PHOTOS = {
+  stockroom: [[800, 1672], 1.777],
+  pos: [[800, 1672], 1.777],
+  rack: [[923], 1.637],
+  desk: [[814], 1.18],
+  terrace: [[712], 1.724],
+  store: [[729], 1.25],
+  sketch: [[637], 1.6],
+  "strip-louvre": [[598], 5.07],
+  "strip-quote": [[598], 5.25],
+  "strip-shelf": [[598], 5.03],
+};

@@ -6,6 +6,7 @@ import {
   PageHead,
   TypeCover,
 } from "../components/PageParts";
+import { UpworkHire, UpworkReviews } from "../components/Upwork";
 import { platformOrder, platformPages } from "../data/platformPages";
 import { projects } from "../data/projects";
 import { studioCopy } from "./studioCopy";
@@ -71,6 +72,13 @@ function PlatformLanding({ platform }) {
           <li key={item}>{item}</li>
         ))}
       </ul>
+
+      {platform === "upwork" && (
+        <>
+          <UpworkReviews />
+          <UpworkHire briefHref="#project-brief" />
+        </>
+      )}
 
       <section className="pg-block">
         <div className="pg-intro">

@@ -1,232 +1,189 @@
-import { useRef, useState } from "react";
-import { Arrow, PageHead } from "../components/PageParts";
+import { useEffect, useRef, useState } from "react";
+import { Photo } from "../components/PageParts";
+import { Upwork } from "../components/Upwork";
 import { studioCopy } from "./studioCopy";
 import { inbox, sendLead } from "./studioLead";
 
-const AUTOCOMPLETE = {
-  fullName: "name",
-  email: "email",
-  company: "organization",
-  website: "url",
-};
+const t = studioCopy.en;
+const c = t.contact;
 
-const defaultIntake = {
-  fullName: "",
-  email: "",
-  company: "",
-  website: "",
-  productName: "",
-  brief: "",
-  projectType: "",
-  productStage: "",
-  goals: [],
-  deliverables: [],
-  platforms: [],
-  timeline: "",
-  budget: "",
-};
-
-function Contact({ content }) {
-  const { contactPage } = content;
-  const { wizard, fields, groups, stepLayout } = contactPage;
-  const [step, setStep] = useState(0);
-  const [intake, setIntake] = useState(defaultIntake);
-  // idle, missing, busy, retry or sent
+function Contact() {
   const [state, setState] = useState("idle");
+  const [service, setService] = useState("");
   const pending = useRef(null);
-  const submitted = state === "sent";
+  const notes = useRef(null);
+  const busy = state === "busy";
 
-  const totalSteps = wizard.steps.length;
-  const currentStep = wizard.steps[step];
-  const currentLayout = stepLayout[step];
+  // Links from other pages carry the topic, and a configuration if there is one.
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    const topic = c.topics.indexOf(query.get("topic"));
+    if (topic >= 0) setService(String(topic));
+    const text = query.get("notes");
+    if (text && !notes.current.value) notes.current.value = text.slice(0, 600);
+  }, []);
 
-  const updateField = (field, value) => {
-    setState("idle");
-    setIntake((prev) => ({ ...prev, [field]: value }));
-  };
-
-  const toggleValue = (field, value) => {
-    setState("idle");
-    setIntake((prev) => {
-      const current = prev[field];
-      if (Array.isArray(current)) {
-        return {
-          ...prev,
-          [field]: current.includes(value)
-            ? current.filter((v) => v !== value)
-            : [...current, value],
-        };
-      }
-      return { ...prev, [field]: current === value ? "" : value };
-    });
-  };
-
-  const goNext = async () => {
-    if (state === "busy") return;
-    // Steps can be opened in any order, so check the contact details again.
+  async function submit(event) {
+    event.preventDefault();
+    if (busy) return;
+    const form = new FormData(event.currentTarget);
+    const value = (k) => String(form.get(k) || "").trim();
+    const lead = {
+      fullName: value("fullName"),
+      email: value("email"),
+      brief: value("brief"),
+      projectType: t.services[value("service") || -1]?.[0] || t.other,
+      language: "en",
+    };
     if (
-      !intake.fullName.trim() ||
-      !/^\S+@[^\s@]+\.[^\s@]+$/.test(intake.email.trim())
+      value("companyFax") ||
+      !lead.fullName ||
+      lead.brief.length < 10 ||
+      !/^\S+@[^\s@]+\.[^\s@]+$/.test(lead.email) ||
+      /[\r\n]/.test(lead.fullName)
     ) {
-      setState("missing");
-      setStep(0);
-      return;
-    }
-    if (step < totalSteps - 1) {
-      setState("idle");
-      setStep(step + 1);
+      setState("invalid");
       return;
     }
     setState("busy");
     try {
-      const key = JSON.stringify(intake);
+      const key = JSON.stringify(lead);
       if (pending.current?.key !== key)
         pending.current = { key, id: crypto.randomUUID() };
-      await sendLead({
-        ...intake,
-        id: pending.current.id,
-        source: "contact-wizard",
-        language: "en",
-      });
+      // Keeps the default "home-form" source, which triggers the email alert.
+      await sendLead({ ...lead, id: pending.current.id });
       pending.current = null;
       setState("sent");
     } catch (error) {
       console.warn("Contact submission unconfirmed", error.name);
       setState("retry");
     }
-  };
-
-  const goBack = () => {
-    setState("idle");
-    setStep((s) => Math.max(0, s - 1));
-  };
+  }
 
   return (
     <main>
-      <PageHead title={contactPage.headline} lead={contactPage.copy}>
-        <ul className="pg-facts">
-          {contactPage.facts.map((fact) => (
-            <li key={fact}>{fact}</li>
-          ))}
-        </ul>
-      </PageHead>
-      <section className="cs-brief pg-wizard">
-        <div>
-          <ol>
-            {wizard.steps.map((s, i) => (
-              <li key={s.title}>
-                <button
-                  type="button"
-                  aria-current={i === step && !submitted ? "step" : undefined}
-                  onClick={() => {
-                    setState("idle");
-                    setStep(i);
-                  }}
-                >
-                  <span>0{i + 1}</span>
-                  {s.title}
-                </button>
-              </li>
+      <section className="as-contact">
+        <div className="as-contact-copy">
+          <p className="as-eyebrow">{c.eyebrow}</p>
+          <h1>{c.title}</h1>
+          <p>{c.copy}</p>
+          <Photo name="sketch" loading="eager" />
+          <h2>{c.nextTitle}</h2>
+          <ol className="as-timeline">
+            {c.next.map((step) => (
+              <li key={step}>{step}</li>
             ))}
           </ol>
-          <a className="cs-mail" href={"mailto:" + inbox}>
-            {inbox}
-          </a>
         </div>
-        {submitted ? (
-          <div role="status">
-            <h2>{wizard.successTitle}</h2>
-            <p>{wizard.successCopy}</p>
-          </div>
-        ) : (
-          <form
-            noValidate
-            onSubmit={(e) => {
-              e.preventDefault();
-              goNext();
-            }}
-          >
-            <div className="pg-wide">
-              <small>
-                {wizard.stepLabel} {step + 1} / {totalSteps}
-              </small>
-              <h2>{currentStep.title}</h2>
-              <p>{currentStep.copy}</p>
-            </div>
-            {state === "missing" && (
-              <div role="alert">
-                Enter your name and a valid email so we can reply.
-              </div>
-            )}
-            {currentLayout.fieldKeys?.map((key) => {
-              const f = fields[key];
-              if (!f) return null;
-              const shared = {
-                value: intake[key],
-                placeholder: f.placeholder,
-                onChange: (e) => updateField(key, e.target.value),
-              };
-              return (
-                <label key={key} className={currentLayout.fieldKeys.length === 1 ? "pg-wide" : "pg-half"}>
-                  {f.label}
-                  {key === "brief" ? (
-                    <textarea rows="4" maxLength={4000} {...shared} />
-                  ) : (
-                    <input
-                      type={key === "email" ? "email" : "text"}
-                      autoComplete={AUTOCOMPLETE[key]}
-                      aria-required={key === "fullName" || key === "email" || undefined}
-                      {...shared}
-                    />
-                  )}
-                </label>
-              );
-            })}
-            {currentLayout.groupKeys?.map((groupKey) => {
-              const group = groups[groupKey];
-              if (!group) return null;
-              const value = intake[groupKey];
-              return (
-                <fieldset className="pg-wide" key={groupKey}>
-                  <legend>{group.label}</legend>
-                  <p>{group.description}</p>
-                  <div className="pg-filters">
-                    {group.options.map((option) => (
-                      <button
-                        key={option.value}
-                        type="button"
-                        aria-pressed={
-                          Array.isArray(value)
-                            ? value.includes(option.value)
-                            : value === option.value
-                        }
-                        onClick={() => toggleValue(groupKey, option.value)}
-                      >
-                        {option.label}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-              );
-            })}
-            {state === "retry" && <div role="alert">{studioCopy.en.retry}</div>}
-            <div className="pg-wide cs-buttons">
-              <button className="cs-primary" type="submit" disabled={state === "busy"}>
-                {state === "busy"
-                  ? studioCopy.en.busy
-                  : step === totalSteps - 1
-                    ? wizard.submit
-                    : wizard.next}
-                <Arrow />
+        <div className="as-contact-form">
+          {state === "sent" ? (
+            <div role="status">
+              <h2>{t.sent}</h2>
+              <button className="cs-primary" onClick={() => setState("idle")}>
+                {t.again}
               </button>
-              {step > 0 && (
-                <button className="cs-line" type="button" onClick={goBack}>
-                  {wizard.previous}
-                </button>
-              )}
             </div>
-          </form>
-        )}
+          ) : (
+            <form onSubmit={submit} aria-busy={busy}>
+              <input
+                hidden
+                aria-hidden="true"
+                tabIndex="-1"
+                name="companyFax"
+                autoComplete="off"
+              />
+              <label>
+                {c.name}
+                <input
+                  disabled={busy}
+                  name="fullName"
+                  autoComplete="name"
+                  required
+                  maxLength={100}
+                />
+              </label>
+              <label>
+                {c.email}
+                <input
+                  disabled={busy}
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  maxLength={254}
+                />
+              </label>
+              <label>
+                {c.service}
+                <select
+                  disabled={busy}
+                  name="service"
+                  value={service}
+                  onChange={(e) => setService(e.target.value)}
+                >
+                  <option value="">{c.pick}</option>
+                  {t.services.map(([name], i) => (
+                    <option key={name} value={i}>
+                      {name}
+                    </option>
+                  ))}
+                  <option value="-1">{t.other}</option>
+                </select>
+              </label>
+              <label>
+                {c.brief}
+                <textarea
+                  ref={notes}
+                  disabled={busy}
+                  name="brief"
+                  rows={6}
+                  required
+                  minLength={10}
+                  maxLength={4000}
+                  placeholder={c.placeholder}
+                />
+              </label>
+              {["invalid", "retry"].includes(state) && (
+                <div role="alert">
+                  {t[state]}{" "}
+                  {state === "retry" && (
+                    <a href={"mailto:" + inbox + "?subject=Configuro%20brief"}>
+                      {inbox}
+                    </a>
+                  )}
+                </div>
+              )}
+              <button type="submit" className="cs-primary" disabled={busy}>
+                {busy ? t.busy : c.send}
+              </button>
+            </form>
+          )}
+          <p className="as-prefer">
+            {c.prefer} <Upwork>{c.profile}</Upwork>
+          </p>
+          <p>
+            <a className="cs-mail" href={"mailto:" + inbox}>
+              {inbox}
+            </a>
+          </p>
+        </div>
+      </section>
+      <section className="as-steps-strip">
+        <img
+          src="/studio/astra/hinge-960.avif"
+          alt=""
+          loading="lazy"
+          width="960"
+          height="400"
+        />
+        <h2>{t.process}</h2>
+        <ol>
+          {t.steps.map(([title, body]) => (
+            <li key={title}>
+              <strong>{title}</strong> {body}
+            </li>
+          ))}
+        </ol>
       </section>
     </main>
   );

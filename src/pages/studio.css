@@ -1,545 +1,1510 @@
+/* Configuro Studio. Ink, cream and amber. Shared tokens, controls and the
+   homepage sections. Inner pages continue in pages.css. */
 .cs {
-  --ink: #27170f;
-  --paper: #f9f5ed;
-  --rust: #a83115;
-  --rule: 1px solid #4023195c;
-  --pad: clamp(22px, 4.5vw, 106px);
-  --gap: clamp(42px, 5.1vw, 106px);
-  --serif: "Times New Roman", Times, serif;
+  --ink: #17140f;
+  --paper: #f6eee5;
+  --light: #fcf8f2;
+  --mist: #ebe0d2;
+  --amber: #f3a636;
+  --accent: #87480c;
+  --lamp: var(--amber);
+  --soft: #17140fc7;
+  --line: #17140f33;
+  --rule: 1px solid var(--line);
+  --pad: clamp(20px, 4.4vw, 104px);
+  --gap: clamp(60px, 6.8vw, 140px);
+  --round: 4px;
+  --serif: "Newsreader Variable", Georgia, serif;
+  --sans: "Figtree Variable", "Helvetica Neue", Arial, sans-serif;
+  --out: cubic-bezier(0.2, 0.7, 0.2, 1);
   color: var(--ink);
   background: var(--paper);
-  font:
-    400 clamp(16px, 1.26vw, 23px)/1.44 "Geist Variable",
-    Arial,
-    sans-serif;
-  letter-spacing: -0.022em;
+  font: 400 clamp(16px, 1.14vw, 21px)/1.52 var(--sans);
   overflow: clip;
   color-scheme: light;
 }
-.cs :is(h1, h2, h3, p) {
+/* Black sections. */
+.cs
+  :is(
+    header,
+    footer,
+    .as-hero,
+    .as-band,
+    .as-work,
+    .as-founder,
+    .pg-band,
+    .pg-closing,
+    .as-case-head,
+    .as-steps-strip,
+    .as-feedback
+  ) {
+  --ink: #f6eee5;
+  --paper: #17140f;
+  --mist: #2a251d;
+  --accent: var(--amber);
+  --soft: #f6eee5cc;
+  --line: #f6eee53b;
+  color: var(--ink);
+  background: var(--paper);
+}
+.cs :where(h1, h2, h3, p, dl, dd, figure, blockquote) {
   margin: 0;
 }
 .cs :where(h1, h2, h3, .cs-brand) {
-  font: 400 1em/1 var(--serif);
-  letter-spacing: -0.055em;
+  font: 480 1em/1.08 var(--serif);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.cs h1 {
+  font-size: clamp(42px, 5.1vw, 112px);
+  line-height: 1;
+  letter-spacing: -0.032em;
 }
 .cs h2 {
-  font-size: clamp(42px, 4.7vw, 104px);
+  font-size: clamp(33px, 3.6vw, 78px);
+  letter-spacing: -0.028em;
 }
 .cs h3 {
-  font-size: clamp(26px, 2.65vw, 60px);
-  letter-spacing: -0.04em;
+  font-size: clamp(22px, 1.75vw, 38px);
 }
 .cs :is(a, button, select) {
   cursor: pointer;
   color: inherit;
   transition:
     color 0.2s,
-    background-color 0.2s;
+    background-color 0.2s,
+    border-color 0.2s;
 }
 .cs :is(button, select) {
   background: none;
   border: 0;
   padding: 0;
+  font: inherit;
   letter-spacing: inherit;
 }
 .cs :focus-visible {
   outline: 2px solid currentColor;
-  outline-offset: 5px;
+  outline-offset: 4px;
 }
 .cs .cs-arrow {
-  width: 1em;
-  height: 1em;
+  width: 0.68em;
+  height: 0.68em;
   flex: none;
+  transition: transform 0.3s var(--out);
 }
-.cs
-  :where(
-    header,
-    nav,
-    footer,
-    .cs-actions,
-    .cs-outline,
-    .cs-buttons,
-    .cs-heading,
-    .cs-control,
-    .cs-control a,
-    .cs-founder h2,
-    .cs-grid strong,
-    .cs-row button
-  ) {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.cs a:hover > .cs-arrow,
+.cs a:hover > strong > .cs-arrow {
+  transform: translate(2px, -2px);
 }
-.cs :is(.cs-line, .cs-outline, .cs-primary) {
+.cs :is(.cs-line, .cs-primary) {
   display: inline-flex;
   align-items: center;
-  gap: 0.65em;
-  font-weight: 500;
+  gap: 0.55em;
   line-height: 1.25;
 }
-.cs :is(.cs-line, .cs-outline) {
-  padding: 0.35em 0;
-  border-bottom: 1px solid currentColor;
+.cs .cs-line {
+  padding: 0.2em 0;
+  box-shadow: 0 1px currentColor;
 }
-.cs .cs-line:hover,
-.cs-grid a:hover,
-.cs-row button:hover {
-  color: var(--rust);
+.cs .cs-line:hover {
+  color: var(--accent);
+  box-shadow: 0 2px currentColor;
 }
 .cs .cs-primary {
-  background: var(--paper);
-  color: var(--ink);
-  padding: 0.95em 1.28em;
   justify-content: center;
-  gap: 1.35em;
+  padding: 0.95em 1.7em;
+  border-radius: var(--round);
+  background: var(--amber);
+  color: #17140f;
+  font-weight: 550;
 }
 .cs .cs-primary:hover {
-  background: #ffda53;
-  color: var(--ink);
+  background: #ffbd5c;
 }
-.cs .cs-primary:focus-visible {
-  outline-color: white;
+.cs .cs-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
-.cs :is(.cs-hero, .cs-flow, .cs-brief, footer) {
-  padding-inline: var(--pad);
+.cs-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1em 1.9em;
 }
-.cs :where(.cs-founder, #work, .cs-process, .cs-services) {
-  margin-inline: var(--pad);
-  padding-block: var(--gap);
+.cs-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6em 2em;
+  margin-bottom: clamp(24px, 2.4vw, 52px);
 }
-.cs :is(.cs-founder, #work) {
-  border-bottom: var(--rule);
+.cs .as-work > .cs-heading .cs-line {
+  color: var(--amber);
 }
-.cs :where(.cs-hero, .cs-brief, footer) {
-  background: var(--ink);
-  color: var(--paper);
+.cs :where(.cs-reviews, .cs-hire, .cs-services, .cs-brief) {
+  padding: var(--gap) var(--pad);
 }
-/* Showroom */
-.cs-hero {
+.cs [id] {
+  scroll-margin-top: 20px;
+}
+
+/* Header */
+.cs header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 6vw, 130px);
+  min-height: clamp(68px, 5vw, 104px);
+}
+.cs .cs-brand {
+  font-size: clamp(22px, 1.75vw, 36px);
+  white-space: nowrap;
+}
+.cs header nav {
+  display: flex;
+  gap: clamp(20px, 2.7vw, 56px);
+}
+.cs header nav a {
+  padding: 0.45em 0;
+}
+.cs header :is(nav a, .cs-brand):hover {
+  color: var(--amber);
+}
+.cs header nav a[aria-current] {
+  color: var(--amber);
+  text-decoration: none;
+  box-shadow: 0 2px currentColor;
+}
+.cs-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.9vw, 40px);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.cs header .cs-primary {
+  padding: 0.7em 1.25em;
+}
+.cs :is(.cs-menu, .cs-nav-more) {
+  display: none;
+}
+
+/* Hero: the hinge photo, brought to life by hinge.js. */
+.as-hero {
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  min-height: clamp(640px, 51.5vw, 1340px);
-  background: #291505;
+  min-height: min(88svh, 1000px);
+  padding-inline: var(--pad);
 }
-.cs header {
+.cs .as-hero > header {
+  background: none;
+}
+.as-hinge {
+  position: absolute;
+  inset: 0 0 0 9%;
+  z-index: -1;
+}
+.as-hinge :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0% 40%;
+}
+.as-hinge canvas {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+[data-live] > .as-hinge canvas {
+  opacity: 1;
+}
+.as-hinge:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1px -10%;
+  background:
+    linear-gradient(90deg, #17140f 9%, #17140fe0 24%, #17140f00 54%),
+    linear-gradient(#17140fb0, #17140f00 18%),
+    linear-gradient(0deg, #17140f, #17140f00 26%);
+}
+.as-hero-copy {
+  width: min(39%, 800px);
+  margin: auto 0;
+  padding-block: 40px 9vh;
+}
+.as-hero-copy p {
+  max-width: 24em;
+  margin: 1.3em 0 1.9em;
+  font-size: clamp(17px, 1.35vw, 27px);
+  color: var(--soft);
+}
+
+/* What would you like to fix? */
+.as-fix {
+  padding: var(--gap) var(--pad);
+}
+.as-fix h2,
+.as-process h2 {
+  margin-bottom: clamp(26px, 2.8vw, 60px);
+}
+.as-fix li a {
+  display: grid;
+  grid-template-columns: 1.15fr 1.1fr 0.95fr;
+  align-items: center;
+  gap: clamp(20px, 3.4vw, 76px);
+  padding: 14px 0;
+  border-top: var(--rule);
+}
+.as-fix li:last-child a {
+  border-bottom: var(--rule);
+}
+.as-strip {
+  overflow: hidden;
+  height: clamp(78px, 7.6vw, 150px);
+}
+.as-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.9s var(--out);
+}
+.as-fix li strong,
+.as-fix li strong + span {
+  font: 460 clamp(22px, 1.95vw, 44px)/1.18 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.as-fix li strong + span {
+  padding-left: clamp(20px, 2.4vw, 56px);
+  border-left: var(--rule);
+  color: var(--accent);
+}
+.as-fix li a:hover img {
+  scale: 1.07;
+}
+.as-fix li a:hover strong + span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.as-fix > .cs-line {
+  margin-top: 2em;
+}
+
+/* Live configurator */
+.as-config {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(28px, 4vw, 90px);
+  align-items: center;
+  padding: var(--gap) var(--pad);
+  background: var(--light);
+}
+.as-config-copy p {
+  max-width: 27em;
+  margin: 1.2em 0 1.8em;
+  font-size: clamp(17px, 1.3vw, 26px);
+}
+.as-config-copy h2 {
+  font-size: clamp(38px, 4.4vw, 96px);
+  line-height: 1.02;
+}
+.as-case-demo .as-config {
+  grid-template-columns: 1fr;
+  padding: 0;
+  background: none;
+}
+.as-config-panel {
+  min-width: 0;
+  background: #e8ddcf;
+}
+.cs-stage {
   position: relative;
-  z-index: 3;
-  border-bottom: 1px solid #fff8;
-  min-height: clamp(76px, 6vw, 134px);
-  font-size: max(15px, 0.91em);
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 1.62;
+  max-height: 78svh;
+  width: 100%;
+  background: linear-gradient(#efe6da, #dccdba);
 }
-.cs .cs-brand {
-  font-size: clamp(26px, 2.55vw, 56px);
-  letter-spacing: -0.052em;
+.cs-stage:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#1b1a20, #2c2520 62%, #211b16);
+  opacity: 0;
+  transition: opacity 1.8s ease-in-out;
 }
-.cs nav {
-  gap: clamp(30px, 3.5vw, 72px);
+[data-night] > .cs-stage:before {
+  opacity: 1;
 }
-.cs-actions {
-  gap: 2.2vw;
+.cs-stage canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
 }
-.cs option {
-  color: var(--paper);
+/* The photo stands in until the 3D scene has started, or if it cannot. */
+.cs-stage > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.9s;
+}
+[data-stage="ready"] > .cs-stage > img {
+  opacity: 0;
+}
+.cs-dim {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  padding: 0.15em 0.6em;
+  border-radius: 2px;
+  background: #17140f;
+  color: #f6eee5;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-night] .cs-dim {
+  background: #f6eee5;
+  color: #17140f;
+}
+.cs .cs-play {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--round);
+  background: #17140f;
+  color: #f6eee5;
+}
+.cs .cs-play:hover {
+  color: var(--amber);
+}
+.cs-console {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  align-items: center;
+  gap: 1em clamp(18px, 2vw, 44px);
+  padding: 1.1em 1.3em;
+  font-size: clamp(14px, 0.95vw, 18px);
+}
+.cs-knob {
+  display: grid;
+  gap: 0.4em;
+  min-width: 0;
+}
+.cs-knob > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+}
+.cs-knob output {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.cs-knob input[type="range"] {
+  --fill: 40%;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background:
+    linear-gradient(var(--ink) 0 0) left / var(--fill) 2px no-repeat,
+    linear-gradient(var(--line) 0 0) left / 100% 2px no-repeat;
+  cursor: pointer;
+}
+.cs-knob input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 22px;
+  border: 0;
+  border-radius: 2px;
   background: var(--ink);
 }
-.cs :is(.cs-menu, .cs-nav-start) {
-  display: none;
+.cs-knob input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 22px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--ink);
 }
-.cs .cs-hero :is(.cs-line, .cs-outline, nav a):hover,
-.cs footer a:hover,
-.cs-mail:hover,
-.cs-control :is(a, button):hover {
-  color: #ffda53;
+.cs .cs-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 0.6em;
+  width: 10.5em;
 }
-.cs-intro {
+.cs-swatches > span {
+  width: 100%;
+}
+.cs-swatches label {
   position: relative;
-  z-index: 1;
-  margin: auto 0;
-  width: 48%;
-  padding: clamp(55px, 5vw, 98px) 0 clamp(82px, 6.4vw, 124px);
+  width: 26px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--swatch);
+  border: 1px solid #17140f40;
+  cursor: pointer;
 }
-.cs h1 {
-  font-size: clamp(66px, 7.2vw, 181px);
-  line-height: 0.92;
-  letter-spacing: -0.054em;
+.cs-swatches input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
 }
-.cs h1 em {
-  font-weight: 400;
-  letter-spacing: -0.059em;
+.cs-swatches label:has(:checked) {
+  box-shadow:
+    0 0 0 2px #e8ddcf,
+    0 0 0 4px var(--ink);
 }
-.cs-intro p {
-  max-width: 23em;
-  margin: 1.45em 0;
-  font-size: clamp(17px, 1.36vw, 30px);
-  line-height: 1.4;
-  text-wrap: pretty;
+.cs-swatches label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
 }
-.cs-buttons {
-  justify-content: flex-start;
-  gap: 2em;
-  font-size: 0.92em;
+.cs .cs-switches {
+  display: flex;
+  gap: 8px;
 }
-.cs-buttons .cs-primary span {
-  font-size: 1.25em;
-  line-height: 1;
+.cs :is(.cs-switches, .as-switch) button {
+  min-height: 42px;
+  padding: 0 1em;
+  border-radius: var(--round);
+  border: 1px solid #17140f59;
 }
-.cs-intro .cs-buttons .cs-line {
-  display: none;
+.cs .cs-switches button:hover {
+  border-color: var(--ink);
 }
-.cs-scene,
-.cs-scene:after,
-.cs-scene > img {
+.cs .cs-switches button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.as-flow {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: var(--rule);
+}
+.as-flow li {
+  position: relative;
+  padding: 1.7em 14% 1.8em 0;
+}
+.as-flow li:not(:last-child):after {
+  content: "→";
+  position: absolute;
+  right: 9%;
+  top: 0.78em;
+  font: 400 1.9em/1 var(--sans);
+}
+.as-flow p {
+  margin-top: 0.5em;
+}
+.as-price strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Selected work */
+.as-work {
+  padding: var(--gap) var(--pad);
+}
+.as-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 1.9vw, 44px);
+}
+.as-cards article {
+  position: relative;
+}
+.as-card-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.22;
+  background: var(--mist);
+}
+.as-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.9s var(--out);
+}
+.as-cards article:hover .as-card-photo img {
+  scale: 1.03;
+}
+.as-cards h3 {
+  margin: 0.85em 0 0.4em;
+  font-size: clamp(24px, 1.95vw, 42px);
+}
+/* The heading link covers the card, with the switch kept above it. */
+.as-cards h3 a:after {
+  content: "";
   position: absolute;
   inset: 0;
 }
-.cs-scene > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 60% center;
-  animation: cs-in 0.45s ease-out;
+.as-cards article:hover h3 {
+  color: var(--amber);
 }
-.cs-scene:after {
-  content: "";
-  pointer-events: none;
-  background:
-    linear-gradient(#170903a8, transparent 24%, transparent 74%, #150700ae),
-    linear-gradient(90deg, #180b0475, #180b043a 36%, transparent 55%);
-  z-index: 0;
+.as-cards p {
+  color: var(--soft);
 }
-.cs-hero:not([data-slide="0"]) .cs-scene:after {
-  background:
-    linear-gradient(#100b0990, transparent 35%, #140d0bc9),
-    linear-gradient(90deg, #130904e8, #13090497 40%, transparent 82%);
-}
-.cs-control {
+.as-day img {
   position: absolute;
-  bottom: 3%;
-  right: var(--pad);
-  border-top: 1px solid #fff8;
-  z-index: 1;
-  padding-top: 0.5em;
-  font-size: clamp(14px, 1.03vw, 24px);
-  text-shadow: 0 1px 6px #0007;
+  inset: 0;
+  transition:
+    opacity 1.4s ease-in-out,
+    scale 0.9s var(--out);
 }
-.cs-control a {
-  margin: 0 2.6em;
-  gap: 0.55em;
-  padding: 0.7em 0;
+.as-day img + img {
+  opacity: 0;
 }
-.cs-control button,
-.cs-spot button {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
+.as-day[data-evening] img + img {
+  opacity: 1;
 }
-.cs-spot {
+.as-switch {
   position: absolute;
   z-index: 1;
-  transform: translate(-50%, -50%);
-  font-size: clamp(14px, 1.1vw, 24px);
-}
-.cs-spot-0 {
-  left: 85%;
-  top: 62%;
-}
-.cs-spot-1 {
-  left: 68%;
-  top: 74%;
-}
-.cs-spot button {
-  position: relative;
-}
-.cs-spot button:before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border-radius: 50%;
-  border: 1px solid #fff;
-  background: #2512086e;
-  box-shadow: 0 0 0 5px #fff2;
-}
-.cs-spot svg {
-  position: relative;
-  transition: transform 0.2s;
-}
-.cs-spot button:hover svg {
-  transform: rotate(90deg);
-}
-.cs-spot:has(button[aria-expanded="true"]) {
-  z-index: 2;
-}
-.cs-tag:not([hidden]) {
+  right: 14px;
+  bottom: 14px;
   display: flex;
-  align-items: center;
-  gap: 0.9em;
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 3.6vw);
-  transform: translateX(-50%);
-  white-space: nowrap;
-  background: var(--paper);
-  color: var(--ink);
-  padding: 0.85em 1.1em 0.85em 0.85em;
-  box-shadow: 0 8px 24px #1a0c0322;
-  pointer-events: none;
-  animation: cs-in 0.25s;
+  padding: 4px;
+  border-radius: var(--round);
+  background: #f6eee5;
+  color: #17140f;
+  font-size: 14px;
 }
-.cs-tag:after {
+.cs .as-switch button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 2px;
+}
+.cs .as-switch button[aria-pressed="true"] {
+  background: #17140f;
+  color: #f6eee5;
+}
+.cs .as-line {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75em 1.1em;
+  border-radius: var(--round);
+  background: #17140fe6;
+  color: #f6eee5;
+  font-size: 14px;
+}
+.as-line span {
+  position: relative;
+  padding-top: 1.1em;
+}
+.as-line span:before {
   content: "";
   position: absolute;
-  top: 100%;
-  left: 50%;
-  height: calc(3.6vw + 5px);
-  width: 1px;
-  background: white;
-}
-.cs-tag strong {
-  font-weight: 550;
-}
-.cs-tag small {
-  display: block;
-  margin-top: 0.26em;
-}
-.cs-tag small:before {
-  content: "";
-  background: #a74b20;
-  width: 0.82em;
-  height: 0.82em;
+  left: calc(50% - 4px);
+  top: 4px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  margin-right: 0.45em;
-  display: inline-block;
+  background: var(--amber);
 }
-.cs-spot-1 small:before {
-  background: #d1b395;
-}
-.cs-swatch {
-  width: 3.8em;
-  height: 3.8em;
-  background: url("/studio/salon-sm.webp") 91% 62% / 800% auto;
-}
-.cs-spot-1 .cs-swatch {
-  background-position: 74% 82%;
-}
-/* Studio and work */
-.cs .cs-founder {
-  display: grid;
-  grid-template-columns: 1fr 2fr auto;
-  align-items: center;
-  gap: 6vw;
-  padding-block: clamp(40px, 4vw, 86px);
-}
-.cs-founder h2 {
-  font-size: clamp(34px, 3.6vw, 82px);
-  gap: 0.5em;
-}
-.cs-founder h2:after {
+.as-line:before,
+.as-line:after {
   content: "";
+  position: absolute;
+  left: 12%;
+  right: 14%;
+  top: calc(0.75em + 7px);
   height: 1px;
-  flex: 1;
-  background: currentColor;
+  background: #f6eee566;
 }
-.cs-founder p {
-  font-size: clamp(19px, 1.65vw, 36px);
-  line-height: 1.3;
-  letter-spacing: -0.036em;
+.as-line:after {
+  right: auto;
+  width: 14%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--amber));
+  animation: as-travel 2.6s infinite cubic-bezier(0.5, 0, 0.5, 1);
 }
-.cs .cs-founder a,
-.cs .cs-process a,
-.cs .cs-services a {
-  color: var(--rust);
-  justify-self: start;
-}
-.cs :is(.cs-founder, .cs-process, .cs-services) a:hover {
-  color: var(--ink);
-}
-.cs-heading {
-  margin-bottom: 2.4vw;
-  align-items: baseline;
-}
-.cs-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.6vw;
-}
-.cs-grid a > div {
-  overflow: hidden;
-  background: #e9dfd0;
-}
-.cs-grid img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.53;
-  object-fit: cover;
-  transition: transform 0.45s;
-}
-.cs-grid a:hover img {
-  transform: scale(1.038);
-}
-.cs-grid strong {
-  font-size: 1.12em;
-  letter-spacing: -0.025em;
-  font-weight: 550;
-  margin: 0.8em 0 0.05em;
-}
-.cs-grid small {
-  font-size: 0.94em;
-}
-.cs-process,
-.cs-brief,
-.cs-services {
-  display: grid;
-  grid-template-columns: 1fr 1.22fr;
-  gap: 7%;
-}
-.cs-process {
-  grid-template-columns: 1.4fr 1fr;
-  gap: 5%;
-}
-.cs-process img {
-  height: 100%;
-  min-height: 0;
-  width: 100%;
-  object-fit: cover;
-}
-.cs-process > div {
-  align-self: center;
-}
-.cs-process h2 {
-  margin-bottom: 0.4em;
-}
-.cs-process > div > div {
-  padding: 1em 0;
+.cs .as-demos-title {
+  margin-top: clamp(44px, 4.4vw, 96px);
+  padding-top: 1.1em;
   border-top: var(--rule);
 }
-.cs-process span {
-  color: var(--rust);
-  margin-right: 0.55em;
-  font-size: 0.86em;
-  font-style: italic;
-}
-.cs-process p {
-  margin-top: 0.34em;
-  max-width: 32em;
-}
-.cs-process a,
-.cs-services a {
-  margin-top: 1em;
-}
-/* Example workflow */
-.cs-flow {
-  background: #ffda48;
-  color: #201807;
-  padding-block: var(--gap);
-}
-.cs-flow-head {
+.as-demos {
   display: grid;
-  align-items: start;
-  grid-template-columns: 1.8fr 1fr;
-  gap: 4vw;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(14px, 1.3vw, 30px);
+  margin-top: 1.4em;
 }
-.cs-flow h2 {
-  font:
-    600 clamp(36px, 5.05vw, 122px)/1.01 "Geist Variable",
-    Arial,
-    sans-serif;
-  letter-spacing: -0.068em;
+.as-demos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  opacity: 0.86;
+  transition: opacity 0.3s;
 }
-.cs-flow a {
+.as-demos a:hover img {
+  opacity: 1;
+}
+.as-demos strong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.7em;
+  font-weight: 550;
+}
+.as-demos a:hover strong {
+  color: var(--amber);
+}
+.as-demos small {
+  font-size: 0.9em;
+  color: var(--soft);
+}
+
+/* Showroom: one order through a cutaway shop */
+.as-room {
+  background: linear-gradient(#e9e2dc 62%, #ddd0c3);
+  padding-top: var(--gap);
+}
+.as-room-head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: end;
+  gap: 6%;
+  padding-inline: var(--pad);
+}
+.as-room-head p {
+  max-width: 28em;
+}
+.as-room-view {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2.5;
+  mask-image: linear-gradient(transparent, #000 9%);
+}
+.as-room-view > img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  transform-origin: 0 100%;
+  transition: transform 1.5s cubic-bezier(0.6, 0, 0.2, 1);
+}
+/* scale() about the lower left, then slide the chosen room into place. */
+.as-room-view[data-stop="0"] > img {
+  transform: translate(-22%, 11%) scale(1.42);
+}
+.as-room-view[data-stop="1"] > img {
+  transform: translate(0%, 11%) scale(1.42);
+}
+.as-room-view[data-stop="2"] > img {
+  transform: translate(-42%, 11%) scale(1.42);
+}
+.as-room-card {
+  position: absolute;
+  top: 50%;
+  width: min(25em, 32%);
+  padding: 1.5em 1.6em;
+  background: var(--light);
+  box-shadow: 0 18px 50px #3a2c1a38;
+  translate: 0 -50%;
+  animation: as-arrive 0.6s 0.7s both var(--out);
+}
+[data-stop="0"] > .as-room-card {
+  left: var(--pad);
+}
+[data-stop="1"] > .as-room-card {
+  right: var(--pad);
+}
+[data-stop="2"] > .as-room-card {
+  left: var(--pad);
+}
+.as-room-card dl > div,
+.as-feed dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.5em 0;
+  border-top: var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.as-room-card dl {
+  margin-top: 0.9em;
+}
+.as-room-card :is(dd, strong) {
+  font-weight: 600;
+}
+.as-samples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.as-samples label {
+  position: relative;
+  cursor: pointer;
+  font-size: 0.92em;
+}
+.as-samples label:before {
+  content: "";
+  display: block;
+  height: clamp(44px, 4vw, 76px);
+  margin-bottom: 0.4em;
+  background: var(--swatch);
+  border: 1px solid #17140f30;
+}
+.as-samples label:has(:checked):before {
+  box-shadow:
+    0 0 0 2px var(--light),
+    0 0 0 4px var(--ink);
+}
+.as-samples label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+.as-samples input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.as-count {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 1.1em;
+}
+.as-count span {
+  margin-right: auto;
+}
+.as-count output {
+  min-width: 2.2em;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.cs .as-count button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #17140f59;
+  border-radius: var(--round);
+  font-size: 1.2em;
+  line-height: 1;
+}
+.cs .as-count button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+.cs .as-count button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.as-sum {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 1em;
+  padding-top: 0.7em;
+  border-top: 1px solid var(--ink);
+}
+.cs .as-sum strong {
+  font: 500 1.75em/1 var(--serif);
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.as-mail {
+  font: italic 420 1.3em/1.35 var(--serif);
+}
+.as-mail mark {
+  color: inherit;
+  background: linear-gradient(var(--amber) 0 0) 0 100% / 100% 2px no-repeat;
+}
+.as-ok,
+.as-held {
+  position: relative;
   margin-top: 0.8em;
+  padding-left: 1.5em;
+  font-weight: 550;
+  color: #2f5d34;
+}
+.as-held {
+  color: #a13a16;
+}
+.as-ok:before {
+  content: "";
+  position: absolute;
+  left: 0.2em;
+  top: 0.32em;
+  width: 0.7em;
+  height: 0.38em;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  rotate: -45deg;
+}
+.as-held:before {
+  content: "!";
+  position: absolute;
+  left: 0.35em;
+}
+.as-sync s {
+  margin-right: 0.5em;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.as-sync dd {
+  animation: as-arrive 0.5s calc(1.2s + var(--i) * 0.35s) both var(--out);
+}
+.as-stops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--paper);
+}
+.as-stops > div {
+  position: relative;
+  padding: 1.7em clamp(18px, 2.2vw, 50px) 1.6em;
+  border-top: 2px solid var(--line);
+}
+.as-stops > div:first-child {
+  padding-left: var(--pad);
+}
+.as-stops > div:last-child {
+  padding-right: var(--pad);
+}
+.as-stops > div[data-on] {
+  border-color: var(--amber);
+}
+.as-stops > div:has(i) {
+  border-color: var(--line);
+}
+.as-stops i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 2px;
+  background: var(--amber);
+  transform-origin: left;
+  animation: as-fill var(--hold) linear both;
+}
+.as-stops button {
+  text-align: left;
+}
+/* The whole column selects the stop. Its link stays on top. */
+.as-stops button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.as-stops button:hover h3 {
+  color: var(--accent);
+}
+.as-stops p {
+  margin: 0.45em 0 0.8em;
+}
+.as-stops .cs-line {
+  position: relative;
+  z-index: 1;
+}
+.as-room-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em 2em;
+  flex-wrap: wrap;
+  padding: 0.9em 0;
+  font-size: 0.9em;
+  color: var(--soft);
+}
+.as-room > .as-room-note {
+  padding-inline: var(--pad);
+  background: var(--paper);
+  border-top: var(--rule);
+}
+
+/* Store move */
+.as-move {
+  display: grid;
+  grid-template-columns: 1.72fr 1fr;
+  gap: clamp(28px, 2.8vw, 64px);
+  padding: var(--gap) var(--pad);
+  background: var(--light);
+}
+.as-move-head {
+  grid-column: 1/-1;
+  padding: clamp(22px, 2.3vw, 50px) 0;
+  border-block: 5px double var(--ink);
+}
+.as-move-head h2 {
+  font-size: clamp(40px, 6.5vw, 150px);
+  line-height: 0.98;
+  letter-spacing: -0.038em;
+}
+.as-move-head p {
+  margin-top: 0.8em;
+  font: 420 clamp(19px, 1.75vw, 38px)/1.3 var(--serif);
+  letter-spacing: -0.012em;
+}
+.as-move-photo {
+  overflow: hidden;
+}
+.as-move-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.as-move-side {
+  padding-left: clamp(0px, 2.6vw, 60px);
+  border-left: var(--rule);
+}
+.cs .as-move-side h3 {
+  font-size: clamp(28px, 2.5vw, 58px);
+}
+.as-ticks {
+  counter-reset: tick;
+}
+.as-ticks li {
+  counter-increment: tick;
+  position: relative;
+  padding: 0.75em 0 0.75em 1.9em;
+  border-bottom: var(--rule);
+}
+.as-ticks li:before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 1.15em;
+  width: 0.85em;
+  height: 0.44em;
+  border: solid var(--accent);
+  border-width: 0 0 2px 2px;
+  rotate: -45deg;
+}
+.as-move-side .as-ticks {
+  margin-top: 0.8em;
+  font: 420 clamp(18px, 1.45vw, 32px)/1.3 var(--serif);
+}
+.as-move-side .as-quote {
+  margin: 1.8em 0 1.4em;
+  padding: 1.5em;
+  background: var(--mist);
+}
+.as-quote blockquote p {
+  font: italic 420 clamp(21px, 1.75vw, 38px)/1.28 var(--serif);
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.as-quote figcaption {
+  margin-top: 0.9em;
+  font-size: 0.92em;
+  color: var(--soft);
+}
+
+/* From first call to handoff */
+.as-process {
+  padding: var(--gap) var(--pad);
+}
+.as-process ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.as-process ol:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: left;
+}
+.as-process li {
+  padding: 1.8em 1.4em 0.4em 0;
+}
+.as-process li + li {
+  padding-left: clamp(16px, 2vw, 44px);
+  border-left: var(--rule);
+}
+.as-process svg {
+  width: clamp(44px, 3.6vw, 76px);
+  margin-bottom: 1.2em;
+}
+.as-process path {
+  stroke-dasharray: 1;
+}
+.as-process p {
+  margin-top: 0.4em;
+}
+
+/* Founder */
+.as-founder {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+}
+.as-founder > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.as-founder > div {
+  align-self: center;
+  padding: var(--gap) var(--pad) var(--gap) clamp(28px, 5vw, 110px);
+}
+.as-founder > div > p {
+  max-width: 32em;
+  margin: 1.2em 0 2em;
+  color: var(--soft);
+}
+.as-founder .as-quote {
+  margin-bottom: 2em;
+  padding-left: 1.6em;
+  border-left: 3px solid var(--amber);
+}
+
+/* Reviews */
+.cs-stars {
+  display: block;
+  width: 5.4em;
+  height: 1.08em;
+  color: #c97a12;
+}
+.cs .cs-reviews {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 7%;
+}
+.cs-reviews-side {
+  position: sticky;
+  top: 40px;
+  align-self: start;
+}
+.cs-reviews dl {
+  margin: 1.8em 0;
+}
+.cs-reviews dl > div {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0.9em;
+  padding: 0.5em 0;
+  border-top: var(--rule);
+}
+.cs-reviews dd {
+  min-width: 2.6em;
+  font: 480 1.8em/1.2 var(--serif);
+  font-variant-numeric: lining-nums;
+}
+.cs-reviews figure {
+  padding: clamp(26px, 2.6vw, 56px) 0;
+  border-top: var(--rule);
+}
+.cs-reviews figure:first-child {
+  border-top: 0;
+  padding-top: 0.3em;
+}
+.cs-reviews figure:last-child {
+  padding-bottom: 0;
+}
+.cs-reviews blockquote p {
+  margin: 0.6em 0 0.8em;
+  font: italic 420 clamp(23px, 2.15vw, 46px)/1.28 var(--serif);
+  letter-spacing: -0.014em;
+  text-wrap: pretty;
+}
+.cs-reviews figcaption {
+  display: grid;
+  gap: 0.15em;
+  font-size: 0.94em;
+}
+.cs-reviews figcaption strong {
+  font-weight: 550;
+}
+.cs-reviews figcaption span {
+  color: var(--soft);
+}
+
+/* Hire on Upwork */
+.cs .cs-hire {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 6%;
+  background: var(--mist);
+}
+.cs-hire-side p {
+  margin-top: 1.2em;
+  max-width: 27em;
+}
+.cs-hire-side .cs-line {
+  display: inline;
+  padding: 0;
+}
+.cs-hire-panel {
+  padding: clamp(18px, 2.1vw, 46px);
+  background: var(--light);
+}
+.cs .cs-hire fieldset {
+  margin: 1.8em 0 0;
+  animation: cs-swap 0.45s var(--out);
+}
+.cs .cs-hire legend {
+  margin-bottom: 0.7em;
+  font: 480 clamp(21px, 1.65vw, 36px)/1.2 var(--serif);
+  letter-spacing: -0.02em;
+}
+.cs-hire label {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 0 1em;
+  padding: 1em 0;
+  border-top: var(--rule);
+  cursor: pointer;
+}
+.cs-hire input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0.15em 0 0;
+  border: 1.5px solid #17140f90;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-width 0.2s;
+}
+.cs-hire label:hover input {
+  border-color: var(--accent);
+}
+.cs-hire input:checked {
+  border: 6px solid var(--accent);
+}
+.cs-hire label :is(strong, b) {
+  font-weight: 600;
+}
+.cs-hire label small {
+  display: block;
+  margin-top: 0.2em;
+  max-width: 34em;
+  font-size: 0.94em;
+  color: var(--soft);
+}
+.cs-hire-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em 1.5em;
+  padding-top: 1.4em;
+  border-top: 1px solid var(--ink);
+}
+.cs-hire-total p {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8em;
+}
+.cs-hire-total strong {
+  display: inline-block;
+  font: 480 clamp(38px, 3.4vw, 74px)/1 var(--serif);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.03em;
+  animation: cs-swap 0.4s var(--out);
+}
+.cs-hire-total small {
+  width: 100%;
+  font-size: 0.9em;
+  color: var(--soft);
+}
+
+/* Quote workflow. Final state by default, played once when it comes into view. */
+.cs-flow {
+  color: var(--ink);
 }
 .cs-sample {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: center;
-  gap: 9vw;
-  margin: 4vw 3vw 3vw;
-  font:
-    400 clamp(15px, 1.24vw, 28px)/1.4 "Courier New",
-    monospace;
-  letter-spacing: -0.04em;
+  grid-template-columns: 1.25fr 1fr 1.1fr;
+  gap: clamp(30px, 3.6vw, 80px);
+  margin-bottom: 1.6em;
 }
 .cs-sample > div {
-  padding: 1.6em;
-  background: #fffdf6;
-  box-shadow:
-    0 1.4vw 1.4vw -0.8vw #5f320552,
-    0 4px 8px #751e001c;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 1.8vw, 40px);
+  background: var(--mist);
 }
-.cs-letter {
-  transform: rotate(-4deg);
-}
-.cs-letter:after,
-.cs-data:after {
-  content: "⟶";
-  font: 400 5vw/1 var(--serif);
+.cs-sample > div:not(:last-child):after {
+  content: "";
   position: absolute;
-  right: -7vw;
-  top: 40%;
-  color: #201807;
+  left: 100%;
+  top: 50%;
+  width: clamp(30px, 3.6vw, 80px);
+  height: 2px;
+  background: var(--amber);
+  transform-origin: left;
 }
-.cs-letter strong {
-  display: block;
-  padding-bottom: 0.5em;
-  border-bottom: 1px solid;
+.cs-sample > div > strong {
+  font-weight: 550;
+  margin-bottom: 1.1em;
 }
 .cs-letter p {
-  font: italic 1.48em/1.08 var(--serif);
-  margin: 0.6em 0;
+  margin-block: auto;
+  font: italic 420 clamp(22px, 2vw, 42px)/1.35 var(--serif);
 }
-.cs-sketch {
-  display: block;
-  width: 85%;
-  margin: 0.6em auto 0;
+.cs-letter mark {
+  color: inherit;
+  background: linear-gradient(var(--amber) 0 0) 0 100% / 100% 2px no-repeat;
 }
-.cs-sample .cs-data {
-  background: #211d19;
-  color: white;
-  transform: rotate(2deg);
-  border-radius: 0.6em;
+.cs-data dl {
+  margin-block: auto;
 }
-.cs-data strong {
-  display: block;
-  margin-bottom: 0.8em;
-}
-.cs-data > div {
+.cs-data dl > div {
   display: flex;
   justify-content: space-between;
-  border-top: 1px dashed #fff8;
-  padding: 0.65em 0;
+  gap: 1em;
+  border-top: var(--rule);
+  padding: 0.75em 0;
 }
-.cs-ticket {
-  transform: rotate(4deg);
-  text-align: center;
+.cs-data dd {
+  font-weight: 600;
 }
-.cs-ticket strong {
-  font:
-    650 1.6em "Geist Variable",
-    Arial,
-    sans-serif;
-  letter-spacing: -0.045em;
+.cs-sample .cs-ticket {
+  background: var(--light);
 }
-.cs-ticket div {
-  border-block: 1px solid;
-  padding: 0.45em 0;
-  margin: 0.6em 0;
+.cs-plan {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: #17140f;
+  stroke-width: 1.4;
+}
+.cs-plan text {
+  fill: #17140f;
+  stroke: none;
+  font: 500 11px var(--sans);
+}
+.cs-ticket > div {
+  margin: 0.9em 0;
+  padding-top: 0.8em;
+  border-top: var(--rule);
 }
 .cs-ticket b {
-  display: inline-block;
-  color: #2a6b42;
-  border: 2px solid;
-  padding: 0.25em 0.5em;
-  transform: rotate(-5deg);
+  font-weight: 550;
+  color: #2f5d34;
 }
-.cs .cs-flow button {
-  font-size: 1em;
+.cs [data-run="wait"] :is(mark, dl > div, .cs-plan, b, .cs-ticket > div) {
+  opacity: 0;
 }
-/* Services and project intake */
+.cs [data-run="wait"] mark {
+  opacity: 1;
+  background-size: 0 2px;
+}
+.cs [data-run="wait"] > div:after {
+  transform: scaleX(0);
+}
+.cs [data-run="play"] mark {
+  animation: cs-mark 0.5s calc(0.5s + var(--i) * 0.45s) both var(--out);
+}
+.cs [data-run="play"] dl > div {
+  animation: cs-field 0.5s calc(0.95s + var(--i) * 0.45s) both var(--out);
+}
+.cs [data-run="play"] > div:after {
+  animation: cs-link 0.5s 0.6s both var(--out);
+}
+.cs [data-run="play"] > .cs-data:after {
+  animation-delay: 2.3s;
+}
+.cs [data-run="play"] .cs-plan :is(rect, path) {
+  stroke-dasharray: 1;
+  animation: cs-draw 1.1s 2.6s both ease-in-out;
+}
+.cs [data-run="play"] .cs-plan text,
+.cs [data-run="play"] .cs-ticket > div {
+  animation: cs-field 0.5s 3.3s both var(--out);
+}
+.cs [data-run="play"] b {
+  animation: cs-field 0.5s 3.8s both var(--out);
+}
+
+/* Supplier feed simulation */
+.as-feed {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1.15fr;
+  gap: 0 clamp(30px, 3.6vw, 80px);
+}
+.as-feed > div {
+  position: relative;
+  padding: clamp(18px, 1.8vw, 40px);
+  background: var(--mist);
+}
+.as-feed > div:nth-child(2) {
+  background: var(--light);
+}
+.as-feed > div:not(:nth-child(3)):after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: clamp(30px, 3.6vw, 80px);
+  height: 2px;
+  background: var(--amber);
+  transform-origin: left;
+}
+.as-feed h3 {
+  margin-bottom: 0.8em;
+}
+.cs .as-feed-rows button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  width: 100%;
+  padding: 0.6em 0.7em;
+  border-top: var(--rule);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.cs .as-feed-rows button:hover {
+  background: #17140f0d;
+}
+.cs .as-feed-rows button[aria-pressed="true"] {
+  background: var(--light);
+  box-shadow: inset 3px 0 var(--amber);
+}
+.as-feed small {
+  display: block;
+  font-size: 0.86em;
+  color: var(--soft);
+}
+.as-feed :is(b, dd) {
+  font-weight: 600;
+}
+.as-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: 0.9em;
+  cursor: pointer;
+}
+.as-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #87480c;
+}
+.as-feed-shop p:first-of-type {
+  font: 480 1.35em/1.2 var(--serif);
+  margin-bottom: 0.7em;
+}
+.as-feed dd span {
+  margin-right: 0.9em;
+  font-weight: 400;
+}
+.as-feed-shop dd {
+  animation: as-arrive 0.45s 0.3s both var(--out);
+}
+.as-feed-markets dd {
+  animation: as-arrive 0.45s calc(0.75s + var(--i) * 0.13s) both var(--out);
+}
+.as-feed [data-held] dd {
+  animation: none;
+  opacity: 0.55;
+}
+.as-feed .as-room-note,
+.as-pos .as-room-note {
+  grid-column: 1/-1;
+}
+
+/* Ordering screen simulation */
+.as-pos {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 0 clamp(16px, 1.6vw, 36px);
+}
+.as-pos-menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 0.8vw, 18px);
+}
+.cs .as-pos-menu button {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 118px;
+  padding: 1em;
+  background: var(--mist);
+  text-align: left;
+}
+.cs .as-pos-menu button:hover {
+  background: #dfd1be;
+}
+.cs .as-pos-menu button:active {
+  background: var(--amber);
+}
+.as-pos-menu strong {
+  font: 480 1.35em/1.15 var(--serif);
+}
+.as-ticket {
+  padding: 1.3em 1.4em;
+  background: var(--light);
+}
+.as-ticket li {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.35em 0;
+  border-top: var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.as-ticket li:first-child {
+  margin-top: 0.8em;
+}
+.as-ticket li span:first-child {
+  margin-right: auto;
+}
+.cs .as-ticket li button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #17140f59;
+  border-radius: var(--round);
+  line-height: 1;
+}
+.as-ticket .cs-primary {
+  width: 100%;
+  margin-top: 1.1em;
+}
+
+/* Questions */
+.cs-services {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 7%;
+}
 .cs-row {
   border-top: var(--rule);
 }
@@ -547,41 +1512,44 @@
   border-bottom: var(--rule);
 }
 .cs-row button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
   text-align: left;
-  padding: 0.56em 0;
+  padding: 0.8em 0;
   gap: 0.5em;
 }
+.cs-row button:hover {
+  color: var(--accent);
+}
 .cs-row p {
-  padding-bottom: 1.4em;
-  max-width: 36em;
+  padding-bottom: 1.5em;
+  max-width: 38em;
 }
-.cs-row span {
-  font:
-    300 0.84em "Geist Variable",
-    Arial,
-    sans-serif;
+.cs-row p:not([hidden]) {
+  animation: cs-swap 0.4s var(--out);
 }
+
+/* Forms */
 .cs-brief {
-  padding-block: var(--gap);
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 7%;
+  background: var(--mist);
 }
 .cs-mail {
   display: inline-block;
-  margin-top: 1.7em;
-  border-bottom: 1px solid;
-}
-.cs-brief h2 span {
-  display: block;
-  font-style: italic;
+  margin-top: 1.2em;
+  box-shadow: 0 1px currentColor;
 }
 .cs form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25em 5%;
+  gap: 1.4em 5%;
 }
 .cs form label {
   display: block;
-  font-size: 1em;
 }
 .cs form label:nth-of-type(n + 3),
 .cs form [role="alert"] {
@@ -589,93 +1557,159 @@
 }
 .cs form :is(input:not([hidden]), select, textarea) {
   display: block;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  border-bottom: 1px solid #ffffff94;
-  padding: 0.32em 0;
+  margin-top: 0.45em;
+  background: var(--light);
+  border: 1px solid #17140f80;
+  border-radius: var(--round);
+  padding: 0.75em 0.85em;
   width: 100%;
-  color: var(--paper);
+  color: var(--ink);
   resize: vertical;
   font: inherit;
+}
+.cs form ::placeholder {
+  color: #17140fa6;
+}
+.cs form :is(input, select, textarea):focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
 }
 .cs form button {
   justify-self: start;
   grid-column: 1/-1;
 }
 .cs form [role="alert"] {
-  color: #ffc799;
+  color: #98300d;
 }
 .cs [role="status"] button {
   margin-top: 1em;
 }
-.cs footer {
-  border-top: 1px solid #ffffff70;
-  font-size: 0.91em;
-}
-.cs [id] {
-  scroll-margin-top: 16px;
-}
-@keyframes cs-in {
+
+@keyframes cs-swap {
   from {
-    opacity: 0.45;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes cs-field {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+@keyframes cs-mark {
+  from {
+    background-size: 0 2px;
+  }
+}
+@keyframes cs-link {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes cs-draw {
+  from {
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
   }
   to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes as-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes as-travel {
+  from {
+    left: 12%;
+    opacity: 0;
+  }
+  15%,
+  85% {
     opacity: 1;
+  }
+  to {
+    left: 72%;
+    opacity: 0;
+  }
+}
+@keyframes as-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes as-line-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes as-pen {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes as-pan {
+  from {
+    transform: scale(1.12) translateY(-4%);
+  }
+  to {
+    transform: scale(1.12) translateY(4%);
   }
 }
 
-@media (max-width: 1120px) {
-  .cs .cs-founder {
-    gap: 3vw;
+/* Scroll-linked motion, only where the browser runs it off the main thread. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .as-move-photo img {
+      animation: as-pan linear both;
+      animation-timeline: view();
+    }
+    .as-process ol:before {
+      animation: as-line-in linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 45%;
+    }
+    .as-process path {
+      animation: as-pen linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 42%;
+    }
   }
-  .cs .cs-founder h2:after {
-    display: none;
-  }
-  .cs-tag:not([hidden]) {
-    padding: 0.7em;
-    gap: 0.6em;
-  }
-  .cs-swatch {
-    width: 3em;
-    height: 3em;
-  }
-  .cs-intro {
-    width: 52%;
-  }
-  .cs h1 {
-    font-size: 8vw;
-  }
-  .cs-intro p {
-    max-width: 21em;
-  }
-  .cs-spot-0 {
-    left: 87%;
-  }
-  .cs-scene:after {
-    background:
-      linear-gradient(#150903c4, transparent 30%, transparent 70%, #150700cc),
-      linear-gradient(90deg, #180b04d0, #180b048a 42%, transparent 73%);
-  }
-  .cs-sample > div {
-    padding: 1.15em;
-  }
-  .cs-process {
+}
+
+@media (max-width: 1240px) {
+  .cs-console {
     grid-template-columns: 1fr 1fr;
   }
-  .cs-flow-head {
-    grid-template-columns: 1.5fr 1fr;
+  .cs .cs-swatches {
+    width: auto;
   }
-  .cs-flow h2 {
-    font-size: 4.75vw;
+  .as-hero-copy {
+    width: 46%;
   }
 }
 @media (max-width: 1000px) {
+  .cs header {
+    gap: 16px;
+  }
   .cs .cs-menu {
     display: grid;
     place-items: center;
-    width: 36px;
+    width: 40px;
     height: 44px;
+  }
+  .cs-actions > .cs-line {
+    display: none !important;
   }
   .cs header nav {
     display: none;
@@ -683,299 +1717,267 @@
     top: 100%;
     left: calc(-1 * var(--pad));
     right: calc(-1 * var(--pad));
-    background: var(--ink);
-    color: var(--paper);
-    padding: 1em var(--pad);
-    box-shadow: 0 14px 40px #1a100750;
+    gap: 0;
+    padding: 0.4em var(--pad) 1.6em;
+    background: #17140f;
+    border-bottom: var(--rule);
   }
   .cs header nav[data-open="true"] {
     display: grid;
-    gap: 0;
   }
   .cs header nav a {
-    font-size: 22px;
     padding: 0.5em 0;
+    font: 460 25px/1.2 var(--serif);
   }
-  .cs header nav a:hover,
-  .cs .pg-bar nav a:hover {
-    color: #ffda53;
+  .cs header nav a[aria-current] {
+    box-shadow: none;
   }
-}
-@media (max-width: 940px) {
-  .cs .cs-founder {
-    grid-template-columns: 1fr 2fr;
-    gap: 1em 2em;
-  }
-  .cs-founder a {
-    grid-column: 2;
-  }
-  .cs-spot-0 {
-    left: 84%;
-  }
-  .cs-tag small {
-    font-size: 0.8em;
-  }
-  .cs-scene > img {
-    object-position: 68% center;
-  }
-  .cs .cs-hero {
-    min-height: 575px;
-  }
-  .cs-intro p {
-    max-width: 18em;
-  }
-  .cs header {
-    font-size: 14px;
-  }
-  .cs-brief,
-  .cs-services {
-    grid-template-columns: 1fr 1.4fr;
-    gap: 4%;
-  }
-  .cs-sample {
-    margin: 48px 0 42px;
-    gap: 7vw;
-  }
-  .cs-letter:after,
-  .cs-data:after {
-    right: -5.4vw;
-    font-size: 4vw;
-  }
-  .cs-flow-head {
-    grid-template-columns: 1.18fr 1fr;
-  }
-  .cs-sample > div {
-    padding: 1em;
-  }
-  .cs-sample {
-    font-size: 14px;
-  }
-  .cs-spot-1 {
-    left: 66%;
-  }
-}
-@media (max-width: 760px) {
-  .cs header .cs-nav-start {
+  .cs header .cs-nav-more {
     display: block;
+    font: 400 17px/1.3 var(--sans);
   }
-  .cs .cs-hero {
-    min-height: auto;
-    background: #291608;
+  .as-config {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .cs header {
-    min-height: 66px;
+  .as-room-card {
+    width: 42%;
   }
-  .cs .cs-brand {
-    font-size: clamp(23px, 6.7vw, 31px);
+  .as-demos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .cs-actions {
-    gap: 14px;
+}
+@media (max-width: 860px) {
+  .as-hero {
+    min-height: 0;
   }
-  .cs-intro {
-    padding: 40px 0 0;
-    width: 100%;
-    pointer-events: none;
+  .as-hero-copy {
+    width: auto;
+    margin: 0;
+    padding: 34px 0 min(74vw, 420px);
   }
-  .cs-intro a {
-    pointer-events: auto;
+  .as-hero-copy p {
+    margin: 1em 0 1.4em;
   }
-  .cs h1 {
-    font-size: clamp(50px, 14.4vw, 80px);
+  .as-hinge {
+    inset: auto 0 0;
+    height: min(82vw, 460px);
   }
-  .cs-intro p {
-    font-size: clamp(16px, 3.75vw, 19px);
-    margin: 1.2em 0;
-    max-width: 23em;
+  .as-hinge :is(img, canvas) {
+    object-position: 38% 50%;
   }
-  .cs-buttons {
-    font-size: 15px;
-    gap: 1.5em;
+  .as-hinge:after {
+    inset: 0 0 -1px;
+    background:
+      linear-gradient(#17140f, #17140f00 40%),
+      linear-gradient(0deg, #17140f, #17140f00 14%);
   }
-  .cs .cs-buttons .cs-line {
-    display: inline-flex;
+  .as-fix li a {
+    grid-template-columns: 38% 1fr;
+    gap: 0 20px;
+    padding: 16px 0;
   }
-  .cs .cs-outline {
-    display: none;
+  .as-strip {
+    grid-row: 1/3;
+    height: 100%;
+    min-height: 96px;
   }
-  .cs .cs-primary {
-    padding: 0.92em 1.08em;
-    gap: 0.8em;
+  .as-fix li strong + span {
+    align-self: start;
+    margin-top: 0.4em;
+    padding: 0;
+    border: 0;
+    font: 500 16px/1.35 var(--sans);
+    letter-spacing: 0;
   }
-  .cs-scene {
-    position: relative;
-    inset: auto;
-    margin: -62px calc(-1 * var(--pad)) 0;
-    height: clamp(364px, 92vw, 520px);
+  .as-fix li strong {
+    align-self: end;
   }
-  .cs .cs-scene > img {
-    object-position: 95% center;
-  }
-  .cs-hero:not([data-slide="0"]) .cs-scene > img {
-    object-position: center;
-  }
-  .cs .cs-hero .cs-scene:after {
-    background: linear-gradient(
-      #291608,
-      rgba(41, 22, 8, 0.75) 14%,
-      transparent 39%,
-      transparent 74%,
-      #130801eb
-    );
-  }
-  .cs-control {
-    bottom: 4px;
-    left: var(--pad);
-    padding-top: 2px;
-    font-size: 13px;
-  }
-  .cs-control a {
-    margin: 0 auto 0 1.1em;
-  }
-  .cs-control button {
-    width: 38px;
-    height: 44px;
-  }
-  .cs-control svg:not(.cs-arrow) {
-    width: 23px;
-  }
-  .cs-spot-0 {
-    left: 75%;
-    top: 62%;
-  }
-  .cs-spot-1 {
-    left: 47%;
-    top: 74%;
-  }
-  .cs-tag:not([hidden]) {
-    padding: 0.55em 0.8em;
-    font-size: 12px;
-    bottom: calc(100% + 15px);
-    transform: translateX(-62%);
-  }
-  .cs-tag:after {
-    left: 62%;
-    height: 20px;
-  }
-  .cs-swatch {
-    width: 2.6em;
-    height: 2.6em;
-  }
-  .cs .cs-founder,
-  .cs-grid,
-  .cs-process,
+  .as-cards,
+  .as-room-head,
+  .as-move,
+  .as-founder,
+  .cs .cs-reviews,
+  .cs .cs-hire,
   .cs-services,
   .cs-brief,
-  .cs-flow-head {
+  .cs-sample,
+  .as-feed,
+  .as-pos {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 28px;
   }
-  .cs .cs-founder {
-    gap: 18px;
-    padding-block: 34px;
+  .as-cards {
+    gap: 40px;
   }
-  .cs-founder h2 {
-    justify-content: flex-start;
+  .as-flow {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .cs .cs-founder h2:after {
-    display: block;
-    max-width: 65px;
+  .as-flow li {
+    padding: 1.2em 0;
   }
-  .cs-founder a {
-    grid-column: 1;
-    font-size: 15px;
+  .as-flow li + li {
+    border-top: var(--rule);
   }
-  .cs-founder p {
-    max-width: 28em;
+  .as-flow li:not(:last-child):after {
+    content: "↓";
+    right: 0;
   }
-  .cs h2 {
-    font-size: clamp(34px, 8.7vw, 52px);
+  .as-room-head {
+    gap: 14px;
   }
-  .cs-heading {
-    margin-bottom: 20px;
+  /* The card moves below the picture, which zooms in further. */
+  .as-room-view {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+    margin-top: 20px;
+    mask-image: none;
   }
-  .cs-heading a {
-    font-size: 14px;
-    gap: 0.3em;
+  .as-room-view > img {
+    position: relative;
+    aspect-ratio: 1508 / 667;
   }
-  .cs-grid strong {
-    margin-top: 0.55em;
+  .as-room-view[data-stop="0"] > img {
+    transform: translate(-46%, 14%) scale(1.75);
   }
-  .cs-process img {
+  .as-room-view[data-stop="1"] > img {
+    transform: translate(-6%, 14%) scale(1.75);
+  }
+  .as-room-view[data-stop="2"] > img {
+    transform: translate(-73%, 14%) scale(1.75);
+  }
+  .cs .as-room-card {
+    position: relative;
+    inset: auto;
+    translate: none;
+    width: auto;
+    min-height: 320px;
+    margin: -16px var(--pad) 28px;
+  }
+  .as-stops {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs .as-stops > div {
+    padding: 1.1em var(--pad);
+  }
+  .as-move-side {
+    padding: 0;
+    border: 0;
+  }
+  .as-move-photo img {
     height: auto;
   }
-  .cs-process h2 {
-    margin-bottom: 0.5em;
+  .as-process ol {
+    grid-template-columns: 1fr 1fr;
   }
-  .cs-flow h2 {
-    font-size: 8.3vw;
+  .as-process li:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
   }
-  .cs-flow-head {
-    gap: 16px;
-  }
-  .cs-sample {
-    grid-template-columns: minmax(0, 300px);
-    justify-content: center;
-    gap: 52px;
-    font-size: 16px;
-    margin: 40px auto;
-  }
-  .cs-letter:after,
-  .cs-data:after {
-    content: "↓";
-    top: 100%;
-    left: 46%;
-    right: auto;
-    font-size: 40px;
-  }
-  .cs-sample > div {
-    padding: 1.3em;
-  }
-  .cs-flow .cs-line {
-    font-size: 15px;
-  }
-  .cs-services a {
-    margin-top: 0.6em;
-  }
-  .cs-brief h2 span {
-    display: inline;
-  }
-  .cs-mail {
+  .as-process li:nth-child(n + 3) {
+    border-top: var(--rule);
     margin-top: 1em;
+  }
+  .as-founder {
+    gap: 0;
+  }
+  .as-founder > img {
+    aspect-ratio: 1.3;
+    height: auto;
+  }
+  .as-founder > div {
+    padding-inline: var(--pad);
+  }
+  .cs-reviews-side {
+    position: static;
+  }
+  .cs-reviews dl {
+    margin: 1.4em 0;
+  }
+  .cs-reviews figure:first-child {
+    border-top: var(--rule);
+    padding-top: 28px;
+  }
+  .cs-sample > div:not(:last-child):after,
+  .as-feed > div:not(:nth-child(3)):after {
+    left: 50%;
+    top: 100%;
+    width: 2px;
+    height: 28px;
+    transform-origin: top;
+  }
+  .cs-plan {
+    max-width: 320px;
+  }
+  .cs-stage {
+    aspect-ratio: 1.25;
+  }
+}
+@media (max-width: 620px) {
+  .as-demos {
+    grid-template-columns: 1fr 1fr;
+  }
+  .as-demos a:first-child {
+    grid-column: 1/-1;
+  }
+  .cs .cs-swatches,
+  .cs .cs-switches {
+    grid-column: 1/-1;
+  }
+  .cs-swatches label {
+    width: 34px;
+    height: 34px;
+  }
+  .cs .cs-switches button {
+    flex: 1;
+  }
+  .as-config-panel {
+    margin-inline: calc(-1 * var(--pad));
+  }
+  .as-pos-menu {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cs .as-pos-menu button {
+    min-height: 92px;
+  }
+  .cs-hire-total .cs-primary {
+    width: 100%;
   }
   .cs form {
     grid-template-columns: minmax(0, 1fr);
   }
+  .cs form label {
+    grid-column: 1/-1;
+  }
 }
-@media (max-width: 380px) {
-  .cs-buttons {
-    font-size: 13px;
-    gap: 1.15em;
+@media (max-width: 400px) {
+  .cs header .cs-primary {
+    font-size: 14px;
+    padding: 0.7em 0.8em;
   }
-  .cs-control {
-    font-size: 11px;
+  .cs .cs-brand {
+    font-size: 19px;
   }
-  .cs .cs-heading h2 {
-    font-size: 28px;
+  .cs header {
+    gap: 8px;
   }
-  .cs-heading a {
-    font-size: 12px;
-  }
-  .cs-spot-0 {
-    left: 72%;
-  }
-  .cs-sample {
-    margin-inline: 4%;
-  }
-  .cs h1 {
-    font-size: 13.8vw;
+  .cs-actions {
+    gap: 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cs * {
+  .cs *,
+  .cs *:before,
+  .cs *:after {
     transition: none !important;
     animation: none !important;
   }
+  .as-line:after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
   html:has(.cs) {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
 }

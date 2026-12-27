@@ -7,6 +7,7 @@ import AdminRoute from "./components/AdminRoute";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
 import Work from "./pages/Work";
+import CaseStudy from "./pages/CaseStudy";
 import Pricing from "./pages/Pricing";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
@@ -27,9 +28,12 @@ const PergolaPage = lazy(() => import("./pergola/entry-app.jsx"));
 const LEGACY_PERGOLA_PATHS = new Set(["/pergola-configurators", "/pergola-configurators/", "/pergola-configurator/"]);
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+    // Only a new page moves the scroll. In-page links are left to the browser.
   }, [pathname]);
   return null;
 }
@@ -120,6 +124,7 @@ function App({ article: Article = LazyArticle }) {
         <Routes>
           <Route path="/services" element={<Services content={content} />} />
           <Route path="/work" element={<Work content={content} />} />
+          <Route path="/work/:slug" element={<CaseStudy />} />
           <Route path="/pricing" element={<Pricing content={content} />} />
           {/* Retired pages: keep old links working. */}
           <Route path="/playground" element={<Navigate replace to="/shopify-templates/" />} />

@@ -1,3 +1,4 @@
+import { caseStudies } from "../data/caseStudies.js";
 import { getInsight } from "../data/insights.js";
 import { galleryTemplates, templates } from "../data/templateGallery.js";
 import { pageHref } from "../pageHref.js";
@@ -20,7 +21,7 @@ export const pageSeo = {
     "/": {
       title: "3D Product Configurators & Shopify Development | Configuro",
       description:
-        "We build 3D product configurators, Shopify stores and automated quote workflows. Try the live demos, then work directly with the founder.",
+        "Product configurators, Shopify stores and connected sales workflows. Try the live demos, read client reviews and hire the founder directly on Upwork.",
     },
     "/services": {
       title: "3D Configurator, Shopify & CRM Automation Services | Configuro",
@@ -45,7 +46,7 @@ export const pageSeo = {
     "/contact": {
       title: "Start a Project | Configuro Studio",
       description:
-        "Tell us what you want to build: a 3D configurator, a Shopify store, an app or an automated workflow. We reply with a tailored proposal within 48 hours.",
+        "Send a short brief about your configurator, Shopify store, app or automated workflow. You work directly with the founder from scoping through handoff.",
     },
     "/shopify-templates": {
       title: `Interactive Demos & ${templates.length} Shopify Concept Stores | Configuro`,
@@ -102,6 +103,9 @@ export const pageSeo = {
     },
   },
 };
+
+for (const { slug, name, seo } of caseStudies)
+  pageSeo.en[`/work/${slug}`] = { ...seo, trail: [["Work", "/work"], [name, `/work/${slug}`]] };
 
 const breadcrumbLabels = {
   "/services": "Services",
@@ -182,6 +186,7 @@ function pageGraph(path, url, seo) {
   ];
   if (path !== "/" && breadcrumbLabels[path])
     graph.push(crumbs([[breadcrumbLabels[path], path]]));
+  if (seo.trail) graph.push(crumbs(seo.trail));
   if (seo.itemList)
     graph.push({
       "@type": "ItemList",

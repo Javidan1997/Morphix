@@ -1,6 +1,14 @@
 import { useMemo, useState } from "react";
 import Lightbox from "../components/Lightbox";
-import { Closing, Filters, PageHead, TypeCover } from "../components/PageParts";
+import {
+  Closing,
+  Filters,
+  PageHead,
+  Photo,
+  TypeCover,
+} from "../components/PageParts";
+import { Link } from "../components/SiteLink";
+import { caseStudies } from "../data/caseStudies";
 import { projects, projectCategories } from "../data/projects";
 
 // Alternates product and software work so neither fills the top of the page.
@@ -33,7 +41,7 @@ function Project({ project, onOpen }) {
         <span>{project.type}</span>
         <span>{project.year}</span>
       </small>
-      <h2>{project.name}</h2>
+      <h3>{project.name}</h3>
       <p>{project.summary}</p>
       {digital && (
         <p>
@@ -73,7 +81,22 @@ function Work({ content }) {
   return (
     <main>
       <PageHead title={workPage.headline} lead={workPage.copy} />
+      <section className="as-next as-studies">
+        <h2>Case studies</h2>
+        <div>
+          {caseStudies.map((c) => (
+            <Link to={`/work/${c.slug}`} key={c.slug}>
+              <Photo name={c.photo} sizes="(min-width: 860px) 32vw, 100vw" />
+              <strong>{c.name}</strong>
+              <span>{c.kind}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
       <section className="pg-block">
+        <div className="cs-heading">
+          <h2>All projects</h2>
+        </div>
         <Filters
           label="Filter work by category"
           options={projectCategories}
@@ -90,10 +113,7 @@ function Work({ content }) {
           ))}
         </div>
       </section>
-      <Closing
-        title="Have a project like this in mind?"
-        copy="Every project starts with a conversation."
-      />
+      <Closing title="Have a project like this in mind?" />
       <Lightbox
         images={lightbox.images}
         index={lightbox.index}
