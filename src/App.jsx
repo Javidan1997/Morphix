@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { fallbackLanguage as language } from "./locales";
 import { ROBOTS, seoFor } from "./locales/seo";
@@ -19,10 +19,12 @@ import PlatformLanding from "./pages/PlatformLanding";
 import FreelanceHub from "./pages/FreelanceHub";
 import NotFound from "./pages/NotFound";
 import { useContentAdmin } from "./admin/ContentAdminContext";
+import { loadArticle, pageArrived } from "./pageTurn";
+import { startPointer } from "./pointer";
 
 // Production serves /pergola-configurator as its own prerendered HTML entry
 // (pergola.html). This lazy route only covers client-side fallbacks.
-const LazyArticle = lazy(() => import("./pages/InsightArticle"));
+const LazyArticle = lazy(loadArticle);
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const PergolaPage = lazy(() => import("./pergola/entry-app.jsx"));
@@ -30,10 +32,12 @@ const LEGACY_PERGOLA_PATHS = new Set(["/pergola-configurators", "/pergola-config
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
-  useEffect(() => {
+  // Before the browser paints, so a page transition starts in the right place.
+  useLayoutEffect(() => {
     const target = hash && document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
+    pageArrived();
     // Only a new page moves the scroll. In-page links are left to the browser.
   }, [pathname]);
   return null;
@@ -95,6 +99,8 @@ function App({ article: Article = LazyArticle }) {
         : seoFor(location.pathname),
     );
   }, [isAdminRoute, isPergolaRoute, location.pathname]);
+
+  useEffect(() => (isAdminRoute || isPergolaRoute ? undefined : startPointer()), [isAdminRoute, isPergolaRoute]);
 
   if (isStudioHome) {
     return (

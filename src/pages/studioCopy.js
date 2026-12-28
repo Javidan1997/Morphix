@@ -66,6 +66,12 @@ export const studioCopy = {
       pause: "Pause the demo",
       open: "Full configurator",
     },
+    scene: {
+      title: "See it before it’s built.",
+      copy: "Renders, films and live 3D for products that are made to order.",
+      action: "Explore product visuals",
+      note: "Concept visuals of a louvered pergola",
+    },
     selected: "Selected work",
     all: "See all work",
     demos: "Or open a live demo",

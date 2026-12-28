@@ -9,6 +9,15 @@ The site is English only for now. The homepage sections with moving parts live i
 
 Demos that play by themselves stop at the first touch and do not start with reduced motion.
 
+Motion between and around the sections is in `src/pages/motion.css`:
+
+- `Louvers` in `PageParts.jsx` are the slats that close over the end of a section. Add them as the first child of a section with its own dark or light background. The section above needs at least `--gap` of space at its end.
+- `Scene.jsx` is the group of pictures that opens to the full screen.
+- `src/pageTurn.js` animates links between pages with View Transitions. The element marked `data-picture` on the next page receives the picture that was clicked.
+- `src/pointer.js` shows a label next to the mouse over anything with `data-cursor`, and leans the main buttons toward it.
+
+Everything is complete without this motion. It is off with reduced motion, and browsers without scroll-linked animation show the still layout.
+
 The case studies under `/work/` come from `src/data/caseStudies.js`. Entries with `example: true` are scenarios, not client work, and the site says so wherever they appear. The pages under `/services/` come from `src/data/servicePages.js`, and Javidan's background on `/about/` from `src/data/founder.js`. Photos in `public/studio/astra/` are concept images from the design, not pictures of clients or their products.
 
 All briefs go through `/contact/`. A link can preselect a service and fill in text: `/contact/?topic=shopify&notes=...`. The form keeps the `home-form` source because the email trigger only handles that one.
@@ -26,7 +35,7 @@ Use Node 22.12+ and the repository lockfile. The local review used Node 24.24, V
 3. On Linux and macOS run `cp scripts/studio/.env.example .env.studio-test.local`. On Windows PowerShell run `Copy-Item scripts/studio/.env.example .env.studio-test.local`. Use a fresh checkout to avoid overwriting any existing test settings.
 4. Run `npm run dev -- --mode studio-test --host 127.0.0.1 --port 4185 --strictPort`. The example deliberately uses an invalid destination. The browser test intercepts requests and simulates errors and success.
 5. In another terminal set CHROME_PATH to Chrome or Chromium. Use `export CHROME_PATH=/usr/bin/chromium` on Linux, `export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` on macOS or `$env:CHROME_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe"` in Windows PowerShell.
-6. Run `node scripts/studio/test-home.mjs`, `node scripts/studio/test-pages.mjs` and `node scripts/studio/test-mail.mjs`. The database test runs the trigger and worker in a disposable Postgres instance. It replaces Vault, pg_net and cron, and sends no mail.
+6. Run `node scripts/studio/test-home.mjs`, `node scripts/studio/test-pages.mjs`, `node scripts/studio/test-motion.mjs` and `node scripts/studio/test-mail.mjs`. The database test runs the trigger and worker in a disposable Postgres instance. It replaces Vault, pg_net and cron, and sends no mail.
 7. Check formatting with `npx prettier --check src/pages/Home.jsx "src/home/*.jsx" "src/pages/studio*" "scripts/studio/*.mjs"`. Run `npm run build` in a complete checkout with all models and theme assets before releasing.
 
 ## Enable lead notifications before releasing the homepage

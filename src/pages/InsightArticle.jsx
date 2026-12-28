@@ -155,6 +155,7 @@ function InsightArticle() {
           · {article.readingMinutes} min read · Configuro Studio
         </small>
         <img
+          data-picture
           src={article.cover}
           alt={article.coverAlt}
           width="1200"

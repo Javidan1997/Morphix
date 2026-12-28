@@ -11,6 +11,7 @@ import "@fontsource-variable/figtree";
 import "./styles.css";
 import "./pages/studio.css";
 import "./pages/pages.css";
+import "./pages/motion.css";
 
 const root = document.getElementById("root");
 const app = (

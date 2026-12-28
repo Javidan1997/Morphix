@@ -5,6 +5,7 @@ import {
   Arrow,
   ArticleCard,
   Closing,
+  Louvers,
   Photo,
   Process,
 } from "../components/PageParts";
@@ -15,6 +16,7 @@ import AskDemo from "../home/AskDemo";
 import Configurator from "../home/Configurator";
 import FilmDemo from "../home/FilmDemo";
 import HingeHero from "../home/HingeHero";
+import Scene from "../home/Scene";
 import Showroom from "../home/Showroom";
 import { studioCopy } from "./studioCopy";
 
@@ -90,6 +92,7 @@ export default function Home() {
         <HingeHero t={t} />
 
         <section className="as-fix">
+          <Louvers />
           <h2>{t.fix.title}</h2>
           <ul>
             {t.fix.rows.map(([problem, service, photo, href]) => (
@@ -110,8 +113,10 @@ export default function Home() {
         </section>
 
         <Configurator t={t} />
+        <Scene copy={t.scene} />
 
         <section className="as-work" id="work">
+          <Louvers />
           <div className="cs-heading">
             <h2>{t.selected}</h2>
             <Link className="cs-line" to="/work">
@@ -122,7 +127,7 @@ export default function Home() {
             {order.map((slug) => {
               const item = caseStudies.find((c) => c.slug === slug);
               return (
-                <article key={slug}>
+                <article key={slug} data-cursor="Read the case">
                   <div className="as-card-photo">
                     {slug === "pergolast" ? (
                       <DayCard />
@@ -149,7 +154,7 @@ export default function Home() {
           <h3 className="as-demos-title">{t.demos}</h3>
           <div className="as-demos">
             {demos.map(([title, url, slug, note]) => (
-              <a key={url} href={url}>
+              <a key={url} href={url} data-cursor="Open demo">
                 <img
                   src={`/shopify-templates/covers/${slug}-800.webp`}
                   alt=""
@@ -210,6 +215,7 @@ export default function Home() {
         </section>
 
         <section className="as-films" id="film">
+          <Louvers />
           <div className="as-room-intro">
             <h2>{t.film.title}</h2>
             <div>
@@ -230,7 +236,9 @@ export default function Home() {
         <Process />
 
         <section className="as-founder">
-          <Photo name="desk" />
+          <figure>
+            <Photo name="desk" />
+          </figure>
           <div>
             <h2>{t.founder.title}</h2>
             <p>{t.founder.copy}</p>

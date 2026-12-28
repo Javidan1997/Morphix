@@ -200,6 +200,7 @@ export default function Configurator({ t, head = true }) {
           ref={host}
           role="img"
           aria-label={t.stage.alt}
+          data-cursor={ready === "ready" ? "Drag to turn" : undefined}
           onPointerDown={() => setAuto(false)}
         >
           <img

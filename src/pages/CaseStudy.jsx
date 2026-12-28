@@ -51,6 +51,7 @@ function Study({ item }) {
       <section className="as-case-head">
         <Photo
           name={item.photo}
+          data-picture
           loading="eager"
           fetchPriority="high"
           sizes="(min-width: 860px) 70vw, 100vw"

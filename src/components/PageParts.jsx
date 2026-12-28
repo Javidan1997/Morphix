@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { studioCopy } from "../pages/studioCopy";
+import { LiveTitle } from "./LiveTitle";
 import { Link } from "./SiteLink";
 import { Upwork } from "./Upwork";
 
@@ -20,6 +21,17 @@ export function Arrow() {
   );
 }
 
+/** Slats that close over the end of one section to bring in the next. */
+export function Louvers() {
+  return (
+    <div className="cs-louvers" aria-hidden="true">
+      {Array.from({ length: 7 }, (_, i) => (
+        <i key={i} style={{ "--i": i }} />
+      ))}
+    </div>
+  );
+}
+
 export function PageHead({ title, lead, children }) {
   return (
     <section className="pg-head">
@@ -35,8 +47,9 @@ export function PageHead({ title, lead, children }) {
 export function Closing({ title = t.closing, copy, topic, action = t.brief }) {
   return (
     <section className="pg-closing">
+      <Louvers />
       <div>
-        <h2>{title}</h2>
+        <LiveTitle>{title}</LiveTitle>
         {copy && <p>{copy}</p>}
       </div>
       <div className="cs-buttons">
@@ -78,7 +91,7 @@ export function WorkLinks({ items }) {
   return (
     <div>
       {items.map((c) => (
-        <Link to={`/work/${c.slug}`} key={c.slug}>
+        <Link to={`/work/${c.slug}`} key={c.slug} data-cursor="View project">
           <Photo name={c.photo} sizes="(min-width: 860px) 45vw, 100vw" />
           <strong>{c.name}</strong>
           <span>{c.example ? `Example project · ${c.kind}` : c.kind}</span>
@@ -118,7 +131,7 @@ export function Accordion({ items, initial = 0 }) {
           onClick={() => setActive(active === i ? -1 : i)}
         >
           {label}
-          <span aria-hidden="true">{active === i ? "−" : "+"}</span>
+          <span className="cs-plus" aria-hidden="true" />
         </button>
       </h3>
       <p hidden={active !== i} id={id + i}>
@@ -178,6 +191,7 @@ export function ArticleCard({ article, large }) {
     <Link
       className={"pg-article" + (large ? " pg-article-lead" : "")}
       to={`/insights/${article.slug}`}
+      data-cursor="Read"
     >
       <div>
         <img src={article.cover} alt="" loading="lazy" />
@@ -267,6 +281,9 @@ const PHOTOS = {
   sketch: [[637], 1.6],
   villa: [[640, 960, 1536], 1.5, `${RENDERS}poolside-villa`],
   exploded: [[640, 960, 1536], 1.5, `${RENDERS}exploded-components`],
+  rooftop: [[640, 960, 1536], 1.5, `${RENDERS}hospitality-rooftop`],
+  screen: [[640, 960], 1.5, `${RENDERS}glass-screen-detail`],
+  evening: [[640, 960], 1.5, `${RENDERS}garden-terrace-evening`],
   "strip-hinge": [[598], 5.07],
   "strip-louvre": [[598], 5.07],
   "strip-quote": [[598], 5.25],
